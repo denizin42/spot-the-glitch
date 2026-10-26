@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make lint)",
+      "Bash(make test)",
+      "Bash(make mutation-test)",
+      "Bash(make smoke-test)",
+      "Bash(PYTHONPATH=src pytest*)",
+      "Bash(PYTHONPATH=src python3 scripts/*)",
+      "Bash(ruff check*)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(gh issue*)",
+      "Bash(gh pr*)"
+    ],
+    "deny": [
+      "Bash(git push origin main*)",
+      "Bash(git push -f origin main*)"
+    ]
+  }
+}

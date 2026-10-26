@@ -1,0 +1,79 @@
+# Glitch Taxonomy Configuration for CS440 Group 2 (UISE 2027)
+# 4 Main Categories: Clipping, Animation/Pose, Texture, UI
+
+categories:
+  clipping:
+    display_name: "Clipping / Geometry Penetration"
+    description: "Mesh penetration, characters clipping through solid walls or floors, props intersecting with environmental geometry, floating objects."
+    keywords:
+      - "clipping"
+      - "intersecting"
+      - "penetrating"
+      - "floating"
+      - "geometry"
+      - "fall through"
+      - "stuck in wall"
+      - "collision"
+
+  animation_pose:
+    display_name: "Animation / Rigging / Pose"
+    description: "T-pose or A-pose, broken skeletons, twisted or inverted joints, desynchronized animations, character stuck in ragdoll or unnatural frozen pose."
+    keywords:
+      - "t-pose"
+      - "a-pose"
+      - "animation"
+      - "pose"
+      - "rigging"
+      - "skeleton"
+      - "joint"
+      - "twisted limb"
+      - "ragdoll"
+
+  texture:
+    display_name: "Texture / Rendering / Shading"
+    description: "Missing or magenta/purple textures, missing materials, placeholder checkerboards, stretched UV coordinates, severe z-fighting, shadow/lighting pop-in."
+    keywords:
+      - "texture"
+      - "missing texture"
+      - "checkerboard"
+      - "purple"
+      - "magenta"
+      - "uv"
+      - "shading"
+      - "z-fighting"
+      - "rendering"
+      - "flickering"
+      - "pop-in"
+
+  ui:
+    display_name: "UI / HUD / Display Artifacts"
+    description: "Overlapping HUD elements, missing minimap/health icons, unrendered text strings, corrupted dialogue boxes, distorted crosshairs."
+    keywords:
+      - "ui"
+      - "hud"
+      - "minimap"
+      - "health bar"
+      - "overlapping text"
+      - "missing font"
+      - "dialogue box"
+      - "crosshair"
+      - "icon"
+
+  clean:
+    display_name: "Clean / Normal Gameplay"
+    description: "No visible glitch, normal game state, intended graphics and behavior."
+    keywords:
+      - "clean"
+      - "normal"
+      - "expected"
+      - "no glitch"
+      - "bug-free"
+
+  other:
+    display_name: "Other / Semantic Glitch"
+    description: "Gameplay logic bugs (e.g., indoor rain, invisible vehicles, desynchronized sound)."
+    keywords:
+      - "semantic"
+      - "logic"
+      - "indoor rain"
+      - "invisible"

@@ -1,0 +1,32 @@
+# OpenAI Codex CLI Configuration for spot-the-glitch (CS 440 Group 2)
+project_name: spot-the-glitch
+instructions_file: AGENTS.md
+approval_mode: suggest
+
+# Standard verification commands that Codex should run before proposing commits
+verify_commands:
+  - make lint
+  - make test
+  - make mutation-test
+
+# Safe read/test commands allowed in sandbox
+safe_commands:
+  - make lint
+  - make test
+  - make mutation-test
+  - make smoke-test
+  - pytest
+  - ruff check src/ tests/ scripts/
+  - git status
+  - git diff
+  - git log
+
+# Restricted actions
+forbidden_commands:
+  - git push origin main
+  - git push --force origin main
+
+# Academic Integrity Guard
+academic_integrity:
+  human_only_marker: "✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]"
+  enforce_no_ai_report_prose: true

@@ -1,0 +1,76 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spot-the-glitch"
+version = "0.2.0"
+description = "Benchmarking Vision-Language Models against CLIP baselines for automated game visual QA (Target: UISE 2027)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+    { name = "David Jablonski", email = "david.jablonski@colostate.edu" },
+    { name = "James Richardson", email = "james.richardson@colostate.edu" },
+    { name = "Chris Mills", email = "143140115+chris-mills03@users.noreply.github.com" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "numpy>=1.22.0",
+    "pandas>=1.4.0",
+    "scikit-learn>=1.1.0",
+    "Pillow>=9.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.64.0",
+    "requests>=2.28.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+vlm = [
+    "google-generativeai>=0.5.0",
+    "openai>=1.12.0",
+    "anthropic>=0.18.0",
+    "transformers>=4.38.0",
+    "open-clip-torch>=2.24.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "ruff>=0.3.0",
+    "black>=23.0.0",
+    "ipykernel>=6.20.0",
+    "matplotlib>=3.6.0",
+    "seaborn>=0.12.0",
+]
+
+[project.scripts]
+run-clip-baseline = "spot_the_glitch.scripts.run_clip_baseline:main"
+run-vlm-benchmark = "spot_the_glitch.scripts.run_vlm_benchmark:main"
+run-failure-analysis = "spot_the_glitch.scripts.run_failure_analysis:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N"]
+ignore = ["E501"]
