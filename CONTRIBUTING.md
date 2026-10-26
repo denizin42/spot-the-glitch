@@ -10,6 +10,10 @@
 - **James Richardson** — [@RichardsonJC](https://github.com/RichardsonJC) (`james.richardson@colostate.edu`)
 - **Chris Mills** — [@chris-mills03](https://github.com/chris-mills03) (`143140115+chris-mills03@users.noreply.github.com`)
 
+### ⚠️ CS 440 Academic Integrity & AI Policy
+- **Permitted AI Use:** Writing Python code, dataset parsers, model evaluation harnesses, unit tests, and `matplotlib` plotting utilities in [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb).
+- **Prohibited AI Use (Report Writing):** Do **NOT** use AI to write any part of the project report, written findings, or discussion sections. All `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` blocks in the notebook and final report must be written exclusively by Group 2 team members.
+
 ---
 
 ## 1. Team Roles & Work Breakdown Structure (WBS)

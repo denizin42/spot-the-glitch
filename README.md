@@ -60,26 +60,37 @@ spot-the-glitch/
 ├── data/
 │   ├── sample_data/                 # Built-in synthetic test fixtures (clipping, T-pose, etc.)
 │   └── raw/                         # Raw benchmark dataset storage (gitignored)
+├── CS440_Group2_Final_Project.ipynb # Primary end-to-end Jupyter Notebook for Group 2
 ├── notebooks/
-│   └── 01_quickstart_group2.ipynb   # Interactive walkthrough for team onboarding
+│   └── 01_quickstart_group2.ipynb   # Notebook mirror inside notebooks/
 ├── outputs/                         # Benchmark evaluation artifacts and JSON reports
-├── reports/                         # Figures and LaTeX tables for UISE 2027 paper
+├── reports/                         # Figures and raw LaTeX table skeletons
 ├── scripts/
 │   ├── download_datasets.sh         # Dataset acquisition instructions & automation
 │   ├── run_clip_baseline.py         # CLIP feature extraction & linear probe CLI
 │   ├── run_vlm_benchmark.py         # Multi-model VLM benchmark harness
 │   └── run_failure_analysis.py      # Taxonomy failure breakdown & LaTeX table generator
 ├── src/spot_the_glitch/             # Core Python package
-│   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, LaTeX visualizer
+│   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, plots & tables
 │   ├── datasets/                    # VideoGameQA, GlitchBench, RefGlitch, Sample loaders
 │   ├── evaluation/                  # Accuracy, FPR, FNR, F1, CostTracker ($/image)
 │   ├── models/                      # CLIP Linear Probe, Gemini, OpenAI, Mock VLM
 │   └── utils/                       # Image loading, aspect resizing, base64 encoding
-├── tests/                           # Unit & integration test suite (13 passing tests)
+├── tests/                           # Unit & integration test suite (15 passing tests)
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
 ├── Makefile                         # Developer commands (make test, make baseline, etc.)
 └── pyproject.toml                   # PEP 518/621 package specification
 ```
+
+---
+
+## 📓 Primary Jupyter Notebook Workflow (`CS440_Group2_Final_Project.ipynb`)
+
+The entire project workflow—dataset gallery visualization, CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`), zero-shot/few-shot/reference-based VLM evaluation, Cost vs. Accuracy Pareto plots, and the 4-category Failure Taxonomy breakdown—is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)**.
+
+> **⚠️ CS 440 Academic Integrity & AI Usage Policy:**
+> - **Code, Data Pipelines, & Plotting (AI Permitted):** AI assistance may be used for code scaffolding, dataset loaders, model harnesses, and generating charts/tables.
+> - **Written Report & Analysis (100% Human-Authored — NO AI):** Per CS 440 course policy, **AI may NOT be used to write the project report**. Inside `CS440_Group2_Final_Project.ipynb`, all narrative interpretation blocks are marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` as empty placeholders for David, James, and Chris to write in their own words.
 
 ---
 

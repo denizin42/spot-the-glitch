@@ -1,6 +1,177 @@
-"""Visualizers and paper table generators for UISE 2027."""
+"""Visualizers, notebook plotting utilities, and table generators for UISE 2027."""
 
+import math
 from typing import Any, Dict, List
+
+import matplotlib.figure
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from spot_the_glitch.analysis.error_analyzer import FailureReport
+
+
+def build_comparison_dataframe(benchmark_results: List[Dict[str, Any]]) -> pd.DataFrame:
+    """Build a structured pandas DataFrame comparing model accuracy, FPR, F1, and cost."""
+    rows = []
+    for res in benchmark_results:
+        rows.append(
+            {
+                "Model / Baseline": res.get("model", "Unknown"),
+                "Paradigm": res.get("paradigm", "zero-shot"),
+                "Accuracy (%)": round(res.get("accuracy", 0.0) * 100.0, 2),
+                "FPR (%)": round(res.get("false_positive_rate", 0.0) * 100.0, 2),
+                "FNR (%)": round(res.get("false_negative_rate", 0.0) * 100.0, 2),
+                "Precision": round(res.get("precision", 0.0), 3),
+                "Recall": round(res.get("recall", 0.0), 3),
+                "F1": round(res.get("f1", 0.0), 3),
+                "Cost / 1k Images ($)": round(res.get("cost_per_image_usd", 0.0) * 1000.0, 4),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def plot_dataset_gallery(
+    samples: List[Any], max_samples: int = 8, cols: int = 4
+) -> matplotlib.figure.Figure:
+    """Plot a grid of gameplay screenshots with their ground-truth glitch labels."""
+    subset = samples[:max_samples]
+    n = len(subset)
+    rows = max(1, math.ceil(n / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(3.5 * cols, 3.0 * rows))
+    axes_flat = np.array(axes).reshape(-1) if n > 1 else [axes]
+
+    for idx, ax in enumerate(axes_flat):
+        if idx < n:
+            sample = subset[idx]
+            img = sample.load_image()
+            ax.imshow(img)
+            status = "GLITCH" if sample.is_glitched else "CLEAN"
+            color = "#d62728" if sample.is_glitched else "#2ca02c"
+            ax.set_title(
+                f"{sample.sample_id}\n[{status}: {sample.glitch_type.display_name}]",
+                fontsize=9,
+                fontweight="bold",
+                color=color,
+            )
+            ax.axis("off")
+        else:
+            ax.axis("off")
+
+    fig.suptitle("Gameplay Visual QA Samples (Clean vs. 4 Glitch Categories)", fontsize=12, fontweight="bold")
+    fig.tight_layout()
+    return fig
+
+
+def plot_clip_probe_scaling(split_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
+    """Plot CLIP linear-probe Accuracy and False Positive Rate across training split sizes."""
+    splits = [r.get("split", 0.0) * 100.0 for r in split_results]
+    accs = [r.get("accuracy", 0.0) * 100.0 for r in split_results]
+    fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in split_results]
+    f1s = [r.get("f1", 0.0) * 100.0 for r in split_results]
+
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    ax.plot(splits, accs, marker="o", linewidth=2, label="Accuracy (%)")
+    ax.plot(splits, f1s, marker="s", linewidth=2, linestyle="--", label="F1 Score (%)")
+    ax.plot(splits, fprs, marker="^", linewidth=2, color="#d62728", label="False Positive Rate (FPR %)")
+    ax.axhline(5.0, color="#d62728", linestyle=":", alpha=0.7, label="5% FPR Alert-Fatigue Threshold")
+
+    ax.set_xlabel("Training Data Split (%)", fontsize=10)
+    ax.set_ylabel("Percentage (%)", fontsize=10)
+    ax.set_title("RQ1: CLIP Linear-Probe Performance vs. Labeled Training Split", fontsize=11, fontweight="bold")
+    ax.set_ylim(-5, 105)
+    ax.grid(True, linestyle="--", alpha=0.4)
+    ax.legend(loc="best", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
+def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
+    """Plot grouped bar chart comparing Accuracy, F1, and FPR across baselines and VLM paradigms."""
+    labels = [f"{r.get('model', 'Model')}\n({r.get('paradigm', '')})" for r in benchmark_results]
+    accs = [r.get("accuracy", 0.0) * 100.0 for r in benchmark_results]
+    f1s = [r.get("f1", 0.0) * 100.0 for r in benchmark_results]
+    fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in benchmark_results]
+
+    x = np.arange(len(labels))
+    width = 0.25
+
+    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
+    ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
+    ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
+    ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.2, label="5% Max FPR Target")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels, fontsize=9)
+    ax.set_ylabel("Percentage (%)", fontsize=10)
+    ax.set_ylim(0, 110)
+    ax.set_title("RQ1 & RQ2: CLIP Baseline vs. VLM Prompting Paradigms", fontsize=11, fontweight="bold")
+    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    ax.legend(loc="upper right", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
+def plot_cost_vs_accuracy_pareto(benchmark_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
+    """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier."""
+    fig, ax = plt.subplots(figsize=(6.8, 4.2))
+    for r in benchmark_results:
+        label = f"{r.get('model', 'Model')} ({r.get('paradigm', '')})"
+        cost_1k = r.get("cost_per_image_usd", 0.0) * 1000.0
+        acc = r.get("accuracy", 0.0) * 100.0
+        ax.scatter(cost_1k, acc, s=90, label=label)
+        ax.annotate(
+            label,
+            (cost_1k, acc),
+            textcoords="offset points",
+            xytext=(6, 6),
+            fontsize=8,
+        )
+
+    ax.set_xlabel("Inference Cost per 1,000 Images ($ USD)", fontsize=10)
+    ax.set_ylabel("Accuracy (%)", fontsize=10)
+    ax.set_ylim(0, 108)
+    ax.set_title("RQ2: Cost vs. Detection Accuracy Trade-Off", fontsize=11, fontweight="bold")
+    ax.grid(True, linestyle="--", alpha=0.4)
+    fig.tight_layout()
+    return fig
+
+
+def plot_taxonomy_recall(
+    reports_by_model: Dict[str, FailureReport]
+) -> matplotlib.figure.Figure:
+    """Plot detection recall (%) across the 4 glitch taxonomy categories for each evaluated model."""
+    model_names = list(reports_by_model.keys())
+    first_report = next(iter(reports_by_model.values()))
+    categories = [
+        stats.get("display_name", k)
+        for k, stats in first_report.category_stats.items()
+    ]
+    cat_keys = list(first_report.category_stats.keys())
+
+    x = np.arange(len(categories))
+    width = 0.8 / max(1, len(model_names))
+
+    fig, ax = plt.subplots(figsize=(8.0, 4.3))
+    for idx, model_name in enumerate(model_names):
+        rep = reports_by_model[model_name]
+        recalls = [
+            rep.category_stats.get(k, {}).get("recall", 0.0) * 100.0
+            for k in cat_keys
+        ]
+        offset = (idx - (len(model_names) - 1) / 2.0) * width
+        ax.bar(x + offset, recalls, width, label=model_name)
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(categories, fontsize=9)
+    ax.set_ylabel("Detection Recall (%)", fontsize=10)
+    ax.set_ylim(0, 110)
+    ax.set_title("RQ3: Glitch Detection Recall Across the 4-Category Taxonomy", fontsize=11, fontweight="bold")
+    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    ax.legend(loc="upper right", fontsize=9)
+    fig.tight_layout()
+    return fig
 
 
 def generate_uise_latex_table(benchmark_results: List[Dict[str, Any]]) -> str:
@@ -28,11 +199,13 @@ def generate_uise_latex_table(benchmark_results: List[Dict[str, Any]]) -> str:
         cost_1k = f"{res.get('cost_per_image_usd', 0.0) * 1000.0:.4f}"
         lines.append(f"{name} & {paradigm} & {acc} & {fpr} & {f1} & \\${cost_1k} \\\\")
 
-    lines.extend([
-        r"\bottomrule",
-        r"\end{tabular}",
-        r"\end{table}",
-    ])
+    lines.extend(
+        [
+            r"\bottomrule",
+            r"\end{tabular}",
+            r"\end{table}",
+        ]
+    )
     return "\n".join(lines)
 
 

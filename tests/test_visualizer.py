@@ -1,0 +1,97 @@
+"""Tests for notebook plotting and table visualization utilities."""
+
+import matplotlib
+import matplotlib.figure
+import pandas as pd
+
+from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
+from spot_the_glitch.analysis.visualizer import (
+    build_comparison_dataframe,
+    generate_uise_latex_table,
+    plot_clip_probe_scaling,
+    plot_cost_vs_accuracy_pareto,
+    plot_dataset_gallery,
+    plot_model_comparison,
+    plot_taxonomy_recall,
+)
+from spot_the_glitch.datasets.registry import get_dataset
+
+matplotlib.use("Agg")
+
+
+def test_build_comparison_dataframe():
+    results = [
+        {
+            "model": "CLIP-Linear-Probe (20%)",
+            "paradigm": "supervised-probe",
+            "accuracy": 0.75,
+            "false_positive_rate": 0.10,
+            "f1": 0.78,
+            "cost_per_image_usd": 0.0,
+        },
+        {
+            "model": "gemini-2.5-flash",
+            "paradigm": "zero-shot",
+            "accuracy": 0.88,
+            "false_positive_rate": 0.04,
+            "f1": 0.89,
+            "cost_per_image_usd": 0.00015,
+        },
+    ]
+    df = build_comparison_dataframe(results)
+    assert isinstance(df, pd.DataFrame)
+    assert len(df) == 2
+    assert "Accuracy (%)" in df.columns
+    assert "FPR (%)" in df.columns
+
+
+def test_notebook_plot_functions_return_figures():
+    dataset = get_dataset("sample")
+    samples = dataset.samples
+
+    fig_gallery = plot_dataset_gallery(samples, max_samples=4)
+    assert isinstance(fig_gallery, matplotlib.figure.Figure)
+
+    split_results = [
+        {"split": 0.05, "accuracy": 0.62, "false_positive_rate": 0.20, "f1": 0.60},
+        {"split": 0.10, "accuracy": 0.70, "false_positive_rate": 0.15, "f1": 0.68},
+        {"split": 0.20, "accuracy": 0.78, "false_positive_rate": 0.08, "f1": 0.76},
+    ]
+    fig_scaling = plot_clip_probe_scaling(split_results)
+    assert isinstance(fig_scaling, matplotlib.figure.Figure)
+
+    benchmark_results = [
+        {
+            "model": "CLIP-Probe (20%)",
+            "paradigm": "linear-probe",
+            "accuracy": 0.78,
+            "false_positive_rate": 0.08,
+            "f1": 0.76,
+            "cost_per_image_usd": 0.0,
+        },
+        {
+            "model": "Mock-VLM",
+            "paradigm": "zero-shot",
+            "accuracy": 0.85,
+            "false_positive_rate": 0.04,
+            "f1": 0.86,
+            "cost_per_image_usd": 0.0002,
+        },
+    ]
+    fig_comp = plot_model_comparison(benchmark_results)
+    assert isinstance(fig_comp, matplotlib.figure.Figure)
+
+    fig_pareto = plot_cost_vs_accuracy_pareto(benchmark_results)
+    assert isinstance(fig_pareto, matplotlib.figure.Figure)
+
+    analyzer = ErrorAnalyzer()
+    preds = [
+        {"is_glitched": s.is_glitched, "glitch_type": s.glitch_type.value}
+        for s in samples
+    ]
+    report = analyzer.analyze(samples, preds)
+    fig_tax = plot_taxonomy_recall({"Mock-VLM (Zero-Shot)": report})
+    assert isinstance(fig_tax, matplotlib.figure.Figure)
+
+    latex = generate_uise_latex_table(benchmark_results)
+    assert "\\begin{table}" in latex
