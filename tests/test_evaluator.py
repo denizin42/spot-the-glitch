@@ -1,0 +1,35 @@
+"""Tests for end-to-end evaluation pipeline and failure analysis."""
+
+import tempfile
+from pathlib import Path
+import pytest
+
+from spot_the_glitch.datasets.registry import get_dataset
+from spot_the_glitch.evaluation.cost_tracker import CostTracker
+from spot_the_glitch.evaluation.evaluator import BenchmarkEvaluator
+from spot_the_glitch.models.vlm_mock import MockVLMDetector
+
+
+def test_evaluator_end_to_end():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp_path = Path(tmpdir)
+        ds = get_dataset("sample")
+        detector = MockVLMDetector(model_name="mock-vlm")
+        tracker = CostTracker(model_name="mock-vlm")
+
+        evaluator = BenchmarkEvaluator(
+            detector=detector,
+            cost_tracker=tracker,
+            output_dir=tmp_path,
+        )
+
+        results = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False)
+
+        assert "accuracy" in results
+        assert "false_positive_rate" in results
+        assert "taxonomy_breakdown" in results
+        assert results["dataset_samples"] == len(ds)
+
+        # Check saved JSON
+        saved_files = list(tmp_path.glob("eval_*.json"))
+        assert len(saved_files) == 1

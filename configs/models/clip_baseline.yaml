@@ -1,0 +1,24 @@
+# CLIP Baseline Configuration
+model_name: "openai/clip-vit-base-patch32"
+alternative_models:
+  - "openai/clip-vit-large-patch14"
+  - "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"
+
+device: "auto" # "mps", "cuda", or "cpu"
+
+linear_probe:
+  classifier: "logistic_regression" # "logistic_regression" or "linear_svc"
+  C: 1.0
+  max_iter: 1000
+  train_splits: [0.05, 0.10, 0.20, 0.50] # small data splits as specified in proposal
+  random_seed: 42
+
+zero_shot_prompts:
+  clean_prompts:
+    - "a normal, bug-free video game screenshot"
+    - "a clean gameplay screenshot with intended graphics"
+    - "a polished video game scene with no rendering defects"
+  glitch_prompts:
+    - "a video game screenshot with visual glitches and graphic bugs"
+    - "a glitched game screenshot with clipping, missing textures, or broken character poses"
+    - "a broken video game scene with visual defects"

@@ -1,0 +1,37 @@
+# Global Experiment Configuration for Group 2 "Spot the Glitch"
+
+project:
+  name: "spot-the-glitch"
+  version: "0.1.0"
+  target_conference: "UISE 2027"
+  course: "CS440"
+  group: 2
+
+paths:
+  data_root: "data"
+  sample_data: "data/sample_data"
+  raw_data: "data/raw"
+  outputs: "outputs"
+  reports: "reports"
+
+reproducibility:
+  random_seed: 42
+  deterministic: true
+
+device: "auto" # "mps", "cuda", or "cpu"
+
+benchmarking:
+  datasets:
+    - "sample"
+    - "videogameqa"
+    - "glitchbench"
+    - "refglitch"
+  paradigms:
+    - "zero-shot"
+    - "few-shot"
+    - "reference-based"
+  linear_probe_splits:
+    - 0.05
+    - 0.10
+    - 0.20
+    - 0.50
