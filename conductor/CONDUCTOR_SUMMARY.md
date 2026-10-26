@@ -36,18 +36,18 @@ flowchart LR
 
 ---
 
-## 3. GitHub Issues Created for Group 2
+## 3. GitHub & ZenHub Issues Created for Group 2 (32 Story Points Total — Unassigned & Ready to Work)
 
-| Issue | Title | Labels | Track Phase |
-| :--- | :--- | :--- | :--- |
-| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | `[Dataset] Acquire, curate, and verify VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench evaluation splits` | `dataset`, `enhancement` | Phase 3 |
-| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | `[RQ1 Baseline] Run CLIP Linear-Probe scaling experiments (5%, 10%, 20%, 50% splits) on gameplay datasets` | `baseline-clip`, `enhancement` | Phase 3 |
-| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | `[RQ2 Benchmark] Execute Zero-Shot & Few-Shot VLM evaluations (Gemini 2.5 Flash, GPT-4o, Qwen2-VL) and track $/1k image costs` | `vlm-benchmark`, `enhancement` | Phase 4 |
-| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | `[RQ2/RQ3 Benchmark] Evaluate Reference-Based (RefGlitch) clean-vs-glitch paired prompting to reduce False Positive Rate (< 5%)` | `vlm-benchmark`, `error-analysis` | Phase 4 |
-| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | `[RQ3 Taxonomy] Run 4-category Failure Taxonomy analysis (Clipping, Animation/Pose, Texture, UI) and inspect false negatives` | `error-analysis`, `enhancement` | Phase 5 |
-| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage` | `fsm-mutation`, `enhancement` | Phase 5 |
-| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables` | `enhancement`, `documentation` | Phase 6 |
-| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)` | `report-human-only`, `documentation` | Phase 6 |
+| Issue | Title | Status / Pipeline | Story Points | Labels | Milestone / Phase |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | `[Dataset] Acquire, curate, and verify VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench evaluation splits` | 🟢 `status: ready-to-work` | **3 pts** | `dataset`, `estimate: 3 pts` | Phase 3 |
+| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | `[RQ1 Baseline] Run CLIP Linear-Probe scaling experiments (5%, 10%, 20%, 50% splits) on gameplay datasets` | 🟢 `status: ready-to-work` | **3 pts** | `baseline-clip`, `estimate: 3 pts` | Phase 3 |
+| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | `[RQ2 Benchmark] Execute Zero-Shot & Few-Shot VLM evaluations (Gemini 2.5 Flash, GPT-4o, Claude 3.5 Sonnet) and track $/1k image costs` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
+| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | `[RQ2/RQ3 Benchmark] Evaluate Reference-Based (RefGlitch) clean-vs-glitch paired prompting to reduce False Positive Rate (< 5%)` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
+| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | `[RQ3 Taxonomy] Run 4-category Failure Taxonomy analysis (Clipping, Animation/Pose, Texture, UI) and inspect false negatives` | 🟢 `status: ready-to-work` | **3 pts** | `error-analysis`, `estimate: 3 pts` | Phase 5 |
+| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage` | 🟢 `status: ready-to-work` | **3 pts** | `fsm-mutation`, `estimate: 3 pts` | Phase 5 |
+| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables` | 🟢 `status: ready-to-work` | **2 pts** | `enhancement`, `estimate: 2 pts` | Phase 6 |
+| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)` | 🟢 `status: ready-to-work` | **8 pts** | `report-human-only`, `estimate: 8 pts` | Phase 6 |
 
 ---
 
