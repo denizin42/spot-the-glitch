@@ -7,7 +7,7 @@
 
 > **CS440 Term Project — Group 2**  
 > **Target Conference:** UISE 2027 (Undergraduate / UI / Software Engineering Track)  
-> **Authors:** CS440 Group 2 Team
+> **Authors:** David Jablonski ([@denizin42](https://github.com/denizin42)), James Richardson ([@RichardsonJC](https://github.com/RichardsonJC)), Chris Mills ([@chris-mills03](https://github.com/chris-mills03))
 
 ---
 
@@ -144,6 +144,12 @@ We track model reliability across 4 targeted game defect categories:
 ---
 
 ## 👥 Group 2 Team Collaboration & Git Workflow
+
+| Team Member | GitHub | CSU Email |
+| :--- | :--- | :--- |
+| **David Jablonski** | [@denizin42](https://github.com/denizin42) | `david.jablonski@colostate.edu` |
+| **James Richardson** | [@RichardsonJC](https://github.com/RichardsonJC) | `james.richardson@colostate.edu` |
+| **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `143140115+chris-mills03@users.noreply.github.com` |
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md) for full collaboration details.
 

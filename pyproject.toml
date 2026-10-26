@@ -10,7 +10,9 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [
-    { name = "CS440 Group 2 Team", email = "group2-cs440@colostate.edu" }
+    { name = "David Jablonski", email = "david.jablonski@colostate.edu" },
+    { name = "James Richardson", email = "james.richardson@colostate.edu" },
+    { name = "Chris Mills", email = "143140115+chris-mills03@users.noreply.github.com" },
 ]
 classifiers = [
     "Programming Language :: Python :: 3",

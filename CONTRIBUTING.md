@@ -4,6 +4,12 @@
 **Target:** UISE 2027 (Undergraduate / UI / Software Engineering Track)  
 **Course:** CS440 Artificial Intelligence
 
+## Group 2 Team Members
+
+- **David Jablonski** — [@denizin42](https://github.com/denizin42) (`david.jablonski@colostate.edu`)
+- **James Richardson** — [@RichardsonJC](https://github.com/RichardsonJC) (`james.richardson@colostate.edu`)
+- **Chris Mills** — [@chris-mills03](https://github.com/chris-mills03) (`143140115+chris-mills03@users.noreply.github.com`)
+
 ---
 
 ## 1. Team Roles & Work Breakdown Structure (WBS)
