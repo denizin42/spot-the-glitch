@@ -48,3 +48,10 @@ flowchart LR
 | **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage` | `fsm-mutation`, `enhancement` | Phase 5 |
 | **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables` | `enhancement`, `documentation` | Phase 6 |
 | **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)` | `report-human-only`, `documentation` | Phase 6 |
+
+---
+
+## 4. Multi-Agent AI (Claude Code, OpenAI, Gemini) & ZenHub Integration
+
+* **Vendor-Neutral Multi-Agent Setup:** Teammates can work on any issue using **Anthropic Claude Code** ([`CLAUDE.md`](../CLAUDE.md), `.claude/commands/`), **OpenAI Codex / ChatGPT / Copilot** ([`AGENTS.md`](../AGENTS.md), `.codex/config.yaml`, `.github/copilot-instructions.md`), or **Google Gemini** ([`GEMINI.md`](../GEMINI.md)).
+* **ZenHub Board Sync:** Issues `#1`–`#8` and [PR #9](https://github.com/denizin42/spot-the-glitch/pull/9) are tracked on the ZenHub board. Use `Connects to #<id>` or `Closes #<id>` in PR descriptions to automatically transition ZenHub cards across *Backlog → In Progress → Review/QA → Done*. See [`docs/AI_AND_ZENHUB_GUIDE.md`](../docs/AI_AND_ZENHUB_GUIDE.md).

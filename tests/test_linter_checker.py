@@ -3,6 +3,7 @@
 from pathlib import Path
 
 from spot_the_glitch.utils.code_checker import (
+    check_multi_agent_and_zenhub_hygiene,
     check_notebook_academic_integrity,
     check_python_ast_and_hygiene,
     check_semver_alignment,
@@ -26,6 +27,12 @@ def test_notebook_academic_integrity_guard():
     repo_root = Path(__file__).resolve().parent.parent
     errors = check_notebook_academic_integrity(repo_root)
     assert errors == [], f"Notebook academic integrity check failed: {errors}"
+
+
+def test_multi_agent_and_zenhub_config_alignment():
+    repo_root = Path(__file__).resolve().parent.parent
+    errors = check_multi_agent_and_zenhub_hygiene(repo_root)
+    assert errors == [], f"Multi-agent or ZenHub configuration check failed: {errors}"
 
 
 def test_run_all_static_checks_passes():

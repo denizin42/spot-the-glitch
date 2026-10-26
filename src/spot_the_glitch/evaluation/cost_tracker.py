@@ -37,6 +37,9 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
 
     # Anthropic
     "claude-3-5-sonnet": ModelPricing("claude-3-5-sonnet", 3.00, 15.00, 1600),
+    "claude-3-5-sonnet-latest": ModelPricing("claude-3-5-sonnet-latest", 3.00, 15.00, 1600),
+    "claude-3-7-sonnet": ModelPricing("claude-3-7-sonnet", 3.00, 15.00, 1600),
+    "claude-3-5-haiku": ModelPricing("claude-3-5-haiku", 0.80, 4.00, 1600),
 
     # Open Source (self-hosted / zero API cost)
     "qwen2-vl": ModelPricing("qwen2-vl", 0.0, 0.0, 0.00002),

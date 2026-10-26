@@ -250,7 +250,17 @@ We track model reliability across 4 targeted game defect categories:
 | **James Richardson** | [@RichardsonJC](https://github.com/RichardsonJC) | `james.richardson@colostate.edu` |
 | **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `143140115+chris-mills03@users.noreply.github.com` |
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the [Conductor Track Plan (`conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md`)](conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md) for full collaboration details, active GitHub Issues ([#1–#8](https://github.com/denizin42/spot-the-glitch/issues)), and release notes.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [docs/AI_AND_ZENHUB_GUIDE.md](docs/AI_AND_ZENHUB_GUIDE.md), and the [Conductor Track Plan (`conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md`)](conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md) for full collaboration details, active GitHub/ZenHub Issues ([#1–#8](https://github.com/denizin42/spot-the-glitch/issues)), and release notes.
+
+### 🤖 Multi-Agent AI Setup (Claude Code, OpenAI Codex/Copilot, & Gemini) + ZenHub
+
+This repository is configured so every teammate can use their preferred AI coding assistant with zero vendor lock-in:
+
+* **Anthropic Claude Code (`claude`):** Auto-loads [`CLAUDE.md`](CLAUDE.md), [`.claude/settings.json`](.claude/settings.json), and custom slash commands in [`.claude/commands/`](.claude/commands/) (`/project:verify`, `/project:benchmark`, `/project:zenhub-task`).
+* **OpenAI Codex / ChatGPT / Copilot (`codex`):** Auto-loads [`AGENTS.md`](AGENTS.md), [`.codex/config.yaml`](.codex/config.yaml), and [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
+* **Google Gemini (`gemini`):** Auto-loads [`GEMINI.md`](GEMINI.md) and [`conductor/`](conductor/index.md).
+* **Multi-Provider VLM Benchmark:** Supports **OpenAI** (`gpt-4o`, `gpt-4o-mini` via `OpenAIVLMDetector`), **Anthropic Claude** (`claude-3-5-sonnet-latest`, `claude-3-7-sonnet`, `claude-3-5-haiku` via `ClaudeVLMDetector`), **Google Gemini** (`gemini-2.5-flash` via `GeminiVLMDetector`), and **Offline Mock** (`MockVLMDetector`).
+* **ZenHub Integration:** Synced with GitHub Issues `#1`–`#8` and [`.github/ISSUE_TEMPLATE/zenhub_task.md`](.github/ISSUE_TEMPLATE/zenhub_task.md). See the step-by-step [Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md).
 
 ---
 

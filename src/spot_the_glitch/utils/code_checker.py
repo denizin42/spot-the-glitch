@@ -92,6 +92,37 @@ def check_notebook_academic_integrity(repo_root: Path) -> List[str]:
     return errors
 
 
+def check_multi_agent_and_zenhub_hygiene(repo_root: Path) -> List[str]:
+    """Verify Claude Code, OpenAI Codex/Copilot, Gemini, and ZenHub config parity."""
+    errors: List[str] = []
+    required_files = [
+        "CLAUDE.md",
+        "AGENTS.md",
+        "GEMINI.md",
+        ".claude/settings.json",
+        ".codex/config.yaml",
+        ".github/copilot-instructions.md",
+        ".github/ISSUE_TEMPLATE/zenhub_task.md",
+        "docs/AI_AND_ZENHUB_GUIDE.md",
+    ]
+    for rel_path in required_files:
+        if not (repo_root / rel_path).exists():
+            errors.append(f"Missing multi-agent or ZenHub configuration file: {rel_path}")
+
+    for agent_doc in ["CLAUDE.md", "AGENTS.md", "GEMINI.md"]:
+        doc_path = repo_root / agent_doc
+        if doc_path.exists():
+            text = doc_path.read_text(encoding="utf-8")
+            if "HUMAN-AUTHORED REPORT SECTION" not in text:
+                errors.append(
+                    f"{agent_doc} must enforce the CS 440 Academic Integrity marker ('HUMAN-AUTHORED REPORT SECTION')."
+                )
+            if "ZenHub" not in text:
+                errors.append(f"{agent_doc} must document the ZenHub issue/pipeline workflow.")
+
+    return errors
+
+
 def run_all_static_checks(repo_root: Path) -> Tuple[bool, List[str]]:
     """Run all static checks and return (passed, summary_lines)."""
     report_lines: List[str] = []
@@ -113,6 +144,12 @@ def run_all_static_checks(repo_root: Path) -> Tuple[bool, List[str]]:
     all_errors.extend(nb_errs)
     report_lines.append(
         f"[{'PASS' if not nb_errs else 'FAIL'}] Jupyter Notebook Academic Integrity Guard"
+    )
+
+    agent_errs = check_multi_agent_and_zenhub_hygiene(repo_root)
+    all_errors.extend(agent_errs)
+    report_lines.append(
+        f"[{'PASS' if not agent_errs else 'FAIL'}] Multi-Agent (Claude/OpenAI/Gemini) & ZenHub Hygiene Check"
     )
 
     for err in all_errors:
