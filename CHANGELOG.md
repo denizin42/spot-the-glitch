@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Pre-Commit Linter & Static Code Checker Hooks (`.githooks/pre-commit`, `.pre-commit-config.yaml`, `scripts/lint_and_check.py`):** Automated pre-commit verification enforcing SemVer alignment across `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__`, Python AST syntax & API key hygiene, notebook academic integrity guards, `ruff` linting, and the `pytest` suite.
 - **Visualization Module (`src/spot_the_glitch/analysis/visualizer.py`):** Added `plot_dataset_gallery`, `plot_clip_probe_scaling`, `plot_model_comparison`, `plot_cost_vs_accuracy_pareto`, `plot_taxonomy_recall`, and `build_comparison_dataframe` with unit tests in `tests/test_visualizer.py`.
 - **Group 2 Team Roster & Collaborator Permissions:** Added teammates **James Richardson** (`@RichardsonJC`) and **Chris Mills** (`@chris-mills03`) alongside **David Jablonski** (`@denizin42`) across `pyproject.toml`, `README.md`, `CONTRIBUTING.md`, `LICENSE`, and `.github/CODEOWNERS`.
+- **Conductor Track & GitHub Issues Roadmap (`conductor/`):** Added Conductor workflow management (`conductor/index.md`, `conductor/CONDUCTOR_SUMMARY.md`, `conductor/tracks.md`, and active track `uise2027_benchmark_and_report_20261025`) linked directly to GitHub Issues `#1`–`#8`.
 
 ### Changed
 - Renamed workspace directory from `Project2` to `final_project/spot-the-glitch` and configured GitHub repository [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch).

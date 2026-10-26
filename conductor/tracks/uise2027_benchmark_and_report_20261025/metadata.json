@@ -1,0 +1,57 @@
+{
+  "track_id": "uise2027_benchmark_and_report_20261025",
+  "title": "End-to-End VLM vs. CLIP Visual QA Benchmark, FSM Test Oracle & UISE 2027 Submission",
+  "status": "in_progress",
+  "version": "0.2.0",
+  "target_version": "1.0.0",
+  "created_at": "2026-10-25T21:25:00-05:00",
+  "updated_at": "2026-10-25T21:25:00-05:00",
+  "repository": "https://github.com/denizin42/spot-the-glitch",
+  "owners": [
+    "denizin42",
+    "RichardsonJC",
+    "chris-mills03"
+  ],
+  "github_issues": [
+    {
+      "number": 1,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/1",
+      "title": "[Dataset] Acquire, curate, and verify VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench evaluation splits"
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/2",
+      "title": "[RQ1 Baseline] Run CLIP Linear-Probe scaling experiments (5%, 10%, 20%, 50% splits) on gameplay datasets"
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/3",
+      "title": "[RQ2 Benchmark] Execute Zero-Shot & Few-Shot VLM evaluations (Gemini 2.5 Flash, GPT-4o, Qwen2-VL) and track $/1k image costs"
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/4",
+      "title": "[RQ2/RQ3 Benchmark] Evaluate Reference-Based (RefGlitch) clean-vs-glitch paired prompting to reduce False Positive Rate (< 5%)"
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/5",
+      "title": "[RQ3 Taxonomy] Run 4-category Failure Taxonomy analysis (Clipping, Animation/Pose, Texture, UI) and inspect false negatives"
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/6",
+      "title": "[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage"
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/7",
+      "title": "[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables"
+    },
+    {
+      "number": 8,
+      "url": "https://github.com/denizin42/spot-the-glitch/issues/8",
+      "title": "[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)"
+    }
+  ]
+}

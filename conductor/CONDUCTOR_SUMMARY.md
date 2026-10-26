@@ -1,0 +1,50 @@
+# Conductor Track Summary: `uise2027_benchmark_and_report_20261025`
+
+> **Project:** Spot the Glitch — Can Vision-Language Models Replace Manual Visual QA in Games?  
+> **Target Conference:** ICSE 2027 UISE Workshop  
+> **Course & Team:** CS 440 Group 2 — David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
+> **Track Status:** In Progress (Phases 1 & 2 Complete `v0.2.0`; Phases 3–6 Open via GitHub Issues `#1`–`#8`)
+
+---
+
+## 1. Conductor Directory Structure
+
+| File | Purpose |
+| :--- | :--- |
+| [`conductor/index.md`](./index.md) | Central Conductor hub linking product docs, active tracks, and GitHub Issues |
+| [`conductor/product.md`](./product.md) | Vision, Research Questions (RQ1, RQ2, RQ3), and Team Roster |
+| [`conductor/tech-stack.md`](./tech-stack.md) | Python/PyTorch/OpenCLIP/VLM stack, datasets, FSM Oracle, and Mutation Testing |
+| [`conductor/workflow.md`](./workflow.md) | TDD workflow, `.githooks/pre-commit` gates, and SemVer artifact rules |
+| [`conductor/product-guidelines.md`](./product-guidelines.md) | CS 440 Academic Integrity Policy (100% Human-Authored Report — NO AI) |
+| [`conductor/tracks.md`](./tracks.md) | Master registry of Conductor tracks |
+| [`conductor/tracks/uise2027_benchmark_and_report_20261025/spec.md`](./tracks/uise2027_benchmark_and_report_20261025/spec.md) | Track specification & acceptance criteria |
+| [`conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md`](./tracks/uise2027_benchmark_and_report_20261025/plan.md) | Living phase-by-phase implementation checklist |
+| [`conductor/tracks/uise2027_benchmark_and_report_20261025/metadata.json`](./tracks/uise2027_benchmark_and_report_20261025/metadata.json) | Track metadata & GitHub Issue mappings |
+
+---
+
+## 2. Phase Progress Summary
+
+```mermaid
+flowchart LR
+    P1["Phase 1: Repo & Core Harness (v0.1.0) ✅"] --> P2["Phase 2: Notebook, SemVer, FSM & Mutation Tests (v0.2.0) ✅"]
+    P2 --> P3["Phase 3: Dataset Curation & RQ1 CLIP Probes (#1, #2) ⏳"]
+    P3 --> P4["Phase 4: RQ2 VLM Benchmarks & RefGlitch (#3, #4) ⏳"]
+    P4 --> P5["Phase 5: RQ3 Taxonomy & FSM Calibration (#5, #6) ⏳"]
+    P5 --> P6["Phase 6: v1.0.0 Artifacts & Human Report (#7, #8) ✍️"]
+```
+
+---
+
+## 3. GitHub Issues Created for Group 2
+
+| Issue | Title | Labels | Track Phase |
+| :--- | :--- | :--- | :--- |
+| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | `[Dataset] Acquire, curate, and verify VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench evaluation splits` | `dataset`, `enhancement` | Phase 3 |
+| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | `[RQ1 Baseline] Run CLIP Linear-Probe scaling experiments (5%, 10%, 20%, 50% splits) on gameplay datasets` | `baseline-clip`, `enhancement` | Phase 3 |
+| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | `[RQ2 Benchmark] Execute Zero-Shot & Few-Shot VLM evaluations (Gemini 2.5 Flash, GPT-4o, Qwen2-VL) and track $/1k image costs` | `vlm-benchmark`, `enhancement` | Phase 4 |
+| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | `[RQ2/RQ3 Benchmark] Evaluate Reference-Based (RefGlitch) clean-vs-glitch paired prompting to reduce False Positive Rate (< 5%)` | `vlm-benchmark`, `error-analysis` | Phase 4 |
+| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | `[RQ3 Taxonomy] Run 4-category Failure Taxonomy analysis (Clipping, Animation/Pose, Texture, UI) and inspect false negatives` | `error-analysis`, `enhancement` | Phase 5 |
+| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage` | `fsm-mutation`, `enhancement` | Phase 5 |
+| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables` | `enhancement`, `documentation` | Phase 6 |
+| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)` | `report-human-only`, `documentation` | Phase 6 |

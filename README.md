@@ -59,6 +59,11 @@ spot-the-glitch/
 ├── .githooks/
 │   └── pre-commit                   # Git pre-commit hook (linter, static checker, pytest)
 ├── .pre-commit-config.yaml          # Pre-commit framework configuration (ruff, static checks, pytest)
+├── conductor/                       # Conductor project management, workflow, & track plans
+│   ├── index.md                     # Conductor hub & GitHub Issues roadmap (#1–#8)
+│   ├── CONDUCTOR_SUMMARY.md         # Executive summary of active track & milestones
+│   ├── tracks.md                    # Master Conductor Track Registry
+│   └── tracks/uise2027_benchmark_and_report_20261025/
 ├── configs/
 │   ├── default.yaml                 # Global parameters, SemVer (0.2.0), & seed configuration
 │   ├── taxonomy.yaml                # 4-category taxonomy rules & keywords
@@ -245,7 +250,7 @@ We track model reliability across 4 targeted game defect categories:
 | **James Richardson** | [@RichardsonJC](https://github.com/RichardsonJC) | `james.richardson@colostate.edu` |
 | **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `143140115+chris-mills03@users.noreply.github.com` |
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md) for full collaboration details and release notes.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and the [Conductor Track Plan (`conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md`)](conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md) for full collaboration details, active GitHub Issues ([#1–#8](https://github.com/denizin42/spot-the-glitch/issues)), and release notes.
 
 ---
 
