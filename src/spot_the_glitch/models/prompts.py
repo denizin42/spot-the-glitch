@@ -1,6 +1,8 @@
 """Prompt engineering templates for Vision-Language Models (Zero-Shot, Few-Shot CoT, Reference-Based)."""
 
-
+import json
+import re
+from typing import Any, Dict
 
 ZERO_SHOT_SYSTEM_PROMPT = """You are an automated Visual Quality Assurance (QA) engineer inspecting video game screenshots.
 Your objective is to detect visual glitches and graphics rendering bugs.
@@ -68,3 +70,45 @@ def build_prompt(
     if "few" in norm:
         return FEW_SHOT_SYSTEM_PROMPT
     return ZERO_SHOT_SYSTEM_PROMPT
+
+
+def parse_vlm_json_response(raw_text: str) -> Dict[str, Any]:
+    """Extract and parse a JSON object from raw or markdown-fenced VLM text output."""
+    text = (raw_text or "").strip()
+    if not text:
+        return {}
+
+    try:
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            return parsed
+    except json.JSONDecodeError:
+        pass
+
+    match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if match:
+        try:
+            parsed = json.loads(match.group(1))
+            if isinstance(parsed, dict):
+                return parsed
+        except json.JSONDecodeError:
+            pass
+
+    match = re.search(r"(\{.*\})", text, re.DOTALL)
+    if match:
+        try:
+            parsed = json.loads(match.group(1))
+            if isinstance(parsed, dict):
+                return parsed
+        except json.JSONDecodeError:
+            pass
+
+    is_glitched = any(
+        w in text.lower() for w in ["glitch", "bug", "defect", "broken", "clipping", "t-pose"]
+    )
+    return {
+        "is_glitched": is_glitched,
+        "confidence": 0.6,
+        "glitch_type": "other" if is_glitched else "clean",
+        "explanation": text[:250],
+    }

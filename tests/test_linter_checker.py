@@ -39,3 +39,17 @@ def test_run_all_static_checks_passes():
     repo_root = Path(__file__).resolve().parent.parent
     passed, report_lines = run_all_static_checks(repo_root)
     assert passed, "Static checks failed:\n" + "\n".join(report_lines)
+
+
+def test_secret_scanner_detects_huggingface_token(tmp_path):
+    """Verify check_python_ast_and_hygiene catches leaked HuggingFace hf_ tokens."""
+    src_dir = tmp_path / "src"
+    src_dir.mkdir()
+    bad_file = src_dir / "leaked.py"
+    # Construct token dynamically so the test file itself doesn't trigger the secret scanner
+    fake_hf_token = "hf_" + ("A1b2C3d4E5" * 4)
+    bad_file.write_text(f'TOKEN = "{fake_hf_token}"\n', encoding="utf-8")
+
+    errors = check_python_ast_and_hygiene(tmp_path)
+    assert len(errors) == 1
+    assert "Potential hardcoded API key" in errors[0]

@@ -1,14 +1,18 @@
 """OpenAI Vision-Language Model detector (GPT-4o, GPT-4o-mini)."""
 
-import json
 import os
 import time
-from typing import Optional
+from typing import Any, Optional
+
+try:
+    from openai import OpenAI
+except ImportError:
+    OpenAI = None
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
-from spot_the_glitch.models.prompts import build_prompt
+from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
 from spot_the_glitch.utils.image_utils import image_to_base64, resize_with_aspect
 
 
@@ -22,18 +26,17 @@ class OpenAIVLMDetector(BaseGlitchDetector):
         paradigm: str = "zero-shot",
     ):
         super().__init__(model_name=model_name)
-        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
+        self.api_key = api_key if api_key is not None else os.getenv("OPENAI_API_KEY")
         self.paradigm = paradigm
-        self._client = None
+        self._client: Optional[Any] = None
         self._init_client()
 
     def _init_client(self) -> None:
-        if not self.api_key:
+        if not self.api_key or OpenAI is None:
             return
         try:
-            from openai import OpenAI
             self._client = OpenAI(api_key=self.api_key)
-        except Exception:
+        except (ValueError, RuntimeError):
             self._client = None
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
@@ -45,6 +48,7 @@ class OpenAIVLMDetector(BaseGlitchDetector):
         t0 = time.time()
         test_b64 = image_to_base64(resize_with_aspect(sample.load_image(), max_dim=1024))
         has_ref = sample.reference_image_path is not None
+        ref_img = sample.load_reference_image() if has_ref else None
         prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
 
         messages = [
@@ -60,12 +64,15 @@ class OpenAIVLMDetector(BaseGlitchDetector):
             }
         ]
 
-        if has_ref and sample.load_reference_image():
-            ref_b64 = image_to_base64(resize_with_aspect(sample.load_reference_image(), max_dim=1024))
-            messages[0]["content"].insert(1, {
-                "type": "image_url",
-                "image_url": {"url": f"data:image/jpeg;base64,{ref_b64}"},
-            })
+        if ref_img is not None:
+            ref_b64 = image_to_base64(resize_with_aspect(ref_img, max_dim=1024))
+            messages[0]["content"].insert(
+                1,
+                {
+                    "type": "image_url",
+                    "image_url": {"url": f"data:image/jpeg;base64,{ref_b64}"},
+                },
+            )
 
         response = self._client.chat.completions.create(
             model=self.model_name,
@@ -76,14 +83,13 @@ class OpenAIVLMDetector(BaseGlitchDetector):
         latency_ms = (time.time() - t0) * 1000.0
 
         raw_text = response.choices[0].message.content or "{}"
-        try:
-            parsed = json.loads(raw_text)
-        except Exception:
-            parsed = {}
+        parsed = parse_vlm_json_response(raw_text)
 
         is_glitched = bool(parsed.get("is_glitched", False))
         conf = float(parsed.get("confidence", 0.5))
-        pred_type = GlitchCategory.from_str(parsed.get("glitch_type", "clean" if not is_glitched else "other"))
+        pred_type = GlitchCategory.from_str(
+            parsed.get("glitch_type", "clean" if not is_glitched else "other")
+        )
         explanation = str(parsed.get("explanation", parsed.get("reasoning", "")))
 
         prompt_toks = response.usage.prompt_tokens if response.usage else 500

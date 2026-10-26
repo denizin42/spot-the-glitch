@@ -10,6 +10,7 @@ from spot_the_glitch.models import (
     OpenAIVLMDetector,
     get_detector,
 )
+from spot_the_glitch.models.prompts import parse_vlm_json_response
 
 
 def test_get_detector_supports_gemini_openai_and_claude():
@@ -53,3 +54,32 @@ def test_cost_tracker_supports_claude_openai_and_gemini_pricing():
         tracker = CostTracker(model_name=model_name)
         cost = tracker.record_inference(prompt_tokens=1000, completion_tokens=200, image_count=1)
         assert cost > 0.0
+
+
+def test_parse_vlm_json_response_strips_markdown_fences(tmp_path):
+    """Verify markdown-fenced JSON from Claude/OpenAI/Gemini is parsed without false negatives."""
+    fenced_response = (
+        "Here is the QA analysis:\n```json\n"
+        '{"is_glitched": true, "confidence": 0.94, "glitch_type": "texture", '
+        '"explanation": "Magenta checkerboard missing texture"}'
+        "\n```"
+    )
+    parsed = parse_vlm_json_response(fenced_response)
+    assert parsed["is_glitched"] is True
+    assert parsed["glitch_type"] == "texture"
+    assert parsed["confidence"] == pytest.approx(0.94)
+
+
+def test_explicit_empty_api_key_does_not_fallback_to_env(monkeypatch):
+    """Verify passing api_key='' explicitly does not read environment variables."""
+    monkeypatch.setenv("GEMINI_API_KEY", "env-gemini-key")
+    monkeypatch.setenv("OPENAI_API_KEY", "env-openai-key")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "env-claude-key")
+
+    gemini_det = GeminiVLMDetector(api_key="")
+    openai_det = OpenAIVLMDetector(api_key="")
+    claude_det = ClaudeVLMDetector(api_key="")
+
+    assert gemini_det.api_key == ""
+    assert openai_det.api_key == ""
+    assert claude_det.api_key == ""

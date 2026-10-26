@@ -1,15 +1,18 @@
 """Google Gemini Vision-Language Model detector."""
 
-import json
 import os
-import re
 import time
-from typing import Optional
+from typing import Any, Optional
+
+try:
+    import google.generativeai as genai
+except ImportError:
+    genai = None
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
-from spot_the_glitch.models.prompts import build_prompt
+from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
 from spot_the_glitch.utils.image_utils import resize_with_aspect
 
 
@@ -23,19 +26,18 @@ class GeminiVLMDetector(BaseGlitchDetector):
         paradigm: str = "zero-shot",
     ):
         super().__init__(model_name=model_name)
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
+        self.api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY")
         self.paradigm = paradigm
-        self._client = None
+        self._client: Optional[Any] = None
         self._init_client()
 
     def _init_client(self) -> None:
-        if not self.api_key:
+        if not self.api_key or genai is None:
             return
         try:
-            import google.generativeai as genai
             genai.configure(api_key=self.api_key)
             self._client = genai.GenerativeModel(self.model_name)
-        except Exception:
+        except (ValueError, RuntimeError):
             self._client = None
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
@@ -47,12 +49,13 @@ class GeminiVLMDetector(BaseGlitchDetector):
         t0 = time.time()
         test_img = resize_with_aspect(sample.load_image(), max_dim=1024)
         has_ref = sample.reference_image_path is not None
+        ref_img = sample.load_reference_image() if has_ref else None
         prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
 
         contents = []
-        if has_ref and sample.load_reference_image():
+        if ref_img is not None:
             contents.append("Reference Clean Frame:")
-            contents.append(resize_with_aspect(sample.load_reference_image(), max_dim=1024))
+            contents.append(resize_with_aspect(ref_img, max_dim=1024))
             contents.append("Test Frame to Inspect:")
 
         contents.append(test_img)
@@ -62,11 +65,13 @@ class GeminiVLMDetector(BaseGlitchDetector):
         latency_ms = (time.time() - t0) * 1000.0
 
         raw_text = response.text or ""
-        parsed = self._extract_json(raw_text)
+        parsed = parse_vlm_json_response(raw_text)
 
         is_glitched = bool(parsed.get("is_glitched", False))
         conf = float(parsed.get("confidence", 0.5))
-        pred_type = GlitchCategory.from_str(parsed.get("glitch_type", "clean" if not is_glitched else "other"))
+        pred_type = GlitchCategory.from_str(
+            parsed.get("glitch_type", "clean" if not is_glitched else "other")
+        )
         explanation = str(parsed.get("explanation", parsed.get("reasoning", raw_text[:200])))
 
         # Token usage
@@ -87,33 +92,3 @@ class GeminiVLMDetector(BaseGlitchDetector):
             completion_tokens=comp_toks,
             metadata={"raw_response": raw_text},
         )
-
-    def _extract_json(self, text: str) -> dict:
-        """Extract JSON object from markdown fenced blocks or raw strings."""
-        try:
-            return json.loads(text)
-        except Exception:
-            pass
-
-        match = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
-        if match:
-            try:
-                return json.loads(match.group(1))
-            except Exception:
-                pass
-
-        match = re.search(r"(\{.*\})", text, re.DOTALL)
-        if match:
-            try:
-                return json.loads(match.group(1))
-            except Exception:
-                pass
-
-        # Fallback heuristic if LLM did not provide valid JSON
-        is_glitched = any(w in text.lower() for w in ["glitch", "bug", "defect", "broken", "clipping", "t-pose"])
-        return {
-            "is_glitched": is_glitched,
-            "confidence": 0.6,
-            "glitch_type": "other" if is_glitched else "clean",
-            "explanation": text[:250],
-        }

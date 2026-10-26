@@ -82,7 +82,7 @@ class BenchmarkEvaluator:
         # Save results artifact with semantic version prefix
         safe_model_name = self.detector.model_name.replace("/", "_")
         out_file = self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
-        with open(out_file, "w") as f:
+        with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)
 
         if verbose:

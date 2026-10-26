@@ -1,14 +1,18 @@
 """Anthropic Claude Vision-Language Model detector (Claude 3.5 Sonnet, Claude 3.7 Sonnet, Haiku)."""
 
-import json
 import os
 import time
 from typing import Any, Optional
 
+try:
+    from anthropic import Anthropic
+except ImportError:
+    Anthropic = None
+
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
-from spot_the_glitch.models.prompts import build_prompt
+from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
 from spot_the_glitch.utils.image_utils import image_to_base64, resize_with_aspect
 
 
@@ -28,13 +32,11 @@ class ClaudeVLMDetector(BaseGlitchDetector):
         self._init_client()
 
     def _init_client(self) -> None:
-        if not self.api_key:
+        if not self.api_key or Anthropic is None:
             return
         try:
-            from anthropic import Anthropic
-
             self._client = Anthropic(api_key=self.api_key)
-        except Exception:
+        except (ValueError, RuntimeError):
             self._client = None
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
@@ -46,13 +48,12 @@ class ClaudeVLMDetector(BaseGlitchDetector):
         t0 = time.time()
         test_b64 = image_to_base64(resize_with_aspect(sample.load_image(), max_dim=1024))
         has_ref = sample.reference_image_path is not None
+        ref_img = sample.load_reference_image() if has_ref else None
         prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
 
         content_blocks = []
-        if has_ref and sample.load_reference_image():
-            ref_b64 = image_to_base64(
-                resize_with_aspect(sample.load_reference_image(), max_dim=1024)
-            )
+        if ref_img is not None:
+            ref_b64 = image_to_base64(resize_with_aspect(ref_img, max_dim=1024))
             content_blocks.append(
                 {
                     "type": "image",
@@ -90,10 +91,7 @@ class ClaudeVLMDetector(BaseGlitchDetector):
             first_block = response.content[0]
             raw_text = getattr(first_block, "text", "{}") or "{}"
 
-        try:
-            parsed = json.loads(raw_text)
-        except Exception:
-            parsed = {}
+        parsed = parse_vlm_json_response(raw_text)
 
         is_glitched = bool(parsed.get("is_glitched", False))
         conf = float(parsed.get("confidence", 0.5))

@@ -44,7 +44,7 @@ def check_python_ast_and_hygiene(repo_root: Path) -> List[str]:
     """Parse all Python files in src/, tests/, and scripts/ to verify valid syntax and no leaked secrets."""
     errors: List[str] = []
     target_dirs = [repo_root / "src", repo_root / "tests", repo_root / "scripts"]
-    secret_pattern = re.compile(r"(AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{32,})")
+    secret_pattern = re.compile(r"(AIza[0-9A-Za-z\-_]{35}|sk-[A-Za-z0-9]{32,}|hf_[A-Za-z0-9]{30,})")
 
     for directory in target_dirs:
         if not directory.exists():

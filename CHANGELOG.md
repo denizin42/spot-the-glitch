@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Wrapped `dotenv` import in `CS440_Group2_Final_Project.ipynb` with a safe fallback when `python-dotenv` is not installed in the active Jupyter kernel.
+- Unified markdown-fenced JSON extraction across `GeminiVLMDetector`, `OpenAIVLMDetector`, and `ClaudeVLMDetector` via `parse_vlm_json_response()`, eliminated duplicate reference image disk reads, standardized top-level optional SDK imports and `api_key` resolution, added explicit UTF-8 encoding in `BenchmarkEvaluator.evaluate`, and expanded secret scanning in `code_checker.py` to detect HuggingFace (`hf_`) tokens.
 
 ---
 
