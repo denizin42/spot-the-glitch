@@ -1,7 +1,8 @@
 """Deterministic Mock VLM for offline development, dry-runs, and CI testing."""
 
 import time
-from typing import Optional
+import zlib
+
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
@@ -30,8 +31,8 @@ class MockVLMDetector(BaseGlitchDetector):
 
         prob_success = simulated_accuracy_by_type.get(sample.glitch_type, 0.80)
 
-        # Deterministic hash
-        h = int(abs(hash(sample.sample_id))) % 100
+        # Process-independent deterministic hash
+        h = zlib.crc32(sample.sample_id.encode("utf-8")) % 100
         is_correct = (h / 100.0) < prob_success
 
         if is_correct:

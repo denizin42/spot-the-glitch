@@ -1,7 +1,7 @@
 """Glitch taxonomy definitions and classification helpers for visual QA."""
 
 from enum import Enum
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 
 class GlitchCategory(str, Enum):

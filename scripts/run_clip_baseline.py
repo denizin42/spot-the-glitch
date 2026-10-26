@@ -49,7 +49,7 @@ def main():
     )
     args = parser.parse_args()
 
-    print(f"=== Running CLIP Linear Probe Baseline ===")
+    print("=== Running CLIP Linear Probe Baseline ===")
     print(f"Dataset: {args.dataset}")
     print(f"Train Split Ratio: {args.split:.0%}")
     print(f"Model: {args.model_name}")

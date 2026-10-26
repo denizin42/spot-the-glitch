@@ -2,9 +2,9 @@
 
 import json
 import os
-import re
 import time
 from typing import Optional
+
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
@@ -39,7 +39,7 @@ class OpenAIVLMDetector(BaseGlitchDetector):
     def predict(self, sample: GlitchSample) -> PredictionResult:
         if not self.api_key or not self._client:
             raise RuntimeError(
-                f"OpenAI API key not configured. Set OPENAI_API_KEY in .env or pass api_key."
+                "OpenAI API key not configured. Set OPENAI_API_KEY in .env or pass api_key."
             )
 
         t0 = time.time()

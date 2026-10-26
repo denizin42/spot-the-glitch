@@ -5,11 +5,12 @@ import os
 import re
 import time
 from typing import Optional
+
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
 from spot_the_glitch.models.prompts import build_prompt
-from spot_the_glitch.utils.image_utils import load_image, resize_with_aspect
+from spot_the_glitch.utils.image_utils import resize_with_aspect
 
 
 class GeminiVLMDetector(BaseGlitchDetector):
@@ -40,7 +41,7 @@ class GeminiVLMDetector(BaseGlitchDetector):
     def predict(self, sample: GlitchSample) -> PredictionResult:
         if not self.api_key or not self._client:
             raise RuntimeError(
-                f"Gemini API key not configured. Set GEMINI_API_KEY in .env or pass api_key."
+                "Gemini API key not configured. Set GEMINI_API_KEY in .env or pass api_key."
             )
 
         t0 = time.time()

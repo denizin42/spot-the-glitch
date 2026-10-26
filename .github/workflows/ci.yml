@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ main, develop, "feat/**" ]
   pull_request:
     branches: [ main ]
 
@@ -27,13 +27,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[dev]"
 
-      - name: Lint with ruff
+      - name: Run Linter & Static Code Checker
         run: |
-          ruff check .
+          PYTHONPATH=src python scripts/lint_and_check.py
 
-      - name: Run unit & integration tests
+      - name: Run Unit, FSM, & Mutation Tests
         run: |
-          pytest tests/ -v --cov=src/spot_the_glitch --cov-report=term-missing
+          PYTHONPATH=src pytest tests/ -v --cov=src/spot_the_glitch --cov-report=term-missing
+          PYTHONPATH=src python scripts/run_mutation_tests.py
 
       - name: Test CLI dry run
         run: |

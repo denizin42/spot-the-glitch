@@ -1,6 +1,7 @@
 """Models package providing CLIP baselines and VLM detectors."""
 
 from typing import Optional
+
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
 from spot_the_glitch.models.clip_baseline import CLIPLinearProbeDetector
 from spot_the_glitch.models.vlm_gemini import GeminiVLMDetector

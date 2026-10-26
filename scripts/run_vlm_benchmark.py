@@ -50,7 +50,7 @@ def main():
     )
     args = parser.parse_args()
 
-    print(f"=== Starting VLM Benchmark Evaluation ===")
+    print("=== Starting VLM Benchmark Evaluation ===")
     print(f"Model: {args.model} (Mock: {args.mock})")
     print(f"Paradigm: {args.paradigm}")
     print(f"Dataset: {args.dataset}")
@@ -74,7 +74,9 @@ def main():
     evaluator = BenchmarkEvaluator(detector=detector)
     results = evaluator.evaluate(samples, paradigm=args.paradigm)
 
-    print("\nBenchmark successfully executed and results saved to outputs/ directory.")
+    print(
+        f"\nBenchmark ({results.get('artifact_version', 'v0.2.0')}) successfully executed and saved to outputs/ directory."
+    )
 
 
 if __name__ == "__main__":

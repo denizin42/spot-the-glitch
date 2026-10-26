@@ -10,9 +10,10 @@ except ImportError:
     def tqdm(iterable, *args, **kwargs):
         return iterable
 
-from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer, FailureReport
+from spot_the_glitch import __version__, format_semver_tag
+from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
 from spot_the_glitch.analysis.visualizer import print_ascii_summary
-from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample
+from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
 from spot_the_glitch.evaluation.metrics import calculate_metrics
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
@@ -26,12 +27,14 @@ class BenchmarkEvaluator:
         detector: BaseGlitchDetector,
         cost_tracker: Optional[CostTracker] = None,
         output_dir: Optional[Path] = None,
+        artifact_version: str = __version__,
     ):
         self.detector = detector
         self.cost_tracker = cost_tracker or CostTracker(model_name=detector.model_name)
         self.error_analyzer = ErrorAnalyzer()
         self.output_dir = output_dir or Path("outputs")
         self.output_dir.mkdir(parents=True, exist_ok=True)
+        self.artifact_version = format_semver_tag(artifact_version)
 
     def evaluate(
         self,
@@ -66,6 +69,7 @@ class BenchmarkEvaluator:
         failure_report = self.error_analyzer.analyze(samples, pred_dicts)
 
         full_results = {
+            "artifact_version": self.artifact_version,
             "model": self.detector.model_name,
             "paradigm": paradigm,
             "dataset_samples": len(samples),
@@ -75,13 +79,15 @@ class BenchmarkEvaluator:
             "predictions": pred_dicts,
         }
 
-        # Save results artifact
-        out_file = self.output_dir / f"eval_{self.detector.model_name.replace('/', '_')}_{paradigm}.json"
+        # Save results artifact with semantic version prefix
+        safe_model_name = self.detector.model_name.replace("/", "_")
+        out_file = self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
         with open(out_file, "w") as f:
             json.dump(full_results, f, indent=2)
 
         if verbose:
-            print_ascii_summary(f"{self.detector.model_name} Benchmark Results", {
+            print_ascii_summary(f"{self.detector.model_name} Benchmark Results ({self.artifact_version})", {
+                "Artifact Version": self.artifact_version,
                 "Accuracy": f"{metrics['accuracy'] * 100:.2f}%",
                 "False Positive Rate (FPR)": f"{metrics['false_positive_rate'] * 100:.2f}%",
                 "False Negative Rate (FNR)": f"{metrics['false_negative_rate'] * 100:.2f}%",

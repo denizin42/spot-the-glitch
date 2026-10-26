@@ -2,12 +2,13 @@
 
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Dict, List, Optional
+
 import pandas as pd
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 
 if TYPE_CHECKING:
-    from spot_the_glitch.datasets.base import GlitchSample
+    pass
 
 
 @dataclass

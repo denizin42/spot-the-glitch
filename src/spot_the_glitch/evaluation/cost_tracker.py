@@ -1,7 +1,7 @@
 """Cost tracking and pricing calculator for model inferences."""
 
 from dataclasses import dataclass
-from typing import Dict, Optional
+from typing import Dict
 
 
 @dataclass

@@ -13,6 +13,8 @@ from spot_the_glitch.analysis.visualizer import (
     plot_dataset_gallery,
     plot_model_comparison,
     plot_taxonomy_recall,
+    save_versioned_figure,
+    save_versioned_latex_table,
 )
 from spot_the_glitch.datasets.registry import get_dataset
 
@@ -95,3 +97,26 @@ def test_notebook_plot_functions_return_figures():
 
     latex = generate_uise_latex_table(benchmark_results)
     assert "\\begin{table}" in latex
+
+
+def test_save_versioned_artifacts(tmp_path):
+    dataset = get_dataset("sample")
+    fig = plot_dataset_gallery(dataset.samples, max_samples=2)
+    fig_path = save_versioned_figure(fig, "dataset_gallery", tmp_path, version="0.2.0")
+    assert fig_path.exists()
+    assert fig_path.name == "v0.2.0_dataset_gallery.png"
+
+    benchmark_results = [
+        {
+            "model": "Mock-VLM",
+            "paradigm": "zero-shot",
+            "accuracy": 0.85,
+            "false_positive_rate": 0.04,
+            "f1": 0.86,
+            "cost_per_image_usd": 0.0002,
+        }
+    ]
+    tex_path = save_versioned_latex_table(benchmark_results, "uise_benchmark_table", tmp_path, version="0.2.0")
+    assert tex_path.exists()
+    assert tex_path.name == "v0.2.0_uise_benchmark_table.tex"
+

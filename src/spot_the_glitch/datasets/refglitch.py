@@ -6,7 +6,6 @@ with a preceding or canonical clean reference frame.
 
 import json
 from pathlib import Path
-from typing import Optional, Union
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample

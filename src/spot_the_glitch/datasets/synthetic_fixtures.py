@@ -2,7 +2,8 @@
 
 import json
 from pathlib import Path
-from typing import List, Tuple
+from typing import List
+
 from PIL import Image, ImageDraw
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory

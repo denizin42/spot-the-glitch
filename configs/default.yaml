@@ -2,7 +2,7 @@
 
 project:
   name: "spot-the-glitch"
-  version: "0.1.0"
+  version: "0.2.0"
   target_conference: "UISE 2027"
   course: "CS440"
   group: 2

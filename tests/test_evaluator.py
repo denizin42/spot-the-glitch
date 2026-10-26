@@ -2,7 +2,6 @@
 
 import tempfile
 from pathlib import Path
-import pytest
 
 from spot_the_glitch.datasets.registry import get_dataset
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
@@ -28,8 +27,11 @@ def test_evaluator_end_to_end():
         assert "accuracy" in results
         assert "false_positive_rate" in results
         assert "taxonomy_breakdown" in results
+        assert "artifact_version" in results
+        assert results["artifact_version"].startswith("v0.")
         assert results["dataset_samples"] == len(ds)
 
-        # Check saved JSON
-        saved_files = list(tmp_path.glob("eval_*.json"))
+        # Check saved JSON has semantic version in filename
+        saved_files = list(tmp_path.glob("eval_v*.json"))
         assert len(saved_files) == 1
+        assert results["artifact_version"] in saved_files[0].name

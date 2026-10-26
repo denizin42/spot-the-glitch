@@ -1,6 +1,5 @@
 """Tests for glitch taxonomy definitions and classification."""
 
-import pytest
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 
 

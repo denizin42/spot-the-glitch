@@ -9,9 +9,14 @@ from pathlib import Path
 # Add src to pythonpath
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
-from spot_the_glitch.analysis.visualizer import generate_uise_latex_table
+from spot_the_glitch import __version__, format_semver_tag
+from spot_the_glitch.analysis.visualizer import (
+    generate_uise_latex_table,
+    save_versioned_latex_table,
+)
 from spot_the_glitch.datasets.registry import get_dataset
+from spot_the_glitch.evaluation.evaluator import BenchmarkEvaluator
+from spot_the_glitch.models.vlm_mock import MockVLMDetector
 
 
 def main():
@@ -43,10 +48,6 @@ def main():
 
     if not results_file or not results_file.exists():
         print("[Notice] No evaluation results JSON found yet. Generating sample benchmark run...")
-        from spot_the_glitch.datasets.registry import get_dataset
-        from spot_the_glitch.evaluation.evaluator import BenchmarkEvaluator
-        from spot_the_glitch.models.vlm_mock import MockVLMDetector
-
         ds = get_dataset("sample")
         evaluator = BenchmarkEvaluator(detector=MockVLMDetector())
         evaluator.evaluate(ds.samples, paradigm="zero-shot")
@@ -56,6 +57,8 @@ def main():
     with open(results_file, "r") as f:
         data = json.load(f)
 
+    artifact_ver = data.get("artifact_version", format_semver_tag(__version__))
+    print(f"Artifact Version: {artifact_ver}")
     print(f"Model: {data.get('model')} | Paradigm: {data.get('paradigm')}")
     print(f"Accuracy: {data.get('accuracy', 0) * 100:.2f}% | FPR: {data.get('false_positive_rate', 0) * 100:.2f}%")
     print(f"Cost per Image: ${data.get('cost_per_image_usd', 0):.6f}\n")
@@ -72,9 +75,10 @@ def main():
         print(f"{disp:<35} | {tot:<12} | {det:<8} | {rec:<8}")
     print("----------------------------------------------------------------------")
 
-    # Generate UISE 2027 LaTeX table
+    # Generate and save versioned UISE 2027 LaTeX table
     latex = generate_uise_latex_table([data])
-    print("\n[Generated LaTeX Table for UISE 2027 Submission]")
+    tex_path = save_versioned_latex_table([data], "uise_benchmark_table", Path("reports/tables"), version=artifact_ver)
+    print(f"\n[Generated LaTeX Table for UISE 2027 Submission -> {tex_path}]")
     print(latex)
 
 

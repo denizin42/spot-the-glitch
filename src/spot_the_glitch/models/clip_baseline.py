@@ -2,7 +2,8 @@
 
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
+
 import numpy as np
 from PIL import Image
 from sklearn.linear_model import LogisticRegression
@@ -28,8 +29,8 @@ class CLIPFeatureExtractor:
         if self._initialized:
             return self._hf_model is not None
         try:
-            from transformers import CLIPModel, CLIPProcessor
             import torch
+            from transformers import CLIPModel, CLIPProcessor
 
             dev = "mps" if (self.device == "auto" and torch.backends.mps.is_available()) else ("cuda" if torch.cuda.is_available() else "cpu")
             self._hf_processor = CLIPProcessor.from_pretrained(self.model_name)
@@ -107,14 +108,14 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         n_train = max(2, int(len(train_samples) * train_split))
         selected_samples = train_samples[:n_train]
 
-        X_train = np.array([self.feature_extractor.extract_features(s.image_path) for s in selected_samples])
+        x_train = np.array([self.feature_extractor.extract_features(s.image_path) for s in selected_samples])
         y_train = np.array([1 if s.is_glitched else 0 for s in selected_samples])
 
         # Ensure both classes exist; if not, synthesize a counterpart
         if len(np.unique(y_train)) < 2:
-            dummy_feat = np.random.RandomState(self.random_seed).randn(X_train.shape[1]).astype(np.float32)
+            dummy_feat = np.random.RandomState(self.random_seed).randn(x_train.shape[1]).astype(np.float32)
             dummy_feat = dummy_feat / (np.linalg.norm(dummy_feat) + 1e-7)
-            X_train = np.vstack([X_train, dummy_feat])
+            x_train = np.vstack([x_train, dummy_feat])
             y_train = np.append(y_train, 1 - y_train[0])
 
         self.classifier = LogisticRegression(
@@ -123,7 +124,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             max_iter=1000,
             solver="liblinear",
         )
-        self.classifier.fit(X_train, y_train)
+        self.classifier.fit(x_train, y_train)
         self.is_trained = True
         elapsed_sec = time.time() - t0
 

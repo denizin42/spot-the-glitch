@@ -1,6 +1,6 @@
 """Evaluation module for metrics, cost tracking, and benchmarking."""
 
-from spot_the_glitch.evaluation.cost_tracker import CostTracker, ModelPricing, PRICING_TABLE
+from spot_the_glitch.evaluation.cost_tracker import PRICING_TABLE, CostTracker, ModelPricing
 from spot_the_glitch.evaluation.evaluator import BenchmarkEvaluator
 from spot_the_glitch.evaluation.metrics import calculate_metrics, compute_counts
 

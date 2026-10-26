@@ -1,13 +1,15 @@
 # 🎮 "Spot the Glitch": Can Vision-Language Models Replace Manual Visual QA in Games?
 
 [![CI](https://github.com/denizin42/spot-the-glitch/actions/workflows/ci.yml/badge.svg)](https://github.com/denizin42/spot-the-glitch/actions)
+[![Version: v0.2.0](https://img.shields.io/badge/version-v0.2.0-green.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![Target: UISE 2027](https://img.shields.io/badge/Conference_Target-UISE_2027-purple.svg)](#target-and-research-questions)
+[![Target: UISE 2027](https://img.shields.io/badge/Conference_Target-UISE_2027-purple.svg)](#target-and-research-questions-uise-2027)
 
 > **CS440 Term Project — Group 2**  
-> **Target Conference:** UISE 2027 (Undergraduate / UI / Software Engineering Track)  
-> **Authors:** David Jablonski ([@denizin42](https://github.com/denizin42)), James Richardson ([@RichardsonJC](https://github.com/RichardsonJC)), Chris Mills ([@chris-mills03](https://github.com/chris-mills03))
+> **Target Conference:** UISE 2027 (ICSE Workshop on User Interface & Automated Software Engineering)  
+> **Authors:** David Jablonski ([@denizin42](https://github.com/denizin42)), James Richardson ([@RichardsonJC](https://github.com/RichardsonJC)), Chris Mills ([@chris-mills03](https://github.com/chris-mills03))  
+> **Release History:** See [CHANGELOG.md](CHANGELOG.md) (follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) & [SemVer](https://semver.org/))
 
 ---
 
@@ -18,14 +20,15 @@ Manual visual Quality Assurance (QA) is one of the most expensive and time-consu
 This project delivers an empirical benchmark evaluating whether modern **multimodal Vision-Language Models (VLMs)** can serve as reliable automated test oracles, comparing them against a fast, lightweight **CLIP linear-probe baseline** trained on small data splits.
 
 ### Core Objectives
-1. **Model Comparison:** Benchmark zero-shot and few-shot VLM prompting (e.g., Gemini 2.5 Flash, GPT-4o, open Qwen2-VL) against a cheap CLIP feature linear-probe baseline trained on small splits (5%, 10%, 20%), reporting **Accuracy**, **False Positive Rate (FPR)**, and **Inference Cost ($) per image**.
+1. **Model Comparison:** Benchmark zero-shot, few-shot, and reference-based VLM prompting (e.g., Gemini 2.5 Flash, GPT-4o, open Qwen2-VL) against a cheap CLIP feature linear-probe baseline trained on small splits (`5%`, `10%`, `20%`), reporting **Accuracy**, **False Positive Rate (FPR)**, and **Inference Cost ($) per image**.
 2. **Failure Analysis:** Dissect missed glitches across a 4-part visual anomaly taxonomy (**Clipping**, **Animation/Pose**, **Texture**, **UI**) to pinpoint where VLMs fail as automated test oracles and assess developer alert fatigue.
+3. **Formal QA Test Oracle & Mutation Verification:** Model the two-tier verification workflow as a deterministic **Finite State Machine (`VisualQAOracleFSM`)** with alert-fatigue confidence gating, backed by a **Fault-Injection Mutation Testing Suite** achieving a **100% mutation score**.
 
 ---
 
 ## 🎯 Target and Research Questions (UISE 2027)
 
-* **RQ1 (Detection Competence):** How do state-of-the-art zero-shot and few-shot VLMs compare to a lightweight CLIP linear-probe baseline trained on limited data splits (5%, 10%, 20%)?
+* **RQ1 (Detection Competence):** How do state-of-the-art zero-shot and few-shot VLMs compare to a lightweight CLIP linear-probe baseline trained on limited data splits (`5%`, `10%`, `20%`)?
 * **RQ2 (Economic & Practical Viability):** What is the cost-performance Pareto frontier between expensive cloud VLMs and local linear probes? Can VLMs maintain an acceptably low False Positive Rate ($\text{FPR} < 5\%$) to prevent developer alert fatigue?
 * **RQ3 (Failure Taxonomy):** Across which failure categories (**clipping**, **animation/pose**, **texture**, **UI**) do VLMs struggle, and does reference-frame prompting (RefGlitch style) resolve these failure modes?
 
@@ -41,7 +44,7 @@ We benchmark directly on established, peer-reviewed game-QA datasets:
 | **GlitchBench** | CVPR 2024 (Taesiri et al.) — Visual common-sense reasoning (unrealistic physics, floating props, broken rendering). | Image pool (test labels withheld; local team evaluation split supported) |
 | **RefGlitch-Bench** | 2026 (Barman et al.) — Reference-based sequential prompting comparing clean gameplay frames vs. glitched frames. | Paired clean/glitch frames |
 
-*Local synthetic fixtures (`data/sample_data/`) are pre-generated so all tests, baselines, and CLI tools run immediately out of the box without requiring multi-gigabyte downloads.*
+*Local synthetic fixtures (`data/sample_data/`) are pre-generated so all tests, baselines, notebooks, and CLI tools run immediately out of the box without requiring multi-gigabyte downloads.*
 
 ---
 
@@ -50,11 +53,14 @@ We benchmark directly on established, peer-reviewed game-QA datasets:
 ```text
 spot-the-glitch/
 ├── .github/
-│   ├── workflows/ci.yml             # Automated CI: linting, pytest, dry-run CLI
+│   ├── workflows/ci.yml             # Automated CI: linter, unit/FSM/mutation tests, dry-run CLI
 │   ├── ISSUE_TEMPLATE/              # Structured bug reports & benchmark experiment logs
 │   └── PULL_REQUEST_TEMPLATE.md     # Group 2 peer review checklist
+├── .githooks/
+│   └── pre-commit                   # Git pre-commit hook (linter, static checker, pytest)
+├── .pre-commit-config.yaml          # Pre-commit framework configuration (ruff, static checks, pytest)
 ├── configs/
-│   ├── default.yaml                 # Global parameters & seed configuration
+│   ├── default.yaml                 # Global parameters, SemVer (0.2.0), & seed configuration
 │   ├── taxonomy.yaml                # 4-category taxonomy rules & keywords
 │   └── models/                      # Model & prompt configs (CLIP, Gemini, OpenAI)
 ├── data/
@@ -62,23 +68,28 @@ spot-the-glitch/
 │   └── raw/                         # Raw benchmark dataset storage (gitignored)
 ├── CS440_Group2_Final_Project.ipynb # Primary end-to-end Jupyter Notebook for Group 2
 ├── notebooks/
-│   └── 01_quickstart_group2.ipynb   # Notebook mirror inside notebooks/
-├── outputs/                         # Benchmark evaluation artifacts and JSON reports
-├── reports/                         # Figures and raw LaTeX table skeletons
+│   └── 01_quickstart_group2.ipynb   # Synchronized notebook mirror inside notebooks/
+├── outputs/                         # SemVer-tagged evaluation JSONs (eval_v0.2.0_*.json)
+├── reports/
+│   ├── figures/                     # SemVer-tagged figures (v0.2.0_*.png)
+│   └── tables/                      # SemVer-tagged UISE 2027 LaTeX tables (v0.2.0_*.tex)
 ├── scripts/
 │   ├── download_datasets.sh         # Dataset acquisition instructions & automation
+│   ├── lint_and_check.py            # Pre-commit static code checker, SemVer & AI-report guard
 │   ├── run_clip_baseline.py         # CLIP feature extraction & linear probe CLI
 │   ├── run_vlm_benchmark.py         # Multi-model VLM benchmark harness
-│   └── run_failure_analysis.py      # Taxonomy failure breakdown & LaTeX table generator
-├── src/spot_the_glitch/             # Core Python package
-│   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, plots & tables
+│   ├── run_failure_analysis.py      # Taxonomy failure breakdown & LaTeX table generator
+│   └── run_mutation_tests.py        # Fault-injection mutation testing CLI runner
+├── src/spot_the_glitch/             # Core Python package (v0.2.0)
+│   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, plots & SemVer exporters
 │   ├── datasets/                    # VideoGameQA, GlitchBench, RefGlitch, Sample loaders
-│   ├── evaluation/                  # Accuracy, FPR, FNR, F1, CostTracker ($/image)
+│   ├── evaluation/                  # Metrics, CostTracker, VisualQAOracleFSM, MutationTestingHarness
 │   ├── models/                      # CLIP Linear Probe, Gemini, OpenAI, Mock VLM
-│   └── utils/                       # Image loading, aspect resizing, base64 encoding
-├── tests/                           # Unit & integration test suite (15 passing tests)
+│   └── utils/                       # Image utilities & static code/hygiene checker
+├── tests/                           # Unit, integration, FSM, linter, & mutation test suite (29 tests)
+├── CHANGELOG.md                     # Keep a Changelog & SemVer release notes
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
-├── Makefile                         # Developer commands (make test, make baseline, etc.)
+├── Makefile                         # Developer commands (make test, make lint, make mutation-test)
 └── pyproject.toml                   # PEP 518/621 package specification
 ```
 
@@ -86,11 +97,86 @@ spot-the-glitch/
 
 ## 📓 Primary Jupyter Notebook Workflow (`CS440_Group2_Final_Project.ipynb`)
 
-The entire project workflow—dataset gallery visualization, CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`), zero-shot/few-shot/reference-based VLM evaluation, Cost vs. Accuracy Pareto plots, and the 4-category Failure Taxonomy breakdown—is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)**.
+The entire project workflow—dataset gallery visualization, CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`), zero-shot/few-shot/reference-based VLM evaluation, Cost vs. Accuracy Pareto plots, the 4-category Failure Taxonomy breakdown, FSM Oracle trace inspection, and Mutation Testing verification—is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)**.
 
 > **⚠️ CS 440 Academic Integrity & AI Usage Policy:**
 > - **Code, Data Pipelines, & Plotting (AI Permitted):** AI assistance may be used for code scaffolding, dataset loaders, model harnesses, and generating charts/tables.
-> - **Written Report & Analysis (100% Human-Authored — NO AI):** Per CS 440 course policy, **AI may NOT be used to write the project report**. Inside `CS440_Group2_Final_Project.ipynb`, all narrative interpretation blocks are marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` as empty placeholders for David, James, and Chris to write in their own words.
+> - **Written Report & Analysis (100% Human-Authored — NO AI):** Per CS 440 course policy, **AI may NOT be used to write the project report**. Inside `CS440_Group2_Final_Project.ipynb`, all narrative interpretation blocks are marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` as empty placeholders for David, James, and Chris to write in their own words. An automated static guard (`check_notebook_academic_integrity`) verifies these human-only sections on every commit.
+
+---
+
+## 🏷️ Semantic Versioning on Generated Artifacts (`v0.2.0`)
+
+All evaluation JSON files, figures, and LaTeX tables generated by the pipeline or Jupyter Notebook are automatically prefixed with the active semantic version (`spot_the_glitch.__version__ == "0.2.0"` -> `v0.2.0`) so experimental runs remain traceable across releases:
+
+- **Evaluation JSON Reports (`outputs/`):**
+  - `outputs/eval_v0.2.0_mock-vlm_zero-shot.json` (contains `"artifact_version": "v0.2.0"`)
+  - `outputs/eval_v0.2.0_mock-vlm_few-shot.json`
+  - `outputs/eval_v0.2.0_mock-vlm_reference-based.json`
+- **Publication Figures (`reports/figures/`):**
+  - `reports/figures/v0.2.0_dataset_gallery.png`
+  - `reports/figures/v0.2.0_rq1_clip_probe_scaling.png`
+  - `reports/figures/v0.2.0_rq2_model_comparison.png`
+  - `reports/figures/v0.2.0_rq2_cost_accuracy_pareto.png`
+  - `reports/figures/v0.2.0_rq3_taxonomy_recall.png`
+- **UISE 2027 LaTeX Tables (`reports/tables/`):**
+  - `reports/tables/v0.2.0_uise_benchmark_table.tex`
+
+---
+
+## 🔄 Automated Visual QA Test Oracle Finite State Machine (FSM)
+
+To formalize how an automated game QA pipeline balances inference cost and suppresses false alarms ($\text{FPR} < 5\%$), [`src/spot_the_glitch/evaluation/fsm.py`](src/spot_the_glitch/evaluation/fsm.py) implements `VisualQAOracleFSM`:
+
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> INGESTING_FRAME: LOAD_FRAME
+    INGESTING_FRAME --> RUNNING_CLIP_PROBE: FRAME_VALID
+    INGESTING_FRAME --> QUARANTINED_ERROR: FRAME_CORRUPT
+    RUNNING_CLIP_PROBE --> VERIFIED_CLEAN: CLIP_CONFIDENT_CLEAN
+    RUNNING_CLIP_PROBE --> ESCALATING_TO_VLM: CLIP_AMBIGUOUS_OR_ANOMALY
+    ESCALATING_TO_VLM --> VERIFIED_CLEAN: VLM_CONFIRMED_CLEAN
+    ESCALATING_TO_VLM --> CLASSIFYING_TAXONOMY: VLM_DETECTED_ANOMALY
+    ESCALATING_TO_VLM --> QUARANTINED_ERROR: VLM_ERROR
+    CLASSIFYING_TAXONOMY --> FLAGGED_GLITCH: TAXONOMY_CONFIRMED
+    CLASSIFYING_TAXONOMY --> SUPPRESSED_ALERT: ALERT_FATIGUE_SUPPRESSED
+    VERIFIED_CLEAN --> IDLE: RESET
+    FLAGGED_GLITCH --> IDLE: RESET
+    SUPPRESSED_ALERT --> IDLE: RESET
+    QUARANTINED_ERROR --> IDLE: RESET
+```
+
+Run the FSM test suite directly with:
+```bash
+make fsm-test
+```
+
+---
+
+## 🧬 Mutation Testing & Pre-Commit Linter Hooks
+
+### Fault-Injection Mutation Testing (`make mutation-test`)
+[`src/spot_the_glitch/evaluation/mutation_runner.py`](src/spot_the_glitch/evaluation/mutation_runner.py) injects **9 targeted software mutants** into our metric formulas (FPR denominator swap, FNR inversion, Precision/Recall swap, Accuracy TN omission, F1 arithmetic mean), FSM transition guards (bypassing alert-fatigue suppression, swallowing illegal transitions), taxonomy alias resolution, and VLM token cost accounting. Our test oracle kills **9/9 (100.0%)** of injected mutants:
+
+```bash
+make mutation-test
+```
+
+### Pre-Commit Linter & Static Code Checker (`make hooks` / `make lint`)
+We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-commit-config.yaml`, and [`scripts/lint_and_check.py`](scripts/lint_and_check.py):
+1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`0.2.0`).
+2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
+3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 29-test `pytest` suite (including FSM and mutation tests).
+
+```bash
+# Enable the Git pre-commit hook locally:
+make hooks
+
+# Run linter and static checks manually:
+make lint
+```
 
 ---
 
@@ -100,19 +186,16 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ```bash
 cd final_project/spot-the-glitch
-
-# Using pip:
 pip install -e ".[dev]"
-
-# Or run make:
-make install-dev
+make hooks
 ```
 
-### 2. Run Test Suite
+### 2. Run Full Test Suite (Unit + FSM + Mutation + Linter)
 
 ```bash
+make lint
 make test
-# or: pytest tests/ -v
+make mutation-test
 ```
 
 ### 3. Run CLIP Linear-Probe Baseline (Small Split: 20%)
@@ -132,7 +215,7 @@ python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm --paradigm zero-sho
 python3 scripts/run_vlm_benchmark.py --model gemini-2.5-flash --paradigm zero-shot
 ```
 
-### 5. Generate Failure Taxonomy Report & Paper Table
+### 5. Generate Failure Taxonomy Report & SemVer Paper Table
 
 ```bash
 python3 scripts/run_failure_analysis.py
@@ -162,13 +245,7 @@ We track model reliability across 4 targeted game defect categories:
 | **James Richardson** | [@RichardsonJC](https://github.com/RichardsonJC) | `james.richardson@colostate.edu` |
 | **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `143140115+chris-mills03@users.noreply.github.com` |
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for full collaboration details.
-
-1. **Branch Naming:**
-   - `feature/<name>` (e.g., `feature/videogameqa-loader`, `feature/clip-probe-vitl14`)
-   - `fix/<name>` (e.g., `fix/fpr-calculation`)
-2. **Pull Requests:** All changes require a PR into `main` with tests passing in CI.
-3. **No Secrets:** Never commit `.env` or personal API keys.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md) for full collaboration details and release notes.
 
 ---
 

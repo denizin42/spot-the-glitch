@@ -6,8 +6,7 @@ team-annotated or local ground-truth labels if provided.
 """
 
 import json
-from pathlib import Path
-from typing import Dict, Optional, Union
+from typing import Dict
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample

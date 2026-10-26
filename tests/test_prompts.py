@@ -1,10 +1,6 @@
 """Tests for VLM prompt templates."""
 
-import pytest
 from spot_the_glitch.models.prompts import (
-    FEW_SHOT_SYSTEM_PROMPT,
-    REFERENCE_BASED_SYSTEM_PROMPT,
-    ZERO_SHOT_SYSTEM_PROMPT,
     build_prompt,
 )
 

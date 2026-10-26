@@ -1,11 +1,9 @@
 """Tests for dataset loading, synthetic generation, and filtering."""
 
-from pathlib import Path
 import tempfile
-import pytest
+from pathlib import Path
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
-from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.datasets.registry import get_dataset
 from spot_the_glitch.datasets.synthetic_fixtures import generate_sample_fixtures
 

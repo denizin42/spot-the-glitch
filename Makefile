@@ -1,12 +1,15 @@
-.PHONY: help install install-dev test lint format baseline benchmark analysis clean mock-run
+.PHONY: help install install-dev hooks test fsm-test mutation-test lint format baseline benchmark analysis clean mock-run
 
 help:
 	@echo "Available commands for Group 2 Spot the Glitch project:"
 	@echo "  make install       - Install core dependencies in editable mode"
 	@echo "  make install-dev   - Install development & VLM dependencies"
-	@echo "  make test          - Run unit & integration tests"
-	@echo "  make lint          - Run linter (ruff)"
-	@echo "  make format        - Auto-format code"
+	@echo "  make hooks         - Configure Git pre-commit linter & test hooks"
+	@echo "  make test          - Run all unit, FSM, and mutation tests"
+	@echo "  make fsm-test      - Run Finite State Machine (FSM) oracle tests"
+	@echo "  make mutation-test - Run fault-injection mutation testing suite"
+	@echo "  make lint          - Run static code checker & Ruff linter"
+	@echo "  make format        - Auto-format code with Ruff"
 	@echo "  make baseline      - Run CLIP linear probe baseline (on sample/dataset)"
 	@echo "  make benchmark     - Run VLM benchmark evaluation"
 	@echo "  make analysis      - Run failure taxonomy error analysis"
@@ -19,14 +22,26 @@ install:
 install-dev:
 	pip install -e ".[vlm,dev]"
 
+hooks:
+	git config core.hooksPath .githooks
+	chmod +x .githooks/pre-commit
+	@echo "Configured Git pre-commit hook (.githooks/pre-commit)"
+
 test:
-	pytest tests/ -v --tb=short
+	PYTHONPATH=src pytest tests/ -v --tb=short
+
+fsm-test:
+	PYTHONPATH=src pytest tests/test_fsm.py -v --tb=short
+
+mutation-test:
+	PYTHONPATH=src python3 scripts/run_mutation_tests.py
+	PYTHONPATH=src pytest tests/test_mutation.py -v --tb=short
 
 lint:
-	ruff check .
+	PYTHONPATH=src python3 scripts/lint_and_check.py
 
 format:
-	ruff format .
+	ruff format src/ tests/ scripts/
 
 baseline:
 	python3 scripts/run_clip_baseline.py --dataset sample --model vit_b32
@@ -35,7 +50,7 @@ benchmark:
 	python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-2.5-flash
 
 analysis:
-	python3 scripts/run_failure_analysis.py --results outputs/vlm_benchmark_latest.json
+	python3 scripts/run_failure_analysis.py
 
 mock-run:
 	python3 scripts/run_clip_baseline.py --mock --split 0.2

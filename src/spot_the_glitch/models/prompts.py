@@ -1,7 +1,5 @@
 """Prompt engineering templates for Vision-Language Models (Zero-Shot, Few-Shot CoT, Reference-Based)."""
 
-from typing import Any, Dict, List, Optional
-from spot_the_glitch.analysis.taxonomy import GlitchCategory
 
 
 ZERO_SHOT_SYSTEM_PROMPT = """You are an automated Visual Quality Assurance (QA) engineer inspecting video game screenshots.

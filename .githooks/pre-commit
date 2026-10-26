@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Git pre-commit hook for Spot the Glitch (CS 440 Group 2)
+# Runs static code checks, Ruff linter, FSM tests, and Mutation tests before allowing a commit.
+
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+echo "🔍 [pre-commit] Running Spot the Glitch Linter & Code Checker..."
+python3 scripts/lint_and_check.py
+
+echo "🧬 [pre-commit] Running Unit, Finite State Machine (FSM), & Mutation Tests..."
+PYTHONPATH=src pytest tests/ -q
+
+echo "✅ [pre-commit] All checks passed!"

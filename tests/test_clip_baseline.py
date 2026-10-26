@@ -1,7 +1,6 @@
 """Tests for CLIP feature extraction and linear probe baseline."""
 
 import numpy as np
-import pytest
 
 from spot_the_glitch.datasets.registry import get_dataset
 from spot_the_glitch.models.clip_baseline import CLIPFeatureExtractor, CLIPLinearProbeDetector

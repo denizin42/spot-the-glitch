@@ -3,7 +3,8 @@
 import base64
 import io
 from pathlib import Path
-from typing import Tuple, Union
+from typing import Union
+
 from PIL import Image
 
 

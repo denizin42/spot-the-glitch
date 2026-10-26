@@ -1,6 +1,5 @@
 """Tests for evaluation metrics (Accuracy, False Positive Rate, FNR, F1)."""
 
-import pytest
 from spot_the_glitch.evaluation.metrics import calculate_metrics, compute_counts
 
 
