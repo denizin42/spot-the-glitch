@@ -13,11 +13,12 @@ Welcome to **`spot-the-glitch`**! This repository is **AI-assistant agnostic** a
 
 ---
 
-## 2. 🚨 CS 440 Academic Integrity Policy (MANDATORY)
-> **STRICT RULE:** Per CSU CS 440 policy, **AI tools (Claude Code, OpenAI, Gemini, Copilot) may NEVER be used to write the final project report prose or narrative interpretation.**
-> * **Allowed with AI:** Python source code (`src/`), unit/FSM/mutation tests (`tests/`), CLI runners (`scripts/`), data loaders, and Matplotlib/Seaborn visualization code.
+## 2. 🚨 CS 440 Academic Integrity & Hands-On Scaffolding Policy (MANDATORY)
+> **STRICT RULE 1 (NO AI IN REPORT):** Per CSU CS 440 policy, **AI tools (Claude Code, OpenAI, Gemini, Copilot) may NEVER be used to write the final project report prose or narrative interpretation.**
 > * **Strictly Human-Only:** All Markdown cells in `CS440_Group2_Final_Project.ipynb` (and any report files) marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]`.
 > * Do **NOT** delete or replace `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` markers with AI-generated report prose. Our pre-commit hook (`scripts/lint_and_check.py`) enforces this automatically.
+>
+> **STRICT RULE 2 (HANDS-ON `TODO` SCAFFOLDING):** Core algorithmic methods in `src/spot_the_glitch/` and experimental cells in `CS440_Group2_Final_Project.ipynb` are intentionally structured as `TODO (Issue #1–#6)` stubs so David, James, and Chris learn the algorithms by writing them. Do **not** bulk-fill all `TODO` stubs unprompted; act as a tutor/code reviewer and verify teammate implementations using `PYTHONPATH=src pytest tests/<file>.py --strict-todo`.
 
 ---
 

@@ -84,14 +84,16 @@ spot-the-glitch/
 │   ├── run_clip_baseline.py         # CLIP feature extraction & linear probe CLI
 │   ├── run_vlm_benchmark.py         # Multi-model VLM benchmark harness
 │   ├── run_failure_analysis.py      # Taxonomy failure breakdown & LaTeX table generator
-│   └── run_mutation_tests.py        # Fault-injection mutation testing CLI runner
-├── src/spot_the_glitch/             # Core Python package (v0.2.0)
+│   ├── run_mutation_tests.py        # Fault-injection mutation testing CLI runner
+│   └── sync_github_issues.sh        # Syncs GitHub Issues #1-#8 with hands-on TODO roadmap
+├── src/spot_the_glitch/             # Core Python package (v0.2.0 — hands-on TODO stubs)
 │   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, plots & SemVer exporters
 │   ├── datasets/                    # VideoGameQA, GlitchBench, RefGlitch, Sample loaders
 │   ├── evaluation/                  # Metrics, CostTracker, VisualQAOracleFSM, MutationTestingHarness
-│   ├── models/                      # CLIP Linear Probe, Gemini, OpenAI, Mock VLM
+│   ├── models/                      # CLIP Linear Probe, Gemini, OpenAI, Claude, Mock VLM
 │   └── utils/                       # Image utilities & static code/hygiene checker
-├── tests/                           # Unit, integration, FSM, linter, & mutation test suite (29 tests)
+├── tests/                           # Autograder unit, FSM, linter, & mutation test suite (37 tests)
+│   └── conftest.py                  # Marks unimplemented TODO stubs as XFAIL (or --strict-todo)
 ├── CHANGELOG.md                     # Keep a Changelog & SemVer release notes
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
 ├── Makefile                         # Developer commands (make test, make lint, make mutation-test)
@@ -104,8 +106,25 @@ spot-the-glitch/
 
 The entire project workflow—dataset gallery visualization, CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`), zero-shot/few-shot/reference-based VLM evaluation, Cost vs. Accuracy Pareto plots, the 4-category Failure Taxonomy breakdown, FSM Oracle trace inspection, and Mutation Testing verification—is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)**.
 
+### 🛠️ Hands-On Team Implementation Roadmap (`TODO (Issue #1–#6)`)
+
+To ensure **David, James, and Chris** understand every algorithm, metric formula, and failure mode deeply enough to write the final report from scratch, the repository's data schemas, VLM SDK plumbing, and automated test suite are scaffolded while the **5 core algorithmic modules** and **notebook experiment cells** are structured as hands-on `TODO` exercises:
+
+| Issue | Notebook Step | Core Python Files to Implement (`TODO`) | Verification Command (Autograder) |
+| :--- | :--- | :--- | :--- |
+| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | **Step 2** | `datasets/base.py` (`filter_by_glitch_type`, `get_distribution`, `stratified_split`), `videogameqa.py`, `refglitch.py` | `PYTHONPATH=src pytest tests/test_datasets.py --strict-todo` |
+| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | **Step 3 (RQ1)** | `models/clip_baseline.py` (`extract_features`, `fit`, `predict`) | `PYTHONPATH=src pytest tests/test_clip_baseline.py --strict-todo` |
+| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | **Step 4 & 5 (RQ2)** | `evaluation/metrics.py` (`compute_counts`, `calculate_metrics`), `cost_tracker.py`, `models/prompts.py` | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py --strict-todo` |
+| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | **Step 4B (RQ2/RQ3)** | `models/prompts.py` (`REFERENCE_BASED_SYSTEM_PROMPT` & paired clean-vs-glitch evaluation) | `PYTHONPATH=src pytest tests/test_prompts.py --strict-todo` |
+| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | **Step 6 (RQ3)** | `analysis/error_analyzer.py` (`ErrorAnalyzer.analyze`) | `PYTHONPATH=src pytest tests/test_evaluator.py --strict-todo` |
+| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | **Step 7 (Oracle)** | `evaluation/fsm.py` (`VisualQAOracleFSM.trigger`, `process_sample`) | `PYTHONPATH=src pytest tests/test_fsm.py tests/test_mutation.py --strict-todo && make mutation-test` |
+| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | **All Steps (`v1.0.0`)** | Bump SemVer to `1.0.0`, execute completed notebook end-to-end, export `v1.0.0_*` figures & LaTeX table | `make lint && PYTHONPATH=src pytest tests/ --strict-todo` |
+| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | **Report Sections** | **✍️ 100% Human-Authored Report (NO AI)** in `CS440_Group2_Final_Project.ipynb` | Verified by `check_notebook_academic_integrity` |
+
+* **How `tests/conftest.py` Works While Teammates Code in Parallel:** Running `make test` automatically marks unimplemented `NotImplementedError("TODO ...")` stubs as `XFAIL` so teammates can commit and push incremental progress on their assigned issue without CI failing on another teammate's unfinished module. Passing `--strict-todo` treats any remaining `TODO` stub in the target test file as a hard failure.
+
 > **⚠️ CS 440 Academic Integrity & AI Usage Policy:**
-> - **Code, Data Pipelines, & Plotting (AI Permitted):** AI assistance may be used for code scaffolding, dataset loaders, model harnesses, and generating charts/tables.
+> - **Code, Data Pipelines, & Plotting (Hands-On + AI Code Review Permitted):** Teammates write the core `TODO` implementations and use AI tools as Socratic tutors or isolated code reviewers (`code-reviewer`).
 > - **Written Report & Analysis (100% Human-Authored — NO AI):** Per CS 440 course policy, **AI may NOT be used to write the project report**. Inside `CS440_Group2_Final_Project.ipynb`, all narrative interpretation blocks are marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` as empty placeholders for David, James, and Chris to write in their own words. An automated static guard (`check_notebook_academic_integrity`) verifies these human-only sections on every commit.
 
 ---

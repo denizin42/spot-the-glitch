@@ -13,11 +13,12 @@ This file configures **OpenAI Codex CLI (`codex`)**, **ChatGPT Coding Agents**, 
 
 ---
 
-## 2. 🚨 CS 440 Academic Integrity Policy (MANDATORY)
-> **STRICT RULE:** Per CSU CS 440 policy, **AI tools (OpenAI Codex, ChatGPT, Claude Code, Gemini, Copilot) may NEVER be used to write the final project report prose or narrative interpretation.**
-> * **Allowed with AI:** Python source code (`src/`), unit/FSM/mutation tests (`tests/`), CLI scripts (`scripts/`), dataset adapters, and Matplotlib/Seaborn plotting functions.
+## 2. 🚨 CS 440 Academic Integrity & Hands-On Scaffolding Policy (MANDATORY)
+> **STRICT RULE 1 (NO AI IN REPORT):** Per CSU CS 440 policy, **AI tools (OpenAI Codex, ChatGPT, Claude Code, Gemini, Copilot) may NEVER be used to write the final project report prose or narrative interpretation.**
 > * **Strictly Human-Only:** All Markdown report cells in `CS440_Group2_Final_Project.ipynb` marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]`.
 > * Never remove or overwrite `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` markers with AI-generated analysis prose.
+>
+> **STRICT RULE 2 (HANDS-ON `TODO` SCAFFOLDING):** Core algorithmic methods in `src/spot_the_glitch/` and experimental cells in `CS440_Group2_Final_Project.ipynb` are intentionally structured as `TODO (Issue #1–#6)` exercises for teammates to implement themselves. Do **not** bulk-solve `TODO` stubs unprompted; verify completed modules with `PYTHONPATH=src pytest tests/<file>.py --strict-todo`.
 
 ---
 

@@ -16,16 +16,16 @@
 
 ---
 
-## 1. Team Roles & Work Breakdown Structure (WBS)
+## 1. Team Roles & Hands-On Work Breakdown Structure (Issues `#1`–`#8`)
 
-To ensure smooth progress, work is divided across four main technical ownership areas:
+To ensure every teammate gains deep hands-on knowledge of the codebase before writing the report, the core modules in `src/spot_the_glitch/` and experimental cells in [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) are organized into `TODO (Issue #1–#6)` exercises:
 
-| Area | Primary Focus | Key Deliverables |
-| :--- | :--- | :--- |
-| **CLIP Baseline Lead** | Feature extraction & linear probe | CLIP embedding cache, logistic regression / SVM probe, small-split training (5%, 10%, 20%), zero-shot CLIP prompt baseline. |
-| **VLM Benchmarking Lead** | Multi-modal prompting & harness | Zero-shot & Few-shot prompt templates, Chain-of-Thought prompts, API clients (Gemini, OpenAI, HuggingFace open-source VLMs), latency/cost tracking. |
-| **Data & Pipeline Lead** | Dataset acquisition & preprocessing | Parsers for VideoGameQA-Bench, GlitchBench, RefGlitch (single & reference-pair frames), dataset caching, synthetic validation fixtures. |
-| **Evaluation & Paper Lead** | Taxonomy & UISE 2027 paper | Glitch taxonomy classifier (clipping, animation/pose, texture, UI), false positive rate (FPR) vs accuracy trade-offs, LaTeX report tables and confusion matrices. |
+| Track / Role | GitHub Issues | Core `TODO` Files & Notebook Steps | Verification Command |
+| :--- | :--- | :--- | :--- |
+| **Track A: Datasets & CLIP Baseline Lead (RQ1)** | **Issues #1 & #2** | `datasets/base.py` (`filter_by_glitch_type`, `get_distribution`, `stratified_split`), `videogameqa.py`, `refglitch.py`, `models/clip_baseline.py` (`extract_features`, `fit`, `predict`) + **Notebook Steps 2 & 3** | `PYTHONPATH=src pytest tests/test_datasets.py tests/test_clip_baseline.py --strict-todo` |
+| **Track B: Metrics, Cost & VLM Prompting Lead (RQ2)** | **Issues #3 & #4** | `evaluation/metrics.py` (`compute_counts`, `calculate_metrics`), `cost_tracker.py` (`calculate_cost`, `get_summary`), `models/prompts.py` (`build_prompt`, `parse_vlm_json_response`) + **Notebook Steps 4 & 5** | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py --strict-todo` |
+| **Track C: Taxonomy & FSM Oracle Lead (RQ3)** | **Issues #5 & #6** | `analysis/error_analyzer.py` (`ErrorAnalyzer.analyze`), `evaluation/fsm.py` (`VisualQAOracleFSM.trigger`, `process_sample`) + **Notebook Steps 6 & 7** | `PYTHONPATH=src pytest tests/test_evaluator.py tests/test_fsm.py tests/test_mutation.py --strict-todo && make mutation-test` |
+| **All Teammates: v1.0.0 Export & Human Report** | **Issues #7 & #8** | Execute completed `CS440_Group2_Final_Project.ipynb` end-to-end (`v1.0.0` figures & LaTeX table) and write all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` sections in your own words. | `make lint && PYTHONPATH=src pytest tests/ --strict-todo` |
 
 ---
 

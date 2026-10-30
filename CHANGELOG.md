@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Hands-On Lab Scaffolding (`TODO (Issue #1–#6)`):** Converted the 5 core algorithmic modules (`datasets/base.py`, `datasets/videogameqa.py`, `datasets/refglitch.py`, `models/clip_baseline.py`, `evaluation/metrics.py`, `evaluation/cost_tracker.py`, `models/prompts.py`, `analysis/error_analyzer.py`, and `evaluation/fsm.py`) and experimental code cells in `CS440_Group2_Final_Project.ipynb` into documented `TODO` exercises so Group 2 teammates implement the core AI/ML/QA logic first-hand.
+- **Autograder Pytest Harness (`tests/conftest.py`):** Added `pytest` hook that marks unimplemented `NotImplementedError("TODO ...")` stubs as `XFAIL` by default (allowing parallel team commits) and supports `--strict-todo` to enforce strict pass/fail checks per module.
+- **GitHub Issue Sync Script (`scripts/sync_github_issues.sh`):** Added automated `gh issue edit` script aligning GitHub Issues `#1`–`#8` with the hands-on `TODO` file targets and notebook steps.
+
 ### Planned
 - Full-scale evaluation runs on VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench splits.
 - Human-authored experimental findings and analysis sections in `CS440_Group2_Final_Project.ipynb` for UISE 2027 submission.
