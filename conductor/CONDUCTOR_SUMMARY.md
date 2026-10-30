@@ -38,16 +38,16 @@ flowchart LR
 
 ## 3. GitHub & ZenHub Issues Created for Group 2 (32 Story Points Total — Unassigned & Ready to Work)
 
-| Issue | Title | Status / Pipeline | Story Points | Labels | Milestone / Phase |
+| Issue | Title & Hands-On Implementation Scope | Status / Pipeline | Story Points | Labels | Milestone / Phase |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | `[Dataset] Acquire, curate, and verify VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench evaluation splits` | 🟢 `status: ready-to-work` | **3 pts** | `dataset`, `estimate: 3 pts` | Phase 3 |
-| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | `[RQ1 Baseline] Run CLIP Linear-Probe scaling experiments (5%, 10%, 20%, 50% splits) on gameplay datasets` | 🟢 `status: ready-to-work` | **3 pts** | `baseline-clip`, `estimate: 3 pts` | Phase 3 |
-| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | `[RQ2 Benchmark] Execute Zero-Shot & Few-Shot VLM evaluations (Gemini 2.5 Flash, GPT-4o, Claude 3.5 Sonnet) and track $/1k image costs` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
-| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | `[RQ2/RQ3 Benchmark] Evaluate Reference-Based (RefGlitch) clean-vs-glitch paired prompting to reduce False Positive Rate (< 5%)` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
-| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | `[RQ3 Taxonomy] Run 4-category Failure Taxonomy analysis (Clipping, Animation/Pose, Texture, UI) and inspect false negatives` | 🟢 `status: ready-to-work` | **3 pts** | `error-analysis`, `estimate: 3 pts` | Phase 5 |
-| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Oracle & QA] Tune VisualQAOracleFSM two-tier CLIP->VLM escalation thresholds and expand mutation test coverage` | 🟢 `status: ready-to-work` | **3 pts** | `fsm-mutation`, `estimate: 3 pts` | Phase 5 |
-| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Notebook & Artifacts] Execute CS440_Group2_Final_Project.ipynb on full benchmark dataset and export v1.0.0 SemVer figures & LaTeX tables` | 🟢 `status: ready-to-work` | **2 pts** | `enhancement`, `estimate: 2 pts` | Phase 6 |
-| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Report — NO AI] Write human-authored CS 440 Final Report & UISE 2027 paper sections (RQ1, RQ2, RQ3, Discussion & Conclusion)` | 🟢 `status: ready-to-work` | **8 pts** | `report-human-only`, `estimate: 8 pts` | Phase 6 |
+| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | `[Issue #1 — Datasets & Step 2] Implement dataset loaders/stratified split (base.py, videogameqa.py, refglitch.py) & curate splits` | 🟡 `status: in-progress` | **3 pts** | `dataset`, `estimate: 3 pts` | Phase 3 |
+| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | `[Issue #2 — RQ1 Baseline & Step 3] Implement CLIPFeatureExtractor & CLIPLinearProbeDetector (clip_baseline.py) and run 5%-50% scaling` | 🟢 `status: ready-to-work` | **3 pts** | `baseline-clip`, `estimate: 3 pts` | Phase 3 |
+| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | `[Issue #3 — RQ2 Metrics, Cost & Step 4/5] Implement metrics.py, cost_tracker.py, and prompts.py; benchmark Zero-Shot & Few-Shot VLMs` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
+| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | `[Issue #4 — RQ2/RQ3 RefGlitch & Step 4B] Implement Reference-Based clean-vs-glitch prompting and evaluate FPR (< 5% target)` | 🟢 `status: ready-to-work` | **5 pts** | `vlm-benchmark`, `estimate: 5 pts` | Phase 4 |
+| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | `[Issue #5 — RQ3 Taxonomy & Step 6] Implement ErrorAnalyzer.analyze (error_analyzer.py) across 4 glitch categories & audit FP/FN cases` | 🟢 `status: ready-to-work` | **3 pts** | `error-analysis`, `estimate: 3 pts` | Phase 5 |
+| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | `[Issue #6 — FSM Oracle & Step 7] Implement VisualQAOracleFSM (fsm.py), calibrate two-tier thresholds, and pass 9/9 mutation tests` | 🟢 `status: ready-to-work` | **3 pts** | `fsm-mutation`, `estimate: 3 pts` | Phase 5 |
+| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | `[Issue #7 — Notebook & v1.0.0 Artifacts] Execute completed CS440_Group2_Final_Project.ipynb end-to-end and export v1.0.0 figures & LaTeX tables` | 🟢 `status: ready-to-work` | **2 pts** | `enhancement`, `estimate: 2 pts` | Phase 6 |
+| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | `[Issue #8 — Report (NO AI)] Write 100% human-authored CS 440 Final Report & UISE 2027 paper sections in CS440_Group2_Final_Project.ipynb` | 🟢 `status: ready-to-work` | **8 pts** | `report-human-only`, `estimate: 8 pts` | Phase 6 |
 
 ---
 
