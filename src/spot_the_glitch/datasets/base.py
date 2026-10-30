@@ -3,7 +3,7 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, Iterator, List, Optional, Union
+from typing import Any, Dict, Iterator, List, Optional, Tuple, Union
 
 from PIL import Image
 
@@ -75,21 +75,36 @@ class BaseGlitchDataset(ABC):
         return self._samples
 
     def filter_by_glitch_type(self, glitch_type: GlitchCategory) -> List[GlitchSample]:
-        """Filter samples matching a specific glitch category."""
-        return [s for s in self._samples if s.glitch_type == glitch_type]
+        """Filter samples matching a specific glitch category.
+
+        TODO (Issue #1 - Dataset Filtering):
+            Return a list of all `GlitchSample` objects in `self._samples` whose
+            `sample.glitch_type == glitch_type`.
+        """
+        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.filter_by_glitch_type")
 
     def get_distribution(self) -> Dict[str, int]:
-        """Return counts of clean vs. glitched and breakdown by category."""
-        dist: Dict[str, int] = {cat.value: 0 for cat in GlitchCategory}
-        dist["total_clean"] = 0
-        dist["total_glitched"] = 0
+        """Return counts of clean vs. glitched and breakdown by category.
 
-        for s in self._samples:
-            dist[s.glitch_type.value] += 1
-            if s.is_glitched:
-                dist["total_glitched"] += 1
-            else:
-                dist["total_clean"] += 1
+        TODO (Issue #1 - Dataset Distribution):
+            Build and return a dictionary containing:
+            - Every `cat.value` in `GlitchCategory` mapped to its integer sample count
+            - `"total_clean"`: count of samples where `not s.is_glitched`
+            - `"total_glitched"`: count of samples where `s.is_glitched`
+            - `"total_samples"`: total number of samples (`len(self._samples)`)
+        """
+        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.get_distribution")
 
-        dist["total_samples"] = len(self._samples)
-        return dist
+    def stratified_split(
+        self, train_ratio: float = 0.20, random_seed: int = 42
+    ) -> Tuple[List[GlitchSample], List[GlitchSample]]:
+        """Split dataset into stratified (train_samples, test_samples) without data leakage.
+
+        TODO (Issue #1 / Issue #2 - Stratified Splitting):
+            1. Validate `0.0 < train_ratio < 1.0` (raise `ValueError` otherwise).
+            2. Group `self._samples` by `s.glitch_type` (or `s.is_glitched`) so class ratios
+               are preserved across splits.
+            3. Shuffle each group deterministically using `random.Random(random_seed)`.
+            4. Partition each group into `(train_samples, test_samples)` with zero overlap.
+        """
+        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.stratified_split")

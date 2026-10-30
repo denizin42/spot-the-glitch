@@ -64,69 +64,19 @@ class ErrorAnalyzer:
         samples: List[Any],
         predictions: List[Dict[str, Any]],
     ) -> FailureReport:
-        """Compare ground truth samples against predictions and generate failure breakdown."""
-        if len(samples) != len(predictions):
-            raise ValueError(f"Mismatch: {len(samples)} samples vs {len(predictions)} predictions")
+        """Compare ground truth samples against predictions and generate failure breakdown.
 
-        report = FailureReport()
-
-        # Initialize category stats
-        for cat in self.categories:
-            report.category_stats[cat.value] = {
-                "display_name": cat.display_name,
-                "total": 0,
-                "detected": 0,
-                "missed": 0,
-                "recall": 0.0,
-            }
-
-        for sample, pred in zip(samples, predictions):
-            pred_glitched = pred.get("is_glitched", False)
-            pred_type = GlitchCategory.from_str(pred.get("glitch_type", "other"))
-            true_glitched = sample.is_glitched
-            true_cat = sample.glitch_type
-
-            # Analyze Glitched samples
-            if true_glitched:
-                cat_key = true_cat.value if true_cat in self.categories else GlitchCategory.OTHER.value
-                if cat_key not in report.category_stats:
-                    report.category_stats[cat_key] = {
-                        "display_name": true_cat.display_name,
-                        "total": 0,
-                        "detected": 0,
-                        "missed": 0,
-                        "recall": 0.0,
-                    }
-
-                report.category_stats[cat_key]["total"] += 1
-
-                if pred_glitched:
-                    report.category_stats[cat_key]["detected"] += 1
-                else:
-                    report.category_stats[cat_key]["missed"] += 1
-                    report.false_negative_samples.append({
-                        "sample_id": sample.sample_id,
-                        "game": sample.game_name,
-                        "true_category": true_cat.value,
-                        "image_path": str(sample.image_path),
-                        "model_explanation": pred.get("explanation", ""),
-                    })
-
-            # Analyze Clean samples for False Positives
-            else:
-                if pred_glitched:
-                    report.false_positive_samples.append({
-                        "sample_id": sample.sample_id,
-                        "game": sample.game_name,
-                        "hallucinated_category": pred_type.value,
-                        "image_path": str(sample.image_path),
-                        "model_explanation": pred.get("explanation", ""),
-                    })
-
-        # Calculate recall per category
-        for cat_key, stat in report.category_stats.items():
-            tot = stat["total"]
-            det = stat["detected"]
-            stat["recall"] = (det / tot) if tot > 0 else 0.0
-
-        return report
+        TODO (Issue #5 - RQ3 4-Category Failure Taxonomy Analysis):
+            1. Validate `len(samples) == len(predictions)` (raise `ValueError` on mismatch).
+            2. Initialize `report = FailureReport()` with `report.category_stats[cat.value]`
+               for each category in `self.categories` (`total=0`, `detected=0`, `missed=0`, `recall=0.0`).
+            3. Iterate over `zip(samples, predictions)`:
+               - For glitched ground-truth samples (`sample.is_glitched == True`):
+                 increment `"total"`. If `pred.get("is_glitched")` is True, increment `"detected"`;
+                 otherwise increment `"missed"` and append a record to `report.false_negative_samples`.
+               - For clean ground-truth samples (`sample.is_glitched == False`):
+                 if `pred.get("is_glitched")` is True, append a record to `report.false_positive_samples`.
+            4. Compute per-category recall: `stat["recall"] = stat["detected"] / stat["total"]` (or `0.0`).
+            5. Return `report`.
+        """
+        raise NotImplementedError("TODO (Issue #5): Implement ErrorAnalyzer.analyze")
