@@ -67,6 +67,10 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-v --tb=short"
 
+[tool.coverage.run]
+source = ["spot_the_glitch"]
+omit = ["*/tests/*"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"

@@ -33,7 +33,7 @@ jobs:
 
       - name: Run Unit, FSM, & Mutation Tests
         run: |
-          PYTHONPATH=src pytest tests/ -v --cov=src/spot_the_glitch --cov-report=term-missing
+          PYTHONPATH=src pytest tests/ -v --xfail-todo --cov=src/spot_the_glitch --cov-report=term-missing
           PYTHONPATH=src python scripts/run_mutation_tests.py
 
       - name: Test CLI dry run

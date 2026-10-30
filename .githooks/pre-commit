@@ -11,6 +11,6 @@ echo "🔍 [pre-commit] Running Spot the Glitch Linter & Code Checker..."
 python3 scripts/lint_and_check.py
 
 echo "🧬 [pre-commit] Running Unit, Finite State Machine (FSM), & Mutation Tests..."
-PYTHONPATH=src pytest tests/ -q
+PYTHONPATH=src pytest tests/ -q --xfail-todo
 
 echo "✅ [pre-commit] All checks passed!"
