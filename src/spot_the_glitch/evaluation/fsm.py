@@ -108,33 +108,19 @@ class VisualQAOracleFSM:
         return list(self._history)
 
     def trigger(self, event: OracleEvent, sample_id: Optional[str] = None, **metadata: Any) -> OracleState:
-        """Execute a deterministic transition for the given event or raise InvalidStateTransitionError."""
-        key = (self._state, event)
-        if key not in TRANSITION_TABLE:
-            raise InvalidStateTransitionError(
-                f"Illegal FSM transition: cannot trigger event '{event.value}' from state '{self._state.value}'."
-            )
+        """Execute a deterministic transition for the given event or raise InvalidStateTransitionError.
 
-        next_state = TRANSITION_TABLE[key]
-        if sample_id is not None:
-            self._current_sample_id = sample_id
-
-        if event == OracleEvent.RESET:
-            self._state = OracleState.IDLE
-            self._current_sample_id = None
-            self._history.clear()
-            return self._state
-
-        record = TransitionRecord(
-            source_state=self._state,
-            event=event,
-            target_state=next_state,
-            sample_id=self._current_sample_id,
-            metadata=metadata,
-        )
-        self._history.append(record)
-        self._state = next_state
-        return self._state
+        TODO (Issue #6 - FSM Transition Engine):
+            1. Look up `key = (self._state, event)` in `TRANSITION_TABLE`.
+               If `key not in TRANSITION_TABLE`, raise `InvalidStateTransitionError`.
+               (Tested by Mutant `MUT_07_FSM_SWALLOW_ILLEGAL_EVENT`.)
+            2. If `sample_id is not None`, update `self._current_sample_id = sample_id`.
+            3. If `event == OracleEvent.RESET`, reset `self._state = OracleState.IDLE`,
+               `self._current_sample_id = None`, clear `self._history`, and return `self._state`.
+            4. Otherwise, append a `TransitionRecord` to `self._history`, update `self._state = next_state`,
+               and return `self._state`.
+        """
+        raise NotImplementedError("TODO (Issue #6): Implement VisualQAOracleFSM.trigger")
 
     def process_sample(
         self,
@@ -142,59 +128,25 @@ class VisualQAOracleFSM:
         detector: BaseGlitchDetector,
         clip_clean_threshold: float = 0.90,
     ) -> Tuple[OracleState, List[TransitionRecord]]:
-        """Run a GlitchSample end-to-end through the FSM and return (terminal_state, transition_trace)."""
-        if self._state != OracleState.IDLE:
-            if self.is_terminal:
-                self.trigger(OracleEvent.RESET)
-            else:
-                self._state = OracleState.IDLE
-                self._history.clear()
+        """Run a GlitchSample end-to-end through the two-tier FSM and return (terminal_state, transition_trace).
 
-        self.trigger(OracleEvent.LOAD_FRAME, sample_id=sample.sample_id)
-
-        try:
-            img = sample.load_image()
-            if img is None:
-                raise ValueError("Loaded image is None")
-            self.trigger(OracleEvent.FRAME_VALID, resolution=img.size)
-        except Exception as exc:
-            self.trigger(OracleEvent.FRAME_CORRUPT, reason=str(exc))
-            return self._state, self.history
-
-        try:
-            pred = detector.predict(sample)
-        except Exception as exc:
-            self.trigger(OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY)
-            self.trigger(OracleEvent.VLM_ERROR, reason=str(exc))
-            return self._state, self.history
-
-        if not pred.is_glitched and pred.confidence >= clip_clean_threshold:
-            self.trigger(OracleEvent.CLIP_CONFIDENT_CLEAN, confidence=pred.confidence)
-            return self._state, self.history
-
-        self.trigger(OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY, confidence=pred.confidence)
-
-        if not pred.is_glitched:
-            self.trigger(OracleEvent.VLM_CONFIRMED_CLEAN, confidence=pred.confidence)
-            return self._state, self.history
-
-        self.trigger(
-            OracleEvent.VLM_DETECTED_ANOMALY,
-            confidence=pred.confidence,
-            predicted_type=pred.predicted_type.value,
-        )
-
-        if pred.confidence >= self.min_alert_confidence and pred.predicted_type != GlitchCategory.CLEAN:
-            self.trigger(
-                OracleEvent.TAXONOMY_CONFIRMED,
-                glitch_type=pred.predicted_type.value,
-                confidence=pred.confidence,
-            )
-        else:
-            self.trigger(
-                OracleEvent.ALERT_FATIGUE_SUPPRESSED,
-                confidence=pred.confidence,
-                threshold=self.min_alert_confidence,
-            )
-
-        return self._state, self.history
+        TODO (Issue #6 - Two-Tier QA Oracle & Alert-Fatigue Guard):
+            1. Reset the FSM to `OracleState.IDLE` if not already idle, then trigger `OracleEvent.LOAD_FRAME`.
+            2. Load `sample.load_image()` inside a `try/except`:
+               - On valid image -> trigger `OracleEvent.FRAME_VALID`.
+               - On exception or `None` -> trigger `OracleEvent.FRAME_CORRUPT` and return `(self._state, self.history)`.
+            3. Run `pred = detector.predict(sample)` inside a `try/except`:
+               - On exception -> trigger `CLIP_AMBIGUOUS_OR_ANOMALY` then `VLM_ERROR` and return.
+            4. Stage 1 Fast-Path: If `not pred.is_glitched and pred.confidence >= clip_clean_threshold`,
+               trigger `OracleEvent.CLIP_CONFIDENT_CLEAN` and return `(self._state, self.history)`.
+            5. Stage 2 VLM Escalation: Trigger `OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY`.
+               - If `not pred.is_glitched`, trigger `OracleEvent.VLM_CONFIRMED_CLEAN` and return.
+               - Otherwise, trigger `OracleEvent.VLM_DETECTED_ANOMALY`.
+            6. Alert-Fatigue Guard (< 5% FPR target):
+               - If `pred.confidence >= self.min_alert_confidence and pred.predicted_type != GlitchCategory.CLEAN`,
+                 trigger `OracleEvent.TAXONOMY_CONFIRMED`.
+               - Otherwise, trigger `OracleEvent.ALERT_FATIGUE_SUPPRESSED`.
+               (Tested by Mutant `MUT_06_FSM_BYPASS_ALERT_GUARD`.)
+        """
+        _ = GlitchCategory.CLEAN
+        raise NotImplementedError("TODO (Issue #6): Implement VisualQAOracleFSM.process_sample")

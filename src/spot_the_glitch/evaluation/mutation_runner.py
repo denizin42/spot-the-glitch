@@ -252,6 +252,8 @@ class MutationTestingHarness:
                 killed=False,
                 killer_assertion=None,
             )
+        except NotImplementedError:
+            raise
         except (AssertionError, Exception, pytest.fail.Exception) as exc:
             return MutantResult(
                 mutant_id=spec.mutant_id,

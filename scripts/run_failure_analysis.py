@@ -48,10 +48,14 @@ def main():
 
     if not results_file or not results_file.exists():
         print("[Notice] No evaluation results JSON found yet. Generating sample benchmark run...")
-        ds = get_dataset("sample")
-        evaluator = BenchmarkEvaluator(detector=MockVLMDetector())
-        evaluator.evaluate(ds.samples, paradigm="zero-shot")
-        results_file = sorted(Path("outputs").glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[0]
+        try:
+            ds = get_dataset("sample")
+            evaluator = BenchmarkEvaluator(detector=MockVLMDetector())
+            evaluator.evaluate(ds.samples, paradigm="zero-shot")
+            results_file = sorted(Path("outputs").glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[0]
+        except NotImplementedError as exc:
+            print(f"[PENDING TODO] Complete the core implementation stubs to run failure analysis:\n  -> {exc}")
+            return
 
     print(f"\n=== Loading Evaluation Results: {results_file} ===")
     with open(results_file, "r") as f:

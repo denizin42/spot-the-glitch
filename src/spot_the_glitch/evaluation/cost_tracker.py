@@ -14,10 +14,16 @@ class ModelPricing:
     image_token_cost: float # Typical tokens per image
 
     def calculate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
-        """Calculate total USD cost for a single query."""
-        input_cost = (prompt_tokens / 1_000_000.0) * self.input_cost_per_million
-        output_cost = (completion_tokens / 1_000_000.0) * self.output_cost_per_million
-        return input_cost + output_cost
+        """Calculate total USD cost for a single query.
+
+        TODO (Issue #3 - RQ2 Token Cost Economics):
+            Compute and return total inference cost in USD:
+            `input_cost = (prompt_tokens / 1_000_000.0) * self.input_cost_per_million`
+            `output_cost = (completion_tokens / 1_000_000.0) * self.output_cost_per_million`
+            Return `input_cost + output_cost`.
+            (Verified by Mutant `MUT_09_COST_TRACKER_ZERO_BILLING` in `make mutation-test`.)
+        """
+        raise NotImplementedError("TODO (Issue #3): Implement ModelPricing.calculate_cost")
 
 
 # Model Pricing Registry (USD, as of standard pricing schedules)
@@ -74,12 +80,15 @@ class CostTracker:
         return cost
 
     def get_summary(self) -> Dict[str, float]:
-        """Return average cost per image and total expenditure."""
-        avg_cost = (self.total_cost_usd / self.total_images) if self.total_images > 0 else 0.0
-        return {
-            "total_images": self.total_images,
-            "total_prompt_tokens": self.total_prompt_tokens,
-            "total_completion_tokens": self.total_completion_tokens,
-            "total_cost_usd": round(self.total_cost_usd, 6),
-            "cost_per_image_usd": round(avg_cost, 6),
-        }
+        """Return average cost per image and total expenditure.
+
+        TODO (Issue #3 - RQ2 Cost Summary):
+            Compute `avg_cost = self.total_cost_usd / self.total_images` (or `0.0` if `total_images == 0`)
+            and return a dictionary with keys:
+            - `"total_images"`
+            - `"total_prompt_tokens"`
+            - `"total_completion_tokens"`
+            - `"total_cost_usd"` (rounded to 6 decimals)
+            - `"cost_per_image_usd"` (rounded to 6 decimals)
+        """
+        raise NotImplementedError("TODO (Issue #3): Implement CostTracker.get_summary")

@@ -57,22 +57,25 @@ def main():
     # Load dataset
     ds = get_dataset(args.dataset)
     samples = ds.samples
-    print(f"Loaded {len(samples)} samples. Distribution: {ds.get_distribution()}")
+    try:
+        print(f"Loaded {len(samples)} samples. Distribution: {ds.get_distribution()}")
 
-    # Initialize CLIP detector
-    detector = CLIPLinearProbeDetector(
-        model_name=args.model_name,
-        c_param=args.c_param,
-    )
+        # Initialize CLIP detector
+        detector = CLIPLinearProbeDetector(
+            model_name=args.model_name,
+            c_param=args.c_param,
+        )
 
-    # Train linear probe on small split
-    train_info = detector.fit(samples, train_split=args.split)
-    print(f"[Training] Fit linear probe on {train_info['training_samples']} samples in {train_info['training_time_sec']}s")
+        # Train linear probe on small split
+        train_info = detector.fit(samples, train_split=args.split)
+        print(f"[Training] Fit linear probe on {train_info['training_samples']} samples in {train_info['training_time_sec']}s")
 
-    # Evaluate on full set
-    evaluator = BenchmarkEvaluator(detector=detector)
-    results = evaluator.evaluate(samples, paradigm=f"clip-probe-split{int(args.split * 100)}")
-    print(f"\n[Summary] Accuracy: {results['accuracy'] * 100:.2f}%, FPR: {results['false_positive_rate'] * 100:.2f}%, F1: {results['f1']:.4f}")
+        # Evaluate on full set
+        evaluator = BenchmarkEvaluator(detector=detector)
+        results = evaluator.evaluate(samples, paradigm=f"clip-probe-split{int(args.split * 100)}")
+        print(f"\n[Summary] Accuracy: {results['accuracy'] * 100:.2f}%, FPR: {results['false_positive_rate'] * 100:.2f}%, F1: {results['f1']:.4f}")
+    except NotImplementedError as exc:
+        print(f"[PENDING TODO] Complete the core implementation stubs to run CLIP baseline:\n  -> {exc}")
 
 
 if __name__ == "__main__":
