@@ -23,13 +23,15 @@ class FailureReport:
         """Convert per-category statistics to a pandas DataFrame."""
         rows = []
         for cat_name, stats in self.category_stats.items():
-            rows.append({
-                "Category": stats.get("display_name", cat_name),
-                "Total Ground Truth": stats.get("total", 0),
-                "Detected (TP)": stats.get("detected", 0),
-                "Missed (FN)": stats.get("missed", 0),
-                "Recall (%)": round(stats.get("recall", 0.0) * 100, 1),
-            })
+            rows.append(
+                {
+                    "Category": stats.get("display_name", cat_name),
+                    "Total Ground Truth": stats.get("total", 0),
+                    "Detected (TP)": stats.get("detected", 0),
+                    "Missed (FN)": stats.get("missed", 0),
+                    "Recall (%)": round(stats.get("recall", 0.0) * 100, 1),
+                }
+            )
         return pd.DataFrame(rows)
 
     def to_markdown_table(self) -> str:

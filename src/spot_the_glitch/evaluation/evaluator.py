@@ -7,8 +7,10 @@ from typing import Any, Dict, List, Optional
 try:
     from tqdm import tqdm
 except ImportError:
+
     def tqdm(iterable, *args, **kwargs):
         return iterable
+
 
 from spot_the_glitch import __version__, format_semver_tag
 from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
@@ -47,9 +49,13 @@ class BenchmarkEvaluator:
         pred_dicts: List[Dict[str, Any]] = []
 
         if verbose:
-            print(f"\n[Evaluator] Running {self.detector.model_name} ({paradigm}) on {len(samples)} samples...")
+            print(
+                f"\n[Evaluator] Running {self.detector.model_name} ({paradigm}) on {len(samples)} samples..."
+            )
 
-        for sample in tqdm(samples, desc=f"Evaluating {self.detector.model_name}", disable=not verbose):
+        for sample in tqdm(
+            samples, desc=f"Evaluating {self.detector.model_name}", disable=not verbose
+        ):
             res = self.detector.predict(sample)
             predictions.append(res)
             pred_dicts.append(res.to_dict())
@@ -81,23 +87,28 @@ class BenchmarkEvaluator:
 
         # Save results artifact with semantic version prefix
         safe_model_name = self.detector.model_name.replace("/", "_")
-        out_file = self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
+        out_file = (
+            self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
+        )
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)
 
         if verbose:
-            print_ascii_summary(f"{self.detector.model_name} Benchmark Results ({self.artifact_version})", {
-                "Artifact Version": self.artifact_version,
-                "Accuracy": f"{metrics['accuracy'] * 100:.2f}%",
-                "False Positive Rate (FPR)": f"{metrics['false_positive_rate'] * 100:.2f}%",
-                "False Negative Rate (FNR)": f"{metrics['false_negative_rate'] * 100:.2f}%",
-                "Precision": f"{metrics['precision']:.4f}",
-                "Recall": f"{metrics['recall']:.4f}",
-                "F1 Score": f"{metrics['f1']:.4f}",
-                "Cost per Image": f"${cost_summary['cost_per_image_usd']:.6f}",
-                "Total Spent": f"${cost_summary['total_cost_usd']:.4f}",
-                "Saved Artifact": str(out_file),
-            })
+            print_ascii_summary(
+                f"{self.detector.model_name} Benchmark Results ({self.artifact_version})",
+                {
+                    "Artifact Version": self.artifact_version,
+                    "Accuracy": f"{metrics['accuracy'] * 100:.2f}%",
+                    "False Positive Rate (FPR)": f"{metrics['false_positive_rate'] * 100:.2f}%",
+                    "False Negative Rate (FNR)": f"{metrics['false_negative_rate'] * 100:.2f}%",
+                    "Precision": f"{metrics['precision']:.4f}",
+                    "Recall": f"{metrics['recall']:.4f}",
+                    "F1 Score": f"{metrics['f1']:.4f}",
+                    "Cost per Image": f"${cost_summary['cost_per_image_usd']:.6f}",
+                    "Total Spent": f"${cost_summary['total_cost_usd']:.4f}",
+                    "Saved Artifact": str(out_file),
+                },
+            )
             print("\n[Taxonomy Failure Breakdown]")
             print(failure_report.to_markdown_table())
 

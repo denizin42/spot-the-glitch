@@ -69,7 +69,9 @@ class MutationReport:
         ]
         for r in self.results:
             status = "KILLED" if r.killed else "SURVIVED"
-            lines.append(f"| `{r.mutant_id}` | `{r.target_component}` | {r.description} | **{status}** |")
+            lines.append(
+                f"| `{r.mutant_id}` | `{r.target_component}` | {r.description} | **{status}** |"
+            )
         lines.append(
             f"\n**Mutation Score:** {self.killed_mutants}/{self.total_mutants} "
             f"({self.mutation_score * 100:.1f}%)"

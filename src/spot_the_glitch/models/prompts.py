@@ -43,4 +43,6 @@ def parse_vlm_json_response(raw_text: str) -> Dict[str, Any]:
            via regex (`re.search(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", text, re.DOTALL)`) and parse it.
         4. Fallback: search for any `{...}` object or keyword heuristic (`"glitch"`, `"clipping"`, `"t-pose"`).
     """
-    raise NotImplementedError("TODO (Issues #3 & #4): Implement parse_vlm_json_response in prompts.py")
+    raise NotImplementedError(
+        "TODO (Issues #3 & #4): Implement parse_vlm_json_response in prompts.py"
+    )

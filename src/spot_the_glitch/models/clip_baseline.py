@@ -30,7 +30,11 @@ class CLIPFeatureExtractor:
             import torch
             from transformers import CLIPModel, CLIPProcessor
 
-            dev = "mps" if (self.device == "auto" and torch.backends.mps.is_available()) else ("cuda" if torch.cuda.is_available() else "cpu")
+            dev = (
+                "mps"
+                if (self.device == "auto" and torch.backends.mps.is_available())
+                else ("cuda" if torch.cuda.is_available() else "cpu")
+            )
             self._hf_processor = CLIPProcessor.from_pretrained(self.model_name)
             self._hf_model = CLIPModel.from_pretrained(self.model_name).to(dev)
             self._hf_model.eval()
@@ -55,7 +59,9 @@ class CLIPFeatureExtractor:
                  project/tile to 512 dimensions, L2-normalize (`np.linalg.norm(vec) == 1.0`), and return as `float32`.
         """
         _ = load_image(image)
-        raise NotImplementedError("TODO (Issue #2): Implement CLIPFeatureExtractor.extract_features")
+        raise NotImplementedError(
+            "TODO (Issue #2): Implement CLIPFeatureExtractor.extract_features"
+        )
 
 
 class CLIPLinearProbeDetector(BaseGlitchDetector):

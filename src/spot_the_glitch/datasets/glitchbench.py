@@ -33,12 +33,17 @@ class GlitchBenchDataset(BaseGlitchDataset):
 
         # Check for optional local annotations
         labels_map: Dict[str, dict] = {}
-        for candidate in [self.root_dir / "labels.json", self.root_dir / f"{self.split}_labels.json"]:
+        for candidate in [
+            self.root_dir / "labels.json",
+            self.root_dir / f"{self.split}_labels.json",
+        ]:
             if candidate.exists():
                 with open(candidate, "r") as f:
                     raw = json.load(f)
                     if isinstance(raw, list):
-                        labels_map = {item["image_name"]: item for item in raw if "image_name" in item}
+                        labels_map = {
+                            item["image_name"]: item for item in raw if "image_name" in item
+                        }
                     elif isinstance(raw, dict):
                         labels_map = raw
                 break
@@ -53,7 +58,9 @@ class GlitchBenchDataset(BaseGlitchDataset):
             # or use annotated value
             is_glitched = ann.get("is_glitched", True)
             raw_category = ann.get("category", "")
-            glitch_type = GlitchCategory.from_str(raw_category) if raw_category else GlitchCategory.OTHER
+            glitch_type = (
+                GlitchCategory.from_str(raw_category) if raw_category else GlitchCategory.OTHER
+            )
 
             sample = GlitchSample(
                 sample_id=p.stem,

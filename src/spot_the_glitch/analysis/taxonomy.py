@@ -29,11 +29,19 @@ class GlitchCategory(str, Enum):
         # Keyword heuristics
         if any(w in normalized for w in ["clip", "intersect", "fall_through", "penetrat", "float"]):
             return cls.CLIPPING
-        if any(w in normalized for w in ["t_pose", "a_pose", "pose", "animat", "ragdoll", "rigging", "joint"]):
+        if any(
+            w in normalized
+            for w in ["t_pose", "a_pose", "pose", "animat", "ragdoll", "rigging", "joint"]
+        ):
             return cls.ANIMATION_POSE
-        if any(w in normalized for w in ["texture", "checkerboard", "purple", "magenta", "uv", "shading", "flicker"]):
+        if any(
+            w in normalized
+            for w in ["texture", "checkerboard", "purple", "magenta", "uv", "shading", "flicker"]
+        ):
             return cls.TEXTURE
-        if any(w in normalized for w in ["ui", "hud", "minimap", "health", "text", "font", "crosshair"]):
+        if any(
+            w in normalized for w in ["ui", "hud", "minimap", "health", "text", "font", "crosshair"]
+        ):
             return cls.UI
         if any(w in normalized for w in ["clean", "normal", "none", "no_glitch", "intended"]):
             return cls.CLEAN
