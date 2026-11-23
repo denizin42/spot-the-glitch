@@ -1,7 +1,7 @@
 """Dataset registry and factory loader."""
 
 from pathlib import Path
-from typing import Dict, Type, Union
+from typing import Dict, Optional, Type, Union
 
 from spot_the_glitch.datasets.base import BaseGlitchDataset
 from spot_the_glitch.datasets.glitchbench import GlitchBenchDataset
@@ -21,7 +21,7 @@ DATASET_REGISTRY: Dict[str, Type[BaseGlitchDataset]] = {
 
 def get_dataset(
     name: str,
-    root_dir: Union[str, Path] = "",
+    root_dir: Optional[Union[str, Path]] = None,
     split: str = "test",
 ) -> BaseGlitchDataset:
     """Instantiate a dataset by its registered name."""
@@ -29,7 +29,7 @@ def get_dataset(
     if norm_name not in DATASET_REGISTRY:
         raise KeyError(f"Unknown dataset '{name}'. Available: {list(DATASET_REGISTRY.keys())}")
 
-    if root_dir is None:
+    if not root_dir:
         # Default fallback paths
         defaults = {
             "sample": Path("data/sample_data"),
