@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
+from spot_the_glitch.datasets.refglitch import RefGlitchDataset
 from spot_the_glitch.datasets.registry import get_dataset
 from spot_the_glitch.datasets.synthetic_fixtures import generate_sample_fixtures
 from spot_the_glitch.datasets.videogameqa import VideoGameQABenchDataset
@@ -100,5 +101,42 @@ def test_videogameqa_loader(tmp_path):
     assert ds.samples[0].is_glitched is True
     assert ds.samples[0].glitch_type == GlitchCategory.CLIPPING
     assert ds.samples[0].game_name == "Halo"
+    assert ds.samples[1].is_glitched is False
+    assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
+
+
+def test_refglitch_loader(tmp_path):
+    import json
+
+    frames_dir = tmp_path / "frames"
+    frames_dir.mkdir()
+    (frames_dir / "clean_1.png").write_bytes(b"ref")
+    (frames_dir / "glitch_1.png").write_bytes(b"test")
+
+    pairs = [
+        {
+            "id": "rg_1",
+            "test_frame": "glitch_1.png",
+            "reference_frame": "clean_1.png",
+            "is_glitched": True,
+            "glitch_category": "texture",
+            "game": "Cyberpunk",
+        },
+        {
+            "id": "rg_2",
+            "image": "clean_1.png",
+            "clean_frame": "clean_1.png",
+            "is_glitched": False,
+        },
+        {"id": "rg_skip"},
+    ]
+    (tmp_path / "pairs.json").write_text(json.dumps(pairs), encoding="utf-8")
+
+    ds = RefGlitchDataset(tmp_path, split="test")
+    assert len(ds) == 2
+    assert ds.samples[0].image_path == frames_dir / "glitch_1.png"
+    assert ds.samples[0].reference_image_path == frames_dir / "clean_1.png"
+    assert ds.samples[0].is_glitched is True
+    assert ds.samples[0].glitch_type == GlitchCategory.TEXTURE
     assert ds.samples[1].is_glitched is False
     assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
