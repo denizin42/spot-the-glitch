@@ -140,3 +140,70 @@ def test_refglitch_loader(tmp_path):
     assert ds.samples[0].glitch_type == GlitchCategory.TEXTURE
     assert ds.samples[1].is_glitched is False
     assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
+
+
+def test_videogameqa_parquet_loader(tmp_path):
+    import pandas as pd
+
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    for cid in ("g1", "c1"):
+        img_subdir = tmp_path / "images" / cid
+        img_subdir.mkdir(parents=True)
+        (img_subdir / "question_images_0.jpg").write_bytes(b"img")
+
+    df = pd.DataFrame(
+        [
+            {
+                "custom_id": "g1",
+                "question_categories": ["GlitchDetection", "BugDetection"],
+                "question": "Is there a glitch?",
+                "ground_truth": '{"glitch_detected": true}',
+                "media_path": ["question_images_0.jpg"],
+                "media_type": "images",
+                "media_folder": "./image/g1/",
+                "media_source": "12345",
+            },
+            {
+                "custom_id": "c1",
+                "question_categories": ["ClippingDetection", "ParametricTest"],
+                "question": "Is clipping visible?",
+                "ground_truth": '{"clipping_detected": false}',
+                "media_path": ["question_images_0.jpg"],
+                "media_type": "images",
+                "media_folder": "./image/c1/",
+                "media_source": "67890",
+            },
+            {
+                "custom_id": "v1",
+                "question_categories": ["GlitchDetection"],
+                "question": "Video glitch?",
+                "ground_truth": '{"glitch_detected": true}',
+                "media_path": ["video.mp4"],
+                "media_type": "videos",
+                "media_folder": "./videos/v1/",
+                "media_source": "999",
+            },
+            {
+                "custom_id": "u1",
+                "question_categories": ["Unit test"],
+                "question": "Count taxis",
+                "ground_truth": '{"taxi_count": 2}',
+                "media_path": ["question_images_0.jpg"],
+                "media_type": "images",
+                "media_folder": "./image/u1/",
+                "media_source": "111",
+            },
+        ]
+    )
+    df.to_parquet(data_dir / "test-00000-of-00001.parquet", index=False)
+
+    ds = VideoGameQABenchDataset(tmp_path, split="test")
+    assert len(ds) == 2
+    assert ds.samples[0].sample_id == "g1"
+    assert ds.samples[0].image_path == tmp_path / "images" / "g1" / "question_images_0.jpg"
+    assert ds.samples[0].is_glitched is True
+    assert ds.samples[0].game_name == "12345"
+    assert ds.samples[1].sample_id == "c1"
+    assert ds.samples[1].is_glitched is False
+    assert ds.samples[1].glitch_type == GlitchCategory.CLEAN

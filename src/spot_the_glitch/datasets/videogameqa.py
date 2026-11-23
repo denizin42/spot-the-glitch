@@ -5,6 +5,10 @@ character detail glitches, and UI bugs.
 """
 
 import json
+from pathlib import Path
+from typing import Any, Dict, List
+
+import pandas as pd
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample
@@ -31,7 +35,11 @@ class VideoGameQABenchDataset(BaseGlitchDataset):
             ann_file = self.root_dir / f"{self.split}.json"
 
         if not ann_file.exists():
-            # If dataset has not been downloaded yet, return empty
+            parquet_files = sorted((self.root_dir / "data").glob(f"{self.split}-*.parquet"))
+            if not parquet_files:
+                parquet_files = sorted(self.root_dir.glob(f"{self.split}*.parquet"))
+            if parquet_files:
+                self._load_parquet(parquet_files)
             return
 
         with open(ann_file, "r") as f:
@@ -75,4 +83,73 @@ class VideoGameQABenchDataset(BaseGlitchDataset):
                     metadata=item,
                 )
             )
+
+    def _load_parquet(self, parquet_files: List[Path]) -> None:
+        """Load image glitch/clipping samples from HuggingFace VideoGameQA-Bench Parquet shards."""
+        images_dir = self.root_dir / "images"
+
+        for pq_path in parquet_files:
+            df = pd.read_parquet(pq_path)
+            for idx, row in df.iterrows():
+                media_type = str(row.get("media_type", "")).lower()
+                if media_type not in {"image", "images"}:
+                    continue
+
+                raw_gt = row.get("ground_truth")
+                gt: Dict[str, Any] = {}
+                if isinstance(raw_gt, dict):
+                    gt = raw_gt
+                elif isinstance(raw_gt, str):
+                    try:
+                        parsed = json.loads(raw_gt)
+                        if isinstance(parsed, dict):
+                            gt = parsed
+                    except json.JSONDecodeError:
+                        continue
+
+                if "glitch_detected" not in gt and "clipping_detected" not in gt:
+                    continue
+
+                raw_media = row.get("media_path")
+                media_paths = list(raw_media) if raw_media is not None else []
+                if not media_paths:
+                    continue
+
+                custom_id = str(row.get("custom_id") or f"vgqa_{idx}")
+                first_media = str(media_paths[0])
+                img_path = images_dir / custom_id / first_media
+                if not img_path.exists():
+                    folder = str(row.get("media_folder") or "").lstrip("./")
+                    if folder.startswith("image/"):
+                        folder = "images/" + folder[len("image/"):]
+                    candidate = self.root_dir / folder / first_media
+                    if candidate.exists():
+                        img_path = candidate
+
+                is_glitched = bool(
+                    gt.get("glitch_detected", gt.get("clipping_detected", False))
+                )
+                raw_cats = row.get("question_categories")
+                categories = [str(c) for c in (list(raw_cats) if raw_cats is not None else [])]
+                if not is_glitched:
+                    glitch_type = GlitchCategory.CLEAN
+                elif "clipping_detected" in gt or "ClippingDetection" in categories:
+                    glitch_type = GlitchCategory.CLIPPING
+                else:
+                    glitch_type = GlitchCategory.from_str(" ".join(categories))
+
+                self._samples.append(
+                    GlitchSample(
+                        sample_id=custom_id,
+                        image_path=img_path,
+                        is_glitched=is_glitched,
+                        glitch_type=glitch_type,
+                        game_name=str(row.get("media_source") or "Unknown"),
+                        description=row.get("question"),
+                        metadata={
+                            "question_categories": categories,
+                            "ground_truth": gt,
+                        },
+                    )
+                )
 
