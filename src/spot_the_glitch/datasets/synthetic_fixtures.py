@@ -198,13 +198,21 @@ class SampleGlitchDataset(BaseGlitchDataset):
         with open(metadata_file, "r") as f:
             records = json.load(f)
 
+        def _resolve_path(raw_path: str) -> Path:
+            path = Path(raw_path)
+            if not path.is_absolute():
+                return self.root_dir / path
+            return path if path.exists() else self.root_dir / path.name
+
         for rec in records:
             ref_path = (
-                Path(rec["reference_image_path"]) if rec.get("reference_image_path") else None
+                _resolve_path(rec["reference_image_path"])
+                if rec.get("reference_image_path")
+                else None
             )
             sample = GlitchSample(
                 sample_id=rec["sample_id"],
-                image_path=Path(rec["image_path"]),
+                image_path=_resolve_path(rec["image_path"]),
                 is_glitched=rec["is_glitched"],
                 glitch_type=GlitchCategory.from_str(rec["glitch_type"]),
                 game_name=rec.get("game_name", "SyntheticGame"),
