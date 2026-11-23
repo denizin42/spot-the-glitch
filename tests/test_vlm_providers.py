@@ -2,6 +2,7 @@
 
 import pytest
 
+from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.synthetic_fixtures import generate_sample_fixtures
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
 from spot_the_glitch.models import (
@@ -10,6 +11,7 @@ from spot_the_glitch.models import (
     OpenAIVLMDetector,
     get_detector,
 )
+from spot_the_glitch.models.base import build_vlm_prediction_result
 from spot_the_glitch.models.prompts import parse_vlm_json_response
 
 
@@ -83,3 +85,21 @@ def test_explicit_empty_api_key_does_not_fallback_to_env(monkeypatch):
     assert gemini_det.api_key == ""
     assert openai_det.api_key == ""
     assert claude_det.api_key == ""
+
+
+def test_build_vlm_prediction_result():
+    """Verify shared VLM response mapper constructs PredictionResult consistently."""
+    res = build_vlm_prediction_result(
+        sample_id="s_001",
+        parsed={"is_glitched": True, "confidence": 0.91, "glitch_type": "ui", "reasoning": "Overlap"},
+        raw_text='{"is_glitched": true}',
+        timing_tokens=(12.5, 400, 50),
+    )
+    assert res.sample_id == "s_001"
+    assert res.is_glitched is True
+    assert res.confidence == pytest.approx(0.91)
+    assert res.predicted_type == GlitchCategory.UI
+    assert res.explanation == "Overlap"
+    assert res.latency_ms == pytest.approx(12.5)
+    assert res.prompt_tokens == 400
+    assert res.completion_tokens == 50

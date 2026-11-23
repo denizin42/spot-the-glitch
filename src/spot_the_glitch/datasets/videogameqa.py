@@ -6,7 +6,8 @@ character detail glitches, and UI bugs.
 
 import json
 
-from spot_the_glitch.datasets.base import BaseGlitchDataset
+from spot_the_glitch.analysis.taxonomy import GlitchCategory
+from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample
 
 
 class VideoGameQABenchDataset(BaseGlitchDataset):
@@ -40,13 +41,38 @@ class VideoGameQABenchDataset(BaseGlitchDataset):
         items = data if isinstance(data, list) else data.get("samples", [])
         images_dir = self.root_dir / "images"
 
-        # TODO (Issue #1 - VideoGameQA-Bench Loader):
-        # Iterate over `items` and populate `self._samples` with `GlitchSample` instances:
-        # 1. Extract image filename from `item.get("image") or item.get("image_path") or item.get("file_name")`.
-        #    Guard against `None` filenames (`if not img_name: continue`).
-        # 2. Resolve `img_path` under `images_dir` (if it exists) or `self.root_dir`.
-        # 3. Map `has_bug` / `is_glitched` -> `bool`, and `bug_type` / `category` -> `GlitchCategory.from_str(...)`
-        #    (or `GlitchCategory.CLEAN` when not glitched).
-        # 4. Append each constructed `GlitchSample` to `self._samples`.
-        _ = (items, images_dir)
-        raise NotImplementedError("TODO (Issue #1): Implement VideoGameQABenchDataset._load")
+        base_img_dir = images_dir if images_dir.exists() else self.root_dir
+        for idx, item in enumerate(items):
+            img_name = item.get("image") or item.get("image_path") or item.get("file_name")
+            if not img_name:
+                continue
+
+            img_path = base_img_dir / str(img_name)
+            raw_flag = item["is_glitched"] if "is_glitched" in item else item.get("has_bug", False)
+            is_glitched = bool(raw_flag)
+
+            if not is_glitched:
+                glitch_type = GlitchCategory.CLEAN
+            else:
+                raw_cat = (
+                    item.get("glitch_type")
+                    or item.get("bug_type")
+                    or item.get("category")
+                    or "unknown"
+                )
+                glitch_type = GlitchCategory.from_str(str(raw_cat))
+
+            sample_id = str(item.get("id") or item.get("sample_id") or f"vgqa_{idx}")
+            game_name = str(item.get("game") or item.get("game_name") or "Unknown")
+            self._samples.append(
+                GlitchSample(
+                    sample_id=sample_id,
+                    image_path=img_path,
+                    is_glitched=is_glitched,
+                    glitch_type=glitch_type,
+                    game_name=game_name,
+                    description=item.get("description") or item.get("question"),
+                    metadata=item,
+                )
+            )
+

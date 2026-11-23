@@ -9,9 +9,12 @@ try:
 except ImportError:
     OpenAI = None
 
-from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
-from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
+from spot_the_glitch.models.base import (
+    BaseGlitchDetector,
+    PredictionResult,
+    build_vlm_prediction_result,
+)
 from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
 from spot_the_glitch.utils.image_utils import image_to_base64, resize_with_aspect
 
@@ -84,25 +87,8 @@ class OpenAIVLMDetector(BaseGlitchDetector):
 
         raw_text = response.choices[0].message.content or "{}"
         parsed = parse_vlm_json_response(raw_text)
-
-        is_glitched = bool(parsed.get("is_glitched", False))
-        conf = float(parsed.get("confidence", 0.5))
-        pred_type = GlitchCategory.from_str(
-            parsed.get("glitch_type", "clean" if not is_glitched else "other")
-        )
-        explanation = str(parsed.get("explanation", parsed.get("reasoning", "")))
-
         prompt_toks = response.usage.prompt_tokens if response.usage else 500
         comp_toks = response.usage.completion_tokens if response.usage else 80
-
-        return PredictionResult(
-            sample_id=sample.sample_id,
-            is_glitched=is_glitched,
-            confidence=conf,
-            predicted_type=pred_type,
-            explanation=explanation,
-            latency_ms=latency_ms,
-            prompt_tokens=prompt_toks,
-            completion_tokens=comp_toks,
-            metadata={"raw_response": raw_text},
+        return build_vlm_prediction_result(
+            sample.sample_id, parsed, raw_text, (latency_ms, prompt_toks, comp_toks)
         )

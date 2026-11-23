@@ -118,3 +118,25 @@ def test_save_versioned_artifacts(tmp_path):
     )
     assert tex_path.exists()
     assert tex_path.name == "v0.2.0_uise_benchmark_table.tex"
+
+
+def test_plot_clip_probe_scaling_axes_and_lines():
+    split_results = [
+        {"split": 0.05, "accuracy": 0.60, "false_positive_rate": 0.20, "f1": 0.58},
+        {"split": 0.20, "accuracy": 0.80, "false_positive_rate": 0.05, "f1": 0.78},
+    ]
+    fig = plot_clip_probe_scaling(split_results)
+    ax = fig.axes[0]
+    assert "CLIP Linear-Probe" in ax.get_title()
+    assert len(ax.lines) == 4  # Accuracy, F1, FPR, and 5% threshold line
+    assert list(ax.lines[0].get_xdata()) == [5.0, 20.0]
+    assert list(ax.lines[0].get_ydata()) == [60.0, 80.0]
+
+
+def test_plot_dataset_gallery_single_and_empty_samples():
+    dataset = get_dataset("sample")
+    fig_one = plot_dataset_gallery(dataset.samples[:1], max_samples=1)
+    assert isinstance(fig_one, matplotlib.figure.Figure)
+
+    fig_zero = plot_dataset_gallery([], max_samples=4)
+    assert isinstance(fig_zero, matplotlib.figure.Figure)

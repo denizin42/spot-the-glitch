@@ -9,9 +9,12 @@ try:
 except ImportError:
     genai = None
 
-from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
-from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
+from spot_the_glitch.models.base import (
+    BaseGlitchDetector,
+    PredictionResult,
+    build_vlm_prediction_result,
+)
 from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
 from spot_the_glitch.utils.image_utils import resize_with_aspect
 
@@ -66,29 +69,15 @@ class GeminiVLMDetector(BaseGlitchDetector):
 
         raw_text = response.text or ""
         parsed = parse_vlm_json_response(raw_text)
+        if "explanation" not in parsed and "reasoning" not in parsed:
+            parsed["explanation"] = raw_text[:200]
 
-        is_glitched = bool(parsed.get("is_glitched", False))
-        conf = float(parsed.get("confidence", 0.5))
-        pred_type = GlitchCategory.from_str(
-            parsed.get("glitch_type", "clean" if not is_glitched else "other")
-        )
-        explanation = str(parsed.get("explanation", parsed.get("reasoning", raw_text[:200])))
-
-        # Token usage
         prompt_toks = 350
         comp_toks = 80
         if hasattr(response, "usage_metadata") and response.usage_metadata:
             prompt_toks = getattr(response.usage_metadata, "prompt_token_count", prompt_toks)
             comp_toks = getattr(response.usage_metadata, "candidates_token_count", comp_toks)
 
-        return PredictionResult(
-            sample_id=sample.sample_id,
-            is_glitched=is_glitched,
-            confidence=conf,
-            predicted_type=pred_type,
-            explanation=explanation,
-            latency_ms=latency_ms,
-            prompt_tokens=prompt_toks,
-            completion_tokens=comp_toks,
-            metadata={"raw_response": raw_text},
+        return build_vlm_prediction_result(
+            sample.sample_id, parsed, raw_text, (latency_ms, prompt_toks, comp_toks)
         )

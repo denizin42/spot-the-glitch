@@ -21,7 +21,7 @@ DATASET_REGISTRY: Dict[str, Type[BaseGlitchDataset]] = {
 
 def get_dataset(
     name: str,
-    root_dir: Union[str, Path] = None,
+    root_dir: Union[str, Path] = "",
     split: str = "test",
 ) -> BaseGlitchDataset:
     """Instantiate a dataset by its registered name."""
