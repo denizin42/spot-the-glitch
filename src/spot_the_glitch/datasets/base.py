@@ -1,6 +1,8 @@
 """Base dataset abstractions and sample representations."""
 
+import random
 from abc import ABC, abstractmethod
+from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple, Union
@@ -77,29 +79,19 @@ class BaseGlitchDataset(ABC):
         return self._samples
 
     def filter_by_glitch_type(self, glitch_type: GlitchCategory) -> List[GlitchSample]:
-        """Filter samples matching a specific glitch category.
+        """Filter samples matching a specific glitch category."""
 
-        TODO (Issue #1 - Dataset Filtering):
-            Return a list of all `GlitchSample` objects in `self._samples` whose
-            `sample.glitch_type == glitch_type`.
-        """
         glitch_samples = []
 
         for sample in self.samples:
             if sample.glitch_type == glitch_type:
                 glitch_samples.append(sample)
+
         return glitch_samples
 
-    def get_distribution(self) -> Dict[str, int]:
-        """Return counts of clean vs. glitched and breakdown by category.
+    def get_distribution(self) -> dict[str, int]:
+        """Return counts of clean vs. glitched and breakdown by category."""
 
-        TODO (Issue #1 - Dataset Distribution):
-            Build and return a dictionary containing:
-            - Every `cat.value` in `GlitchCategory` mapped to its integer sample count
-            - `"total_clean"`: count of samples where `not s.is_glitched`
-            - `"total_glitched"`: count of samples where `s.is_glitched`
-            - `"total_samples"`: total number of samples (`len(self._samples)`)
-        """
         total_clean = 0
         total_glitched = 0
 
@@ -120,17 +112,21 @@ class BaseGlitchDataset(ABC):
     def stratified_split(
         self, train_ratio: float = 0.20, random_seed: int = 42
     ) -> Tuple[List[GlitchSample], List[GlitchSample]]:
-        """Split dataset into stratified (train_samples, test_samples) without data leakage.
+        """Split dataset into stratified (train_samples, test_samples) without data leakage."""
 
-        TODO (Issue #1 / Issue #2 - Stratified Splitting):
-            1. Validate `0.0 < train_ratio < 1.0` (raise `ValueError` otherwise).
-            2. Group `self._samples` by `s.glitch_type` (or `s.is_glitched`) so class ratios
-               are preserved across splits.
-            3. Shuffle each group deterministically using `random.Random(random_seed)`.
-            4. Partition each group into `(train_samples, test_samples)` with zero overlap.
-        """
-
-        if 0.0 < train_ratio < 1.0:
-            return ()
-        else:
+        if not (0.0 < train_ratio < 1.0):
             raise ValueError()
+        groups = defaultdict(list)
+        for sample in self._samples:
+            groups[sample.glitch_type].append(sample)
+        rng = random.Random(random_seed)
+        train_samples, test_samples = [], []
+        for group in groups.values():
+            rng.shuffle(group)
+            split_idx = (max(1, min(len(group) - 1, int(len(group) * train_ratio)))
+                            if len(group) > 1
+                            else 0
+                        )
+            train_samples.extend(group[:split_idx])
+            test_samples.extend(group[split_idx:])
+        return train_samples, test_samples

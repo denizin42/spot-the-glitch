@@ -32,17 +32,24 @@ print('  -> Sample data ready in data/sample_data')
 echo ""
 echo "[2/4] VideoGameQA-Bench (NeurIPS 2025)"
 echo "  To download the full VideoGameQA-Bench dataset from Hugging Face:"
-echo "    pip install huggingface_hub"
-echo "    huggingface-cli download taesiri/VideoGameQA-Bench --local-dir ${DATA_DIR}/raw/videogameqa"
-echo ""
+python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='taesiri/VideoGameQA-Bench',
+    repo_type='dataset',
+    local_dir='${DATA_DIR}/raw/videogameqa',
+)
+"
 
-# 3. Instructions for GlitchBench (CVPR 2024)
-echo "[3/4] GlitchBench (CVPR 2024)"
-echo "  GlitchBench repository: https://github.com/m-adamm/GlitchBench"
-echo "  Clone or download images to: ${DATA_DIR}/raw/glitchbench/images/"
-echo "  Note: Official benchmark labels are withheld on the test split for leaderboard evaluation."
-echo ""
 
+python3 -c "
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id='glitchbench/GlitchBench',
+    repo_type='dataset',
+    local_dir='${DATA_DIR}/raw/glitchbench',
+)
+"
 # 4. Instructions for RefGlitch-Bench (2026)
 echo "[4/4] RefGlitch-Bench (2026)"
 echo "  RefGlitch provides paired clean/glitched frames."

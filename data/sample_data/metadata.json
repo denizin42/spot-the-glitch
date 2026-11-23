@@ -1,11 +1,11 @@
 [
   {
     "sample_id": "clean_01",
-    "image_path": "data/sample_data/clean_01.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_01.png",
     "is_glitched": false,
     "glitch_type": "clean",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Normal clean gameplay with expected geometry and HUD.",
     "metadata": {
       "synthetic": true
@@ -13,11 +13,11 @@
   },
   {
     "sample_id": "clean_02",
-    "image_path": "data/sample_data/clean_02.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_02.png",
     "is_glitched": false,
     "glitch_type": "clean",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Normal gameplay scene without glitches.",
     "metadata": {
       "synthetic": true
@@ -25,11 +25,11 @@
   },
   {
     "sample_id": "glitch_clipping_01",
-    "image_path": "data/sample_data/glitch_clipping_01.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/glitch_clipping_01.png",
     "is_glitched": true,
     "glitch_type": "clipping",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Character model penetrates solid brown boundary wall.",
     "metadata": {
       "synthetic": true
@@ -37,11 +37,11 @@
   },
   {
     "sample_id": "glitch_clipping_02",
-    "image_path": "data/sample_data/glitch_clipping_02.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/glitch_clipping_02.png",
     "is_glitched": true,
     "glitch_type": "clipping",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Mesh clipping through environmental obstacle.",
     "metadata": {
       "synthetic": true
@@ -49,11 +49,11 @@
   },
   {
     "sample_id": "glitch_animation_01",
-    "image_path": "data/sample_data/glitch_animation_01.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/glitch_animation_01.png",
     "is_glitched": true,
     "glitch_type": "animation_pose",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Character in broken rigid T-pose with dislocated limb.",
     "metadata": {
       "synthetic": true
@@ -61,11 +61,11 @@
   },
   {
     "sample_id": "glitch_texture_01",
-    "image_path": "data/sample_data/glitch_texture_01.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/glitch_texture_01.png",
     "is_glitched": true,
     "glitch_type": "texture",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Missing terrain texture rendered as magenta/black checkerboard.",
     "metadata": {
       "synthetic": true
@@ -73,11 +73,11 @@
   },
   {
     "sample_id": "glitch_ui_01",
-    "image_path": "data/sample_data/glitch_ui_01.png",
+    "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/glitch_ui_01.png",
     "is_glitched": true,
     "glitch_type": "ui",
     "game_name": "SyntheticGame-Sandbox",
-    "reference_image_path": "data/sample_data/clean_reference.png",
+    "reference_image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/sample_data/clean_reference.png",
     "description": "Overlapping corrupted HUD text boxes covering view.",
     "metadata": {
       "synthetic": true
