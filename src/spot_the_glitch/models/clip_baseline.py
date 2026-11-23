@@ -49,14 +49,12 @@ class CLIPFeatureExtractor:
         """Extract a 512-dim L2-normalized feature vector for an image.
 
         TODO (Issue #2 - RQ1 CLIP Feature Extraction):
-            1. Load the image with `img = load_image(image)`.
-            2. If `self._try_init_hf_clip()` is True:
-               - Pass `img` through `self._hf_processor(images=img, return_tensors="pt")`
-               - Extract `self._hf_model.get_image_features(**inputs)` under `torch.no_grad()`
-               - L2-normalize the embedding (`feats / feats.norm(dim=-1, keepdim=True)`) and return a 1D `float32` numpy array of shape `(512,)`.
-            3. Offline Fallback (for fast CI/unit tests when weights aren't cached):
-               - Resize `img` to `(64, 64)`, compute spatial 4x4 patch color means, stds, and x/y gradients,
-                 project/tile to 512 dimensions, L2-normalize (`np.linalg.norm(vec) == 1.0`), and return as `float32`.
+            Requirements:
+            - Load the input image and return a 1D, L2-normalized `float32` numpy
+              array of shape `(512,)`.
+            - Use the HuggingFace CLIP vision encoder when available.
+            - Otherwise fall back to a deterministic offline spatial visual
+              descriptor so unit tests run without downloading model weights.
         """
         _ = load_image(image)
         raise NotImplementedError(
@@ -85,14 +83,12 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         """Fit a regularized LogisticRegression linear probe on a small fraction of training samples.
 
         TODO (Issue #2 - RQ1 Linear Probe Training):
-            1. Record `self.train_split_ratio = train_split`.
-            2. Select a stratified subset of `train_samples` according to `train_split` (minimum 2 samples,
-               ensuring both clean `0` and glitched `1` classes are represented).
-            3. Build feature matrix `X_train` of shape `(N, 512)` using `self.feature_extractor.extract_features`
-               and binary target vector `y_train` (`1` if `s.is_glitched` else `0`).
-            4. Fit `LogisticRegression(C=self.c_param, random_state=self.random_seed, max_iter=1000, solver="liblinear")`.
-            5. Set `self.is_trained = True` and return a metadata dict with keys:
-               `{"training_samples": ..., "split_ratio": train_split, "training_time_sec": ...}`.
+            Requirements:
+            - Record `train_split_ratio`, select a stratified subset of `train_samples`
+              (minimum 2 samples representing both classes when available).
+            - Build the `(N, 512)` feature matrix and binary labels, fit `self.classifier`,
+              and mark `self.is_trained = True`.
+            - Return a dict with `"training_samples"`, `"split_ratio"`, and `"training_time_sec"`.
         """
         raise NotImplementedError("TODO (Issue #2): Implement CLIPLinearProbeDetector.fit")
 
@@ -100,12 +96,10 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         """Predict whether a gameplay frame is glitched using the trained linear probe.
 
         TODO (Issue #2 - RQ1 Linear Probe Inference):
-            1. Extract the `(1, 512)` feature vector for `sample.image_path`.
-            2. Compute `prob_glitched = P(y=1 | x)` using `self.classifier.predict_proba(feat)[0][1]`
-               (or a zero-shot fallback if `not self.is_trained`).
-            3. Threshold `is_glitched = prob_glitched >= 0.5` and compute confidence
-               (`prob_glitched` if `is_glitched` else `1.0 - prob_glitched`).
-            4. Return a `PredictionResult` with `sample_id`, `is_glitched`, `confidence`, `predicted_type`,
-               `explanation`, `latency_ms`, `prompt_tokens=0`, `completion_tokens=0`, and `metadata`.
+            Requirements:
+            - Extract the image feature vector and predict glitch probability
+              (or use a safe fallback when the probe has not been trained).
+            - Threshold at `0.5` to set `is_glitched` and class confidence.
+            - Return a populated `PredictionResult`.
         """
         raise NotImplementedError("TODO (Issue #2): Implement CLIPLinearProbeDetector.predict")

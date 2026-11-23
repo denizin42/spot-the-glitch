@@ -1,6 +1,6 @@
 """Prompt engineering templates for Vision-Language Models (Zero-Shot, Few-Shot CoT, Reference-Based)."""
 
-from typing import Any, Dict
+from typing import Any
 
 # TODO (Issues #3 & #4 - VLM Prompt Engineering):
 # Refine these 3 system prompts and implement `build_prompt` and `parse_vlm_json_response` below.
@@ -23,26 +23,28 @@ def build_prompt(
     has_reference: bool = False,
 ) -> str:
     """Return the prompt string matching the selected paradigm.
-
-    TODO (Issues #3 & #4 - Prompt Selection Logic):
-        1. Normalize `paradigm` (e.g., `paradigm.lower().replace("_", "-")`).
-        2. If `has_reference` is True or `"ref"` is in `norm`, return `REFERENCE_BASED_SYSTEM_PROMPT`.
-        3. If `"few"` is in `norm`, return `FEW_SHOT_SYSTEM_PROMPT`.
-        4. Otherwise, return `ZERO_SHOT_SYSTEM_PROMPT`.
     """
-    raise NotImplementedError("TODO (Issues #3 & #4): Implement build_prompt in prompts.py")
+    norm = paradigm.lower().replace("_", "-")
+    if has_reference is True or "ref" in norm:
+        return REFERENCE_BASED_SYSTEM_PROMPT
+    elif "few" in norm:
+        return FEW_SHOT_SYSTEM_PROMPT
+    else:
+        return ZERO_SHOT_SYSTEM_PROMPT
 
-
-def parse_vlm_json_response(raw_text: str) -> Dict[str, Any]:
+def parse_vlm_json_response(raw_text: str) -> dict[str, Any]:
     """Extract and parse a JSON object from raw or markdown-fenced VLM text output.
 
     TODO (Issues #3 & #4 - VLM Response JSON Parser):
-        1. Handle empty/None `raw_text` by returning `{}`.
-        2. Try `json.loads(text)` directly if the VLM returned raw JSON.
-        3. If wrapped in Markdown code fences (e.g. ```json { ... } ```), extract the JSON block
-           via regex (`re.search(r"```(?:json)?\\s*(\\{.*?\\})\\s*```", text, re.DOTALL)`) and parse it.
-        4. Fallback: search for any `{...}` object or keyword heuristic (`"glitch"`, `"clipping"`, `"t-pose"`).
+        Requirements:
+        - Return `{}` for empty, whitespace-only, or `None` input.
+        - Support plain JSON, JSON wrapped in Markdown code fences, and JSON
+          embedded inside surrounding prose.
+        - If no valid JSON object can be extracted, fall back to a simple
+          keyword heuristic for common glitch terms or return `{}`.
     """
+    if raw_text == "":
+        return {}
     raise NotImplementedError(
         "TODO (Issues #3 & #4): Implement parse_vlm_json_response in prompts.py"
     )
