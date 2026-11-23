@@ -17,11 +17,8 @@ class ModelPricing:
         """Calculate total USD cost for a single query.
 
         TODO (Issue #3 - RQ2 Token Cost Economics):
-            Compute and return total inference cost in USD:
-            `input_cost = (prompt_tokens / 1_000_000.0) * self.input_cost_per_million`
-            `output_cost = (completion_tokens / 1_000_000.0) * self.output_cost_per_million`
-            Return `input_cost + output_cost`.
-            (Verified by Mutant `MUT_09_COST_TRACKER_ZERO_BILLING` in `make mutation-test`.)
+            Convert prompt and completion token counts into USD using this
+            model's per-million-token input and output rates, and return the sum.
         """
         raise NotImplementedError("TODO (Issue #3): Implement ModelPricing.calculate_cost")
 
@@ -79,12 +76,10 @@ class CostTracker:
         """Return average cost per image and total expenditure.
 
         TODO (Issue #3 - RQ2 Cost Summary):
-            Compute `avg_cost = self.total_cost_usd / self.total_images` (or `0.0` if `total_images == 0`)
-            and return a dictionary with keys:
-            - `"total_images"`
-            - `"total_prompt_tokens"`
-            - `"total_completion_tokens"`
-            - `"total_cost_usd"` (rounded to 6 decimals)
-            - `"cost_per_image_usd"` (rounded to 6 decimals)
+            Compute the average USD cost per image (returning `0.0` when no images
+            have been recorded) and return a dictionary with keys:
+            `"total_images"`, `"total_prompt_tokens"`, `"total_completion_tokens"`,
+            `"total_cost_usd"` (rounded to 6 decimals), and
+            `"cost_per_image_usd"` (rounded to 6 decimals).
         """
         raise NotImplementedError("TODO (Issue #3): Implement CostTracker.get_summary")

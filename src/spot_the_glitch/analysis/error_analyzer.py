@@ -69,16 +69,13 @@ class ErrorAnalyzer:
         """Compare ground truth samples against predictions and generate failure breakdown.
 
         TODO (Issue #5 - RQ3 4-Category Failure Taxonomy Analysis):
-            1. Validate `len(samples) == len(predictions)` (raise `ValueError` on mismatch).
-            2. Initialize `report = FailureReport()` with `report.category_stats[cat.value]`
-               for each category in `self.categories` (`total=0`, `detected=0`, `missed=0`, `recall=0.0`).
-            3. Iterate over `zip(samples, predictions)`:
-               - For glitched ground-truth samples (`sample.is_glitched == True`):
-                 increment `"total"`. If `pred.get("is_glitched")` is True, increment `"detected"`;
-                 otherwise increment `"missed"` and append a record to `report.false_negative_samples`.
-               - For clean ground-truth samples (`sample.is_glitched == False`):
-                 if `pred.get("is_glitched")` is True, append a record to `report.false_positive_samples`.
-            4. Compute per-category recall: `stat["recall"] = stat["detected"] / stat["total"]` (or `0.0`).
-            5. Return `report`.
+            Requirements:
+            - Raise `ValueError` if `samples` and `predictions` differ in length.
+            - Initialize `category_stats` in a `FailureReport` for every category in
+              `self.categories` (`total`, `detected`, `missed`, `recall`).
+            - Tally per-category detection counts for glitched samples, record missed
+              glitches in `false_negative_samples`, and record false alarms on clean
+              samples in `false_positive_samples`.
+            - Compute per-category recall (guarding against zero-sample categories).
         """
         raise NotImplementedError("TODO (Issue #5): Implement ErrorAnalyzer.analyze")

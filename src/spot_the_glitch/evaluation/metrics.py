@@ -20,31 +20,25 @@ def compute_counts(y_true: List[bool], y_pred: List[bool]) -> ClassificationCoun
     """Calculate TP, FP, TN, FN given boolean true and predicted labels.
 
     TODO (Issue #3 - Confusion Matrix Counts):
-        Iterate over paired `(yt, yp)` in `zip(y_true, y_pred)` and tally:
-        - `tp`: True Positive (`yt` is True and `yp` is True)
-        - `fp`: False Positive (`yt` is False and `yp` is True — False Alarm on clean frame)
-        - `tn`: True Negative (`yt` is False and `yp` is False)
-        - `fn`: False Negative (`yt` is True and `yp` is False — Missed Glitch)
+        Compare each true label against its corresponding predicted label and
+        tally true positives, false positives, true negatives, and false negatives
+        into a `ClassificationCounts` object.
     """
+    _ = [left == right for left, right in zip(y_true, y_pred)]
     raise NotImplementedError("TODO (Issue #3): Implement compute_counts in metrics.py")
 
 
 def calculate_metrics(y_true: List[bool], y_pred: List[bool]) -> Dict[str, float]:
     """Calculate full suite of QA metrics.
 
-    Key metrics reported for UISE 2027:
-    - Accuracy: (TP + TN) / N
-    - False Positive Rate (FPR): FP / (FP + TN)  [Critical for < 5% alert-fatigue target]
-    - False Negative Rate (FNR): FN / (FN + TP)  [Missed glitches]
-    - Precision: TP / (TP + FP)
-    - Recall (Sensitivity): TP / (TP + FN)
-    - Specificity: TN / (TN + FP)
-    - F1 Score: 2 * (Precision * Recall) / (Precision + Recall)
-
     TODO (Issue #3 - QA Oracle Metrics):
-        1. Raise `ValueError` if `len(y_true) != len(y_pred)`.
-        2. Handle empty inputs (`len(y_true) == 0`) by returning 0.0 for all metrics and 0 for counts.
-        3. Call `compute_counts(y_true, y_pred)` and compute the 7 formulas above (rounding floats to 4 decimals).
-        4. Note: `make mutation-test` injects 5 mathematical mutants against this function!
+        Requirements:
+        - Raise `ValueError` if `y_true` and `y_pred` have different lengths.
+        - Handle empty inputs by returning `0.0` for all rates and `0` for `"total_samples"`.
+        - Compute accuracy, false positive rate, false negative rate, precision,
+          recall, specificity, and F1 score, guarding every denominator against zero.
+        - Round floating-point metrics to 4 decimal places.
+        - Return keys: `"accuracy"`, `"false_positive_rate"`, `"false_negative_rate"`,
+          `"precision"`, `"recall"`, `"specificity"`, `"f1_score"`, `"total_samples"`.
     """
     raise NotImplementedError("TODO (Issue #3): Implement calculate_metrics in metrics.py")
