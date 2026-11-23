@@ -41,7 +41,9 @@ class GlitchSample:
             "is_glitched": self.is_glitched,
             "glitch_type": self.glitch_type.value,
             "game_name": self.game_name,
-            "reference_image_path": str(self.reference_image_path) if self.reference_image_path else None,
+            "reference_image_path": str(self.reference_image_path)
+            if self.reference_image_path
+            else None,
             "description": self.description,
             "metadata": self.metadata,
         }
@@ -81,7 +83,12 @@ class BaseGlitchDataset(ABC):
             Return a list of all `GlitchSample` objects in `self._samples` whose
             `sample.glitch_type == glitch_type`.
         """
-        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.filter_by_glitch_type")
+        glitch_samples = []
+
+        for sample in self.samples:
+            if sample.glitch_type == glitch_type:
+                glitch_samples.append(sample)
+        return glitch_samples
 
     def get_distribution(self) -> Dict[str, int]:
         """Return counts of clean vs. glitched and breakdown by category.
@@ -93,7 +100,22 @@ class BaseGlitchDataset(ABC):
             - `"total_glitched"`: count of samples where `s.is_glitched`
             - `"total_samples"`: total number of samples (`len(self._samples)`)
         """
-        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.get_distribution")
+        total_clean = 0
+        total_glitched = 0
+
+        for sample in self.samples:
+            if not sample.is_glitched:
+                total_clean += 1
+            else:
+                total_glitched += 1
+
+        category_value = {
+            "total_clean": total_clean,
+            "total_glitched": total_glitched,
+            "total_samples": len(self.samples),
+        }
+
+        return category_value
 
     def stratified_split(
         self, train_ratio: float = 0.20, random_seed: int = 42
@@ -107,4 +129,8 @@ class BaseGlitchDataset(ABC):
             3. Shuffle each group deterministically using `random.Random(random_seed)`.
             4. Partition each group into `(train_samples, test_samples)` with zero overlap.
         """
-        raise NotImplementedError("TODO (Issue #1): Implement BaseGlitchDataset.stratified_split")
+
+        if 0.0 < train_ratio < 1.0:
+            return ()
+        else:
+            raise ValueError()

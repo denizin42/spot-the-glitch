@@ -11,7 +11,7 @@ class ModelPricing:
     model_name: str
     input_cost_per_million: float
     output_cost_per_million: float
-    image_token_cost: float # Typical tokens per image
+    image_token_cost: float  # Typical tokens per image
 
     def calculate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
         """Calculate total USD cost for a single query.
@@ -31,22 +31,18 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
     # CLIP Linear Probe: local inference compute (electricity/GPU amortization estimate)
     "clip": ModelPricing("clip-baseline", 0.0, 0.0, 0.000005),
     "clip-linear-probe": ModelPricing("clip-linear-probe", 0.0, 0.0, 0.000005),
-
     # Google Gemini Models
     "gemini-2.5-flash": ModelPricing("gemini-2.5-flash", 0.075, 0.30, 258),
     "gemini-1.5-flash": ModelPricing("gemini-1.5-flash", 0.075, 0.30, 258),
     "gemini-1.5-pro": ModelPricing("gemini-1.5-pro", 1.25, 5.00, 258),
-
     # OpenAI Models
     "gpt-4o-mini": ModelPricing("gpt-4o-mini", 0.15, 0.60, 2833),
     "gpt-4o": ModelPricing("gpt-4o", 2.50, 10.00, 2833),
-
     # Anthropic
     "claude-3-5-sonnet": ModelPricing("claude-3-5-sonnet", 3.00, 15.00, 1600),
     "claude-3-5-sonnet-latest": ModelPricing("claude-3-5-sonnet-latest", 3.00, 15.00, 1600),
     "claude-3-7-sonnet": ModelPricing("claude-3-7-sonnet", 3.00, 15.00, 1600),
     "claude-3-5-haiku": ModelPricing("claude-3-5-haiku", 0.80, 4.00, 1600),
-
     # Open Source (self-hosted / zero API cost)
     "qwen2-vl": ModelPricing("qwen2-vl", 0.0, 0.0, 0.00002),
     "mock-vlm": ModelPricing("mock-vlm", 0.0, 0.0, 0.0),

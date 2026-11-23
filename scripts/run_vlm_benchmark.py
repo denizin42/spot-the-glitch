@@ -78,7 +78,9 @@ def main():
             f"\nBenchmark ({results.get('artifact_version', 'v0.2.0')}) successfully executed and saved to outputs/ directory."
         )
     except NotImplementedError as exc:
-        print(f"[PENDING TODO] Complete the core implementation stubs to run VLM benchmark:\n  -> {exc}")
+        print(
+            f"[PENDING TODO] Complete the core implementation stubs to run VLM benchmark:\n  -> {exc}"
+        )
 
 
 if __name__ == "__main__":

@@ -22,6 +22,9 @@ install:
 install-dev:
 	pip install -e ".[vlm,dev]"
 
+setup:
+	./scripts/setup.sh
+
 hooks:
 	git config core.hooksPath .githooks
 	chmod +x .githooks/pre-commit

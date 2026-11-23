@@ -27,9 +27,7 @@ def get_dataset(
     """Instantiate a dataset by its registered name."""
     norm_name = name.lower().replace("-", "_")
     if norm_name not in DATASET_REGISTRY:
-        raise KeyError(
-            f"Unknown dataset '{name}'. Available: {list(DATASET_REGISTRY.keys())}"
-        )
+        raise KeyError(f"Unknown dataset '{name}'. Available: {list(DATASET_REGISTRY.keys())}")
 
     if root_dir is None:
         # Default fallback paths

@@ -55,12 +55,21 @@ TRANSITION_TABLE: Dict[Tuple[OracleState, OracleEvent], OracleState] = {
     (OracleState.INGESTING_FRAME, OracleEvent.FRAME_VALID): OracleState.RUNNING_CLIP_PROBE,
     (OracleState.INGESTING_FRAME, OracleEvent.FRAME_CORRUPT): OracleState.QUARANTINED_ERROR,
     (OracleState.RUNNING_CLIP_PROBE, OracleEvent.CLIP_CONFIDENT_CLEAN): OracleState.VERIFIED_CLEAN,
-    (OracleState.RUNNING_CLIP_PROBE, OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY): OracleState.ESCALATING_TO_VLM,
+    (
+        OracleState.RUNNING_CLIP_PROBE,
+        OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY,
+    ): OracleState.ESCALATING_TO_VLM,
     (OracleState.ESCALATING_TO_VLM, OracleEvent.VLM_CONFIRMED_CLEAN): OracleState.VERIFIED_CLEAN,
-    (OracleState.ESCALATING_TO_VLM, OracleEvent.VLM_DETECTED_ANOMALY): OracleState.CLASSIFYING_TAXONOMY,
+    (
+        OracleState.ESCALATING_TO_VLM,
+        OracleEvent.VLM_DETECTED_ANOMALY,
+    ): OracleState.CLASSIFYING_TAXONOMY,
     (OracleState.ESCALATING_TO_VLM, OracleEvent.VLM_ERROR): OracleState.QUARANTINED_ERROR,
     (OracleState.CLASSIFYING_TAXONOMY, OracleEvent.TAXONOMY_CONFIRMED): OracleState.FLAGGED_GLITCH,
-    (OracleState.CLASSIFYING_TAXONOMY, OracleEvent.ALERT_FATIGUE_SUPPRESSED): OracleState.SUPPRESSED_ALERT,
+    (
+        OracleState.CLASSIFYING_TAXONOMY,
+        OracleEvent.ALERT_FATIGUE_SUPPRESSED,
+    ): OracleState.SUPPRESSED_ALERT,
     (OracleState.VERIFIED_CLEAN, OracleEvent.RESET): OracleState.IDLE,
     (OracleState.FLAGGED_GLITCH, OracleEvent.RESET): OracleState.IDLE,
     (OracleState.SUPPRESSED_ALERT, OracleEvent.RESET): OracleState.IDLE,
@@ -107,7 +116,9 @@ class VisualQAOracleFSM:
         """List of transition records since the last reset."""
         return list(self._history)
 
-    def trigger(self, event: OracleEvent, sample_id: Optional[str] = None, **metadata: Any) -> OracleState:
+    def trigger(
+        self, event: OracleEvent, sample_id: Optional[str] = None, **metadata: Any
+    ) -> OracleState:
         """Execute a deterministic transition for the given event or raise InvalidStateTransitionError.
 
         TODO (Issue #6 - FSM Transition Engine):

@@ -42,7 +42,9 @@ def main():
     else:
         # Search outputs/ for newest eval file
         outputs_dir = Path("outputs")
-        candidates = sorted(outputs_dir.glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        candidates = sorted(
+            outputs_dir.glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True
+        )
         if candidates:
             results_file = candidates[0]
 
@@ -52,9 +54,13 @@ def main():
             ds = get_dataset("sample")
             evaluator = BenchmarkEvaluator(detector=MockVLMDetector())
             evaluator.evaluate(ds.samples, paradigm="zero-shot")
-            results_file = sorted(Path("outputs").glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True)[0]
+            results_file = sorted(
+                Path("outputs").glob("eval_*.json"), key=lambda p: p.stat().st_mtime, reverse=True
+            )[0]
         except NotImplementedError as exc:
-            print(f"[PENDING TODO] Complete the core implementation stubs to run failure analysis:\n  -> {exc}")
+            print(
+                f"[PENDING TODO] Complete the core implementation stubs to run failure analysis:\n  -> {exc}"
+            )
             return
 
     print(f"\n=== Loading Evaluation Results: {results_file} ===")
@@ -64,7 +70,9 @@ def main():
     artifact_ver = data.get("artifact_version", format_semver_tag(__version__))
     print(f"Artifact Version: {artifact_ver}")
     print(f"Model: {data.get('model')} | Paradigm: {data.get('paradigm')}")
-    print(f"Accuracy: {data.get('accuracy', 0) * 100:.2f}% | FPR: {data.get('false_positive_rate', 0) * 100:.2f}%")
+    print(
+        f"Accuracy: {data.get('accuracy', 0) * 100:.2f}% | FPR: {data.get('false_positive_rate', 0) * 100:.2f}%"
+    )
     print(f"Cost per Image: ${data.get('cost_per_image_usd', 0):.6f}\n")
 
     breakdown = data.get("taxonomy_breakdown", {})
@@ -81,7 +89,9 @@ def main():
 
     # Generate and save versioned UISE 2027 LaTeX table
     latex = generate_uise_latex_table([data])
-    tex_path = save_versioned_latex_table([data], "uise_benchmark_table", Path("reports/tables"), version=artifact_ver)
+    tex_path = save_versioned_latex_table(
+        [data], "uise_benchmark_table", Path("reports/tables"), version=artifact_ver
+    )
     print(f"\n[Generated LaTeX Table for UISE 2027 Submission -> {tex_path}]")
     print(latex)
 

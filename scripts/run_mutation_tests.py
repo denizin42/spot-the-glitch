@@ -17,7 +17,9 @@ def main() -> int:
         report = harness.run_all()
     except NotImplementedError as exc:
         print(f"\n=== Spot the Glitch ({ver}) Mutation Testing Report ===")
-        print(f"[PENDING TODO] Complete the core implementation stubs to run all 9 mutants:\n  -> {exc}")
+        print(
+            f"[PENDING TODO] Complete the core implementation stubs to run all 9 mutants:\n  -> {exc}"
+        )
         return 0
     print(f"\n=== Spot the Glitch ({ver}) Mutation Testing Report ===\n")
     print(report.to_markdown_table())

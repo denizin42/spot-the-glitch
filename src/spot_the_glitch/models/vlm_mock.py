@@ -24,7 +24,7 @@ class MockVLMDetector(BaseGlitchDetector):
             GlitchCategory.TEXTURE: 0.95,
             GlitchCategory.UI: 0.90,
             GlitchCategory.ANIMATION_POSE: 0.80,
-            GlitchCategory.CLIPPING: 0.65, # Subtle clipping has lower VLM recall
+            GlitchCategory.CLIPPING: 0.65,  # Subtle clipping has lower VLM recall
             GlitchCategory.CLEAN: 0.92,
             GlitchCategory.OTHER: 0.70,
         }
@@ -38,14 +38,16 @@ class MockVLMDetector(BaseGlitchDetector):
         if is_correct:
             pred_glitched = sample.is_glitched
             pred_type = sample.glitch_type if sample.is_glitched else GlitchCategory.CLEAN
-            explanation = f"Correctly classified {sample.glitch_type.value} glitch with high visual salience."
+            explanation = (
+                f"Correctly classified {sample.glitch_type.value} glitch with high visual salience."
+            )
         else:
             # Failure mode
             pred_glitched = not sample.is_glitched
             pred_type = GlitchCategory.CLEAN if sample.is_glitched else GlitchCategory.CLIPPING
             explanation = "Missed anomaly or hallucinated glitch on clean geometry."
 
-        elapsed_ms = (time.time() - t0) * 1000.0 + 45.0 # Simulated latency
+        elapsed_ms = (time.time() - t0) * 1000.0 + 45.0  # Simulated latency
 
         return PredictionResult(
             sample_id=sample.sample_id,

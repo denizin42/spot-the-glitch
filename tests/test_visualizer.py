@@ -87,10 +87,7 @@ def test_notebook_plot_functions_return_figures():
     assert isinstance(fig_pareto, matplotlib.figure.Figure)
 
     analyzer = ErrorAnalyzer()
-    preds = [
-        {"is_glitched": s.is_glitched, "glitch_type": s.glitch_type.value}
-        for s in samples
-    ]
+    preds = [{"is_glitched": s.is_glitched, "glitch_type": s.glitch_type.value} for s in samples]
     report = analyzer.analyze(samples, preds)
     fig_tax = plot_taxonomy_recall({"Mock-VLM (Zero-Shot)": report})
     assert isinstance(fig_tax, matplotlib.figure.Figure)
@@ -116,7 +113,8 @@ def test_save_versioned_artifacts(tmp_path):
             "cost_per_image_usd": 0.0002,
         }
     ]
-    tex_path = save_versioned_latex_table(benchmark_results, "uise_benchmark_table", tmp_path, version="0.2.0")
+    tex_path = save_versioned_latex_table(
+        benchmark_results, "uise_benchmark_table", tmp_path, version="0.2.0"
+    )
     assert tex_path.exists()
     assert tex_path.name == "v0.2.0_uise_benchmark_table.tex"
-
