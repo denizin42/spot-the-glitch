@@ -267,7 +267,7 @@ We track model reliability across 4 targeted game defect categories:
 | :--- | :--- | :--- |
 | **David Jablonski** | [@denizin42](https://github.com/denizin42) | `david.jablonski@colostate.edu` |
 | **James Richardson** | [@RichardsonJC](https://github.com/RichardsonJC) | `james.richardson@colostate.edu` |
-| **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `143140115+chris-mills03@users.noreply.github.com` |
+| **Chris Mills** | [@chris-mills03](https://github.com/chris-mills03) | `christopher.mills@colostate.edu` |
 
 Please read [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [docs/AI_AND_ZENHUB_GUIDE.md](docs/AI_AND_ZENHUB_GUIDE.md), and the [Conductor Track Plan (`conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md`)](conductor/tracks/uise2027_benchmark_and_report_20261025/plan.md) for full collaboration details, active GitHub/ZenHub Issues ([#1–#8](https://github.com/denizin42/spot-the-glitch/issues)), and release notes.
 
