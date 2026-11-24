@@ -27,30 +27,56 @@ class RefGlitchDataset(BaseGlitchDataset):
         if not pairs_file.exists():
             pairs_file = self.root_dir / "pairs.json"
 
-        if not pairs_file.exists():
-            return
+        records = []
+        if pairs_file.exists():
+            with open(pairs_file, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            records = data if isinstance(data, list) else data.get("pairs", [])
+        else:
+            jsonl_candidates = [
+                self.root_dir / f"{self.split}.jsonl",
+                self.root_dir / "godot_all_1000samples.jsonl",
+                *sorted(self.root_dir.glob("*.jsonl")),
+            ]
+            jsonl_file = next((p for p in jsonl_candidates if p.exists()), None)
+            if jsonl_file is None:
+                return
+            with open(jsonl_file, "r", encoding="utf-8") as f:
+                for line in f:
+                    stripped = line.strip()
+                    if stripped:
+                        records.append(json.loads(stripped))
 
-        with open(pairs_file, "r") as f:
-            data = json.load(f)
-
-        records = data if isinstance(data, list) else data.get("pairs", [])
         frames_dir = self.root_dir / "frames"
 
         base_frames_dir = frames_dir if frames_dir.exists() else self.root_dir
         for idx, rec in enumerate(records):
-            test_name = rec.get("test_frame") or rec.get("image")
+            test_name = rec.get("test_frame") or rec.get("test_path") or rec.get("image")
             if not test_name:
                 continue
 
-            ref_name = rec.get("reference_frame") or rec.get("clean_frame")
+            ref_name = (
+                rec.get("reference_frame") or rec.get("ref_path") or rec.get("clean_frame")
+            )
             test_path = base_frames_dir / str(test_name)
             ref_path = (base_frames_dir / str(ref_name)) if ref_name else None
 
-            is_glitched = bool(rec.get("is_glitched", True))
+            if "is_glitched" in rec:
+                is_glitched = bool(rec["is_glitched"])
+            elif "label" in rec:
+                is_glitched = bool(rec["label"])
+            else:
+                is_glitched = True
+
             if not is_glitched:
                 glitch_type = GlitchCategory.CLEAN
             else:
-                raw_cat = rec.get("glitch_category") or rec.get("glitch_type") or "other"
+                raw_cat = (
+                    rec.get("glitch_category")
+                    or rec.get("glitch_type")
+                    or rec.get("class")
+                    or "other"
+                )
                 glitch_type = GlitchCategory.from_str(str(raw_cat))
 
             self._samples.append(

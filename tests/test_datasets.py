@@ -207,3 +207,47 @@ def test_videogameqa_parquet_loader(tmp_path):
     assert ds.samples[1].sample_id == "c1"
     assert ds.samples[1].is_glitched is False
     assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
+
+
+def test_refglitch_jsonl_loader(tmp_path):
+    import json
+
+    ref1 = tmp_path / "keyframes_godot_clipping" / "godot_clipping_029" / "frame_000.jpg"
+    test1 = tmp_path / "keyframes_godot_clipping" / "godot_clipping_029" / "frame_012.jpg"
+    ref1.parent.mkdir(parents=True)
+    ref1.write_bytes(b"ref")
+    test1.write_bytes(b"test")
+
+    rows = [
+        {
+            "ref_path": "keyframes_godot_clipping/godot_clipping_029/frame_000.jpg",
+            "test_path": "keyframes_godot_clipping/godot_clipping_029/frame_012.jpg",
+            "label": 1,
+            "class": "clipping",
+        },
+        {
+            "ref_path": "keyframes_godot_texture/godot_texture_001/frame_000.jpg",
+            "test_path": "keyframes_godot_texture/godot_texture_001/frame_005.jpg",
+            "label": 0,
+            "class": "normal",
+        },
+        {
+            "ref_path": "keyframes_godot_floating/godot_floating_002/frame_000.jpg",
+            "test_path": "keyframes_godot_floating/godot_floating_002/frame_008.jpg",
+            "label": 1,
+            "class": "floating",
+        },
+    ]
+    jsonl_content = "\n".join(json.dumps(r) for r in rows) + "\n\n"
+    (tmp_path / "godot_all_1000samples.jsonl").write_text(jsonl_content, encoding="utf-8")
+
+    ds = RefGlitchDataset(tmp_path, split="test")
+    assert len(ds) == 3
+    assert ds.samples[0].image_path == test1
+    assert ds.samples[0].reference_image_path == ref1
+    assert ds.samples[0].is_glitched is True
+    assert ds.samples[0].glitch_type == GlitchCategory.CLIPPING
+    assert ds.samples[1].is_glitched is False
+    assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
+    assert ds.samples[2].is_glitched is True
+    assert ds.samples[2].glitch_type == GlitchCategory.CLIPPING
