@@ -1,7 +1,7 @@
 """Lightweight CLIP Baseline and Linear Probe for game glitch detection."""
 
-import random  
-import time  
+import random
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
@@ -64,22 +64,22 @@ class CLIPFeatureExtractor:
                 input_name: input_tensor.to(self._device)
                 for input_name, input_tensor in model_inputs.items()
             }
-            
+
             with torch.no_grad():
                 vision_outputs = self._hf_model.vision_model(**model_inputs)
-                pooled_output = vision_outputs.pooler_output  
-                image_embedding = self._hf_model.visual_projection(pooled_output)  
-                
+                pooled_output = vision_outputs.pooler_output
+                image_embedding = self._hf_model.visual_projection(pooled_output)
+
             feature_vector = image_embedding[0].cpu().numpy().astype(np.float32)
         else:
             # No CLIP available
             feature_vector = self._offline_descriptor(img)
 
         vector_length = float(np.linalg.norm(feature_vector))
-        
+
         if vector_length > 0.0:
             feature_vector = feature_vector / vector_length
-            
+
         return feature_vector.astype(np.float32)
 
     @staticmethod
@@ -129,21 +129,21 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         clean_samples = [sample for sample in train_samples if not sample.is_glitched]
 
         selected_samples: List[GlitchSample] = []
-        
+
         for class_samples in (glitched_samples, clean_samples):
-            
+
             if not class_samples:
                 continue
-            
+
             shuffled_samples = list(class_samples)
             random_generator.shuffle(shuffled_samples)
-            
+
             samples_to_take = max(1, round(len(shuffled_samples) * train_split))
             selected_samples.extend(shuffled_samples[:samples_to_take])
 
         # 1 = glitched, 0 = clean
         labels = np.array([int(sample.is_glitched) for sample in selected_samples])
-       
+
         if len(set(labels.tolist())) < 2:
             raise ValueError("Linear probe needs at least one glitched and one clean training sample.")
 
@@ -173,21 +173,21 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         Thresholds the glitch probability at 0.5; confidence is the probability of the
         predicted class. Returns a neutral "clean" result if the probe is untrained.
         """
-        
+
         start_time = time.perf_counter()
-        
+
         feature_vector = self.feature_extractor.extract_features(sample.image_path)
 
         if self.is_trained and self.classifier is not None:
-            
+
             glitch_probability = float(
                 self.classifier.predict_proba(feature_vector.reshape(1, -1))[0, 1]
             )
-           
+
             is_glitched = glitch_probability >= 0.5
             confidence = glitch_probability if is_glitched else 1.0 - glitch_probability
             explanation = f"Linear probe glitch probability: {glitch_probability:.3f}"
-            
+
         else:
             is_glitched = False
             confidence = 0.5
