@@ -24,9 +24,17 @@ def compute_counts(y_true: List[bool], y_pred: List[bool]) -> ClassificationCoun
         tally true positives, false positives, true negatives, and false negatives
         into a `ClassificationCounts` object.
     """
-    _ = [left == right for left, right in zip(y_true, y_pred)]
-    raise NotImplementedError("TODO (Issue #3): Implement compute_counts in metrics.py")
-
+    classification_counts = ClassificationCounts()
+    for actual, predicted in zip(y_true, y_pred):
+        if actual and predicted:
+            classification_counts.tp += 1
+        elif not actual and predicted:
+            classification_counts.fp += 1
+        elif not actual and not predicted:
+            classification_counts.tn += 1
+        elif actual and not predicted:
+            classification_counts.fn += 1
+    return classification_counts
 
 def calculate_metrics(y_true: List[bool], y_pred: List[bool]) -> Dict[str, float]:
     """Calculate full suite of QA metrics.
@@ -41,4 +49,45 @@ def calculate_metrics(y_true: List[bool], y_pred: List[bool]) -> Dict[str, float
         - Return keys: `"accuracy"`, `"false_positive_rate"`, `"false_negative_rate"`,
           `"precision"`, `"recall"`, `"specificity"`, `"f1_score"`, `"total_samples"`.
     """
-    raise NotImplementedError("TODO (Issue #3): Implement calculate_metrics in metrics.py")
+    accuracy = 0.0
+    false_positive_rate = 0.0
+    false_negative_rate = 0.0
+    precision = 0.0
+    recall = 0.0
+    specificity = 0.0
+    f1_score = 0.0
+    total_samples = 0
+    tp = 0
+    fp = 0
+    tn = 0
+    fn = 0
+
+    if len(y_true) != len(y_pred):
+        raise ValueError("Length of datasets don't match")
+
+    if not y_true and not y_pred:
+        return {"accuracy": accuracy, "false_positive_rate": false_positive_rate, "false_negative_rate": false_negative_rate, "precision": precision, "recall": recall, "specificity": specificity, "f1": f1_score, "total_samples": total_samples, "tp": tp, "fp": fp, "tn": tn, "fn": fn}
+
+
+    classification_counts = compute_counts(y_true, y_pred)
+    tp = classification_counts.tp
+    tn = classification_counts.tn
+    fp = classification_counts.fp
+    fn = classification_counts.fn
+    total_samples = classification_counts.total
+    if total_samples > 0:
+        accuracy = (tp + tn) / total_samples
+    if (fp + tn) > 0:
+        false_positive_rate = round(fp / (fp + tn), 4)
+    if (fn + tp) > 0:
+        false_negative_rate = round(fn / (fn + tp), 4)
+    if (tp + fp) > 0:
+        precision = round(tp / (tp + fp), 4)
+    if (tp + fn) > 0:
+        recall = round(tp / (tp + fn), 4)
+    if (tn + fp) > 0:
+        specificity = round(tn / (tn + fp), 4)
+    if (precision + recall) > 0:
+        f1_score = round((2 * precision * recall) / (precision + recall), 4)
+
+    return {"accuracy": accuracy, "false_positive_rate": false_positive_rate, "false_negative_rate": false_negative_rate, "precision": precision, "recall": recall, "specificity": specificity, "f1": round(f1_score, 4), "total_samples": total_samples, "tp": tp, "fp": fp, "tn": tn, "fn": fn}
