@@ -8,10 +8,12 @@ set -e
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA_DIR="${ROOT_DIR}/data"
+# Override to keep large downloads elsewhere (e.g. outside a OneDrive-synced folder).
+RAW_DIR="${RAW_DIR:-${DATA_DIR}/raw}"
 
-mkdir -p "${DATA_DIR}/raw/videogameqa"
-mkdir -p "${DATA_DIR}/raw/glitchbench"
-mkdir -p "${DATA_DIR}/raw/refglitch"
+mkdir -p "${RAW_DIR}/videogameqa"
+mkdir -p "${RAW_DIR}/glitchbench"
+mkdir -p "${RAW_DIR}/refglitch"
 mkdir -p "${DATA_DIR}/sample_data"
 
 echo "======================================================================"
@@ -37,7 +39,8 @@ from huggingface_hub import snapshot_download
 snapshot_download(
     repo_id='taesiri/VideoGameQA-Bench',
     repo_type='dataset',
-    local_dir='${DATA_DIR}/raw/videogameqa',
+    local_dir='${RAW_DIR}/videogameqa',
+    ignore_patterns=['videos/*'],  # ~31.5 GB of video this project does not use
 )
 "
 
@@ -47,15 +50,17 @@ from huggingface_hub import snapshot_download
 snapshot_download(
     repo_id='glitchbench/GlitchBench',
     repo_type='dataset',
-    local_dir='${DATA_DIR}/raw/glitchbench',
+    local_dir='${RAW_DIR}/glitchbench',
 )
 "
 # 4. Instructions for RefGlitch-Bench (2026)
 echo "[4/4] RefGlitch-Bench (2026)"
 echo "  RefGlitch provides paired clean/glitched frames."
-echo "  Place reference pairs into: ${DATA_DIR}/raw/refglitch/"
-echo "  Expected JSON: ${DATA_DIR}/raw/refglitch/pairs.json"
+echo "  Place reference pairs into: ${RAW_DIR}/refglitch/"
+echo "  Expected annotations: pairs.json or godot_all_1000samples.jsonl"
+echo "  (asgaardlab/RefGlitch is gated: request access on Hugging Face; skip video_godot/)"
 echo ""
 echo "======================================================================"
+echo "  Next: python3 scripts/filter_datasets.py --raw-dir \"${RAW_DIR}\" (--apply to write)"
 echo "  Dataset directories prepared. Run 'make test' or 'make mock-run'."
 echo "======================================================================"
