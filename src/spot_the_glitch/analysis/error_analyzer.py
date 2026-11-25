@@ -78,4 +78,55 @@ class ErrorAnalyzer:
               samples in `false_positive_samples`.
             - Compute per-category recall (guarding against zero-sample categories).
         """
-        raise NotImplementedError("TODO (Issue #5): Implement ErrorAnalyzer.analyze")
+        if len(samples) != len(predictions):
+            raise ValueError(
+                f"Length mismatch: {len(samples)} samples vs {len(predictions)} predictions"
+            )
+
+        failure_report = FailureReport()
+        failure_report.category_stats = {
+            cat.value: {
+                "display_name": cat.display_name,
+                "total": 0,
+                "detected": 0,
+                "missed": 0,
+                "recall": 0.0,
+            }
+            for cat in self.categories
+        }
+
+        for sample, prediction in zip(samples, predictions):
+            gt = bool(sample.is_glitched)
+            pred = bool(prediction.get("is_glitched", False))
+            cat_key = sample.glitch_type.value
+
+            if gt:
+                if cat_key in failure_report.category_stats:
+                    stats = failure_report.category_stats[cat_key]
+                    stats["total"] += 1
+                    if pred:
+                        stats["detected"] += 1
+                    else:
+                        stats["missed"] += 1
+                if not pred:
+                    failure_report.false_negative_samples.append(
+                        {
+                            "sample_id": sample.sample_id,
+                            "category": cat_key,
+                            "image_path": str(sample.image_path),
+                        }
+                    )
+            elif pred:
+                failure_report.false_positive_samples.append(
+                    {
+                        "sample_id": sample.sample_id,
+                        "predicted_type": prediction.get("glitch_type", "unknown"),
+                        "image_path": str(sample.image_path),
+                    }
+                )
+
+        for stats in failure_report.category_stats.values():
+            if stats["total"] > 0:
+                stats["recall"] = stats["detected"] / stats["total"]
+
+        return failure_report
