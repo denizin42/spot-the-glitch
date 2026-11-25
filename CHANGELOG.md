@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Static-Image Dataset Filter (`scripts/filter_datasets.py`, `datasets/filtering.py`):** Filters VideoGameQA-Bench, GlitchBench, and RefGlitch to static images plus minimal labels in `data/processed/filtered_images/`, with a dry run by default and a kept/removed/storage/broken-reference report. GlitchBench output holds images and IDs only. Raw data is never modified.
+
 ### Changed
+- **Dataset Downloads (`scripts/download_datasets.sh`):** Skips VideoGameQA-Bench videos (~31.5 GB) and accepts a `RAW_DIR` override.
 - **Hands-On Lab Scaffolding (`TODO (Issue #1–#6)`):** Converted the 5 core algorithmic modules (`datasets/base.py`, `datasets/videogameqa.py`, `datasets/refglitch.py`, `models/clip_baseline.py`, `evaluation/metrics.py`, `evaluation/cost_tracker.py`, `models/prompts.py`, `analysis/error_analyzer.py`, and `evaluation/fsm.py`) and experimental code cells in `CS440_Group2_Final_Project.ipynb` into documented `TODO` exercises so Group 2 teammates implement the core AI/ML/QA logic first-hand.
 - **Autograder Pytest Harness (`tests/conftest.py`):** Added `pytest` hook that marks unimplemented `NotImplementedError("TODO ...")` stubs as `XFAIL` by default (allowing parallel team commits) and supports `--strict-todo` to enforce strict pass/fail checks per module.
 - **GitHub Issue Sync Script (`scripts/sync_github_issues.sh`):** Added automated `gh issue edit` script aligning GitHub Issues `#1`–`#8` with the hands-on `TODO` file targets and notebook steps.
