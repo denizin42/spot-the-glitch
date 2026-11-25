@@ -46,6 +46,19 @@ We benchmark directly on established, peer-reviewed game-QA datasets:
 
 *Local synthetic fixtures (`data/sample_data/`) are pre-generated so all tests, baselines, notebooks, and CLI tools run immediately out of the box without requiring multi-gigabyte downloads.*
 
+### Filtering to static images
+
+```bash
+RAW_DIR=/path/outside/onedrive bash scripts/download_datasets.sh             # skips videos
+python3 scripts/filter_datasets.py --raw-dir /path/outside/onedrive          # dry run
+python3 scripts/filter_datasets.py --raw-dir /path/outside/onedrive --apply  # write
+```
+
+Output goes to `data/processed/filtered_images/<dataset>/` (gitignored). Load it with, for example,
+`get_dataset("videogameqa", root_dir="data/processed/filtered_images/videogameqa")`.
+Filtered GlitchBench has no labels, and its loader currently defaults every unlabelled image to
+glitched, so do not report accuracy on it without adding annotations.
+
 ---
 
 ## 🏗️ Repository Architecture
@@ -79,6 +92,7 @@ spot-the-glitch/
 │   ├── figures/                     # SemVer-tagged figures (v0.2.0_*.png)
 │   └── tables/                      # SemVer-tagged UISE 2027 LaTeX tables (v0.2.0_*.tex)
 ├── scripts/
+│   ├── filter_datasets.py           # Static-image dataset filter & storage report
 │   ├── download_datasets.sh         # Dataset acquisition instructions & automation
 │   ├── lint_and_check.py            # Pre-commit static code checker, SemVer & AI-report guard
 │   ├── run_clip_baseline.py         # CLIP feature extraction & linear probe CLI

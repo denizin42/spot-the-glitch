@@ -1,6 +1,7 @@
 """Prompt engineering templates for Vision-Language Models (Zero-Shot, Few-Shot CoT, Reference-Based)."""
 
-from typing import Any
+import json
+from typing import Any, Dict, Optional
 
 # TODO (Issues #3 & #4 - VLM Prompt Engineering):
 # Refine these 3 system prompts and implement `build_prompt` and `parse_vlm_json_response` below.
@@ -32,19 +33,46 @@ def build_prompt(
     else:
         return ZERO_SHOT_SYSTEM_PROMPT
 
-def parse_vlm_json_response(raw_text: str) -> dict[str, Any]:
-    """Extract and parse a JSON object from raw or markdown-fenced VLM text output.
 
-    TODO (Issues #3 & #4 - VLM Response JSON Parser):
-        Requirements:
-        - Return `{}` for empty, whitespace-only, or `None` input.
-        - Support plain JSON, JSON wrapped in Markdown code fences, and JSON
-          embedded inside surrounding prose.
-        - If no valid JSON object can be extracted, fall back to a simple
-          keyword heuristic for common glitch terms or return `{}`.
-    """
-    if raw_text == "":
+def parse_vlm_json_response(raw_text: Optional[str]) -> Dict[str, Any]:
+    """Extract and parse a JSON object from raw or markdown-fenced VLM text output."""
+    if not raw_text or not raw_text.strip():
         return {}
-    raise NotImplementedError(
-        "TODO (Issues #3 & #4): Implement parse_vlm_json_response in prompts.py"
+
+    stripped = raw_text.strip()
+    try:
+        json_response = json.loads(stripped)
+        if isinstance(json_response, dict):
+            return json_response
+    except json.JSONDecodeError:
+        pass
+
+    start = raw_text.find("{")
+    end = raw_text.rfind("}")
+    if start != -1 and end != -1 and end > start:
+        try:
+            embedded = json.loads(raw_text[start : end + 1])
+            if isinstance(embedded, dict):
+                return embedded
+        except json.JSONDecodeError:
+            pass
+
+    lowered = raw_text.casefold()
+    no_glitch_words = ("no glitch", "not glitched", "clean", "no bug")
+    if any(word in lowered for word in no_glitch_words):
+        return {"is_glitched": False}
+
+    glitch_words = (
+        "glitch",
+        "clipping",
+        "t-pose",
+        "bug",
+        "artifact",
+        "distortion",
+        "texture",
+        "floating",
     )
+    if any(word in lowered for word in glitch_words):
+        return {"is_glitched": True}
+
+    return {}

@@ -15,12 +15,11 @@ class ModelPricing:
 
     def calculate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
         """Calculate total USD cost for a single query.
-
-        TODO (Issue #3 - RQ2 Token Cost Economics):
-            Convert prompt and completion token counts into USD using this
-            model's per-million-token input and output rates, and return the sum.
         """
-        raise NotImplementedError("TODO (Issue #3): Implement ModelPricing.calculate_cost")
+        if self.input_cost_per_million > 0 and self.output_cost_per_million > 0:
+            return ((prompt_tokens / 1000000) * self.input_cost_per_million) + ((completion_tokens / 1000000 ) * self.output_cost_per_million)
+        else:
+            return 0
 
 
 # Model Pricing Registry (USD, as of standard pricing schedules)
@@ -74,12 +73,13 @@ class CostTracker:
 
     def get_summary(self) -> Dict[str, float]:
         """Return average cost per image and total expenditure.
-
-        TODO (Issue #3 - RQ2 Cost Summary):
-            Compute the average USD cost per image (returning `0.0` when no images
-            have been recorded) and return a dictionary with keys:
-            `"total_images"`, `"total_prompt_tokens"`, `"total_completion_tokens"`,
-            `"total_cost_usd"` (rounded to 6 decimals), and
-            `"cost_per_image_usd"` (rounded to 6 decimals).
         """
-        raise NotImplementedError("TODO (Issue #3): Implement CostTracker.get_summary")
+        average_cost_per_image = 0.0
+        if self.total_images > 0:
+            average_cost_per_image = self.total_cost_usd / self.total_images
+
+        return {"total_images": self.total_images,
+                "total_prompt_tokens": self.total_prompt_tokens,
+                "total_completion_tokens": self.total_completion_tokens,
+                "total_cost_usd": round(self.total_cost_usd, 6),
+                "cost_per_image_usd": round(average_cost_per_image, 6)}
