@@ -117,42 +117,121 @@ class VisualQAOracleFSM:
         return list(self._history)
 
     def trigger(
-        self, event: OracleEvent, sample_id: Optional[str] = None, **metadata: Any
-    ) -> OracleState:
+        self,
+        event: OracleEvent,
+        sample_id: Optional[str] = None,
+        **metadata: Any
+        ) -> OracleState:
+
         """Execute a deterministic transition for the given event or raise InvalidStateTransitionError.
 
-        TODO (Issue #6 - FSM Transition Engine):
-            Requirements:
-            - Validate `(current_state, event)` against `TRANSITION_TABLE`; raise
-              `InvalidStateTransitionError` on illegal transitions.
-            - Update the current sample ID when `sample_id` is provided.
-            - On a reset event, restore `IDLE` state, clear the sample ID, and
-              clear transition history.
-            - Otherwise, record a `TransitionRecord` in history and advance to the
-              next state.
-            - Return the resulting `OracleState`.
+        Looks up (current_state, event) in TRANSITION_TABLE, records the move in history,
+        and returns the new state. RESET returns to IDLE and clears the sample ID and history.
         """
-        raise NotImplementedError("TODO (Issue #6): Implement VisualQAOracleFSM.trigger")
+        transition_key = (self._state, event)
+
+        if transition_key not in TRANSITION_TABLE:
+            raise InvalidStateTransitionError(
+                f"Illegal transition: event {event.value} is not allowed from state {self._state.value}"
+            )
+
+        next_state = TRANSITION_TABLE[transition_key]
+
+        if sample_id is not None:
+            self._current_sample_id = sample_id
+
+        if event == OracleEvent.RESET:
+            self._state = next_state
+            self._current_sample_id = None
+            self._history = []
+            return self._state
+
+        self._history.append(
+            TransitionRecord(
+                source_state=self._state,
+                event=event,
+                target_state=next_state,
+                sample_id=self._current_sample_id,
+                metadata=dict(metadata),
+            )
+        )
+
+        self._state = next_state
+        return self._state
 
     def process_sample(
         self,
         sample: GlitchSample,
         detector: BaseGlitchDetector,
         clip_clean_threshold: float = 0.90,
+        vlm_detector: Optional[BaseGlitchDetector] = None,
     ) -> Tuple[OracleState, List[TransitionRecord]]:
         """Run a GlitchSample end-to-end through the two-tier FSM and return (terminal_state, transition_trace).
 
-        TODO (Issue #6 - Two-Tier QA Oracle & Alert-Fatigue Guard):
-            Requirements:
-            - Start from `IDLE` and load the sample image safely (routing corrupt
-              or unreadable frames to the error terminal state).
-            - Run `detector.predict(sample)` safely (routing detector failures
-              through the VLM error path).
-            - Stage 1 fast-path: accept clean predictions meeting `clip_clean_threshold`
-              without escalating to Stage 2.
-            - Stage 2 escalation: confirm clean frames or classify detected glitches
-              using the alert-fatigue confidence threshold and non-clean category guard.
-            - Return `(terminal_state, transition_history)`.
+        Stage 1 (`detector`, e.g. the CLIP probe) accepts confident-clean predictions immediately;
+        everything else is escalated to Stage 2 (`vlm_detector`), which confirms clean frames,
+        flags confident glitches, and suppresses low-confidence alerts (alert-fatigue guard).
+        If `vlm_detector` is None, the Stage 1 prediction is reused for Stage 2 (single-detector
+        mode). Corrupt frames and Stage 2 failures are quarantined.
         """
-        _ = GlitchCategory.CLEAN
-        raise NotImplementedError("TODO (Issue #6): Implement VisualQAOracleFSM.process_sample")
+        if self._state in TERMINAL_STATES:
+            self.trigger(OracleEvent.RESET)
+        elif self._state != OracleState.IDLE:
+            self._state = OracleState.IDLE
+            self._current_sample_id = None
+            self._history = []
+
+        self.trigger(OracleEvent.LOAD_FRAME, sample_id=sample.sample_id)
+
+        try:
+            sample.load_image()
+        except Exception as load_error:
+            self.trigger(OracleEvent.FRAME_CORRUPT, reason=f"{type(load_error).__name__}: {load_error}")
+            return self._state, self.history
+
+        self.trigger(OracleEvent.FRAME_VALID)
+
+        try:
+            stage1_prediction = detector.predict(sample)
+        except Exception as stage1_error:
+            stage1_prediction = None
+            stage1_failure = f"{type(stage1_error).__name__}: {stage1_error}"
+
+        if (stage1_prediction is not None and not stage1_prediction.is_glitched and stage1_prediction.confidence >= clip_clean_threshold):
+            self.trigger(OracleEvent.CLIP_CONFIDENT_CLEAN, confidence=stage1_prediction.confidence)
+            return self._state, self.history
+
+        if stage1_prediction is not None:
+            self.trigger(OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY, confidence=stage1_prediction.confidence)
+        else:
+            self.trigger(OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY, reason=stage1_failure)
+        try:
+            if vlm_detector is not None:
+                stage2_prediction = vlm_detector.predict(sample)
+            elif stage1_prediction is not None:
+                stage2_prediction = stage1_prediction
+            else:
+                raise RuntimeError(f"Stage 1 detector failed and no VLM is configured ({stage1_failure})")
+        except Exception as stage2_error:
+            self.trigger(OracleEvent.VLM_ERROR, reason=f"{type(stage2_error).__name__}: {stage2_error}")
+            return self._state, self.history
+
+        if not stage2_prediction.is_glitched:
+            self.trigger(OracleEvent.VLM_CONFIRMED_CLEAN, confidence=stage2_prediction.confidence)
+            return self._state, self.history
+
+        self.trigger(OracleEvent.VLM_DETECTED_ANOMALY, confidence=stage2_prediction.confidence)
+
+        is_confident_alert = stage2_prediction.confidence >= self.min_alert_confidence
+        has_glitch_category = stage2_prediction.predicted_type != GlitchCategory.CLEAN
+
+        if is_confident_alert and has_glitch_category:
+            self.trigger(
+                OracleEvent.TAXONOMY_CONFIRMED,
+                confidence=stage2_prediction.confidence,
+                glitch_type=stage2_prediction.predicted_type.value,
+            )
+        else:
+            self.trigger(OracleEvent.ALERT_FATIGUE_SUPPRESSED, confidence=stage2_prediction.confidence)
+
+        return self._state, self.history
