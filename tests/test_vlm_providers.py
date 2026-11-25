@@ -103,3 +103,26 @@ def test_build_vlm_prediction_result():
     assert res.latency_ms == pytest.approx(12.5)
     assert res.prompt_tokens == 400
     assert res.completion_tokens == 50
+
+
+def test_cost_tracker_exact_usd_math_and_summary():
+    """Verify exact per-million-token USD math, summary totals, and zero-image guard."""
+    tracker = CostTracker(model_name="claude-3-5-sonnet")
+    empty_summary = tracker.get_summary()
+    assert empty_summary["total_images"] == 0
+    assert empty_summary["total_cost_usd"] == 0.0
+    assert empty_summary["cost_per_image_usd"] == 0.0
+
+    # $3.00 / 1M input + $15.00 / 1M output -> (1000/1e6)*3 + (200/1e6)*15 = 0.003 + 0.003 = 0.006
+    cost1 = tracker.record_inference(prompt_tokens=1000, completion_tokens=200, image_count=1)
+    assert cost1 == pytest.approx(0.006)
+
+    cost2 = tracker.record_inference(prompt_tokens=2000, completion_tokens=400, image_count=1)
+    assert cost2 == pytest.approx(0.012)
+
+    summary = tracker.get_summary()
+    assert summary["total_images"] == 2
+    assert summary["total_prompt_tokens"] == 3000
+    assert summary["total_completion_tokens"] == 600
+    assert summary["total_cost_usd"] == pytest.approx(0.018)
+    assert summary["cost_per_image_usd"] == pytest.approx(0.009)

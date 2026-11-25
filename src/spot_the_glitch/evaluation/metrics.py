@@ -18,11 +18,6 @@ class ClassificationCounts:
 
 def compute_counts(y_true: List[bool], y_pred: List[bool]) -> ClassificationCounts:
     """Calculate TP, FP, TN, FN given boolean true and predicted labels.
-
-    TODO (Issue #3 - Confusion Matrix Counts):
-        Compare each true label against its corresponding predicted label and
-        tally true positives, false positives, true negatives, and false negatives
-        into a `ClassificationCounts` object.
     """
     classification_counts = ClassificationCounts()
     for actual, predicted in zip(y_true, y_pred):
@@ -38,16 +33,6 @@ def compute_counts(y_true: List[bool], y_pred: List[bool]) -> ClassificationCoun
 
 def calculate_metrics(y_true: List[bool], y_pred: List[bool]) -> Dict[str, float]:
     """Calculate full suite of QA metrics.
-
-    TODO (Issue #3 - QA Oracle Metrics):
-        Requirements:
-        - Raise `ValueError` if `y_true` and `y_pred` have different lengths.
-        - Handle empty inputs by returning `0.0` for all rates and `0` for `"total_samples"`.
-        - Compute accuracy, false positive rate, false negative rate, precision,
-          recall, specificity, and F1 score, guarding every denominator against zero.
-        - Round floating-point metrics to 4 decimal places.
-        - Return keys: `"accuracy"`, `"false_positive_rate"`, `"false_negative_rate"`,
-          `"precision"`, `"recall"`, `"specificity"`, `"f1_score"`, `"total_samples"`.
     """
     accuracy = 0.0
     false_positive_rate = 0.0
@@ -67,7 +52,6 @@ def calculate_metrics(y_true: List[bool], y_pred: List[bool]) -> Dict[str, float
 
     if not y_true and not y_pred:
         return {"accuracy": accuracy, "false_positive_rate": false_positive_rate, "false_negative_rate": false_negative_rate, "precision": precision, "recall": recall, "specificity": specificity, "f1": f1_score, "total_samples": total_samples, "tp": tp, "fp": fp, "tn": tn, "fn": fn}
-
 
     classification_counts = compute_counts(y_true, y_pred)
     tp = classification_counts.tp
