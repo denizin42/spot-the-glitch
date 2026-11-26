@@ -130,3 +130,17 @@ def test_evaluator_run_tag_isolates_output_and_checkpoint_files(tmp_path):
     assert any("glitchbench" in f for f in eval_files)
     assert len(ckpt_files) == 2
     assert any("glitchbench" in f for f in ckpt_files)
+
+
+def test_evaluator_print_summary_false_suppresses_ascii_box(tmp_path, capsys):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    res = evaluator.evaluate(
+        ds.samples, paradigm="zero-shot", verbose=True, print_summary=False
+    )
+    captured = capsys.readouterr().out
+    assert "Benchmark Results" not in captured
+    assert "[Taxonomy Failure Breakdown]" not in captured
+    assert res["dataset_samples"] == len(ds)

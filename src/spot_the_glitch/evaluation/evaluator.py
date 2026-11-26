@@ -51,6 +51,7 @@ class BenchmarkEvaluator:
         max_workers: int = 1,
         resume: bool = False,
         run_tag: Optional[str] = None,
+        print_summary: bool = True,
     ) -> Dict[str, Any]:
         """Run benchmark evaluation over given samples with optional concurrency & checkpointing."""
         self.cost_tracker.reset()
@@ -79,7 +80,7 @@ class BenchmarkEvaluator:
                         continue
 
         pending_samples = [s for s in samples if s.sample_id not in cached_by_id]
-        if verbose:
+        if verbose and print_summary:
             resumed_note = (
                 f" ({len(samples) - len(pending_samples)} resumed from checkpoint)"
                 if resume and cached_by_id
@@ -161,7 +162,7 @@ class BenchmarkEvaluator:
         if hasattr(self.detector, "paradigm"):
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
 
-        if verbose:
+        if verbose and print_summary:
             print_ascii_summary(
                 f"{self.detector.model_name} Benchmark Results ({self.artifact_version})",
                 {

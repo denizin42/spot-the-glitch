@@ -1,12 +1,12 @@
 {
   "track_id": "uise2027_benchmark_and_report_20261025",
   "title": "End-to-End VLM vs. CLIP Visual QA Benchmark, FSM Test Oracle & UISE 2027 Submission",
-  "status": "in_progress",
-  "version": "0.2.0",
+  "status": "completed",
+  "version": "1.0.0",
   "target_version": "1.0.0",
   "total_story_points": 32,
   "created_at": "2026-10-25T21:25:00-05:00",
-  "updated_at": "2026-10-30T11:48:00-05:00",
+  "updated_at": "2026-11-26T00:18:00-06:00",
   "repository": "https://github.com/denizin42/spot-the-glitch",
   "owners": [
     "denizin42",
