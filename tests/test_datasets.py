@@ -331,3 +331,34 @@ def test_refglitch_jsonl_loader(tmp_path):
     assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
     assert ds.samples[2].is_glitched is True
     assert ds.samples[2].glitch_type == GlitchCategory.CLIPPING
+
+
+def test_sample_dataset_resolves_prefixed_relative_metadata_paths(tmp_path):
+    """Ensure SampleGlitchDataset never doubles root_dir when metadata stores prefixed relative paths."""
+    import json
+
+    from spot_the_glitch.datasets.synthetic_fixtures import (
+        SampleGlitchDataset,
+        generate_sample_fixtures,
+    )
+
+    sample_dir = tmp_path / "data" / "sample_data"
+    generate_sample_fixtures(sample_dir)
+
+    # Simulate a legacy metadata.json containing prefixed relative paths (data/sample_data/clean_01.png)
+    meta_path = sample_dir / "metadata.json"
+    records = json.loads(meta_path.read_text(encoding="utf-8"))
+    for rec in records:
+        rec["image_path"] = f"data/sample_data/{Path(rec['image_path']).name}"
+        if rec.get("reference_image_path"):
+            rec["reference_image_path"] = (
+                f"data/sample_data/{Path(rec['reference_image_path']).name}"
+            )
+    meta_path.write_text(json.dumps(records, indent=2), encoding="utf-8")
+
+    ds = SampleGlitchDataset(root_dir=sample_dir)
+    assert len(ds) >= 7
+    for s in ds.samples:
+        assert s.image_path.exists(), f"Missing resolved image: {s.image_path}"
+        if s.reference_image_path is not None:
+            assert s.reference_image_path.exists(), f"Missing ref image: {s.reference_image_path}"
