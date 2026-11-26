@@ -1,9 +1,12 @@
 # 🎮 CS 440 Group 2 — Project Onboarding & Team Guide
-**Repository:** [`spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
+
+**Repository:** [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
 **Project:** *Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games* (Target: ICSE 2027 UISE Workshop)  
+**Release:** `v1.2.0` (`112` passing tests, `92%` coverage, `9/9` mutants killed)  
 **Team:** David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
 **Primary Working File:** [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)  
-**Project Board:** ZenHub synced with GitHub Issues `#1`–`#8`
+**Results & Metrics Reference:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md)  
+**Project Board:** ZenHub synced with GitHub Issues (`#1`–`#7`, `#29`–`#30` **Done**; Track 3 `#8`, `#31`, `#32` **Open**)
 
 ---
 
@@ -12,6 +15,7 @@
 We have created an automated onboarding script that handles virtual environment creation, editable package installation, Git pre-commit hooks, and agent guide configuration.
 
 ### Option A: Standard HTTPS Clone (Recommended for most teammates)
+
 ```bash
 git clone https://github.com/denizin42/spot-the-glitch.git
 cd spot-the-glitch
@@ -19,34 +23,54 @@ cd spot-the-glitch
 ```
 
 ### Option B: SSH Clone
+
 ```bash
 git clone git@github.com:denizin42/spot-the-glitch.git
 cd spot-the-glitch
 ./scripts/setup.sh
 ```
 
-You can also pass your preferred AI agent directly to `./scripts/setup.sh` (e.g., `./scripts/setup.sh claude` or `./scripts/setup.sh gemini` or `./scripts/setup.sh codex`).
+You can also pass your preferred AI agent directly to `./scripts/setup.sh` (e.g., `./scripts/setup.sh claude`, `./scripts/setup.sh gemini`, or `./scripts/setup.sh codex`).
+
+---
+
+## 📊 Inspect Existing Results Right Away (No API Key Needed)
+
+All `v1.1.0` (`gemini-2.5-flash-lite`) and `v1.2.0` (`gemini-3.8-flash` + CLIP baselines) benchmark outputs, figures, LaTeX tables, and MLflow GenAI traces are already generated and saved in the repository:
+
+1. **Read the factual results & metric guide:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) (metric formulas, verified tables, and figure-to-RQ map).
+2. **Browse all 16 MLflow runs + GenAI traces locally:**
+
+```bash
+make mlflow-ui
+# Runs & metrics:   http://127.0.0.1:5000/#/experiments/1/runs
+# GenAI trace view: http://127.0.0.1:5000/#/experiments/1/overview?workflowType=genai
+```
+
+3. **Open publication figures & LaTeX tables:**
+   - Figures: `reports/figures/v1.2.0_*.png` (5 figures covering dataset gallery, RQ1, RQ2, Pareto, RQ3)
+   - LaTeX table: [`reports/tables/v1.2.0_uise_benchmark_table.tex`](reports/tables/v1.2.0_uise_benchmark_table.tex) (and [`v1.1.0_uise_benchmark_table.tex`](reports/tables/v1.1.0_uise_benchmark_table.tex))
+4. **Run the notebook offline (`$0.00`):** Open [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False` (or set `USE_LIVE_GEMINI = True` with `GEMINI_API_KEY` in `.env` to reproduce live API calls).
 
 ---
 
 ## 🤖 Working with Your Preferred AI Coding Agent
 
-This repository is **100% vendor-neutral**. You can use whichever AI tool fits your workflow:
+This repository is **100% vendor-neutral**. You can use whichever AI tool fits your workflow (see [`docs/AI_AND_ZENHUB_GUIDE.md`](docs/AI_AND_ZENHUB_GUIDE.md) for full setup):
 
 | Agent / Tool | Instructions File | How to Use |
 | :--- | :--- | :--- |
-| **Claude Code** (`claude`) | [`CLAUDE.md`](CLAUDE.md) | Run `claude` in terminal. Has custom slash commands: `/project:verify`, `/project:benchmark`, `/project:zenhub-task`. |
+| **Claude Code** (`claude`) | [`CLAUDE.md`](CLAUDE.md) | Run `claude` in terminal. Custom slash commands: `/project:verify`, `/project:benchmark`, `/project:zenhub-task`. |
 | **Google Gemini / Antigravity** | [`GEMINI.md`](GEMINI.md) | Read [`GEMINI.md`](GEMINI.md). Runs locally or in Antigravity with full repo context. |
 | **OpenAI Codex / ChatGPT** | [`AGENTS.md`](AGENTS.md) | Universal agent config in [`AGENTS.md`](AGENTS.md) + sandbox profiles in `.codex/config.toml`. |
 | **Cursor / Copilot** | [`AGENTS.md`](AGENTS.md) | Open in Cursor or VS Code; rules in [`AGENTS.md`](AGENTS.md) govern code style and integrity rules. |
 
 ---
 
-## 🚨 Academic Integrity & Scaffolding Policy (MANDATORY)
+## 🚨 Academic Integrity Policy (MANDATORY)
 
-Please keep these two rules in mind:
-1. **Report Writing (Strictly NO AI):** CSU CS 440 policy strictly forbids using AI to write the final project report prose or narrative interpretation. All Markdown cells in `CS440_Group2_Final_Project.ipynb` labeled with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` must be written 100% by hand. Our pre-commit hook automatically flags AI-style templates in those cells.
-2. **Hands-On Code Learning:** The core algorithmic functions in `src/spot_the_glitch/` and the notebook experiment cells are intentionally scaffolded with `TODO (Issue #1–#6)` stubs so our team gets hands-on experience implementing the algorithms ourselves. Use your AI assistant as a pair programmer/reviewer to explain concepts, guide you, and run tests, rather than auto-generating full implementations blindly.
+1. **Report Writing (Strictly NO AI):** CSU CS 440 policy strictly forbids using AI to write the final project report prose or narrative interpretation. All Markdown cells in `CS440_Group2_Final_Project.ipynb` labeled with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` and the 4+ page IEEE two-column PDF report (**Issue #8**) must be written **100% by hand**. Our pre-commit hook (`scripts/lint_and_check.py`) automatically checks that placeholder markers remain intact until human authoring.
+2. **Permitted AI Use:** Writing/refactoring Python code, tests, visualization scripts, MLflow instrumentation, and technical engineering documentation (`docs/`).
 
 ---
 
@@ -54,59 +78,68 @@ Please keep these two rules in mind:
 
 ```text
 spot-the-glitch/
-├── CS440_Group2_Final_Project.ipynb   # ⭐ PRIMARY NOTEBOOK: End-to-end pipeline & Human report sections
-├── src/spot_the_glitch/              # Modular package source code
-│   ├── datasets/                     # Issue #1: Dataset loaders & stratification (base, videogameqa, refglitch)
-│   ├── models/                       # Issue #2 & #4: CLIP baseline & Multi-provider VLMs (OpenAI, Claude, Gemini)
-│   ├── evaluation/                   # Issue #3 & #6: Precision/Recall/F1/Cost, Mutation testing & FSM Test Oracle
-│   ├── analysis/                     # Issue #5: RQ3 Failure Taxonomy & Error categorization
-│   └── visualization/                # Plotting utilities for LaTeX/report-ready figures
-├── tests/                            # Comprehensive Pytest suite (unit tests, FSM tests, mutation tests)
-├── scripts/                          # Automation scripts
-│   ├── setup.sh                      # 🚀 One-command onboarding script
-│   ├── download_datasets.sh          # Dataset download & verification script
-│   ├── run_clip_baseline.py          # RQ1 CLIP baseline runner
-│   ├── run_vlm_benchmark.py          # RQ2 VLM benchmark runner
-│   ├── run_failure_analysis.py       # RQ3 Failure taxonomy runner
-│   └── run_mutation_tests.py         # Fault injection test runner (9 mutants)
-├── conductor/                        # Track management & ZenHub task planning
-├── AGENTS.md / CLAUDE.md / GEMINI.md # Agent guides for Codex, Claude, and Gemini
-├── Makefile                          # Development task runner (lint, test, mutation-test, etc.)
-└── pyproject.toml                    # Package metadata & build configuration
+├── CS440_Group2_Final_Project.ipynb   # ⭐ PRIMARY NOTEBOOK: End-to-end pipeline & human report sections
+├── docs/                              # Technical docs & Mermaid 12.0.0 architecture diagrams
+│   ├── README.md                      # Documentation hub
+│   ├── ARCHITECTURE.md                # Package dependency graph & class hierarchies
+│   ├── DATASETS.md                    # VideoGameQA-Bench, GlitchBench, RefGlitch & filtering
+│   ├── MODELS_AND_EVALUATION.md       # CLIP probe, VLMs, CostTracker, checkpointing & MLflow
+│   ├── RESULTS_AND_INTERPRETATION.md  # Teammate results reference, metric glossary & RQ figure map
+│   ├── ORACLE_FSM_AND_QA.md           # VisualQAOracleFSM, mutation testing & CI gates
+│   └── AI_AND_ZENHUB_GUIDE.md         # Claude Code, Codex/Copilot, Gemini & ZenHub workflow
+├── src/spot_the_glitch/               # Modular package source code (92% test coverage)
+│   ├── datasets/                      # Dataset loaders, static-image filter & stratified samplers
+│   ├── models/                        # CLIP linear probe (3-layer cache) & Gemini/OpenAI/Claude/Mock VLMs
+│   ├── evaluation/                    # Metrics, CostTracker, BenchmarkEvaluator, FSM Oracle, Mutation, MLflow
+│   ├── analysis/                      # RQ3 Failure Taxonomy, ErrorAnalyzer & matplotlib visualizer
+│   └── utils/                         # Image loading, resizing/JPEG helpers & config utilities
+├── reports/
+│   ├── figures/                       # Versioned publication PNGs (v1.2.0_*.png, v1.1.0_*.png)
+│   └── tables/                        # Escaped IEEEtran LaTeX tables (v1.2.0_uise_benchmark_table.tex)
+├── outputs/                           # Saved evaluation JSON artifacts (eval_v1.2.0_*.json, eval_v1.1.0_*.json)
+├── mlruns/mlflow.db                   # Local SQLite MLflow tracking DB (16 runs + GenAI trace)
+├── tests/                             # 112 Pytest tests (unit, FSM, mutation, MLflow, provider stubs, lint)
+├── scripts/                           # CLI runners (setup, filter, baseline, vlm, analysis, mlflow-sync/trace)
+├── conductor/                         # Track specs & plans (Tracks 1 & 2 complete; Track 3 active)
+├── Makefile                           # Task runner (lint, test, mutation-test, mlflow-ui, mlflow-sync, etc.)
+└── pyproject.toml                     # Package metadata & SemVer (1.2.0)
 ```
 
 ---
 
-## 📋 Task Breakdown & ZenHub Issues
+## 📋 Project Status & GitHub Issues
 
-| Issue | Title | Target Module | Owner / Focus |
-| :--- | :--- | :--- | :--- |
-| **#1** | Dataset Loaders & Split Curation | `src/spot_the_glitch/datasets/` & Step 2 | VideoGameQA + RefGlitch ingestion & stratified splitting |
-| **#2** | RQ1 CLIP Linear Probe Baseline | `src/spot_the_glitch/models/clip_baseline.py` & Step 3 | ViT-B/32 feature extraction & linear probe detector |
-| **#3** | RQ2 Evaluation Metrics & Cost Tracker | `src/spot_the_glitch/evaluation/metrics.py`, `cost_tracker.py` & Step 4A | Precision, Recall, F1, latency, and token pricing |
-| **#4** | RQ2 Multi-Provider VLM Benchmark | `src/spot_the_glitch/models/` & Step 4B | Structured prompting & multi-VLM execution (Gemini, Claude, GPT-4o) |
-| **#5** | RQ3 Failure Taxonomy Analysis | `src/spot_the_glitch/analysis/error_analyzer.py` & Step 6 | Error classification: HUD distraction, subtle physics, texture clipping |
-| **#6** | Visual QA FSM Oracle & Mutation Testing | `src/spot_the_glitch/evaluation/fsm.py` & Step 7 | Deterministic state machine oracle & killing 9/9 mutants |
-| **#7** | Reproducibility & Artifact Release | `Makefile`, `scripts/`, LaTeX exports | Final benchmarking table export & SemVer release |
-| **#8** | Human Report Authoring (NO AI) | `CS440_Group2_Final_Project.ipynb` | Writing the 100% human-authored final report prose |
+All engineering tracks (Track 1 & Track 2) are **complete and merged on `main`**. Only **Track 3** deliverables remain open ahead of the Canvas deadline (**Saturday, Nov 28, 2026 at 1:59 AM MST**):
+
+| Issue | Status | Title | Target Deliverable |
+| :--- | :---: | :--- | :--- |
+| **#1–#7** | Done | Core datasets, CLIP probe, metrics, VLMs, RQ3 taxonomy, FSM Oracle, `v1.0.0` release | Merged on `main` (`112` tests, `9/9` mutants killed) |
+| **#29** | Done | Live Gemini VLM evaluation (`v1.1.0` & `v1.2.0`) + GlitchBench RQ3 | `outputs/eval_v1.2.0_*.json`, `reports/figures/v1.2.0_*.png` |
+| **#30** | Done | Publication-ready figures, LaTeX tables, MLflow tracking & GenAI tracing | `reports/tables/v1.2.0_uise_benchmark_table.tex`, `mlruns/mlflow.db` |
+| **#8** | **Open** | **Human-Authored Final Report (NO AI)** | 4+ page IEEE two-column (`IEEEtran`) PDF + 3 human notebook blocks |
+| **#31** | **Open** | **Walkthrough Video (<= 3 min)** | Demo of repo, notebook/MLflow UI, results & FSM Oracle |
+| **#32** | **Open** | **Final Packaging & Canvas Submission** | Clean `group_2.zip` + Canvas upload + CSU Teams peer evaluations |
 
 ---
 
 ## 🛠️ Daily Workflow Cheatsheet
 
 ```bash
-# 1. Create/checkout your feature branch for an issue:
+# 1. Create/checkout your feature branch (main is protected):
 git checkout -b feat/issue-<number>-<description>
 
-# 2. Check code style, AST safety, and academic integrity markers:
+# 2. Check code style, SemVer, secret hygiene, and academic integrity markers:
 make lint
 
-# 3. Run unit tests on your module (e.g., datasets):
+# 3. Run unit tests on a specific module:
 PYTHONPATH=src pytest tests/test_datasets.py -v
 
 # 4. Run the full verification suite before pushing:
 make lint && make test && make mutation-test
 
-# 5. Push and open your PR:
+# 5. Browse saved experiments and GenAI traces locally:
+make mlflow-ui
+
+# 6. Push and open your PR:
 git push -u origin feat/issue-<number>-<description>
 ```

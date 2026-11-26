@@ -11,21 +11,22 @@
 - **Chris Mills** — [@chris-mills03](https://github.com/chris-mills03) (`143140115+chris-mills03@users.noreply.github.com`)
 
 ### ⚠️ CS 440 Academic Integrity & AI Policy
+
 - **Permitted AI Use:** Writing Python code, dataset parsers, model evaluation harnesses, unit tests, and `matplotlib` plotting utilities in [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb).
 - **Prohibited AI Use (Report Writing):** Do **NOT** use AI to write any part of the project report, written findings, or discussion sections. All `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` blocks in the notebook and final report must be written exclusively by Group 2 team members.
 
 ---
 
-## 1. Team Roles & Hands-On Work Breakdown Structure (Issues `#1`–`#8`)
+## 1. Team Roles & Work Breakdown Structure (Current Status: `v1.2.0`)
 
-To ensure every teammate gains deep hands-on knowledge of the codebase before writing the report, the core modules in `src/spot_the_glitch/` and experimental cells in [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) are organized into `TODO (Issue #1–#6)` exercises:
+All engineering modules (`Issues #1–#7`, `#29`, `#30`) are complete and verified on `main` (`112` passing tests, `92%` coverage, `9/9` mutants killed). Only **Track 3** deliverables (`#8`, `#31`, `#32`) remain open:
 
-| Track / Role | GitHub Issues | Core `TODO` Files & Notebook Steps | Verification Command |
+| Track / Role | GitHub Issues | Core Modules & Deliverables | Verification Command |
 | :--- | :--- | :--- | :--- |
-| **Track A: Datasets & CLIP Baseline Lead (RQ1)** | **Issues #1 & #2** | `datasets/base.py` (`filter_by_glitch_type`, `get_distribution`, `stratified_split`), `videogameqa.py`, `refglitch.py`, `models/clip_baseline.py` (`extract_features`, `fit`, `predict`) + **Notebook Steps 2 & 3** | `PYTHONPATH=src pytest tests/test_datasets.py tests/test_clip_baseline.py --strict-todo` |
-| **Track B: Metrics, Cost & VLM Prompting Lead (RQ2)** | **Issues #3 & #4** | `evaluation/metrics.py` (`compute_counts`, `calculate_metrics`), `cost_tracker.py` (`calculate_cost`, `get_summary`), `models/prompts.py` (`build_prompt`, `parse_vlm_json_response`) + **Notebook Steps 4 & 5** | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py --strict-todo` |
-| **Track C: Taxonomy & FSM Oracle Lead (RQ3)** | **Issues #5 & #6** | `analysis/error_analyzer.py` (`ErrorAnalyzer.analyze`), `evaluation/fsm.py` (`VisualQAOracleFSM.trigger`, `process_sample`) + **Notebook Steps 6 & 7** | `PYTHONPATH=src pytest tests/test_evaluator.py tests/test_fsm.py tests/test_mutation.py --strict-todo && make mutation-test` |
-| **All Teammates: v1.0.0 Export & Human Report** | **Issues #7 & #8** | Execute completed `CS440_Group2_Final_Project.ipynb` end-to-end (`v1.0.0` figures & LaTeX table) and write all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` sections in your own words. | `make lint && PYTHONPATH=src pytest tests/ --strict-todo` |
+| **Track A: Datasets & CLIP Baseline (RQ1)** *(Done)* | **Issues #1 & #2** | `datasets/` (`base.py`, `filtering.py`, `videogameqa.py`, `glitchbench.py`, `refglitch.py`), `models/clip_baseline.py` + **Notebook Steps 2 & 3** | `PYTHONPATH=src pytest tests/test_datasets.py tests/test_clip_baseline.py` |
+| **Track B: Metrics, Cost & VLM Benchmark (RQ2)** *(Done)* | **Issues #3, #4 & #29** | `evaluation/metrics.py`, `cost_tracker.py`, `evaluator.py`, `models/prompts.py`, `models/vlm_*.py` + **Notebook Steps 4 & 5** | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py` |
+| **Track C: Taxonomy, FSM Oracle & MLflow (RQ3)** *(Done)* | **Issues #5, #6, #7 & #30** | `analysis/error_analyzer.py`, `visualizer.py`, `evaluation/fsm.py`, `mutation_runner.py`, `mlflow_tracker.py`, `mlflow_tracing.py` + **Notebook Steps 6 & 7** | `PYTHONPATH=src pytest tests/test_error_analyzer.py tests/test_fsm.py tests/test_mutation.py tests/test_mlflow_tracing.py && make mutation-test` |
+| **Track 3: Report, Video & Submission** *(Open)* | **Issues #8, #31 & #32** | 100% human-authored IEEEtran report + `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` notebook cells, <= 3-min walkthrough video, and clean `group_2.zip` | `make lint && make test && make mutation-test` |
 
 ---
 
