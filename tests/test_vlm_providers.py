@@ -203,10 +203,12 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
     class FlakyClient:
         def __init__(self):
             self.calls = 0
+            self.last_contents = []
             self.last_kwargs = {}
 
         def generate_content(self, contents, **kwargs):
             self.calls += 1
+            self.last_contents = contents
             self.last_kwargs = kwargs
             if self.calls == 1:
                 raise RuntimeError("429 ResourceExhausted: rate limit exceeded")
@@ -219,6 +221,9 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
 
     res = det.predict(sample)
     assert fake_client.calls == 2
+    jpeg_blobs = [item for item in fake_client.last_contents if isinstance(item, dict)]
+    assert len(jpeg_blobs) >= 1
+    assert all(b["mime_type"] == "image/jpeg" for b in jpeg_blobs)
     assert fake_client.last_kwargs["request_options"]["timeout"] == 120
     assert fake_client.last_kwargs["generation_config"]["response_mime_type"] == "application/json"
     assert res.is_glitched is True

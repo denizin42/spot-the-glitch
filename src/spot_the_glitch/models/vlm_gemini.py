@@ -1,7 +1,10 @@
 """Google Gemini Vision-Language Model detector."""
 
+import io
 import time
-from typing import Any, Optional
+from typing import Any, Dict, Optional
+
+from PIL import Image
 
 try:
     import google.generativeai as genai
@@ -15,6 +18,13 @@ from spot_the_glitch.models.base import (
     build_vlm_prediction_result,
 )
 from spot_the_glitch.models.prompts import parse_vlm_json_response
+
+
+def _image_to_jpeg_blob(img: Image.Image, quality: int = 80) -> Dict[str, Any]:
+    """Encode a PIL Image as a compact JPEG inline blob (~20-30x smaller than default PNG)."""
+    buf = io.BytesIO()
+    img.convert("RGB").save(buf, format="JPEG", quality=quality, optimize=True)
+    return {"mime_type": "image/jpeg", "data": buf.getvalue()}
 
 
 def _extract_response_text(response: Any) -> str:
@@ -59,13 +69,15 @@ class GeminiVLMDetector(BaseVLMDetector):
     def predict(self, sample: GlitchSample) -> PredictionResult:
         client = self._require_client()
         t0 = time.time()
-        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample)
+        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample, max_dim=640)
 
         contents: list[Any] = []
         if ref_img is not None:
-            contents.extend(["Reference Clean Frame:", ref_img, "Test Frame to Inspect:"])
+            contents.extend(
+                ["Reference Clean Frame:", _image_to_jpeg_blob(ref_img), "Test Frame to Inspect:"]
+            )
 
-        contents.extend([test_img, prompt_text])
+        contents.extend([_image_to_jpeg_blob(test_img), prompt_text])
 
         response = None
         raw_text = ""
