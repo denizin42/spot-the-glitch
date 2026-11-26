@@ -52,6 +52,9 @@ dev = [
     "matplotlib>=3.6.0",
     "seaborn>=0.12.0",
 ]
+tracking = [
+    "mlflow>=2.14.0",
+]
 
 [project.scripts]
 run-clip-baseline = "spot_the_glitch.scripts.run_clip_baseline:main"

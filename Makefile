@@ -1,4 +1,4 @@
-.PHONY: help install install-dev hooks test fsm-test mutation-test lint format baseline benchmark analysis clean mock-run
+.PHONY: help install install-dev hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-ui clean mock-run
 
 help:
 	@echo "Available commands for Group 2 Spot the Glitch project:"
@@ -13,6 +13,8 @@ help:
 	@echo "  make baseline      - Run CLIP linear probe baseline (on sample/dataset)"
 	@echo "  make benchmark     - Run VLM benchmark evaluation"
 	@echo "  make analysis      - Run failure taxonomy error analysis"
+	@echo "  make mlflow-sync   - Sync saved outputs/eval_*.json runs into local MLflow"
+	@echo "  make mlflow-ui     - Launch local MLflow tracking UI on http://127.0.0.1:5000"
 	@echo "  make mock-run      - Run end-to-end dry run with synthetic data"
 	@echo "  make clean         - Remove temporary files and caches"
 
@@ -54,6 +56,12 @@ benchmark:
 
 analysis:
 	python3 scripts/run_failure_analysis.py
+
+mlflow-sync:
+	PYTHONPATH=src python3 scripts/sync_mlflow.py
+
+mlflow-ui:
+	mkdir -p mlruns && mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
 
 mock-run:
 	python3 scripts/run_clip_baseline.py --mock --split 0.2

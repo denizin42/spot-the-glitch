@@ -21,6 +21,7 @@ from spot_the_glitch.analysis.visualizer import print_ascii_summary
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
 from spot_the_glitch.evaluation.metrics import calculate_metrics
+from spot_the_glitch.evaluation.mlflow_tracker import MLflowExperimentTracker
 from spot_the_glitch.models.base import BaseGlitchDetector
 
 
@@ -33,6 +34,7 @@ class BenchmarkEvaluator:
         cost_tracker: Optional[CostTracker] = None,
         output_dir: Optional[Path] = None,
         artifact_version: str = __version__,
+        mlflow_tracker: Optional[MLflowExperimentTracker] = None,
     ):
         self.detector = detector
         self.cost_tracker = cost_tracker or CostTracker(model_name=detector.model_name)
@@ -42,6 +44,7 @@ class BenchmarkEvaluator:
         self.output_dir = output_dir or Path("outputs")
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.artifact_version = format_semver_tag(artifact_version)
+        self.mlflow_tracker = mlflow_tracker
 
     def evaluate(
         self,
@@ -158,6 +161,16 @@ class BenchmarkEvaluator:
         )
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)
+
+        if self.mlflow_tracker is not None:
+            run_id = self.mlflow_tracker.log_evaluation_result(
+                full_results,
+                run_tag=run_tag,
+                artifact_paths=[out_file],
+                extra_tags={"source_artifact_file": out_file.name},
+            )
+            if run_id is not None:
+                full_results["mlflow_run_id"] = run_id
 
         if hasattr(self.detector, "paradigm"):
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
