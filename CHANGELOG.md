@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Sample Dataset Path Resolution Fix (`datasets/synthetic_fixtures.py`, `tests/test_datasets.py`):** Stored portable filenames in `generate_sample_fixtures()` and fixed `SampleGlitchDataset._resolve_path()` so prefixed relative paths in `metadata.json` never double-prefix (`data/sample_data/data/sample_data/...`) when pytest runs from a parent VS Code workspace folder.
 - **MLflow GenAI Tracing Instrumentation (`evaluation/mlflow_tracing.py`, `fsm.py`, `clip_baseline.py`, `vlm_gemini.py`, `scripts/run_traced_oracle.py`, `Makefile`):** Added CI-safe, opt-in MLflow 3.x GenAI span tracing (`visual_qa_oracle_fsm` `CHAIN` -> `clip_linear_probe` `TOOL` + `gemini_vlm_predict` `LLM` with `mlflow.chat.tokenUsage`, model/provider attributes, and readable trace previews) consolidated under `sqlite:///mlruns/mlflow.db` Experiment `1` (`spot-the-glitch`), with persisted trace readback verification (`make mlflow-trace`) and 4 new TDD tests.
 - **Conductor & Track 3 Prerequisite Sync (`README.md`, `requirements.txt`, `conductor/`):** Added explicit GitHub repository link in `README.md` header, added `mlflow>=2.14.0` & `ipykernel>=6.20.0` to `requirements.txt`, and synchronized all Conductor hub/track files with `v1.2.0` (`101` tests, closed `#1`–`#7`/`#29`–`#30`, active Track 3 `#8`/`#31`/`#32`).
 - *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.

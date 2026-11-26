@@ -176,7 +176,11 @@ def generate_sample_fixtures(output_dir: Path) -> List[GlitchSample]:
             metadata={"synthetic": True},
         )
         samples.append(sample)
-        metadata_list.append(sample.to_dict())
+        rec = sample.to_dict()
+        # Store portable relative filenames so metadata.json works from any working directory
+        rec["image_path"] = filename
+        rec["reference_image_path"] = clean_ref_path.name
+        metadata_list.append(rec)
 
     # Write metadata.json
     with open(output_dir / "metadata.json", "w") as f:
@@ -200,9 +204,14 @@ class SampleGlitchDataset(BaseGlitchDataset):
 
         def _resolve_path(raw_path: str) -> Path:
             path = Path(raw_path)
-            if not path.is_absolute():
-                return self.root_dir / path
-            return path if path.exists() else self.root_dir / path.name
+            if path.is_absolute():
+                return path if path.exists() else self.root_dir / path.name
+            joined = self.root_dir / path
+            if joined.exists():
+                return joined
+            if path.exists():
+                return path
+            return self.root_dir / path.name
 
         for rec in records:
             ref_path = (
