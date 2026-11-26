@@ -124,6 +124,19 @@ class BaseVLMDetector(BaseGlitchDetector):
         prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
         return test_img, ref_img, prompt_text
 
+    def _prepare_base64_inputs(
+        self, sample: GlitchSample, max_dim: int = 1024
+    ) -> Tuple[str, Optional[str], str]:
+        """Load/resize test & optional reference images and return base64 strings + prompt."""
+        from spot_the_glitch.utils.image_utils import image_to_base64
+
+        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample, max_dim=max_dim)
+        return (
+            image_to_base64(test_img),
+            image_to_base64(ref_img) if ref_img is not None else None,
+            prompt_text,
+        )
+
 
 _CONFIDENCE_WORDS: Dict[str, float] = {
     "very high": 0.95,

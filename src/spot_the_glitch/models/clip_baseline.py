@@ -97,6 +97,35 @@ class CLIPFeatureExtractor:
                 return hashlib.sha256(raw.encode("utf-8")).hexdigest()
         return None
 
+    def _load_cached_embedding(self, emb_key: Optional[str]) -> Optional[np.ndarray]:
+        """Return a cached float32 embedding from memory or disk if available."""
+        if emb_key is None:
+            return None
+        if emb_key in _EMBEDDING_CACHE:
+            return _EMBEDDING_CACHE[emb_key]
+        if self.cache_dir is not None:
+            disk_file = self.cache_dir / f"{emb_key}.npy"
+            if disk_file.is_file():
+                try:
+                    cached = np.load(disk_file).astype(np.float32)
+                    _EMBEDDING_CACHE[emb_key] = cached
+                    return cached
+                except Exception:
+                    return None
+        return None
+
+    def _save_cached_embedding(self, emb_key: Optional[str], vec: np.ndarray) -> None:
+        """Store an embedding in the process cache and persist it to disk if enabled."""
+        if emb_key is None:
+            return
+        _EMBEDDING_CACHE[emb_key] = vec
+        if self.cache_dir is not None:
+            try:
+                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                np.save(self.cache_dir / f"{emb_key}.npy", vec)
+            except OSError:
+                pass
+
     def extract_features(self, image: Union[Image.Image, Path, str]) -> np.ndarray:
         """Extract a 512-dim L2-normalized feature vector for an image.
 
@@ -108,18 +137,9 @@ class CLIPFeatureExtractor:
         backend = "hf" if use_hf else "offline"
         emb_key = self._embedding_cache_key(image, backend)
 
-        if emb_key is not None:
-            if emb_key in _EMBEDDING_CACHE:
-                return _EMBEDDING_CACHE[emb_key]
-            if self.cache_dir is not None:
-                disk_file = self.cache_dir / f"{emb_key}.npy"
-                if disk_file.is_file():
-                    try:
-                        cached = np.load(disk_file).astype(np.float32)
-                        _EMBEDDING_CACHE[emb_key] = cached
-                        return cached
-                    except Exception:
-                        pass
+        cached = self._load_cached_embedding(emb_key)
+        if cached is not None:
+            return cached
 
         img = load_image(image)
 
@@ -148,14 +168,7 @@ class CLIPFeatureExtractor:
             feature_vector = feature_vector / vector_length
 
         result = feature_vector.astype(np.float32)
-        if emb_key is not None:
-            _EMBEDDING_CACHE[emb_key] = result
-            if self.cache_dir is not None:
-                try:
-                    self.cache_dir.mkdir(parents=True, exist_ok=True)
-                    np.save(self.cache_dir / f"{emb_key}.npy", result)
-                except OSError:
-                    pass
+        self._save_cached_embedding(emb_key, result)
         return result
 
     def extract_features_batch(
@@ -175,18 +188,7 @@ class CLIPFeatureExtractor:
 
         for idx, image in enumerate(images):
             emb_key = self._embedding_cache_key(image, backend)
-            cached: Optional[np.ndarray] = None
-            if emb_key is not None:
-                if emb_key in _EMBEDDING_CACHE:
-                    cached = _EMBEDDING_CACHE[emb_key]
-                elif self.cache_dir is not None:
-                    disk_file = self.cache_dir / f"{emb_key}.npy"
-                    if disk_file.is_file():
-                        try:
-                            cached = np.load(disk_file).astype(np.float32)
-                            _EMBEDDING_CACHE[emb_key] = cached
-                        except Exception:
-                            cached = None
+            cached = self._load_cached_embedding(emb_key)
             if cached is not None:
                 results[idx] = cached
             else:
@@ -217,15 +219,7 @@ class CLIPFeatureExtractor:
                     for local_i, orig_idx in enumerate(chunk_idxs):
                         vec = vecs[local_i]
                         results[orig_idx] = vec
-                        emb_key = chunk_keys[local_i]
-                        if emb_key is not None:
-                            _EMBEDDING_CACHE[emb_key] = vec
-                            if self.cache_dir is not None:
-                                try:
-                                    self.cache_dir.mkdir(parents=True, exist_ok=True)
-                                    np.save(self.cache_dir / f"{emb_key}.npy", vec)
-                                except OSError:
-                                    pass
+                        self._save_cached_embedding(chunk_keys[local_i], vec)
             else:
                 for orig_idx, emb_key in zip(missing_indices, missing_keys):
                     vec = self._offline_descriptor(load_image(images[orig_idx]))
@@ -234,14 +228,7 @@ class CLIPFeatureExtractor:
                         vec = vec / norm
                     vec = vec.astype(np.float32)
                     results[orig_idx] = vec
-                    if emb_key is not None:
-                        _EMBEDDING_CACHE[emb_key] = vec
-                        if self.cache_dir is not None:
-                            try:
-                                self.cache_dir.mkdir(parents=True, exist_ok=True)
-                                np.save(self.cache_dir / f"{emb_key}.npy", vec)
-                            except OSError:
-                                pass
+                    self._save_cached_embedding(emb_key, vec)
 
         return np.stack([r for r in results if r is not None]).astype(np.float32)
 

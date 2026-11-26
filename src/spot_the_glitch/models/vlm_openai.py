@@ -15,7 +15,6 @@ from spot_the_glitch.models.base import (
     build_vlm_prediction_result,
 )
 from spot_the_glitch.models.prompts import parse_vlm_json_response
-from spot_the_glitch.utils.image_utils import image_to_base64
 
 
 class OpenAIVLMDetector(BaseVLMDetector):
@@ -42,12 +41,10 @@ class OpenAIVLMDetector(BaseVLMDetector):
     def predict(self, sample: GlitchSample) -> PredictionResult:
         client = self._require_client()
         t0 = time.time()
-        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample)
-        test_b64 = image_to_base64(test_img)
+        test_b64, ref_b64, prompt_text = self._prepare_base64_inputs(sample)
 
         content: list[dict[str, Any]] = [{"type": "text", "text": prompt_text}]
-        if ref_img is not None:
-            ref_b64 = image_to_base64(ref_img)
+        if ref_b64 is not None:
             content.append(
                 {
                     "type": "image_url",
