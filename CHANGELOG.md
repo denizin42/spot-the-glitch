@@ -8,54 +8,86 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **Static-Image Dataset Filter (`scripts/filter_datasets.py`, `datasets/filtering.py`):** Filters VideoGameQA-Bench, GlitchBench, and RefGlitch to static images plus minimal labels in `data/processed/filtered_images/`, with a dry run by default and a kept/removed/storage/broken-reference report. GlitchBench output holds images and IDs only. Raw data is never modified.
+
+- **Technical Documentation Hub (`docs/`):** Added [`docs/README.md`](docs/README.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DATASETS.md`](docs/DATASETS.md), [`docs/MODELS_AND_EVALUATION.md`](docs/MODELS_AND_EVALUATION.md), and [`docs/ORACLE_FSM_AND_QA.md`](docs/ORACLE_FSM_AND_QA.md) with Mermaid 12.0.0 flowcharts, class hierarchies, sequence diagrams, and FSM state graphs.
+- **GlitchBench 4-Category RQ3 Support (`datasets/glitchbench.py`, `datasets/base.py`, `analysis/taxonomy.py`):** Added `export_glitchbench_category_labels()` to export `glitch-type` and `game` metadata from raw GlitchBench Parquet shards into `labels.json`, added `balanced_category_subsample()` (`21 × 4 = 84` balanced RQ3 samples across Clipping, Animation/Pose, Texture, and UI), and expanded `GlitchCategory.from_str()` keyword heuristics to map all GlitchBench `glitch-type` labels.
+- **Concurrent Evaluation, Checkpointing & Run Isolation (`evaluation/evaluator.py`, `datasets/base.py`):** Added `ThreadPoolExecutor` concurrency (`max_workers`), thread-locked per-sample JSONL checkpointing and resume (`resume=True`), dataset-scoped `run_tag` output/checkpoint isolation, and `stratified_subsample()` for `VLM_EVAL_LIMIT` alignment across notebook Steps 4B–7B.
+- **Multi-Dataset Notebook Check (Step 7C):** Added Step 7C in `CS440_Group2_Final_Project.ipynb` evaluating the trained 20% CLIP probe on GlitchBench and optionally evaluating RefGlitch when populated.
+- **Expanded TDD Regression Suite (`tests/`):** Expanded the test suite to **85 passing tests** covering LaTeX escaping, `CostTracker` prefix/local-image billing, evaluator reset & `run_tag` isolation, concurrent/resumable evaluation, GlitchBench label export & balanced subsampling, RefGlitch string booleans, qualitative/percentage VLM confidence parsing, REST/JSON/timeout Gemini retries, empty-candidate recovery, and CI stub-client parity.
 
 ### Changed
-- **Dataset Downloads (`scripts/download_datasets.sh`):** Skips VideoGameQA-Bench videos (~31.5 GB) and accepts a `RAW_DIR` override.
-- **Hands-On Lab Scaffolding (`TODO (Issue #1–#6)`):** Converted the 5 core algorithmic modules (`datasets/base.py`, `datasets/videogameqa.py`, `datasets/refglitch.py`, `models/clip_baseline.py`, `evaluation/metrics.py`, `evaluation/cost_tracker.py`, `models/prompts.py`, `analysis/error_analyzer.py`, and `evaluation/fsm.py`) and experimental code cells in `CS440_Group2_Final_Project.ipynb` into documented `TODO` exercises so Group 2 teammates implement the core AI/ML/QA logic first-hand.
-- **Autograder Pytest Harness (`tests/conftest.py`):** Added `pytest` hook that marks unimplemented `NotImplementedError("TODO ...")` stubs as `XFAIL` by default (allowing parallel team commits) and supports `--strict-todo` to enforce strict pass/fail checks per module.
-- **GitHub Issue Sync Script (`scripts/sync_github_issues.sh`):** Added automated `gh issue edit` script aligning GitHub Issues `#1`–`#8` with the hands-on `TODO` file targets and notebook steps.
 
-### Planned
-- Full-scale evaluation runs on VideoGameQA-Bench, GlitchBench, and RefGlitch-Bench splits.
-- Human-authored experimental findings and analysis sections in `CS440_Group2_Final_Project.ipynb` for UISE 2027 submission.
+- **Gemini Live Evaluation Performance (`models/vlm_gemini.py`, `CS440_Group2_Final_Project.ipynb`):** Switched `GeminiVLMDetector` to `transport="rest"`, compressed inline image uploads to `max_dim=640` JPEG blobs (`quality=80`, ~20× smaller than default PNG), enabled deterministic JSON mode (`response_mime_type="application/json"`, `temperature=0.0`), raised request timeout to `120s` with 5-attempt exponential retry backoff, updated notebook live default to `gemini-2.5-flash-lite` (`VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`), and updated Cell 1 to `load_dotenv(..., override=True)`.
+- **Gemini 2.5 Pricing & Thinking-Token Accounting (`evaluation/cost_tracker.py`, `models/vlm_gemini.py`):** Added `gemini-2.5-flash-lite` (`$0.10 / $0.40` per 1M tokens), updated `gemini-2.5-flash` rates (`$0.30 / $2.50` per 1M tokens), and included `thoughts_token_count` in Gemini `completion_tokens`.
+- **Plot & Table Readability (`analysis/visualizer.py`):** Shortened long CLIP labels in comparison/Pareto charts, wrapped category names in `plot_taxonomy_recall`, and moved bar-chart legends to `upper center` to prevent overlapping bars and tick labels.
+- **CLIP Linear Probe Stability (`models/clip_baseline.py`):** Switched `LogisticRegression` to `solver="liblinear"` to eliminate macOS arm64 `lbfgs` `matmul` `RuntimeWarning`s.
+
+### Fixed
+
+- **LaTeX Table Escaping (`analysis/visualizer.py`):** Escaped `%`, `_`, `&`, and `\` in `generate_uise_latex_table()` so paradigms such as `linear-probe-20%` no longer comment out table rows in LaTeX.
+- **Defensive VLM Output Parsing (`models/base.py`, `models/vlm_gemini.py`):** Added `_parse_confidence()` for qualitative (`"high"`, `"medium"`, `"low"`) and percentage (`"85%"`) confidences, safe string-boolean parsing (`"false"`/`"no"`), `null` `glitch_type` → `clean` normalization, and `_extract_response_text()` fallback when Gemini returns empty candidate parts (`finish_reason=1`).
+- **Missing SDK vs. Placeholder Key & CI Stub Parity (`models/base.py`):** Distinguished missing optional SDK packages from missing/placeholder (`your_*_here`) API keys in `BaseVLMDetector._require_client()`, while allowing injected stub `_client` instances to execute in minimal CI runners without optional SDKs installed.
+- **Evaluator & CostTracker Bugs (`evaluation/evaluator.py`, `evaluation/cost_tracker.py`):** Reset `CostTracker` on each `evaluate()` invocation, included `GlitchCategory.OTHER` in `BenchmarkEvaluator`'s default `ErrorAnalyzer`, fixed `ModelPricing.calculate_cost()` to use `or` and apply local `image_token_cost`, and added longest-prefix lookup in `CostTracker.__init__`.
+- **Dataset Loader & CLI Leakage Fixes (`datasets/refglitch.py`, `scripts/run_clip_baseline.py`):** Added `_parse_bool_label()` in `RefGlitchDataset` so `"false"`/`"0"`/`"clean"` labels parse as `False`, and updated `scripts/run_clip_baseline.py` to evaluate on a disjoint `stratified_split` held-out set.
+
+---
+
+## [1.0.0] - 2026-11-25
+
+### Added
+
+- **Completed Core Benchmark Implementation (Issues #1–#7, PRs #19–#26):**
+  - **Dataset Loaders & Static-Image Filter (Issue #1, PR #20):** Implemented `BaseGlitchDataset` (`filter_by_glitch_type`, `get_distribution`, `stratified_split`), `VideoGameQABenchDataset` (JSON & Parquet), `RefGlitchDataset` (JSON & JSONL), and `scripts/filter_datasets.py` / `datasets/filtering.py` producing clean static-image directories (`1,686` VideoGameQA-Bench frames, `607` GlitchBench frames).
+  - **CLIP Linear-Probe Baseline (Issue #2, PR #19):** Implemented `CLIPFeatureExtractor` (`openai/clip-vit-base-patch32` with 512-dim offline fallback), `CLIPLinearProbeDetector` (`fit` & `predict`), and Notebook Step 3 scaling experiment (`5%`, `10%`, `20%`, `50%`).
+  - **Metrics, Cost Tracking & Prompt Engineering (Issues #3 & #4, PR #21):** Implemented `compute_counts` / `calculate_metrics` (`metrics.py`), `ModelPricing.calculate_cost` / `CostTracker.get_summary` (`cost_tracker.py`), and `build_prompt` / `parse_vlm_json_response` (`prompts.py`).
+  - **Failure Taxonomy Error Analyzer (Issue #5, PRs #23–#24):** Implemented `ErrorAnalyzer.analyze()` with unit tests (`tests/test_error_analyzer.py`) and completed Notebook Steps 4B and 6.
+  - **Two-Tier Visual QA Oracle FSM (Issue #6, PR #22):** Implemented `VisualQAOracleFSM.trigger()` and `process_sample()` plus Notebook Step 7 (`ReplayDetector`, transition traces, and 100% mutation score verification).
+  - **SemVer `v1.0.0` Artifact Export (Issue #7, PR #26):** Bumped package/config version to `1.0.0` and wired Notebook Step 7B to export `v1.0.0_*.png` figures and `v1.0.0_uise_benchmark_table.tex`.
+- **Shared `BaseVLMDetector` Refactor (PR #25):** Extracted common API-key resolution, client validation, and image/prompt preparation into `BaseVLMDetector` across `vlm_gemini.py`, `vlm_openai.py`, and `vlm_claude.py`, and cast CLIP linear-probe features to `np.float64`.
+
+### Changed
+
+- **Dataset Downloads (`scripts/download_datasets.sh`):** Skips VideoGameQA-Bench videos (~31.5 GB) and accepts a `RAW_DIR` override.
+- **Evaluator Paradigm Propagation (`evaluation/evaluator.py`, `models/vlm_mock.py`):** Propagated `paradigm` into `self.detector.paradigm` during `evaluate()` and varied `MockVLMDetector` accuracy and token counts across `zero-shot`, `few-shot`, and `reference-based`.
 
 ---
 
 ## [0.2.0] - 2026-10-25
 
 ### Added
+
 - **Interactive Jupyter Notebook Workflow (`CS440_Group2_Final_Project.ipynb`):** End-to-end executable notebook covering dataset gallery visualization, RQ1 CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%` splits), RQ2 Zero-Shot / Few-Shot / Reference-Based VLM evaluation, Cost vs. Accuracy Pareto frontier plots, and RQ3 4-category Failure Taxonomy recall charts.
 - **Academic Integrity Guard (`✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]`):** Isolated human-only report placeholders in the notebook and added an automated static check (`check_notebook_academic_integrity`) enforcing CS 440's policy prohibiting AI-written report prose.
-- **Semantic Versioning on Generated Artifacts (`v0.2.0`):** Added `format_semver_tag()`, `save_versioned_figure()`, and `save_versioned_latex_table()` so all evaluation JSON outputs (`outputs/eval_v0.2.0_<model>_<paradigm>.json`), figures (`reports/figures/v0.2.0_<name>.png`), and LaTeX tables (`reports/tables/v0.2.0_uise_benchmark_table.tex`) carry explicit SemVer tags and metadata (`"artifact_version": "v0.2.0"`).
-- **Automated Visual QA Test Oracle Finite State Machine (`src/spot_the_glitch/evaluation/fsm.py`):** Implemented deterministic `VisualQAOracleFSM` (`OracleState` & `OracleEvent`) modeling two-stage QA triage (`IDLE` -> `INGESTING_FRAME` -> `RUNNING_CLIP_PROBE` -> `ESCALATING_TO_VLM` -> `CLASSIFYING_TAXONOMY` -> `FLAGGED_GLITCH` / `SUPPRESSED_ALERT` / `VERIFIED_CLEAN` / `QUARANTINED_ERROR`) with 5% FPR alert-fatigue suppression and full unit test coverage in `tests/test_fsm.py`.
-- **Fault-Injection Mutation Testing Suite (`src/spot_the_glitch/evaluation/mutation_runner.py`):** Added `MutationTestingHarness` (`scripts/run_mutation_tests.py` and `tests/test_mutation.py`) injecting 9 targeted mutants across confusion-matrix metrics, FSM transition guards, taxonomy alias resolution, and VLM cost tracking, verifying a **100.0% mutation score (9/9 mutants killed)**.
-- **Pre-Commit Linter & Static Code Checker Hooks (`.githooks/pre-commit`, `.pre-commit-config.yaml`, `scripts/lint_and_check.py`):** Automated pre-commit verification enforcing SemVer alignment across `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__`, Python AST syntax & API key hygiene, notebook academic integrity guards, `ruff` linting, and the `pytest` suite.
-- **Visualization Module (`src/spot_the_glitch/analysis/visualizer.py`):** Added `plot_dataset_gallery`, `plot_clip_probe_scaling`, `plot_model_comparison`, `plot_cost_vs_accuracy_pareto`, `plot_taxonomy_recall`, and `build_comparison_dataframe` with unit tests in `tests/test_visualizer.py`.
-- **Group 2 Team Roster & Collaborator Permissions:** Added teammates **James Richardson** (`@RichardsonJC`) and **Chris Mills** (`@chris-mills03`) alongside **David Jablonski** (`@denizin42`) across `pyproject.toml`, `README.md`, `CONTRIBUTING.md`, `LICENSE`, and `.github/CODEOWNERS`.
-- **Conductor Track & GitHub Issues Roadmap (`conductor/`):** Added Conductor workflow management (`conductor/index.md`, `conductor/CONDUCTOR_SUMMARY.md`, `conductor/tracks.md`, and active track `uise2027_benchmark_and_report_20261025`) linked directly to GitHub Issues `#1`–`#8`.
-- **Multi-Agent AI Coding Support (Claude Code, OpenAI Codex/Copilot, & Gemini):** Added vendor-neutral repository instructions (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), Claude Code settings and custom slash commands (`.claude/settings.json`, `.claude/commands/{verify,benchmark,zenhub-task}.md`), OpenAI Codex CLI config (`.codex/config.yaml`), GitHub Copilot instructions (`.github/copilot-instructions.md`), and `ClaudeVLMDetector` (`src/spot_the_glitch/models/vlm_claude.py`) with unit tests (`tests/test_vlm_providers.py`).
-- **ZenHub Project Management Integration:** Added `.github/ISSUE_TEMPLATE/zenhub_task.md`, updated `.github/PULL_REQUEST_TEMPLATE.md` with ZenHub pipeline transition keywords (`Connects to #`, `Closes #`), added `docs/AI_AND_ZENHUB_GUIDE.md`, and enforced multi-agent/ZenHub config parity in `check_multi_agent_and_zenhub_hygiene()`.
+- **Semantic Versioning on Generated Artifacts (`v0.2.0`):** Added `format_semver_tag()`, `save_versioned_figure()`, and `save_versioned_latex_table()` so all evaluation JSON outputs, figures, and LaTeX tables carry explicit SemVer tags.
+- **Automated Visual QA Test Oracle Finite State Machine (`src/spot_the_glitch/evaluation/fsm.py`):** Scaffolded deterministic `VisualQAOracleFSM` (`OracleState` & `OracleEvent`) with unit test coverage in `tests/test_fsm.py`.
+- **Fault-Injection Mutation Testing Suite (`src/spot_the_glitch/evaluation/mutation_runner.py`):** Added `MutationTestingHarness` injecting 9 targeted mutants across metrics, FSM guards, taxonomy aliases, and cost tracking (**100.0% mutation score**).
+- **Pre-Commit Linter & Static Code Checker Hooks (`.githooks/pre-commit`, `.pre-commit-config.yaml`, `scripts/lint_and_check.py`):** Automated SemVer alignment, AST syntax & secret hygiene, notebook academic integrity, `ruff`, and `pytest` checks.
+- **Visualization Module (`src/spot_the_glitch/analysis/visualizer.py`):** Added dataset gallery, CLIP scaling, model comparison, Pareto frontier, taxonomy recall, and LaTeX table helpers.
+- **Group 2 Team Roster, Conductor Track & Multi-Agent AI / ZenHub Setup:** Added `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.claude/`, `.codex/`, `.github/copilot-instructions.md`, `ClaudeVLMDetector`, `conductor/`, and `docs/AI_AND_ZENHUB_GUIDE.md`.
 
 ### Changed
+
 - Renamed workspace directory from `Project2` to `final_project/spot-the-glitch` and configured GitHub repository [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch).
 - Updated `MockVLMDetector` to use `zlib.crc32` instead of salted Python `hash()` for deterministic cross-process reproducibility.
-- Expanded `Makefile` with `make hooks`, `make fsm-test`, `make mutation-test`, and `make lint` targets, and updated `.github/workflows/ci.yml` to run static checks and mutation tests on every push and pull request.
+- Expanded `Makefile` with `make hooks`, `make fsm-test`, `make mutation-test`, and `make lint` targets, and wired static checks and mutation tests into `.github/workflows/ci.yml`.
 
 ### Fixed
-- Wrapped `dotenv` import in `CS440_Group2_Final_Project.ipynb` with a safe fallback when `python-dotenv` is not installed in the active Jupyter kernel.
-- Unified markdown-fenced JSON extraction across `GeminiVLMDetector`, `OpenAIVLMDetector`, and `ClaudeVLMDetector` via `parse_vlm_json_response()`, eliminated duplicate reference image disk reads, standardized top-level optional SDK imports and `api_key` resolution, added explicit UTF-8 encoding in `BenchmarkEvaluator.evaluate`, and expanded secret scanning in `code_checker.py` to detect HuggingFace (`hf_`) tokens.
+
+- Wrapped `dotenv` import in `CS440_Group2_Final_Project.ipynb` with a safe fallback when `python-dotenv` is not installed.
+- Unified markdown-fenced JSON extraction across VLM wrappers, eliminated duplicate reference image reads, added explicit UTF-8 encoding in `BenchmarkEvaluator.evaluate`, and expanded secret scanning to detect HuggingFace (`hf_`) tokens.
 
 ---
 
 ## [0.1.0] - 2026-10-25
 
 ### Added
+
 - Initial project scaffolding for CS 440 Group 2 (*"Spot the Glitch: Can Vision-Language Models Replace Manual Visual QA in Games?"*, targeting ICSE 2027 UISE Workshop).
 - Dataset loaders (`VideoGameQADataset`, `GlitchBenchDataset`, `RefGlitchDataset`, and synthetic `SampleGlitchDataset` with 7 built-in test fixtures across `clean`, `clipping`, `animation_pose`, `texture`, and `ui`).
-- Lightweight `CLIPLinearProbeDetector` baseline supporting configurable training splits (`5%`, `10%`, `20%`) and `GeminiVLMDetector` / `OpenAIVLMDetector` / `MockVLMDetector` model wrappers.
-- Core evaluation metrics (`calculate_metrics` computing Accuracy, FPR, FNR, Precision, Recall, Specificity, F1), `CostTracker` ($/image token accounting), and `ErrorAnalyzer` 4-category failure taxonomy breakdown.
+- Lightweight `CLIPLinearProbeDetector` baseline and `GeminiVLMDetector` / `OpenAIVLMDetector` / `MockVLMDetector` wrappers.
+- Core evaluation metrics (`calculate_metrics`), `CostTracker`, and `ErrorAnalyzer`.
 
-[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/denizin42/spot-the-glitch/releases/tag/v0.1.0

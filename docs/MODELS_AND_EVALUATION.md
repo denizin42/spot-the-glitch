@@ -1,0 +1,82 @@
+# Models, Prompt Paradigms & Evaluation Pipeline
+
+This document describes the baseline and VLM detector implementations, live-API reliability optimizations, cost accounting, and the checkpointed concurrent evaluation orchestrator.
+
+## Concurrent Evaluation & Checkpoint Resume Flow
+
+```mermaid
+sequenceDiagram
+    participant Caller as Notebook or CLI
+    participant Eval as BenchmarkEvaluator
+    participant Ckpt as JSONL Checkpoint
+    participant Pool as ThreadPoolExecutor
+    participant Det as BaseGlitchDetector
+    participant Cost as CostTracker
+    participant Err as ErrorAnalyzer
+
+    Caller->>Eval: evaluate(samples, paradigm, max_workers, resume, run_tag)
+    Eval->>Cost: reset()
+    alt resume is True and checkpoint exists
+        Eval->>Ckpt: Load completed predictions by sample_id
+    end
+    Eval->>Pool: Submit pending samples
+    loop Each pending sample
+        Pool->>Det: predict(sample)
+        Det-->>Pool: PredictionResult
+        Pool->>Ckpt: Thread-locked append JSON line
+    end
+    Eval->>Eval: Reconstruct pred_dicts in original sample order
+    Eval->>Cost: record_inference(prompt_tokens, completion_tokens, image_count=1)
+    Eval->>Err: analyze(samples, pred_dicts)
+    Eval-->>Caller: Save versioned eval JSON artifact in outputs/
+```
+
+## Implemented Detectors
+
+| Detector | Module | Backbone / Transport | Key Implementation Details |
+| :--- | :--- | :--- | :--- |
+| `CLIPLinearProbeDetector` | [`clip_baseline.py`](../src/spot_the_glitch/models/clip_baseline.py) | `openai/clip-vit-base-patch32` (`mps`/`cuda`/`cpu`) with offline 512-dim fallback | L2-normalized `float64` embeddings trained with `LogisticRegression(solver="liblinear")`; avoids macOS arm64 `lbfgs` `matmul` warnings |
+| `GeminiVLMDetector` | [`vlm_gemini.py`](../src/spot_the_glitch/models/vlm_gemini.py) | Google Gemini (`gemini-2.5-flash-lite` notebook default) over **REST** | Resizes frames to `max_dim=640` and sends inline JPEG blobs (`quality=80`, ~77 KB vs. ~1.55 MB PNG), JSON mode (`temperature=0.0`), `120s` timeout, 5-attempt exponential retry on `429`/`503`/`504`/timeouts, empty-candidate recovery, and `thoughts_token_count` accounting |
+| `OpenAIVLMDetector` | [`vlm_openai.py`](../src/spot_the_glitch/models/vlm_openai.py) | OpenAI `gpt-4o-mini` / `gpt-4o` | Base64 JPEG vision messages with `response_format={"type": "json_object"}` |
+| `ClaudeVLMDetector` | [`vlm_claude.py`](../src/spot_the_glitch/models/vlm_claude.py) | Anthropic `claude-3-5-sonnet-latest` / `haiku` | Base64 JPEG Anthropic Messages API blocks |
+| `MockVLMDetector` | [`vlm_mock.py`](../src/spot_the_glitch/models/vlm_mock.py) | Offline deterministic simulation | Uses `zlib.crc32(sample_id)` with paradigm-dependent accuracy boosts and token counts |
+
+## Prompting Paradigms & Defensive Response Coercion
+
+[`src/spot_the_glitch/models/prompts.py`](../src/spot_the_glitch/models/prompts.py) defines three paradigms routed via `build_prompt(paradigm, has_reference)`:
+
+1. **`zero-shot`**: Single-frame inspection returning JSON keys `is_glitched`, `confidence`, `glitch_type`, `explanation`.
+2. **`few-shot`**: Step-by-step Chain-of-Thought (CoT) reasoning adding a `reasoning` field prior to the final verdict.
+3. **`reference-based`**: Pairwise comparison against a clean reference screenshot when `sample.reference_image_path` is provided (adding `discrepancy`).
+
+To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch/models/base.py`](../src/spot_the_glitch/models/base.py) applies defensive coercion in `build_vlm_prediction_result`:
+
+- **Qualitative & percentage confidence parsing (`_parse_confidence`)**: Maps `"very high"` (`0.95`), `"high"` (`0.90`), `"medium"` (`0.60`), `"low"` (`0.30`), percentage strings (`"85%"`), and `0–100` numeric scales into `[0.0, 1.0]`.
+- **Safe boolean coercion**: Parses string values `"false"`, `"0"`, `"no"` as `False` rather than Python truthy strings.
+- **Null category normalization**: Maps `is_glitched=False` with `"glitch_type": null` to `GlitchCategory.CLEAN` instead of `OTHER`.
+- **Client initialization guards**: Rejects template `.env` keys (`your_*_here`), distinguishes missing optional SDKs from missing API keys, and allows injected stub `_client` objects in minimal CI environments.
+
+## Cost Accounting (`CostTracker`)
+
+[`src/spot_the_glitch/evaluation/cost_tracker.py`](../src/spot_the_glitch/evaluation/cost_tracker.py) tracks token spend and per-image compute estimates with longest-prefix lookup (so `clip-linear-probe(openai/clip-vit-base-patch32)` resolves to `clip-linear-probe`):
+
+| Registry Key | Input ($ / 1M tok) | Output ($ / 1M tok) | Local Image Compute ($ / img) |
+| :--- | :---: | :---: | :---: |
+| `clip-linear-probe` | `$0.00` | `$0.00` | `$0.000005` |
+| `gemini-2.5-flash-lite` | `$0.10` | `$0.40` | — |
+| `gemini-2.5-flash` | `$0.30` | `$2.50` | — |
+| `gpt-4o-mini` | `$0.15` | `$0.60` | — |
+| `gpt-4o` | `$2.50` | `$10.00` | — |
+| `claude-3-5-sonnet-latest` | `$3.00` | `$15.00` | — |
+| `mock-vlm` | `$0.00` | `$0.00` | `$0.00` |
+
+## Checkpoint & Output Naming Convention
+
+Passing `run_tag` isolates multi-dataset runs inside `outputs/`:
+
+- Default (`run_tag=None`):
+  - Checkpoint: `outputs/.ckpt_v1.0.0_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.0.0_<model>_<paradigm>.json`
+- Tagged (`run_tag="glitchbench"`):
+  - Checkpoint: `outputs/.ckpt_v1.0.0_glitchbench_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.0.0_glitchbench_<model>_<paradigm>.json`
