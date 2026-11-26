@@ -74,3 +74,40 @@ def test_error_analyzer_per_category_recall_and_fp_fn():
 
     assert len(report.false_negative_samples) == 1
     assert len(report.false_positive_samples) == 1
+
+
+def test_failure_report_to_dataframe_and_markdown_table(monkeypatch):
+    import pandas as pd
+
+    analyzer = ErrorAnalyzer()
+    samples = [
+        _make_sample("c1", True, GlitchCategory.CLIPPING),
+        _make_sample("t1", True, GlitchCategory.TEXTURE),
+    ]
+    preds = [
+        {"is_glitched": True, "glitch_type": "clipping"},
+        {"is_glitched": False, "glitch_type": "clean"},
+    ]
+    report = analyzer.analyze(samples, preds)
+
+    df = report.to_dataframe()
+    assert list(df.columns) == [
+        "Category",
+        "Total Ground Truth",
+        "Detected (TP)",
+        "Missed (FN)",
+        "Recall (%)",
+    ]
+    assert len(df) == 4
+
+    md = report.to_markdown_table()
+    assert "Clipping / Geometry Penetration" in md
+
+    # Exercise pure-Python fallback path when tabulate / to_markdown is unavailable
+    def _raise_import_error(*_args, **_kwargs):
+        raise ImportError("tabulate not installed")
+
+    monkeypatch.setattr(pd.DataFrame, "to_markdown", _raise_import_error)
+    fallback_md = report.to_markdown_table()
+    assert "| Category | Total Ground Truth |" in fallback_md
+    assert "100.0%" in fallback_md

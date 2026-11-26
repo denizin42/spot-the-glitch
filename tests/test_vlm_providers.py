@@ -290,3 +290,91 @@ def test_gemini_handles_empty_candidate_response_without_crashing(tmp_path, monk
     assert client.calls == 2
     assert res.is_glitched is False
     assert res.predicted_type == GlitchCategory.CLEAN
+
+
+def test_openai_vlm_predict_with_stub_client_and_reference(tmp_path, monkeypatch):
+    """Verify OpenAIVLMDetector.predict() works with injected stub client on minimal CI."""
+    from types import SimpleNamespace
+
+    from spot_the_glitch.models import vlm_openai
+
+    monkeypatch.setattr(vlm_openai, "OpenAI", None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = next(s for s in samples if s.is_glitched and s.reference_image_path is not None)
+
+    captured = {}
+
+    class StubCompletions:
+        def create(self, **kwargs):
+            captured.update(kwargs)
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(
+                            content=(
+                                '{"is_glitched": true, "confidence": 0.91, '
+                                '"glitch_type": "clipping", "explanation": "Mesh penetration."}'
+                            )
+                        )
+                    )
+                ],
+                usage=SimpleNamespace(prompt_tokens=900, completion_tokens=45),
+            )
+
+    stub_client = SimpleNamespace(chat=SimpleNamespace(completions=StubCompletions()))
+    det = OpenAIVLMDetector(
+        model_name="gpt-4o-mini", api_key="sk-test-key-123", paradigm="reference-based"
+    )
+    det._client = stub_client
+    res = det.predict(sample)
+
+    assert res.is_glitched is True
+    assert res.predicted_type == GlitchCategory.CLIPPING
+    assert res.confidence == 0.91
+    assert res.prompt_tokens == 900
+    assert res.completion_tokens == 45
+    assert len(captured["messages"][0]["content"]) == 3  # prompt + ref image + test image
+
+
+def test_claude_vlm_predict_with_stub_client_and_reference(tmp_path, monkeypatch):
+    """Verify ClaudeVLMDetector.predict() works with injected stub client on minimal CI."""
+    from types import SimpleNamespace
+
+    from spot_the_glitch.models import vlm_claude
+
+    monkeypatch.setattr(vlm_claude, "Anthropic", None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = next(s for s in samples if s.is_glitched and s.reference_image_path is not None)
+
+    captured = {}
+
+    class StubMessages:
+        def create(self, **kwargs):
+            captured.update(kwargs)
+            return SimpleNamespace(
+                content=[
+                    SimpleNamespace(
+                        text=(
+                            '{"is_glitched": true, "confidence": 0.88, '
+                            '"glitch_type": "texture", "explanation": "Checkerboard texture."}'
+                        )
+                    )
+                ],
+                usage=SimpleNamespace(input_tokens=850, output_tokens=55),
+            )
+
+    stub_client = SimpleNamespace(messages=StubMessages())
+    det = ClaudeVLMDetector(
+        model_name="claude-3-5-sonnet-latest",
+        api_key="sk-ant-test-key",
+        paradigm="reference-based",
+    )
+    det._client = stub_client
+    res = det.predict(sample)
+
+    assert res.is_glitched is True
+    assert res.predicted_type == GlitchCategory.TEXTURE
+    assert res.confidence == 0.88
+    assert res.prompt_tokens == 850
+    assert res.completion_tokens == 55
+    assert len(captured["messages"][0]["content"]) == 3  # ref image + test image + prompt
