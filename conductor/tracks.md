@@ -12,15 +12,15 @@ This file tracks all development, experimental, and submission tracks for **Spot
   - **Linked GitHub Issues:** [#1](https://github.com/denizin42/spot-the-glitch/issues/1)–[#7](https://github.com/denizin42/spot-the-glitch/issues/7) (Closed)
 
 - [~] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, DataFrame Reporting & `v1.0.0` Release**
-  - **Status:** In Progress (DataFrame notebook refactor, GlitchBench 4-category RQ3 live run, PR #27 merge & `v1.0.0` tag)
+  - **Status:** In Progress (DataFrame notebook refactor complete, GlitchBench 4-category RQ3 live run, PR #28 merge & `v1.0.0` tag)
   - **Track Directory:** [`./tracks/live_experiments_and_v1_release_20261126/`](./tracks/live_experiments_and_v1_release_20261126/index.md)
   - **Specification:** [`spec.md`](./tracks/live_experiments_and_v1_release_20261126/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/live_experiments_and_v1_release_20261126/plan.md)
-  - **Linked PR:** [PR #27](https://github.com/denizin42/spot-the-glitch/pull/27)
+  - **Linked PR & Issues:** [PR #28](https://github.com/denizin42/spot-the-glitch/pull/28), [#29](https://github.com/denizin42/spot-the-glitch/issues/29), [#30](https://github.com/denizin42/spot-the-glitch/issues/30)
 
 - [ ] **Track 3: `final_submission_and_report_20261126` — CS 440 Final Report (100% Human-Authored — NO AI), Walkthrough Video & Canvas Submission**
   - **Status:** Open — Due Saturday, Nov 28, 2026 at 1:59 AM MST (400 pts)
   - **Track Directory:** [`./tracks/final_submission_and_report_20261126/`](./tracks/final_submission_and_report_20261126/index.md)
   - **Specification:** [`spec.md`](./tracks/final_submission_and_report_20261126/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/final_submission_and_report_20261126/plan.md)
-  - **Linked GitHub Issue:** [#8](https://github.com/denizin42/spot-the-glitch/issues/8) (100% Human-Authored — NO AI)
+  - **Linked GitHub Issues:** [#8](https://github.com/denizin42/spot-the-glitch/issues/8) (100% Human-Authored — NO AI), [#31](https://github.com/denizin42/spot-the-glitch/issues/31), [#32](https://github.com/denizin42/spot-the-glitch/issues/32)
