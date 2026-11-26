@@ -1,6 +1,6 @@
 # Spot the Glitch Documentation Hub
 
-Welcome to the technical documentation for **Spot the Glitch** (`v1.1.0`), an automated visual QA benchmark and two-tier test oracle comparing lightweight CLIP linear probes against multimodal Vision-Language Models (VLMs) on gameplay glitch datasets.
+Welcome to the technical documentation for **Spot the Glitch** (`v1.2.0`), an automated visual QA benchmark and two-tier test oracle comparing lightweight CLIP linear probes against multimodal Vision-Language Models (VLMs) on gameplay glitch datasets.
 
 ## Documentation Index
 

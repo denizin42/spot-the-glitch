@@ -36,7 +36,7 @@ sequenceDiagram
 | Detector | Module | Backbone / Transport | Key Implementation Details |
 | :--- | :--- | :--- | :--- |
 | `CLIPLinearProbeDetector` | [`clip_baseline.py`](../src/spot_the_glitch/models/clip_baseline.py) | `openai/clip-vit-base-patch32` (`mps`/`cuda`/`cpu`) with offline 512-dim fallback | L2-normalized `float64` embeddings trained with `LogisticRegression(solver="liblinear")`; avoids macOS arm64 `lbfgs` `matmul` warnings |
-| `GeminiVLMDetector` | [`vlm_gemini.py`](../src/spot_the_glitch/models/vlm_gemini.py) | Google Gemini (`gemini-2.5-flash-lite` notebook default) over **REST** | Resizes frames to `max_dim=640` and sends inline JPEG blobs (`quality=80`, ~77 KB vs. ~1.55 MB PNG), JSON mode (`temperature=0.0`), `120s` timeout, 5-attempt exponential retry on `429`/`503`/`504`/timeouts, empty-candidate recovery, and `thoughts_token_count` accounting |
+| `GeminiVLMDetector` | [`vlm_gemini.py`](../src/spot_the_glitch/models/vlm_gemini.py) | Google Gemini (`gemini-3.8-flash` notebook default) over **REST** | Resizes frames to `max_dim=640` and sends inline JPEG blobs (`quality=80`, ~77 KB vs. ~1.55 MB PNG), JSON mode (`temperature=0.0`), `120s` timeout, 5-attempt exponential retry on `429`/`503`/`504`/timeouts, empty-candidate recovery, and `thoughts_token_count` accounting |
 | `OpenAIVLMDetector` | [`vlm_openai.py`](../src/spot_the_glitch/models/vlm_openai.py) | OpenAI `gpt-4o-mini` / `gpt-4o` | Base64 JPEG vision messages with `response_format={"type": "json_object"}` |
 | `ClaudeVLMDetector` | [`vlm_claude.py`](../src/spot_the_glitch/models/vlm_claude.py) | Anthropic `claude-3-5-sonnet-latest` / `haiku` | Base64 JPEG Anthropic Messages API blocks |
 | `MockVLMDetector` | [`vlm_mock.py`](../src/spot_the_glitch/models/vlm_mock.py) | Offline deterministic simulation | Uses `zlib.crc32(sample_id)` with paradigm-dependent accuracy boosts and token counts |
@@ -63,6 +63,12 @@ To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch
 | Registry Key | Input ($ / 1M tok) | Output ($ / 1M tok) | Local Image Compute ($ / img) |
 | :--- | :---: | :---: | :---: |
 | `clip-linear-probe` | `$0.00` | `$0.00` | `$0.000005` |
+| `gemini-4-carbon` | `$2.00` | `$10.00` | — |
+| `gemini-4-neon` | `$3.00` | `$15.00` | — |
+| `gemini-4-hydrogen` | `$1.50` | `$7.50` | — |
+| `gemini-3.8-flash` | `$0.75` | `$3.75` | — |
+| `gemini-3.5-flash-lite` | `$0.30` | `$2.50` | — |
+| `gemini-3.1-flash-lite` | `$0.25` | `$1.50` | — |
 | `gemini-2.5-flash-lite` | `$0.10` | `$0.40` | — |
 | `gemini-2.5-flash` | `$0.30` | `$2.50` | — |
 | `gpt-4o-mini` | `$0.15` | `$0.60` | — |

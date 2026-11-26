@@ -7,9 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- **Notebook Step 7D Display Fix (`CS440_Group2_Final_Project.ipynb`, `tests/test_linter_checker.py`):** Replaced undefined `show_table()` calls in Step 7D with standard `display(Markdown(...))` + `display(df)` and added a Ruff `F821` undefined-name regression test covering every code cell in both notebooks.
-- **Makefile & CLI Hardening (`Makefile`, `scripts/run_vlm_benchmark.py`, `scripts/sync_mlflow.py`, `tests/test_makefile.py`):** Added `setup` to `.PHONY`/`help`, fixed `make baseline` (`--model-name openai/clip-vit-base-patch32`), updated `make benchmark` (`gemini-2.5-flash-lite` + `.env` auto-loading via `python-dotenv`), added `tracking` to `make install-dev`, added `PYTHONPATH=src` across targets and `python3 -m mlflow ui`, and added TDD Makefile target/tab/dry-run parity tests.
 - *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.
+
+---
+
+## [1.2.0] - 2026-11-26
+
+### Added
+
+- **Gemini 3.x & Gemini 4 Cost Accounting (`evaluation/cost_tracker.py`, `tests/test_evaluator.py`):** Added verified token pricing for `gemini-3.8-flash` (`$0.75/$3.75`), `gemini-3.5-flash-lite` (`$0.30/$2.50`), `gemini-3.1-flash-lite` (`$0.25/$1.50`), `gemini-4-hydrogen` (`$1.50/$7.50`), `gemini-4-neon` (`$3.00/$15.00`), and `gemini-4-carbon` (`$2.00/$10.00`) with 1-to-1 unit tests.
+- **Notebook Undefined-Name & Makefile Parity Guards (`tests/test_linter_checker.py`, `tests/test_makefile.py`):** Added Ruff `F821` verification across all code cells in both notebooks and 3 Makefile `.PHONY`/help/TAB/dry-run parity tests (**101 passing tests**).
+
+### Changed
+
+- **Primary Live Benchmark VLM (`CS440_Group2_Final_Project.ipynb`, `Makefile`, `docs/MODELS_AND_EVALUATION.md`):** Upgraded the default live Gemini benchmark detector from `gemini-2.5-flash-lite` to **`gemini-3.8-flash`** (preserving `v1.1.0` `gemini-2.5-flash-lite` artifacts alongside `v1.2.0` `gemini-3.8-flash` artifacts in `outputs/` and local MLflow).
+
+### Fixed
+
+- **Notebook Step 7D Display Fix (`CS440_Group2_Final_Project.ipynb`, `notebooks/01_quickstart_group2.ipynb`):** Replaced undefined `show_table()` calls in Step 7D with `display(Markdown(...))` + `display(df)`.
+- **Makefile & CLI Hardening (`Makefile`, `scripts/run_vlm_benchmark.py`, `scripts/sync_mlflow.py`):** Added `setup` to `.PHONY`/`help`, fixed `make baseline` (`--model-name openai/clip-vit-base-patch32`), added `.env` auto-loading via `python-dotenv`, added `tracking` to `make install-dev`, added `PYTHONPATH=src` across targets, and switched `make mlflow-ui` to `python3 -m mlflow ui`.
 
 ---
 

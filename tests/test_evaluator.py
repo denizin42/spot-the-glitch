@@ -78,6 +78,28 @@ def test_cost_tracker_handles_clip_prefix_and_local_image_cost():
     assert tracker.pricing.model_name == "clip-linear-probe"
 
 
+def test_cost_tracker_gemini_3x_pricing():
+    t38 = CostTracker(model_name="gemini-3.8-flash")
+    assert t38.pricing.model_name == "gemini-3.8-flash"
+    assert abs(t38.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.75) < 1e-6
+    assert abs(t38.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 3.75) < 1e-6
+
+    t35 = CostTracker(model_name="gemini-3.5-flash-lite")
+    assert t35.pricing.model_name == "gemini-3.5-flash-lite"
+    assert abs(t35.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.30) < 1e-6
+    assert abs(t35.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 2.50) < 1e-6
+
+    t31 = CostTracker(model_name="gemini-3.1-flash-lite")
+    assert t31.pricing.model_name == "gemini-3.1-flash-lite"
+    assert abs(t31.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.25) < 1e-6
+    assert abs(t31.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 1.50) < 1e-6
+
+    t4h = CostTracker(model_name="gemini-4-hydrogen")
+    assert t4h.pricing.model_name == "gemini-4-hydrogen"
+    assert abs(t4h.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 1.50) < 1e-6
+    assert abs(t4h.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 7.50) < 1e-6
+
+
 def test_evaluator_concurrent_workers_preserve_order(tmp_path):
     ds = get_dataset("sample")
     detector = MockVLMDetector(model_name="mock-vlm")

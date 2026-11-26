@@ -114,7 +114,7 @@ class BenchmarkEvaluator:
                 for fut in tqdm(
                     as_completed(futures),
                     total=len(pending_samples),
-                    desc=f"Evaluating {self.detector.model_name}",
+                    desc=f"Evaluating {self.detector.model_name} ({paradigm})",
                     disable=not verbose,
                 ):
                     pred_dict = fut.result()
@@ -122,7 +122,7 @@ class BenchmarkEvaluator:
         else:
             for sample in tqdm(
                 pending_samples,
-                desc=f"Evaluating {self.detector.model_name}",
+                desc=f"Evaluating {self.detector.model_name} ({paradigm})",
                 disable=not verbose,
             ):
                 pred_dict = _run_one(sample)

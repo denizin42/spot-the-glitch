@@ -32,6 +32,12 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
     "clip": ModelPricing("clip-baseline", 0.0, 0.0, 0.000005),
     "clip-linear-probe": ModelPricing("clip-linear-probe", 0.0, 0.0, 0.000005),
     # Google Gemini Models
+    "gemini-4-carbon": ModelPricing("gemini-4-carbon", 2.00, 10.00, 1100),
+    "gemini-4-neon": ModelPricing("gemini-4-neon", 3.00, 15.00, 1100),
+    "gemini-4-hydrogen": ModelPricing("gemini-4-hydrogen", 1.50, 7.50, 1100),
+    "gemini-3.8-flash": ModelPricing("gemini-3.8-flash", 0.75, 3.75, 1100),
+    "gemini-3.5-flash-lite": ModelPricing("gemini-3.5-flash-lite", 0.30, 2.50, 1100),
+    "gemini-3.1-flash-lite": ModelPricing("gemini-3.1-flash-lite", 0.25, 1.50, 1100),
     "gemini-2.5-flash-lite": ModelPricing("gemini-2.5-flash-lite", 0.10, 0.40, 258),
     "gemini-2.5-flash": ModelPricing("gemini-2.5-flash", 0.30, 2.50, 258),
     "gemini-1.5-flash": ModelPricing("gemini-1.5-flash", 0.075, 0.30, 258),
