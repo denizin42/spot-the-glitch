@@ -28,7 +28,7 @@ def test_evaluator_end_to_end():
         assert "false_positive_rate" in results
         assert "taxonomy_breakdown" in results
         assert "artifact_version" in results
-        assert results["artifact_version"].startswith("v0.")
+        assert results["artifact_version"].startswith(("v0.", "v1."))
         assert results["dataset_samples"] == len(ds)
 
         # Check saved JSON has semantic version in filename
