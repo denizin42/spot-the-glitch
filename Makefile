@@ -12,7 +12,7 @@ help:
 	@echo "  make lint          - Run static code checker & Ruff linter"
 	@echo "  make format        - Auto-format code with Ruff"
 	@echo "  make baseline      - Run CLIP linear probe baseline (on sample/dataset)"
-	@echo "  make benchmark     - Run VLM benchmark evaluation (gemini-2.5-flash-lite)"
+	@echo "  make benchmark     - Run VLM benchmark evaluation (gemini-3.8-flash)"
 	@echo "  make analysis      - Run failure taxonomy error analysis"
 	@echo "  make mlflow-sync   - Sync saved outputs/eval_*.json runs into local MLflow"
 	@echo "  make mlflow-ui     - Launch local MLflow tracking UI on http://127.0.0.1:5000"
@@ -53,7 +53,7 @@ baseline:
 	PYTHONPATH=src python3 scripts/run_clip_baseline.py --dataset sample --model-name openai/clip-vit-base-patch32
 
 benchmark:
-	PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-2.5-flash-lite
+	PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-3.8-flash
 
 analysis:
 	PYTHONPATH=src python3 scripts/run_failure_analysis.py

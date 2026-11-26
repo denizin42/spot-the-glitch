@@ -14,8 +14,8 @@
 
 ## Phase 2: Final Live Multi-Dataset Benchmark Execution
 
-- [x] Execute fresh `v1.1.0` live `gemini-2.5-flash-lite` on `VideoGameQA-Bench` (`150 × 3` paradigms: `zero-shot` 67.3% Acc, `few-shot` 52.7% Acc / 1.4% FPR, `reference-based` 61.3% Acc).
-- [x] Execute Step 6 live `gemini-2.5-flash-lite` on balanced `GlitchBench` RQ3 slice (`21 × 4 = 84` images × 3 paradigms, `run_tag="glitchbench"`, 36–42s/run; total credit spend `$0.0842`).
+- [x] Execute `v1.1.0` live `gemini-2.5-flash-lite` run on `VideoGameQA-Bench` (`150 × 3` paradigms).
+- [x] Execute Step 6 live `gemini-2.5-flash-lite` run on balanced `GlitchBench` RQ3 slice (`21 × 4 = 84` images × 3 paradigms, `run_tag="glitchbench"`).
 - [ ] *(Optional — gated external dependency)* If HuggingFace approves `asgaardlab/RefGlitch`, add `HF_TOKEN` to `.env`, download & filter `refglitch`, and run Step 7C paired evaluation.
 - [x] Execute Step 7B to export final `reports/figures/v1.1.0_*.png` and `reports/tables/v1.1.0_uise_benchmark_table.tex` and visually inspect every PNG and LaTeX row.
 

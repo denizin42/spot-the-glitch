@@ -209,7 +209,7 @@ def plot_cost_vs_accuracy_pareto(
     ]
     max_cost = max((p[0] for p in points), default=0.1)
     x_span = max(0.05, max_cost)
-    placed: List[Tuple[float, float]] = []
+    placed: List[Tuple[float, float, int]] = []
 
     for idx, (cost_1k, acc, full_label, paradigm) in enumerate(points):
         marker = markers[idx % len(markers)]
@@ -218,13 +218,21 @@ def plot_cost_vs_accuracy_pareto(
         # Pick left/right alignment and vertical stagger to prevent overlapping callouts
         near_right = max_cost > 0 and cost_1k > 0.65 * max_cost
         ha = "right" if near_right else "left"
-        dx = -8 if near_right else 8
-        dy = 7
+        dx = -10 if near_right else 10
 
-        # Check proximity to previously placed points in normalized plot space
-        for px, py in placed:
-            if abs(cost_1k - px) / x_span < 0.28 and abs(acc - py) < 10.0:
-                dy = -14 if acc <= py else 12
+        nearby_pts = [
+            (px, py, pdy)
+            for px, py, pdy in placed
+            if abs(cost_1k - px) / x_span < 0.30 and abs(acc - py) < 12.0
+        ]
+        if not nearby_pts:
+            dy = 8
+        elif near_right:
+            dy = -18 if len(nearby_pts) == 1 else 24
+        else:
+            # Keep higher-accuracy point above and lower-accuracy point below so leader lines never cross
+            above_prev = all(acc >= py for _, py, _ in nearby_pts)
+            dy = 16 if above_prev else -14
 
         short_tag = f"{paradigm} ({acc:.1f}%)" if paradigm else f"{acc:.1f}%"
         ax.annotate(
@@ -237,7 +245,7 @@ def plot_cost_vs_accuracy_pareto(
             fontsize=8.5,
             arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.7, "alpha": 0.7},
         )
-        placed.append((cost_1k, acc))
+        placed.append((cost_1k, acc, dy))
 
     x_pad = max(0.015, x_span * 0.14)
     ax.set_xlim(-x_pad * 0.65, max_cost + x_pad)

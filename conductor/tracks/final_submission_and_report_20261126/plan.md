@@ -9,7 +9,7 @@
 
 - [ ] Complete human-authored RQ1, RQ2, and RQ3 observation blocks in `CS440_Group2_Final_Project.ipynb` (David, James, Chris).
 - [ ] Draft 4+ page IEEE two-column (`IEEEtran`) manuscript sections (Abstract, Introduction, Methodology, Experiments, Error Analysis, Threats to Validity, Conclusion) 100% human-authored.
-- [ ] Embed `reports/figures/v1.0.0_*.png` figures and `reports/tables/v1.0.0_uise_benchmark_table.tex` into the LaTeX document and compile the final PDF.
+- [ ] Embed `reports/figures/v1.2.0_*.png` (and/or `v1.1.0_*.png`) figures and `reports/tables/v1.2.0_uise_benchmark_table.tex` into the LaTeX document and compile the final PDF.
 - [ ] Proofread figures, table numbers, citations, and formatting against the CS 440 rubric.
 
 ---
