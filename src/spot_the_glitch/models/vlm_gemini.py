@@ -50,7 +50,20 @@ class GeminiVLMDetector(BaseVLMDetector):
 
         contents.extend([test_img, prompt_text])
 
-        response = client.generate_content(contents)
+        response = None
+        for attempt in range(4):
+            try:
+                response = client.generate_content(contents)
+                break
+            except Exception as exc:
+                msg = str(exc).lower()
+                is_rate_limit = any(
+                    tok in msg for tok in ("429", "resourceexhausted", "rate limit", "quota")
+                )
+                if not is_rate_limit or attempt == 3:
+                    raise
+                time.sleep(2.0 * (2**attempt))
+
         latency_ms = (time.time() - t0) * 1000.0
 
         raw_text = response.text or ""

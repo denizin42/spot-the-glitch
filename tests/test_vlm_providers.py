@@ -126,3 +126,54 @@ def test_cost_tracker_exact_usd_math_and_summary():
     assert summary["total_completion_tokens"] == 600
     assert summary["total_cost_usd"] == pytest.approx(0.018)
     assert summary["cost_per_image_usd"] == pytest.approx(0.009)
+
+
+def test_vlm_missing_sdk_vs_placeholder_key_errors(tmp_path, monkeypatch):
+    """Verify BaseVLMDetector distinguishes missing SDK from placeholder API keys."""
+    from spot_the_glitch.models import vlm_gemini
+
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    placeholder_det = GeminiVLMDetector(api_key="your_gemini_api_key_here")
+    with pytest.raises(RuntimeError, match="Gemini API key not configured"):
+        placeholder_det.predict(sample)
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    missing_sdk_det = GeminiVLMDetector(api_key="AIza-test-key")
+    with pytest.raises(RuntimeError, match="SDK not installed"):
+        missing_sdk_det.predict(sample)
+
+
+def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
+    """Verify GeminiVLMDetector retries 429 rate-limit errors before failing."""
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class FakeUsage:
+        prompt_token_count = 300
+        candidates_token_count = 50
+
+    class FakeResponse:
+        text = '{"is_glitched": true, "confidence": 0.9, "glitch_type": "clipping", "explanation": "ok"}'
+        usage_metadata = FakeUsage()
+
+    class FlakyClient:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_content(self, contents):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("429 ResourceExhausted: rate limit exceeded")
+            return FakeResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    fake_client = FlakyClient()
+    det._client = fake_client
+    monkeypatch.setattr("spot_the_glitch.models.vlm_gemini.time.sleep", lambda _s: None)
+
+    res = det.predict(sample)
+    assert fake_client.calls == 2
+    assert res.is_glitched is True
+    assert res.predicted_type == GlitchCategory.CLIPPING

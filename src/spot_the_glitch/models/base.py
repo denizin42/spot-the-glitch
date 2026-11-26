@@ -74,12 +74,20 @@ class BaseVLMDetector(BaseGlitchDetector):
         self.paradigm = paradigm
         self._env_var = env_var
         self._provider_label = provider_label
+        self._sdk_available = sdk_available
         self._client: Optional[Any] = None
-        if self.api_key and sdk_available:
+        if self._has_valid_api_key() and sdk_available:
             try:
                 self._client = self._create_client()
             except (ValueError, RuntimeError):
                 self._client = None
+
+    def _has_valid_api_key(self) -> bool:
+        """Return True if an actual non-placeholder API key is configured."""
+        if not self.api_key:
+            return False
+        cleaned = self.api_key.strip()
+        return bool(cleaned) and not (cleaned.startswith("your_") and cleaned.endswith("_here"))
 
     @abstractmethod
     def _create_client(self) -> Any:
@@ -87,10 +95,20 @@ class BaseVLMDetector(BaseGlitchDetector):
 
     def _require_client(self) -> Any:
         """Return configured SDK client or raise a clear RuntimeError."""
-        if not self.api_key or not self._client:
+        if not self._has_valid_api_key():
             raise RuntimeError(
                 f"{self._provider_label} API key not configured. "
                 f"Set {self._env_var} in .env or pass api_key."
+            )
+        if not self._sdk_available:
+            raise RuntimeError(
+                f"{self._provider_label} SDK not installed. "
+                f"Run `pip install -r requirements.txt` and restart the kernel."
+            )
+        if not self._client:
+            raise RuntimeError(
+                f"{self._provider_label} client failed to initialize. "
+                f"Check {self._env_var} and installed SDK version."
             )
         return self._client
 
