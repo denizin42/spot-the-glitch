@@ -2,9 +2,12 @@
 """Backfill saved Spot the Glitch benchmark outputs into local MLflow SQLite tracking."""
 
 import argparse
+import sys
 from pathlib import Path
 
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from spot_the_glitch.evaluation.mlflow_tracker import MLflowExperimentTracker
 

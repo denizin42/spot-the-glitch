@@ -14,6 +14,12 @@ from spot_the_glitch.models import get_detector
 
 
 def main():
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
+    except ImportError:
+        pass
     parser = argparse.ArgumentParser(
         description="Benchmark VLMs for automated visual glitch detection in games"
     )
