@@ -11,15 +11,20 @@ from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
 class MockVLMDetector(BaseGlitchDetector):
     """Offline mock VLM detector simulating zero-shot and few-shot inference."""
 
-    def __init__(self, model_name: str = "mock-vlm", accuracy_target: float = 0.85):
+    def __init__(
+        self,
+        model_name: str = "mock-vlm",
+        accuracy_target: float = 0.85,
+        paradigm: str = "zero-shot",
+    ):
         super().__init__(model_name=model_name)
         self.accuracy_target = accuracy_target
+        self.paradigm = paradigm
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
         t0 = time.time()
 
-        # Deterministic simulation based on sample attributes
-        # Models often perform well on texture/UI glitches, but struggle with subtle clipping
+        # Deterministic simulation based on sample attributes and paradigm
         simulated_accuracy_by_type = {
             GlitchCategory.TEXTURE: 0.95,
             GlitchCategory.UI: 0.90,
@@ -29,7 +34,15 @@ class MockVLMDetector(BaseGlitchDetector):
             GlitchCategory.OTHER: 0.70,
         }
 
-        prob_success = simulated_accuracy_by_type.get(sample.glitch_type, 0.80)
+        norm_paradigm = self.paradigm.lower().replace("_", "-")
+        if "ref" in norm_paradigm:
+            boost, prompt_tokens, completion_tokens = 0.07, 850, 110
+        elif "few" in norm_paradigm:
+            boost, prompt_tokens, completion_tokens = 0.04, 680, 130
+        else:
+            boost, prompt_tokens, completion_tokens = 0.0, 420, 85
+
+        prob_success = min(0.99, simulated_accuracy_by_type.get(sample.glitch_type, 0.80) + boost)
 
         # Process-independent deterministic hash
         h = zlib.crc32(sample.sample_id.encode("utf-8")) % 100
@@ -56,7 +69,7 @@ class MockVLMDetector(BaseGlitchDetector):
             predicted_type=pred_type,
             explanation=explanation,
             latency_ms=elapsed_ms,
-            prompt_tokens=420,
-            completion_tokens=85,
-            metadata={"simulated": True},
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            metadata={"simulated": True, "paradigm": self.paradigm},
         )

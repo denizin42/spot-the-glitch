@@ -1,6 +1,5 @@
 """OpenAI Vision-Language Model detector (GPT-4o, GPT-4o-mini)."""
 
-import os
 import time
 from typing import Any, Optional
 
@@ -11,15 +10,15 @@ except ImportError:
 
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import (
-    BaseGlitchDetector,
+    BaseVLMDetector,
     PredictionResult,
     build_vlm_prediction_result,
 )
-from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
-from spot_the_glitch.utils.image_utils import image_to_base64, resize_with_aspect
+from spot_the_glitch.models.prompts import parse_vlm_json_response
+from spot_the_glitch.utils.image_utils import image_to_base64
 
 
-class OpenAIVLMDetector(BaseGlitchDetector):
+class OpenAIVLMDetector(BaseVLMDetector):
     """VLM Detector utilizing OpenAI Vision API."""
 
     def __init__(
@@ -28,58 +27,43 @@ class OpenAIVLMDetector(BaseGlitchDetector):
         api_key: Optional[str] = None,
         paradigm: str = "zero-shot",
     ):
-        super().__init__(model_name=model_name)
-        self.api_key = api_key if api_key is not None else os.getenv("OPENAI_API_KEY")
-        self.paradigm = paradigm
-        self._client: Optional[Any] = None
-        self._init_client()
+        super().__init__(
+            model_name=model_name,
+            api_key=api_key,
+            env_var="OPENAI_API_KEY",
+            sdk_available=OpenAI is not None,
+            provider_label="OpenAI",
+            paradigm=paradigm,
+        )
 
-    def _init_client(self) -> None:
-        if not self.api_key or OpenAI is None:
-            return
-        try:
-            self._client = OpenAI(api_key=self.api_key)
-        except (ValueError, RuntimeError):
-            self._client = None
+    def _create_client(self) -> Any:
+        return OpenAI(api_key=self.api_key)
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
-        if not self.api_key or not self._client:
-            raise RuntimeError(
-                "OpenAI API key not configured. Set OPENAI_API_KEY in .env or pass api_key."
-            )
-
+        client = self._require_client()
         t0 = time.time()
-        test_b64 = image_to_base64(resize_with_aspect(sample.load_image(), max_dim=1024))
-        has_ref = sample.reference_image_path is not None
-        ref_img = sample.load_reference_image() if has_ref else None
-        prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
+        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample)
+        test_b64 = image_to_base64(test_img)
 
-        messages = [
-            {
-                "role": "user",
-                "content": [
-                    {"type": "text", "text": prompt_text},
-                    {
-                        "type": "image_url",
-                        "image_url": {"url": f"data:image/jpeg;base64,{test_b64}"},
-                    },
-                ],
-            }
-        ]
-
+        content: list[dict[str, Any]] = [{"type": "text", "text": prompt_text}]
         if ref_img is not None:
-            ref_b64 = image_to_base64(resize_with_aspect(ref_img, max_dim=1024))
-            messages[0]["content"].insert(
-                1,
+            ref_b64 = image_to_base64(ref_img)
+            content.append(
                 {
                     "type": "image_url",
                     "image_url": {"url": f"data:image/jpeg;base64,{ref_b64}"},
-                },
+                }
             )
+        content.append(
+            {
+                "type": "image_url",
+                "image_url": {"url": f"data:image/jpeg;base64,{test_b64}"},
+            }
+        )
 
-        response = self._client.chat.completions.create(
+        response = client.chat.completions.create(
             model=self.model_name,
-            messages=messages,
+            messages=[{"role": "user", "content": content}],
             response_format={"type": "json_object"},
             max_tokens=500,
         )

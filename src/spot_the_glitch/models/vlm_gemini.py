@@ -1,6 +1,5 @@
 """Google Gemini Vision-Language Model detector."""
 
-import os
 import time
 from typing import Any, Optional
 
@@ -11,15 +10,14 @@ except ImportError:
 
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import (
-    BaseGlitchDetector,
+    BaseVLMDetector,
     PredictionResult,
     build_vlm_prediction_result,
 )
-from spot_the_glitch.models.prompts import build_prompt, parse_vlm_json_response
-from spot_the_glitch.utils.image_utils import resize_with_aspect
+from spot_the_glitch.models.prompts import parse_vlm_json_response
 
 
-class GeminiVLMDetector(BaseGlitchDetector):
+class GeminiVLMDetector(BaseVLMDetector):
     """VLM Detector utilizing Google Gemini multimodal API."""
 
     def __init__(
@@ -28,43 +26,31 @@ class GeminiVLMDetector(BaseGlitchDetector):
         api_key: Optional[str] = None,
         paradigm: str = "zero-shot",
     ):
-        super().__init__(model_name=model_name)
-        self.api_key = api_key if api_key is not None else os.getenv("GEMINI_API_KEY")
-        self.paradigm = paradigm
-        self._client: Optional[Any] = None
-        self._init_client()
+        super().__init__(
+            model_name=model_name,
+            api_key=api_key,
+            env_var="GEMINI_API_KEY",
+            sdk_available=genai is not None,
+            provider_label="Gemini",
+            paradigm=paradigm,
+        )
 
-    def _init_client(self) -> None:
-        if not self.api_key or genai is None:
-            return
-        try:
-            genai.configure(api_key=self.api_key)
-            self._client = genai.GenerativeModel(self.model_name)
-        except (ValueError, RuntimeError):
-            self._client = None
+    def _create_client(self) -> Any:
+        genai.configure(api_key=self.api_key)
+        return genai.GenerativeModel(self.model_name)
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
-        if not self.api_key or not self._client:
-            raise RuntimeError(
-                "Gemini API key not configured. Set GEMINI_API_KEY in .env or pass api_key."
-            )
-
+        client = self._require_client()
         t0 = time.time()
-        test_img = resize_with_aspect(sample.load_image(), max_dim=1024)
-        has_ref = sample.reference_image_path is not None
-        ref_img = sample.load_reference_image() if has_ref else None
-        prompt_text = build_prompt(paradigm=self.paradigm, has_reference=has_ref)
+        test_img, ref_img, prompt_text = self._prepare_vlm_inputs(sample)
 
-        contents = []
+        contents: list[Any] = []
         if ref_img is not None:
-            contents.append("Reference Clean Frame:")
-            contents.append(resize_with_aspect(ref_img, max_dim=1024))
-            contents.append("Test Frame to Inspect:")
+            contents.extend(["Reference Clean Frame:", ref_img, "Test Frame to Inspect:"])
 
-        contents.append(test_img)
-        contents.append(prompt_text)
+        contents.extend([test_img, prompt_text])
 
-        response = self._client.generate_content(contents)
+        response = client.generate_content(contents)
         latency_ms = (time.time() - t0) * 1000.0
 
         raw_text = response.text or ""

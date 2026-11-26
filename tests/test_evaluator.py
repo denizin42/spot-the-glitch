@@ -35,3 +35,24 @@ def test_evaluator_end_to_end():
         saved_files = list(tmp_path.glob("eval_v*.json"))
         assert len(saved_files) == 1
         assert results["artifact_version"] in saved_files[0].name
+
+
+def test_evaluator_propagates_paradigm_to_detector(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+
+    zero_eval = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+    zero_res = zero_eval.evaluate(ds.samples, paradigm="zero-shot", verbose=False)
+
+    few_eval = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+    few_res = few_eval.evaluate(ds.samples, paradigm="few-shot", verbose=False)
+
+    ref_eval = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+    ref_res = ref_eval.evaluate(ds.samples, paradigm="reference-based", verbose=False)
+
+    assert detector.paradigm == "reference-based"
+    assert zero_res["predictions"][0]["metadata"]["paradigm"] == "zero-shot"
+    assert few_res["predictions"][0]["metadata"]["paradigm"] == "few-shot"
+    assert ref_res["predictions"][0]["metadata"]["paradigm"] == "reference-based"
+    assert zero_res["total_prompt_tokens"] != few_res["total_prompt_tokens"]
+    assert few_res["total_prompt_tokens"] != ref_res["total_prompt_tokens"]
