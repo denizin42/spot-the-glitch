@@ -51,3 +51,28 @@ def test_clip_linear_probe_no_matmul_warnings():
 
     matmul_warnings = [w for w in caught if "matmul" in str(w.message)]
     assert matmul_warnings == []
+
+
+def test_clip_feature_extractor_caches_weights_and_embeddings(tmp_path):
+    from spot_the_glitch.models import clip_baseline
+
+    clip_baseline._EMBEDDING_CACHE.clear()
+    ds = get_dataset("sample")
+    sample = ds.samples[0]
+
+    ext1 = CLIPFeatureExtractor(cache_dir=tmp_path)
+    ext2 = CLIPFeatureExtractor(cache_dir=tmp_path)
+
+    feat1 = ext1.extract_features(sample.image_path)
+    feat2 = ext2.extract_features(sample.image_path)
+
+    assert np.allclose(feat1, feat2)
+    if ext1._hf_model is not None:
+        assert ext1._hf_model is ext2._hf_model
+
+    # Verify disk cache hit survives clearing in-memory cache
+    cached_files = list(tmp_path.glob("*.npy"))
+    assert len(cached_files) == 1
+    clip_baseline._EMBEDDING_CACHE.clear()
+    feat3 = ext2.extract_features(sample.image_path)
+    assert np.allclose(feat1, feat3)

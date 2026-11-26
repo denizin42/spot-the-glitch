@@ -1,9 +1,11 @@
 """Lightweight CLIP Baseline and Linear Probe for game glitch detection."""
 
+import hashlib
+import os
 import random
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import numpy as np
 from PIL import Image
@@ -14,21 +16,46 @@ from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
 from spot_the_glitch.utils.image_utils import load_image
 
+# Process-wide caches so HuggingFace weights load once and repeated image paths skip re-encoding
+_HF_MODEL_CACHE: Dict[Tuple[str, str], Tuple[Any, Any, str]] = {}
+_EMBEDDING_CACHE: Dict[str, np.ndarray] = {}
+
+
+def _default_embedding_cache_dir() -> Path:
+    base = Path(os.getenv("CACHE_DIR", "data/cache"))
+    return base / "clip_embeddings"
+
 
 class CLIPFeatureExtractor:
     """Extracts normalized visual embeddings from game screenshots."""
 
-    def __init__(self, model_name: str = "openai/clip-vit-base-patch32", device: str = "auto"):
+    def __init__(
+        self,
+        model_name: str = "openai/clip-vit-base-patch32",
+        device: str = "auto",
+        cache_dir: Optional[Union[Path, str]] = None,
+    ):
         self.model_name = model_name
         self.device = device
+        self.cache_dir: Optional[Path] = (
+            Path(cache_dir) if cache_dir is not None else _default_embedding_cache_dir()
+        )
         self._hf_model = None
         self._hf_processor = None
+        self._device = "cpu"
         self._initialized = False
 
     def _try_init_hf_clip(self) -> bool:
-        """Attempt to load HuggingFace transformers CLIP."""
+        """Load HuggingFace transformers CLIP once per process, preferring local cache."""
         if self._initialized:
             return self._hf_model is not None
+
+        cache_key = (self.model_name, self.device)
+        if cache_key in _HF_MODEL_CACHE:
+            self._hf_processor, self._hf_model, self._device = _HF_MODEL_CACHE[cache_key]
+            self._initialized = True
+            return True
+
         try:
             import torch
             from transformers import CLIPModel, CLIPProcessor
@@ -38,25 +65,64 @@ class CLIPFeatureExtractor:
                 if (self.device == "auto" and torch.backends.mps.is_available())
                 else ("cuda" if torch.cuda.is_available() else "cpu")
             )
-            self._hf_processor = CLIPProcessor.from_pretrained(self.model_name)
-            self._hf_model = CLIPModel.from_pretrained(self.model_name).to(dev)
-            self._hf_model.eval()
+            try:
+                processor = CLIPProcessor.from_pretrained(
+                    self.model_name, local_files_only=True
+                )
+                model = CLIPModel.from_pretrained(self.model_name, local_files_only=True).to(dev)
+            except Exception:
+                processor = CLIPProcessor.from_pretrained(self.model_name)
+                model = CLIPModel.from_pretrained(self.model_name).to(dev)
+
+            model.eval()
+            self._hf_processor = processor
+            self._hf_model = model
             self._device = dev
+            _HF_MODEL_CACHE[cache_key] = (processor, model, dev)
             self._initialized = True
             return True
         except Exception:
             self._initialized = True
             return False
 
+    def _embedding_cache_key(
+        self, image: Union[Image.Image, Path, str], backend: str
+    ) -> Optional[str]:
+        if isinstance(image, (Path, str)):
+            path = Path(image)
+            if path.is_file():
+                st = path.stat()
+                raw = f"{backend}|{self.model_name}|{path.resolve()}|{st.st_mtime_ns}|{st.st_size}"
+                return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        return None
+
     def extract_features(self, image: Union[Image.Image, Path, str]) -> np.ndarray:
         """Extract a 512-dim L2-normalized feature vector for an image.
 
         Uses the HuggingFace CLIP vision encoder + projection when available,
         otherwise a deterministic offline descriptor so tests run without weights.
+        Results for file-backed images are cached in memory and on disk (`data/cache/clip_embeddings`).
         """
+        use_hf = self._try_init_hf_clip()
+        backend = "hf" if use_hf else "offline"
+        emb_key = self._embedding_cache_key(image, backend)
+
+        if emb_key is not None:
+            if emb_key in _EMBEDDING_CACHE:
+                return _EMBEDDING_CACHE[emb_key]
+            if self.cache_dir is not None:
+                disk_file = self.cache_dir / f"{emb_key}.npy"
+                if disk_file.is_file():
+                    try:
+                        cached = np.load(disk_file).astype(np.float32)
+                        _EMBEDDING_CACHE[emb_key] = cached
+                        return cached
+                    except Exception:
+                        pass
+
         img = load_image(image)
 
-        if self._try_init_hf_clip():
+        if use_hf:
             import torch
 
             model_inputs = self._hf_processor(images=img, return_tensors="pt")
@@ -80,7 +146,16 @@ class CLIPFeatureExtractor:
         if vector_length > 0.0:
             feature_vector = feature_vector / vector_length
 
-        return feature_vector.astype(np.float32)
+        result = feature_vector.astype(np.float32)
+        if emb_key is not None:
+            _EMBEDDING_CACHE[emb_key] = result
+            if self.cache_dir is not None:
+                try:
+                    self.cache_dir.mkdir(parents=True, exist_ok=True)
+                    np.save(self.cache_dir / f"{emb_key}.npy", result)
+                except OSError:
+                    pass
+        return result
 
     @staticmethod
     def _offline_descriptor(img: Image.Image) -> np.ndarray:
