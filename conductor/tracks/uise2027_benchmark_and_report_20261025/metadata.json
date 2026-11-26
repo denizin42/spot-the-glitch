@@ -18,7 +18,7 @@
       "number": 1,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/1",
       "title": "[Issue #1 — Datasets & Step 2] Implement dataset loaders/stratified split (base.py, videogameqa.py, refglitch.py) & curate splits",
-      "status": "in-progress",
+      "status": "closed",
       "estimate_points": 3,
       "milestone": "Phase 3: Dataset Curation & RQ1 Baseline",
       "assignee": "denizin42"
@@ -27,7 +27,7 @@
       "number": 2,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/2",
       "title": "[Issue #2 — RQ1 Baseline & Step 3] Implement CLIPFeatureExtractor & CLIPLinearProbeDetector (clip_baseline.py) and run 5%-50% scaling",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 3,
       "milestone": "Phase 3: Dataset Curation & RQ1 Baseline",
       "assignee": null
@@ -36,7 +36,7 @@
       "number": 3,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/3",
       "title": "[Issue #3 — RQ2 Metrics, Cost & Step 4/5] Implement metrics.py, cost_tracker.py, and prompts.py; benchmark Zero-Shot & Few-Shot VLMs",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 5,
       "milestone": "Phase 4: RQ2 VLM Paradigms & Cost Frontier",
       "assignee": null
@@ -45,7 +45,7 @@
       "number": 4,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/4",
       "title": "[Issue #4 — RQ2/RQ3 RefGlitch & Step 4B] Implement Reference-Based clean-vs-glitch prompting and evaluate FPR (< 5% target)",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 5,
       "milestone": "Phase 4: RQ2 VLM Paradigms & Cost Frontier",
       "assignee": null
@@ -54,7 +54,7 @@
       "number": 5,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/5",
       "title": "[Issue #5 — RQ3 Taxonomy & Step 6] Implement ErrorAnalyzer.analyze (error_analyzer.py) across 4 glitch categories & audit FP/FN cases",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 3,
       "milestone": "Phase 5: RQ3 Failure Taxonomy & Oracle FSM",
       "assignee": null
@@ -63,7 +63,7 @@
       "number": 6,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/6",
       "title": "[Issue #6 — FSM Oracle & Step 7] Implement VisualQAOracleFSM (fsm.py), calibrate two-tier thresholds, and pass 9/9 mutation tests",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 3,
       "milestone": "Phase 5: RQ3 Failure Taxonomy & Oracle FSM",
       "assignee": null
@@ -72,7 +72,7 @@
       "number": 7,
       "url": "https://github.com/denizin42/spot-the-glitch/issues/7",
       "title": "[Issue #7 — Notebook & v1.0.0 Artifacts] Execute completed CS440_Group2_Final_Project.ipynb end-to-end and export v1.0.0 figures & LaTeX tables",
-      "status": "ready-to-work",
+      "status": "closed",
       "estimate_points": 2,
       "milestone": "Phase 6: v1.0.0 Artifacts & Human Report",
       "assignee": null

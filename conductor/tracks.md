@@ -11,15 +11,15 @@ This file tracks all development, experimental, and submission tracks for **Spot
   - **Implementation Plan:** [`plan.md`](./tracks/uise2027_benchmark_and_report_20261025/plan.md)
   - **Linked GitHub Issues:** [#1](https://github.com/denizin42/spot-the-glitch/issues/1)–[#7](https://github.com/denizin42/spot-the-glitch/issues/7) (Closed)
 
-- [x] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, DataFrame Reporting & `v1.1.0` Release**
-  - **Status:** Completed (`v1.1.0` live VideoGameQA 150×3 + GlitchBench RQ3 84×3 runs, 5 verified figures + LaTeX table, 90/90 tests, PR #28 merged & `v1.1.0` released)
+- [x] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, DataFrame Reporting, MLflow Tracking & `v1.1.0`/`v1.2.0` Releases**
+  - **Status:** Completed (`v1.1.0` `gemini-2.5-flash-lite` + `v1.2.0` `gemini-3.8-flash` live VideoGameQA 150×3 & GlitchBench RQ3 84×3 runs, verified figures & LaTeX tables, local MLflow SQLite tracking, 101/101 tests, PRs `#28`/`#33`–`#36` merged & released)
   - **Track Directory:** [`./tracks/live_experiments_and_v1_release_20261126/`](./tracks/live_experiments_and_v1_release_20261126/index.md)
   - **Specification:** [`spec.md`](./tracks/live_experiments_and_v1_release_20261126/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/live_experiments_and_v1_release_20261126/plan.md)
-  - **Linked PR & Issues:** [PR #28](https://github.com/denizin42/spot-the-glitch/pull/28), [#29](https://github.com/denizin42/spot-the-glitch/issues/29), [#30](https://github.com/denizin42/spot-the-glitch/issues/30) (Closed)
+  - **Linked PRs & Issues:** [PR #28](https://github.com/denizin42/spot-the-glitch/pull/28), [PR #33](https://github.com/denizin42/spot-the-glitch/pull/33), [PR #36](https://github.com/denizin42/spot-the-glitch/pull/36), [#29](https://github.com/denizin42/spot-the-glitch/issues/29), [#30](https://github.com/denizin42/spot-the-glitch/issues/30) (Closed)
 
-- [ ] **Track 3: `final_submission_and_report_20261126` — CS 440 Final Report (100% Human-Authored — NO AI), Walkthrough Video & Canvas Submission**
-  - **Status:** Open — Due Saturday, Nov 28, 2026 at 1:59 AM MST (400 pts)
+- [~] **Track 3: `final_submission_and_report_20261126` — CS 440 Final Report (100% Human-Authored — NO AI), Walkthrough Video & Canvas Submission**
+  - **Status:** Active — Due Saturday, Nov 28, 2026 at 1:59 AM MST (400 pts)
   - **Track Directory:** [`./tracks/final_submission_and_report_20261126/`](./tracks/final_submission_and_report_20261126/index.md)
   - **Specification:** [`spec.md`](./tracks/final_submission_and_report_20261126/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/final_submission_and_report_20261126/plan.md)

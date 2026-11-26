@@ -24,7 +24,7 @@
 
 ## Phase 3: Packaging & Canvas Submission (`group_2.zip`)
 
-- [ ] Verify `README.md` prominently links to `https://github.com/denizin42/spot-the-glitch` and `requirements.txt` lists all runtime dependencies.
-- [ ] Package `group_2.zip` (explicitly excluding `.env`, `data/raw/`, `data/processed/`, `outputs/.ckpt_*.jsonl`, and `.git/`).
+- [x] Verify `README.md` prominently links to `https://github.com/denizin42/spot-the-glitch` and `requirements.txt` lists all runtime dependencies (including `mlflow` & `ipykernel`).
+- [ ] Package `group_2.zip` (explicitly excluding `.env`, `data/raw/`, `data/processed/`, `data/cache/`, `outputs/.ckpt_*.jsonl`, `mlruns/`, `*.db`, and `.git/`).
 - [ ] Upload `group_2.zip`, final IEEE PDF report, and walkthrough video to Canvas before `2026-11-28 01:59 AM MST`.
 - [ ] Submit individual Teams peer evaluations for all Group 2 members and close GitHub Issue #8.
