@@ -53,3 +53,43 @@ def test_secret_scanner_detects_huggingface_token(tmp_path):
     errors = check_python_ast_and_hygiene(tmp_path)
     assert len(errors) == 1
     assert "Potential hardcoded API key" in errors[0]
+
+
+def test_notebook_code_cells_have_no_undefined_names(tmp_path):
+    """Verify both main and mirrored notebooks have no undefined Python symbols (F821)."""
+    import json
+    import subprocess
+    import sys
+
+    repo_root = Path(__file__).resolve().parent.parent
+    notebooks = [
+        repo_root / "CS440_Group2_Final_Project.ipynb",
+        repo_root / "notebooks" / "01_quickstart_group2.ipynb",
+    ]
+    for nb_path in notebooks:
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        lines = []
+        for idx, cell in enumerate(nb["cells"]):
+            if cell.get("cell_type") != "code":
+                continue
+            lines.append(f"# --- CELL {idx} ---")
+            for raw_line in cell.get("source", []):
+                line = raw_line.rstrip("\n")
+                stripped = line.lstrip()
+                if stripped.startswith(("!", "%")):
+                    indent = line[: len(line) - len(stripped)]
+                    lines.append(f"{indent}pass")
+                else:
+                    lines.append(line)
+
+        script_path = tmp_path / f"{nb_path.stem}_combined.py"
+        script_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        proc = subprocess.run(
+            [sys.executable, "-m", "ruff", "check", "--select", "F821", str(script_path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 0, (
+            f"Undefined names in {nb_path.name}:\n{proc.stdout}\n{proc.stderr}"
+        )
