@@ -81,11 +81,11 @@ To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch
 Passing `run_tag` isolates multi-dataset runs inside `outputs/`:
 
 - Default (`run_tag=None`):
-  - Checkpoint: `outputs/.ckpt_v1.1.0_<model>_<paradigm>.jsonl`
-  - Final artifact: `outputs/eval_v1.1.0_<model>_<paradigm>.json`
+  - Checkpoint: `outputs/.ckpt_v1.2.0_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.2.0_<model>_<paradigm>.json`
 - Tagged (`run_tag="glitchbench"`):
-  - Checkpoint: `outputs/.ckpt_v1.1.0_glitchbench_<model>_<paradigm>.jsonl`
-  - Final artifact: `outputs/eval_v1.1.0_glitchbench_<model>_<paradigm>.json`
+  - Checkpoint: `outputs/.ckpt_v1.2.0_glitchbench_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.2.0_glitchbench_<model>_<paradigm>.json`
 
 ## Local MLflow Experiment Tracking (`MLflowExperimentTracker`)
 
