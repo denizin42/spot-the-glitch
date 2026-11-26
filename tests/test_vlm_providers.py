@@ -147,6 +147,9 @@ def test_vlm_missing_sdk_vs_placeholder_key_errors(tmp_path, monkeypatch):
 
 def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
     """Verify GeminiVLMDetector retries 429 rate-limit errors before failing."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
     samples = generate_sample_fixtures(tmp_path)
     sample = samples[0]
 
@@ -179,8 +182,11 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
     assert res.predicted_type == GlitchCategory.CLIPPING
 
 
-def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path):
+def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path, monkeypatch):
     """Verify GeminiVLMDetector includes billed thoughts_token_count in completion_tokens."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
     samples = generate_sample_fixtures(tmp_path)
     sample = samples[0]
 

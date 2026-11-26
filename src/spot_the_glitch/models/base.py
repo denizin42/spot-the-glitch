@@ -100,17 +100,17 @@ class BaseVLMDetector(BaseGlitchDetector):
                 f"{self._provider_label} API key not configured. "
                 f"Set {self._env_var} in .env or pass api_key."
             )
+        if self._client is not None:
+            return self._client
         if not self._sdk_available:
             raise RuntimeError(
                 f"{self._provider_label} SDK not installed. "
                 f"Run `pip install -r requirements.txt` and restart the kernel."
             )
-        if not self._client:
-            raise RuntimeError(
-                f"{self._provider_label} client failed to initialize. "
-                f"Check {self._env_var} and installed SDK version."
-            )
-        return self._client
+        raise RuntimeError(
+            f"{self._provider_label} client failed to initialize. "
+            f"Check {self._env_var} and installed SDK version."
+        )
 
     def _prepare_vlm_inputs(
         self, sample: GlitchSample, max_dim: int = 1024
