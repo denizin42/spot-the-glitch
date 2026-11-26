@@ -10,6 +10,11 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
+from spot_the_glitch.evaluation.mlflow_tracing import (
+    set_span_io,
+    start_trace_span,
+    update_trace_preview,
+)
 from spot_the_glitch.models.base import BaseGlitchDetector
 
 
@@ -174,6 +179,61 @@ class VisualQAOracleFSM:
         If `vlm_detector` is None, the Stage 1 prediction is reused for Stage 2 (single-detector
         mode). Corrupt frames and Stage 2 failures are quarantined.
         """
+        with start_trace_span("visual_qa_oracle_fsm", span_type="CHAIN") as root_span:
+            set_span_io(
+                root_span,
+                inputs={
+                    "sample_id": sample.sample_id,
+                    "image_path": str(sample.image_path),
+                    "has_reference": sample.reference_image_path is not None,
+                    "ground_truth_glitched": bool(sample.is_glitched),
+                    "ground_truth_category": sample.glitch_type.value,
+                    "stage1_model": detector.model_name,
+                    "stage2_model": vlm_detector.model_name if vlm_detector else detector.model_name,
+                    "clip_clean_threshold": clip_clean_threshold,
+                    "min_alert_confidence": self.min_alert_confidence,
+                },
+            )
+            req_preview = (
+                f"sample={sample.sample_id} (gt={'GLITCH' if sample.is_glitched else 'CLEAN'}: "
+                f"{sample.glitch_type.value})"
+            )
+            update_trace_preview(request_preview=req_preview)
+            terminal_state, trace_history = self._process_sample_impl(
+                sample=sample,
+                detector=detector,
+                clip_clean_threshold=clip_clean_threshold,
+                vlm_detector=vlm_detector,
+            )
+            escalated = any(
+                r.event == OracleEvent.CLIP_AMBIGUOUS_OR_ANOMALY for r in trace_history
+            )
+            set_span_io(
+                root_span,
+                outputs={
+                    "terminal_state": terminal_state.value,
+                    "escalated_to_vlm": escalated,
+                    "transitions": [
+                        f"{r.source_state.value}--[{r.event.value}]-->{r.target_state.value}"
+                        for r in trace_history
+                    ],
+                },
+            )
+            update_trace_preview(
+                request_preview=req_preview,
+                response_preview=(
+                    f"{terminal_state.value} (escalated={escalated}, steps={len(trace_history)})"
+                ),
+            )
+            return terminal_state, trace_history
+
+    def _process_sample_impl(
+        self,
+        sample: GlitchSample,
+        detector: BaseGlitchDetector,
+        clip_clean_threshold: float,
+        vlm_detector: Optional[BaseGlitchDetector],
+    ) -> Tuple[OracleState, List[TransitionRecord]]:
         if self._state in TERMINAL_STATES:
             self.trigger(OracleEvent.RESET)
         elif self._state != OracleState.IDLE:

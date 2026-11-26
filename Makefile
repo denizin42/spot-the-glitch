@@ -1,4 +1,4 @@
-.PHONY: help install install-dev setup hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-ui clean mock-run
+.PHONY: help install install-dev setup hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-trace mlflow-ui clean mock-run
 
 help:
 	@echo "Available commands for Group 2 Spot the Glitch project:"
@@ -15,6 +15,7 @@ help:
 	@echo "  make benchmark     - Run VLM benchmark evaluation (gemini-3.8-flash)"
 	@echo "  make analysis      - Run failure taxonomy error analysis"
 	@echo "  make mlflow-sync   - Sync saved outputs/eval_*.json runs into local MLflow"
+	@echo "  make mlflow-trace  - Run traced VisualQAOracleFSM sample into MLflow GenAI Traces"
 	@echo "  make mlflow-ui     - Launch local MLflow tracking UI on http://127.0.0.1:5000"
 	@echo "  make mock-run      - Run end-to-end dry run with synthetic data"
 	@echo "  make clean         - Remove temporary files and caches"
@@ -60,6 +61,9 @@ analysis:
 
 mlflow-sync:
 	PYTHONPATH=src python3 scripts/sync_mlflow.py
+
+mlflow-trace:
+	PYTHONPATH=src python3 scripts/run_traced_oracle.py
 
 mlflow-ui:
 	mkdir -p mlruns && python3 -m mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
