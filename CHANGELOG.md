@@ -7,7 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.
+
+---
+
+## [1.1.0] - 2026-11-26
+
 ### Added
+
+- **Readable Executive DataFrames (`analysis/visualizer.py`, `CS440_Group2_Final_Project.ipynb`):** Added `build_taxonomy_matrix_dataframe()` (compact Model × Category recall matrices), shortened model labels (`CLIP ViT-B/32`), added `Meets <5% FPR?` alert-fatigue flags, suppressed raw console dumps via `print_summary=False`, and added structured Markdown headers for every notebook DataFrame.
+- **CLIP 20% & 50% Comparison Parity (`CS440_Group2_Final_Project.ipynb`, `analysis/visualizer.py`):** Included both `linear-probe-20%` (small-split) and `linear-probe-50%` (strongest CLIP split) across RQ2 comparison tables, Pareto plots, GlitchBench RQ3 taxonomy matrices, and UISE LaTeX tables.
+- **Conductor Tracks for Remaining Work (`conductor/`):** Added Track 2 (`live_experiments_and_v1_release_20261126`) and Track 3 (`final_submission_and_report_20261126`) linked to GitHub Issues `#8` and `#29`–`#32`.
 
 - **Technical Documentation Hub (`docs/`):** Added [`docs/README.md`](docs/README.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DATASETS.md`](docs/DATASETS.md), [`docs/MODELS_AND_EVALUATION.md`](docs/MODELS_AND_EVALUATION.md), and [`docs/ORACLE_FSM_AND_QA.md`](docs/ORACLE_FSM_AND_QA.md) with Mermaid 12.0.0 flowcharts, class hierarchies, sequence diagrams, and FSM state graphs.
 - **GlitchBench 4-Category RQ3 Support (`datasets/glitchbench.py`, `datasets/base.py`, `analysis/taxonomy.py`):** Added `export_glitchbench_category_labels()` to export `glitch-type` and `game` metadata from raw GlitchBench Parquet shards into `labels.json`, added `balanced_category_subsample()` (`21 × 4 = 84` balanced RQ3 samples across Clipping, Animation/Pose, Texture, and UI), and expanded `GlitchCategory.from_str()` keyword heuristics to map all GlitchBench `glitch-type` labels.
@@ -87,7 +97,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lightweight `CLIPLinearProbeDetector` baseline and `GeminiVLMDetector` / `OpenAIVLMDetector` / `MockVLMDetector` wrappers.
 - Core evaluation metrics (`calculate_metrics`), `CostTracker`, and `ErrorAnalyzer`.
 
-[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/denizin42/spot-the-glitch/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/denizin42/spot-the-glitch/releases/tag/v0.1.0

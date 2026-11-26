@@ -1,6 +1,7 @@
 """Visualizers, notebook plotting utilities, and table generators for UISE 2027."""
 
 import math
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Tuple, Union
 
@@ -13,16 +14,33 @@ from spot_the_glitch import __version__, format_semver_tag
 from spot_the_glitch.analysis.error_analyzer import FailureReport
 
 
+def _short_model_label(model_name: str) -> str:
+    """Shorten verbose HF model IDs in tables and plot labels for readability."""
+    return re.sub(r"clip-linear-probe\([^)]*\)", "CLIP ViT-B/32", model_name)
+
+
+_SHORT_CATEGORY_NAMES: Dict[str, str] = {
+    "clipping": "Clipping",
+    "animation_pose": "Animation / Pose",
+    "texture": "Texture",
+    "ui": "UI / HUD",
+    "other": "Other Glitch",
+    "clean": "Clean",
+}
+
+
 def build_comparison_dataframe(benchmark_results: List[Dict[str, Any]]) -> pd.DataFrame:
     """Build a structured pandas DataFrame comparing model accuracy, FPR, F1, and cost."""
     rows = []
     for res in benchmark_results:
+        fpr = res.get("false_positive_rate", 0.0)
         rows.append(
             {
-                "Model / Baseline": res.get("model", "Unknown"),
+                "Model / Baseline": _short_model_label(str(res.get("model", "Unknown"))),
                 "Paradigm": res.get("paradigm", "zero-shot"),
                 "Accuracy (%)": round(res.get("accuracy", 0.0) * 100.0, 2),
-                "FPR (%)": round(res.get("false_positive_rate", 0.0) * 100.0, 2),
+                "FPR (%)": round(fpr * 100.0, 2),
+                "FPR < 5%?": "PASS" if fpr < 0.05 else "FAIL",
                 "FNR (%)": round(res.get("false_negative_rate", 0.0) * 100.0, 2),
                 "Precision": round(res.get("precision", 0.0), 3),
                 "Recall": round(res.get("recall", 0.0), 3),
@@ -30,6 +48,38 @@ def build_comparison_dataframe(benchmark_results: List[Dict[str, Any]]) -> pd.Da
                 "Cost / 1k Images ($)": round(res.get("cost_per_image_usd", 0.0) * 1000.0, 4),
             }
         )
+    return pd.DataFrame(rows)
+
+
+def build_taxonomy_matrix_dataframe(
+    reports_by_model: Dict[str, FailureReport],
+    drop_empty: bool = True,
+) -> pd.DataFrame:
+    """Build a compact Model x Category recall matrix (%) instead of stacked long tables."""
+    if not reports_by_model:
+        return pd.DataFrame()
+
+    first_report = next(iter(reports_by_model.values()))
+    active_cats = [
+        (cat_key, stats.get("total", 0))
+        for cat_key, stats in first_report.category_stats.items()
+        if not drop_empty or stats.get("total", 0) > 0
+    ]
+
+    rows = []
+    for model_label, report in reports_by_model.items():
+        row: Dict[str, Any] = {"Model / Paradigm": _short_model_label(model_label)}
+        recalls: List[float] = []
+        for cat_key, total in active_cats:
+            rec_pct = round(report.category_stats.get(cat_key, {}).get("recall", 0.0) * 100.0, 1)
+            short_cat = _SHORT_CATEGORY_NAMES.get(cat_key, cat_key)
+            row[f"{short_cat} (n={total}) %"] = rec_pct
+            recalls.append(rec_pct)
+        row["Macro Avg Recall (%)"] = round(sum(recalls) / max(1, len(recalls)), 1)
+        row["Missed (FN)"] = len(report.false_negative_samples)
+        row["False Alarms (FP)"] = len(report.false_positive_samples)
+        rows.append(row)
+
     return pd.DataFrame(rows)
 
 
@@ -96,13 +146,6 @@ def plot_clip_probe_scaling(split_results: List[Dict[str, Any]]) -> matplotlib.f
     ax.legend(loc="best", fontsize=9)
     fig.tight_layout()
     return fig
-
-
-def _short_model_label(model_name: str) -> str:
-    """Shorten verbose HF model IDs in plot labels for readability."""
-    if model_name.startswith("clip-linear-probe(") and model_name.endswith(")"):
-        return "clip-linear-probe"
-    return model_name
 
 
 def _escape_latex(text: str) -> str:
@@ -193,7 +236,7 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
         rep = reports_by_model[model_name]
         recalls = [rep.category_stats.get(k, {}).get("recall", 0.0) * 100.0 for k in cat_keys]
         offset = (idx - (len(model_names) - 1) / 2.0) * width
-        short_name = model_name.replace("(openai/clip-vit-base-patch32)", "")
+        short_name = _short_model_label(model_name)
         ax.bar(x + offset, recalls, width, label=short_name)
 
     ax.set_xticks(x)

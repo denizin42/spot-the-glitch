@@ -157,3 +157,27 @@ def test_generate_uise_latex_table_escapes_special_chars():
     assert r"clip\_probe" in latex
     assert r"linear-probe-20\%" in latex
     assert "linear-probe-20% &" not in latex
+
+
+def test_build_taxonomy_matrix_dataframe_pivots_and_drops_empty_categories():
+    from spot_the_glitch.analysis.taxonomy import GlitchCategory
+    from spot_the_glitch.analysis.visualizer import build_taxonomy_matrix_dataframe
+
+    dataset = get_dataset("sample")
+    samples = dataset.samples
+    analyzer = ErrorAnalyzer(
+        target_categories=[*GlitchCategory.benchmark_glitch_types(), GlitchCategory.OTHER]
+    )
+    preds = [{"is_glitched": s.is_glitched, "glitch_type": s.glitch_type.value} for s in samples]
+    rep = analyzer.analyze(samples, preds)
+
+    matrix_df = build_taxonomy_matrix_dataframe(
+        {"clip-linear-probe(openai/clip-vit-base-patch32) (linear-probe-20%)": rep},
+        drop_empty=True,
+    )
+    assert len(matrix_df) == 1
+    assert matrix_df.loc[0, "Model / Paradigm"] == "CLIP ViT-B/32 (linear-probe-20%)"
+    assert "Macro Avg Recall (%)" in matrix_df.columns
+    assert "Missed (FN)" in matrix_df.columns
+    assert "False Alarms (FP)" in matrix_df.columns
+    assert not any("Other" in c for c in matrix_df.columns)  # 0 samples in sample dataset -> dropped
