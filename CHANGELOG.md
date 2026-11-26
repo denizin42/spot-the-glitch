@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Conductor & Track 3 Prerequisite Sync (`README.md`, `requirements.txt`, `conductor/`):** Added explicit GitHub repository link in `README.md` header, added `mlflow>=2.14.0` & `ipykernel>=6.20.0` to `requirements.txt`, and synchronized all Conductor hub/track files with `v1.2.0` (`101` tests, closed `#1`–`#7`/`#29`–`#30`, active Track 3 `#8`/`#31`/`#32`).
 - *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.
 
 ---

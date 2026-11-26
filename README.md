@@ -7,6 +7,7 @@
 [![Target: UISE 2027](https://img.shields.io/badge/Conference_Target-UISE_2027-purple.svg)](#target-and-research-questions-uise-2027)
 
 > **CS440 Term Project — Group 2**  
+> **GitHub Repository:** [https://github.com/denizin42/spot-the-glitch](https://github.com/denizin42/spot-the-glitch)  
 > **Target Conference:** UISE 2027 (ICSE Workshop on User Interface & Automated Software Engineering)  
 > **Authors:** David Jablonski ([@denizin42](https://github.com/denizin42)), James Richardson ([@RichardsonJC](https://github.com/RichardsonJC)), Chris Mills ([@chris-mills03](https://github.com/chris-mills03))  
 > **Release History:** See [CHANGELOG.md](CHANGELOG.md) (follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) & [SemVer](https://semver.org/))
@@ -219,10 +220,10 @@ make mutation-test
 
 We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-commit-config.yaml`, and [`scripts/lint_and_check.py`](scripts/lint_and_check.py):
 
-1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.0.0`).
+1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.2.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 85-test `pytest` suite (including FSM and mutation tests).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 101-test `pytest` suite (including FSM, mutation, Makefile, MLflow, and notebook symbol checks).
 
 ```bash
 # Enable the Git pre-commit hook locally:
