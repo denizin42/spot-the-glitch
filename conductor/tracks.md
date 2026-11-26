@@ -1,12 +1,26 @@
 # Conductor Tracks Registry
 
-This file tracks all development and research tracks for **Spot the Glitch** (`spot-the-glitch`).
+This file tracks all development, experimental, and submission tracks for **Spot the Glitch** (`spot-the-glitch`).
 
 ---
 
-- [~] **Track: `uise2027_benchmark_and_report_20261025` — End-to-End VLM vs. CLIP Visual QA Benchmark, FSM Test Oracle & UISE 2027 Submission**
-  - **Status:** In Progress (Phases 1–2 Completed `[x]`; Phases 3–6 Active `[ ]`)
+- [x] **Track 1: `uise2027_benchmark_and_report_20261025` — Core Benchmark Harness, CLIP Baseline, VLM Evaluators, FSM Oracle & `v1.0.0` Scaffolding (Issues `#1`–`#7` Complete)**
+  - **Status:** Core Engineering Complete (`v1.0.0`, 85 passing tests, 9/9 mutants killed; remaining report work moved to Track 3)
   - **Track Directory:** [`./tracks/uise2027_benchmark_and_report_20261025/`](./tracks/uise2027_benchmark_and_report_20261025/index.md)
   - **Specification:** [`spec.md`](./tracks/uise2027_benchmark_and_report_20261025/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/uise2027_benchmark_and_report_20261025/plan.md)
-  - **Linked GitHub Issues:** [#1](https://github.com/denizin42/spot-the-glitch/issues/1), [#2](https://github.com/denizin42/spot-the-glitch/issues/2), [#3](https://github.com/denizin42/spot-the-glitch/issues/3), [#4](https://github.com/denizin42/spot-the-glitch/issues/4), [#5](https://github.com/denizin42/spot-the-glitch/issues/5), [#6](https://github.com/denizin42/spot-the-glitch/issues/6), [#7](https://github.com/denizin42/spot-the-glitch/issues/7), [#8](https://github.com/denizin42/spot-the-glitch/issues/8)
+  - **Linked GitHub Issues:** [#1](https://github.com/denizin42/spot-the-glitch/issues/1)–[#7](https://github.com/denizin42/spot-the-glitch/issues/7) (Closed)
+
+- [~] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, DataFrame Reporting & `v1.0.0` Release**
+  - **Status:** In Progress (DataFrame notebook refactor complete, GlitchBench 4-category RQ3 live run, PR #28 merge & `v1.0.0` tag)
+  - **Track Directory:** [`./tracks/live_experiments_and_v1_release_20261126/`](./tracks/live_experiments_and_v1_release_20261126/index.md)
+  - **Specification:** [`spec.md`](./tracks/live_experiments_and_v1_release_20261126/spec.md)
+  - **Implementation Plan:** [`plan.md`](./tracks/live_experiments_and_v1_release_20261126/plan.md)
+  - **Linked PR & Issues:** [PR #28](https://github.com/denizin42/spot-the-glitch/pull/28), [#29](https://github.com/denizin42/spot-the-glitch/issues/29), [#30](https://github.com/denizin42/spot-the-glitch/issues/30)
+
+- [ ] **Track 3: `final_submission_and_report_20261126` — CS 440 Final Report (100% Human-Authored — NO AI), Walkthrough Video & Canvas Submission**
+  - **Status:** Open — Due Saturday, Nov 28, 2026 at 1:59 AM MST (400 pts)
+  - **Track Directory:** [`./tracks/final_submission_and_report_20261126/`](./tracks/final_submission_and_report_20261126/index.md)
+  - **Specification:** [`spec.md`](./tracks/final_submission_and_report_20261126/spec.md)
+  - **Implementation Plan:** [`plan.md`](./tracks/final_submission_and_report_20261126/plan.md)
+  - **Linked GitHub Issues:** [#8](https://github.com/denizin42/spot-the-glitch/issues/8) (100% Human-Authored — NO AI), [#31](https://github.com/denizin42/spot-the-glitch/issues/31), [#32](https://github.com/denizin42/spot-the-glitch/issues/32)

@@ -1,7 +1,7 @@
 # 🎮 "Spot the Glitch": Can Vision-Language Models Replace Manual Visual QA in Games?
 
 [![CI](https://github.com/denizin42/spot-the-glitch/actions/workflows/ci.yml/badge.svg)](https://github.com/denizin42/spot-the-glitch/actions)
-[![Version: v0.2.0](https://img.shields.io/badge/version-v0.2.0-green.svg)](CHANGELOG.md)
+[![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-green.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Target: UISE 2027](https://img.shields.io/badge/Conference_Target-UISE_2027-purple.svg)](#target-and-research-questions-uise-2027)
@@ -20,9 +20,23 @@ Manual visual Quality Assurance (QA) is one of the most expensive and time-consu
 This project delivers an empirical benchmark evaluating whether modern **multimodal Vision-Language Models (VLMs)** can serve as reliable automated test oracles, comparing them against a fast, lightweight **CLIP linear-probe baseline** trained on small data splits.
 
 ### Core Objectives
-1. **Model Comparison:** Benchmark zero-shot, few-shot, and reference-based VLM prompting (e.g., Gemini 2.5 Flash, GPT-4o, open Qwen2-VL) against a cheap CLIP feature linear-probe baseline trained on small splits (`5%`, `10%`, `20%`), reporting **Accuracy**, **False Positive Rate (FPR)**, and **Inference Cost ($) per image**.
-2. **Failure Analysis:** Dissect missed glitches across a 4-part visual anomaly taxonomy (**Clipping**, **Animation/Pose**, **Texture**, **UI**) to pinpoint where VLMs fail as automated test oracles and assess developer alert fatigue.
-3. **Formal QA Test Oracle & Mutation Verification:** Model the two-tier verification workflow as a deterministic **Finite State Machine (`VisualQAOracleFSM`)** with alert-fatigue confidence gating, backed by a **Fault-Injection Mutation Testing Suite** achieving a **100% mutation score**.
+
+1. **Model Comparison:** Benchmark zero-shot, few-shot, and reference-based VLM prompting (e.g., Gemini 2.5 Flash / Flash-Lite, GPT-4o-mini, Claude 3.5 Sonnet) against a local CLIP ViT-B/32 linear-probe baseline trained on small splits (`5%`, `10%`, `20%`, `50%`), reporting **Accuracy**, **False Positive Rate (FPR)**, **F1**, and **Inference Cost ($) per 1k images**.
+2. **Failure Analysis:** Dissect missed glitches across a 4-part visual anomaly taxonomy (**Clipping**, **Animation/Pose**, **Texture**, **UI**) using balanced GlitchBench (`21 × 4 = 84` samples) and VideoGameQA-Bench (`1,686` frames) evaluations to pinpoint VLM blind spots and developer alert fatigue.
+3. **Formal QA Test Oracle & Mutation Verification:** Model the two-tier verification workflow as a deterministic **Finite State Machine (`VisualQAOracleFSM`)** with alert-fatigue confidence gating, backed by a **Fault-Injection Mutation Testing Suite** achieving a **100% mutation score (9/9 mutants killed)**.
+
+---
+
+## 📚 Technical Documentation (`docs/`)
+
+Detailed system design, API references, and Mermaid architecture diagrams live in [`docs/`](docs/README.md):
+
+- **[Documentation Hub (`docs/README.md`)](docs/README.md)** — High-level end-to-end pipeline overview and doc index
+- **[Architecture & Class Diagrams (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** — Package dependency graph, dataset/detector class hierarchies, and full module reference
+- **[Datasets & Sampling (`docs/DATASETS.md`)](docs/DATASETS.md)** — VideoGameQA-Bench, GlitchBench (`glitch-type` 4-category export), RefGlitch, filtering, and anti-leakage samplers
+- **[Models & Evaluation Pipeline (`docs/MODELS_AND_EVALUATION.md`)](docs/MODELS_AND_EVALUATION.md)** — CLIP baseline, Gemini REST + 640px JPEG compression, concurrent `BenchmarkEvaluator`, JSONL checkpoint resume, `run_tag` isolation, and `CostTracker`
+- **[Visual QA Oracle FSM & QA Gates (`docs/ORACLE_FSM_AND_QA.md`)](docs/ORACLE_FSM_AND_QA.md)** — `VisualQAOracleFSM` state transitions, alert-fatigue decision flow, 9-mutant catalog, and CI pipeline
+- **[Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md)** — Claude Code, Codex/Copilot, Gemini CLI, and ZenHub setup
 
 ---
 
@@ -56,8 +70,7 @@ python3 scripts/filter_datasets.py --raw-dir /path/outside/onedrive --apply  # w
 
 Output goes to `data/processed/filtered_images/<dataset>/` (gitignored). Load it with, for example,
 `get_dataset("videogameqa", root_dir="data/processed/filtered_images/videogameqa")`.
-Filtered GlitchBench has no labels, and its loader currently defaults every unlabelled image to
-glitched, so do not report accuracy on it without adding annotations.
+Raw GlitchBench Parquet shards retain `glitch-type` and `game` metadata across all 4 RQ3 taxonomy categories (only free-text `description` is withheld); use `export_glitchbench_category_labels()` (invoked automatically in Notebook Step 6) to generate `data/processed/filtered_images/glitchbench/labels.json`. Because GlitchBench contains glitched frames only, use it for **per-category recall (RQ3)** rather than binary FPR/accuracy.
 
 ---
 
@@ -78,19 +91,27 @@ spot-the-glitch/
 │   ├── tracks.md                    # Master Conductor Track Registry
 │   └── tracks/uise2027_benchmark_and_report_20261025/
 ├── configs/
-│   ├── default.yaml                 # Global parameters, SemVer (0.2.0), & seed configuration
+│   ├── default.yaml                 # Global parameters, SemVer (1.0.0), & seed configuration
 │   ├── taxonomy.yaml                # 4-category taxonomy rules & keywords
 │   └── models/                      # Model & prompt configs (CLIP, Gemini, OpenAI)
 ├── data/
 │   ├── sample_data/                 # Built-in synthetic test fixtures (clipping, T-pose, etc.)
+│   ├── processed/filtered_images/   # Filtered static-image datasets (gitignored)
 │   └── raw/                         # Raw benchmark dataset storage (gitignored)
+├── docs/                            # Technical documentation with Mermaid 12.0.0 diagrams
+│   ├── README.md                    # Documentation hub & end-to-end pipeline overview
+│   ├── ARCHITECTURE.md              # Module dependency graph & class hierarchies
+│   ├── DATASETS.md                  # Dataset filtering, taxonomy mapping & sampling strategy
+│   ├── MODELS_AND_EVALUATION.md     # CLIP/VLM wrappers, checkpointing & cost tracking
+│   ├── ORACLE_FSM_AND_QA.md         # VisualQAOracleFSM, mutation catalog & CI gates
+│   └── AI_AND_ZENHUB_GUIDE.md       # Multi-agent AI & ZenHub collaboration guide
 ├── CS440_Group2_Final_Project.ipynb # Primary end-to-end Jupyter Notebook for Group 2
 ├── notebooks/
 │   └── 01_quickstart_group2.ipynb   # Synchronized notebook mirror inside notebooks/
-├── outputs/                         # SemVer-tagged evaluation JSONs (eval_v0.2.0_*.json)
+├── outputs/                         # SemVer-tagged evaluation JSONs & .ckpt_*.jsonl checkpoints
 ├── reports/
-│   ├── figures/                     # SemVer-tagged figures (v0.2.0_*.png)
-│   └── tables/                      # SemVer-tagged UISE 2027 LaTeX tables (v0.2.0_*.tex)
+│   ├── figures/                     # SemVer-tagged figures (v1.0.0_*.png)
+│   └── tables/                      # SemVer-tagged UISE 2027 LaTeX tables (v1.0.0_*.tex)
 ├── scripts/
 │   ├── filter_datasets.py           # Static-image dataset filter & storage report
 │   ├── download_datasets.sh         # Dataset acquisition instructions & automation
@@ -100,14 +121,14 @@ spot-the-glitch/
 │   ├── run_failure_analysis.py      # Taxonomy failure breakdown & LaTeX table generator
 │   ├── run_mutation_tests.py        # Fault-injection mutation testing CLI runner
 │   └── sync_github_issues.sh        # Syncs GitHub Issues #1-#8 with hands-on TODO roadmap
-├── src/spot_the_glitch/             # Core Python package (v0.2.0 — hands-on TODO stubs)
+├── src/spot_the_glitch/             # Core Python package (v1.0.0)
 │   ├── analysis/                    # Taxonomy definitions, ErrorAnalyzer, plots & SemVer exporters
-│   ├── datasets/                    # VideoGameQA, GlitchBench, RefGlitch, Sample loaders
-│   ├── evaluation/                  # Metrics, CostTracker, VisualQAOracleFSM, MutationTestingHarness
-│   ├── models/                      # CLIP Linear Probe, Gemini, OpenAI, Claude, Mock VLM
+│   ├── datasets/                    # VideoGameQA, GlitchBench, RefGlitch, Sample loaders & filter
+│   ├── evaluation/                  # Metrics, CostTracker, Evaluator, VisualQAOracleFSM, Mutation
+│   ├── models/                      # CLIP Linear Probe, BaseVLMDetector, Gemini, OpenAI, Claude, Mock
 │   └── utils/                       # Image utilities & static code/hygiene checker
-├── tests/                           # Autograder unit, FSM, linter, & mutation test suite (37 tests)
-│   └── conftest.py                  # Marks unimplemented TODO stubs as XFAIL (or --strict-todo)
+├── tests/                           # Unit, FSM, linter, & mutation test suite (85 passing tests)
+│   └── conftest.py                  # Supports --strict-todo verification mode
 ├── CHANGELOG.md                     # Keep a Changelog & SemVer release notes
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
 ├── Makefile                         # Developer commands (make test, make lint, make mutation-test)
@@ -120,45 +141,39 @@ spot-the-glitch/
 
 The entire project workflow—dataset gallery visualization, CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`), zero-shot/few-shot/reference-based VLM evaluation, Cost vs. Accuracy Pareto plots, the 4-category Failure Taxonomy breakdown, FSM Oracle trace inspection, and Mutation Testing verification—is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)**.
 
-### 🛠️ Hands-On Team Implementation Roadmap (`TODO (Issue #1–#6)`)
+### 🛠️ Implementation Status (`Issues #1–#8`)
 
-To ensure **David, James, and Chris** understand every algorithm, metric formula, and failure mode deeply enough to write the final report from scratch, the repository's data schemas, VLM SDK plumbing, and automated test suite are scaffolded while the **5 core algorithmic modules** and **notebook experiment cells** are structured as hands-on `TODO` exercises:
+Core algorithmic modules (`Issues #1–#7`) are implemented and verified with **85 passing tests**. Only **Issue #8** (100% human-authored report prose) remains open:
 
-| Issue | Notebook Step | Core Python Files to Implement (`TODO`) | Verification Command (Autograder) |
-| :--- | :--- | :--- | :--- |
-| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | **Step 2** | `datasets/base.py` (`filter_by_glitch_type`, `get_distribution`, `stratified_split`), `videogameqa.py`, `refglitch.py` | `PYTHONPATH=src pytest tests/test_datasets.py --strict-todo` |
-| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | **Step 3 (RQ1)** | `models/clip_baseline.py` (`extract_features`, `fit`, `predict`) | `PYTHONPATH=src pytest tests/test_clip_baseline.py --strict-todo` |
-| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | **Step 4 & 5 (RQ2)** | `evaluation/metrics.py` (`compute_counts`, `calculate_metrics`), `cost_tracker.py`, `models/prompts.py` | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py --strict-todo` |
-| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | **Step 4B (RQ2/RQ3)** | `models/prompts.py` (`REFERENCE_BASED_SYSTEM_PROMPT` & paired clean-vs-glitch evaluation) | `PYTHONPATH=src pytest tests/test_prompts.py --strict-todo` |
-| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | **Step 6 (RQ3)** | `analysis/error_analyzer.py` (`ErrorAnalyzer.analyze`) | `PYTHONPATH=src pytest tests/test_evaluator.py --strict-todo` |
-| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | **Step 7 (Oracle)** | `evaluation/fsm.py` (`VisualQAOracleFSM.trigger`, `process_sample`) | `PYTHONPATH=src pytest tests/test_fsm.py tests/test_mutation.py --strict-todo && make mutation-test` |
-| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | **All Steps (`v1.0.0`)** | Bump SemVer to `1.0.0`, execute completed notebook end-to-end, export `v1.0.0_*` figures & LaTeX table | `make lint && PYTHONPATH=src pytest tests/ --strict-todo` |
-| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | **Report Sections** | **✍️ 100% Human-Authored Report (NO AI)** in `CS440_Group2_Final_Project.ipynb` | Verified by `check_notebook_academic_integrity` |
-
-* **How `tests/conftest.py` Works While Teammates Code in Parallel:** Running `make test` automatically marks unimplemented `NotImplementedError("TODO ...")` stubs as `XFAIL` so teammates can commit and push incremental progress on their assigned issue without CI failing on another teammate's unfinished module. Passing `--strict-todo` treats any remaining `TODO` stub in the target test file as a hard failure.
-
-> **⚠️ CS 440 Academic Integrity & AI Usage Policy:**
-> - **Code, Data Pipelines, & Plotting (Hands-On + AI Code Review Permitted):** Teammates write the core `TODO` implementations and use AI tools as Socratic tutors or isolated code reviewers (`code-reviewer`).
-> - **Written Report & Analysis (100% Human-Authored — NO AI):** Per CS 440 course policy, **AI may NOT be used to write the project report**. Inside `CS440_Group2_Final_Project.ipynb`, all narrative interpretation blocks are marked with `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` as empty placeholders for David, James, and Chris to write in their own words. An automated static guard (`check_notebook_academic_integrity`) verifies these human-only sections on every commit.
+| Issue | Status | Notebook Step | Core Modules | Verification Command |
+| :--- | :---: | :--- | :--- | :--- |
+| **[#1](https://github.com/denizin42/spot-the-glitch/issues/1)** | Done | **Step 2** | `datasets/base.py`, `filtering.py`, `videogameqa.py`, `glitchbench.py`, `refglitch.py` | `PYTHONPATH=src pytest tests/test_datasets.py tests/test_filtering.py` |
+| **[#2](https://github.com/denizin42/spot-the-glitch/issues/2)** | Done | **Step 3 (RQ1)** | `models/clip_baseline.py` (`extract_features`, `fit`, `predict`) | `PYTHONPATH=src pytest tests/test_clip_baseline.py` |
+| **[#3](https://github.com/denizin42/spot-the-glitch/issues/3)** | Done | **Step 4 & 5 (RQ2)** | `evaluation/metrics.py`, `cost_tracker.py`, `models/prompts.py`, `models/vlm_gemini.py` | `PYTHONPATH=src pytest tests/test_metrics.py tests/test_prompts.py tests/test_vlm_providers.py` |
+| **[#4](https://github.com/denizin42/spot-the-glitch/issues/4)** | Done | **Step 4B (RQ2/RQ3)** | `models/prompts.py` & `evaluation/evaluator.py` (concurrency, checkpoints, `run_tag`) | `PYTHONPATH=src pytest tests/test_prompts.py tests/test_evaluator.py` |
+| **[#5](https://github.com/denizin42/spot-the-glitch/issues/5)** | Done | **Step 6 (RQ3)** | `analysis/error_analyzer.py` & GlitchBench 4-category RQ3 recall | `PYTHONPATH=src pytest tests/test_error_analyzer.py tests/test_taxonomy.py` |
+| **[#6](https://github.com/denizin42/spot-the-glitch/issues/6)** | Done | **Step 7 (Oracle)** | `evaluation/fsm.py` (`VisualQAOracleFSM.trigger`, `process_sample`) | `PYTHONPATH=src pytest tests/test_fsm.py tests/test_mutation.py && make mutation-test` |
+| **[#7](https://github.com/denizin42/spot-the-glitch/issues/7)** | Done | **Step 7B (`v1.0.0`)** | SemVer `v1.0.0` alignment, escaped LaTeX table & figure exports | `make lint && PYTHONPATH=src pytest tests/ --strict-todo` |
+| **[#8](https://github.com/denizin42/spot-the-glitch/issues/8)** | Open | **Report Sections** | **✍️ 100% Human-Authored Report (NO AI)** in `CS440_Group2_Final_Project.ipynb` | Verified by `check_notebook_academic_integrity` |
 
 ---
 
-## 🏷️ Semantic Versioning on Generated Artifacts (`v0.2.0`)
+## 🏷️ Semantic Versioning on Generated Artifacts (`v1.0.0`)
 
-All evaluation JSON files, figures, and LaTeX tables generated by the pipeline or Jupyter Notebook are automatically prefixed with the active semantic version (`spot_the_glitch.__version__ == "0.2.0"` -> `v0.2.0`) so experimental runs remain traceable across releases:
+All evaluation JSON files, figures, and LaTeX tables generated by the pipeline or Jupyter Notebook are automatically prefixed with the active semantic version (`spot_the_glitch.__version__ == "1.0.0"` -> `v1.0.0`) so experimental runs remain traceable across releases:
 
-- **Evaluation JSON Reports (`outputs/`):**
-  - `outputs/eval_v0.2.0_mock-vlm_zero-shot.json` (contains `"artifact_version": "v0.2.0"`)
-  - `outputs/eval_v0.2.0_mock-vlm_few-shot.json`
-  - `outputs/eval_v0.2.0_mock-vlm_reference-based.json`
+- **Evaluation JSON Reports & Checkpoints (`outputs/`):**
+  - `outputs/eval_v1.0.0_<model>_<paradigm>.json` (VideoGameQA-Bench RQ1/RQ2 runs)
+  - `outputs/eval_v1.0.0_glitchbench_<model>_<paradigm>.json` (GlitchBench RQ3 4-category runs via `run_tag="glitchbench"`)
+  - `outputs/.ckpt_v1.0.0_<run_tag>_<model>_<paradigm>.jsonl` (per-sample resumable checkpoints for live VLM runs)
 - **Publication Figures (`reports/figures/`):**
-  - `reports/figures/v0.2.0_dataset_gallery.png`
-  - `reports/figures/v0.2.0_rq1_clip_probe_scaling.png`
-  - `reports/figures/v0.2.0_rq2_model_comparison.png`
-  - `reports/figures/v0.2.0_rq2_cost_accuracy_pareto.png`
-  - `reports/figures/v0.2.0_rq3_taxonomy_recall.png`
+  - `reports/figures/v1.0.0_dataset_gallery.png`
+  - `reports/figures/v1.0.0_rq1_clip_probe_scaling.png`
+  - `reports/figures/v1.0.0_rq2_model_comparison.png`
+  - `reports/figures/v1.0.0_rq2_cost_vs_accuracy_pareto.png`
+  - `reports/figures/v1.0.0_rq3_taxonomy_recall.png`
 - **UISE 2027 LaTeX Tables (`reports/tables/`):**
-  - `reports/tables/v0.2.0_uise_benchmark_table.tex`
+  - `reports/tables/v1.0.0_uise_benchmark_table.tex` (with automatic LaTeX escaping for `%`, `_`, `&`)
 
 ---
 
@@ -195,6 +210,7 @@ make fsm-test
 ## 🧬 Mutation Testing & Pre-Commit Linter Hooks
 
 ### Fault-Injection Mutation Testing (`make mutation-test`)
+
 [`src/spot_the_glitch/evaluation/mutation_runner.py`](src/spot_the_glitch/evaluation/mutation_runner.py) injects **9 targeted software mutants** into our metric formulas (FPR denominator swap, FNR inversion, Precision/Recall swap, Accuracy TN omission, F1 arithmetic mean), FSM transition guards (bypassing alert-fatigue suppression, swallowing illegal transitions), taxonomy alias resolution, and VLM token cost accounting. Our test oracle kills **9/9 (100.0%)** of injected mutants:
 
 ```bash
@@ -202,11 +218,13 @@ make mutation-test
 ```
 
 ### Pre-Commit Linter & Static Code Checker (`make hooks` / `make lint`)
+
 We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-commit-config.yaml`, and [`scripts/lint_and_check.py`](scripts/lint_and_check.py):
-1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`0.2.0`).
+
+1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.0.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 29-test `pytest` suite (including FSM and mutation tests).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 85-test `pytest` suite (including FSM and mutation tests).
 
 ```bash
 # Enable the Git pre-commit hook locally:
@@ -250,8 +268,12 @@ python3 scripts/run_clip_baseline.py --split 0.20
 python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm --paradigm zero-shot
 
 # Live Gemini VLM (requires GEMINI_API_KEY in .env):
-python3 scripts/run_vlm_benchmark.py --model gemini-2.5-flash --paradigm zero-shot
+python3 scripts/run_vlm_benchmark.py --model gemini-2.5-flash-lite --paradigm zero-shot
 ```
+
+> **Live Notebook Configuration (`CS440_Group2_Final_Project.ipynb` Step 4B & Step 6):** Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, and set `USE_LIVE_GEMINI = True`. Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`, set to `None` for all 843), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
+
+> **⚠️ CS 440 Academic Integrity & AI Usage Policy:** Per CS 440 course policy, **AI may NOT be used to write the project report**. All narrative interpretation blocks in `CS440_Group2_Final_Project.ipynb` are isolated as `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders enforced by `check_notebook_academic_integrity`.
 
 ### 5. Generate Failure Taxonomy Report & SemVer Paper Table
 

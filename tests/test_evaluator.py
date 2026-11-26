@@ -76,3 +76,71 @@ def test_cost_tracker_handles_clip_prefix_and_local_image_cost():
     cost = tracker.record_inference(prompt_tokens=0, completion_tokens=0, image_count=2)
     assert cost > 0.0
     assert tracker.pricing.model_name == "clip-linear-probe"
+
+
+def test_evaluator_concurrent_workers_preserve_order(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    seq_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, max_workers=1)
+    par_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, max_workers=4)
+
+    assert [p["sample_id"] for p in par_res["predictions"]] == [s.sample_id for s in ds.samples]
+    assert par_res["accuracy"] == seq_res["accuracy"]
+    assert par_res["total_images"] == len(ds)
+
+
+def test_evaluator_checkpoint_resume_skips_completed_samples(tmp_path):
+    ds = get_dataset("sample")
+    calls = []
+
+    class CountingDetector(MockVLMDetector):
+        def predict(self, sample):
+            calls.append(sample.sample_id)
+            return super().predict(sample)
+
+    detector = CountingDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    # First run evaluates only the first 3 samples with checkpointing enabled
+    evaluator.evaluate(ds.samples[:3], paradigm="zero-shot", verbose=False, resume=True)
+    assert len(calls) == 3
+
+    # Second run on full dataset resumes from checkpoint and only predicts remaining samples
+    full_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, resume=True)
+    assert len(calls) == len(ds)
+    assert [p["sample_id"] for p in full_res["predictions"]] == [s.sample_id for s in ds.samples]
+    assert full_res["total_images"] == len(ds)
+
+
+def test_evaluator_run_tag_isolates_output_and_checkpoint_files(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, resume=True)
+    evaluator.evaluate(
+        ds.samples, paradigm="zero-shot", verbose=False, resume=True, run_tag="glitchbench"
+    )
+
+    eval_files = sorted(p.name for p in tmp_path.glob("eval_*.json"))
+    ckpt_files = sorted(p.name for p in tmp_path.glob(".ckpt_*.jsonl"))
+    assert len(eval_files) == 2
+    assert any("glitchbench" in f for f in eval_files)
+    assert len(ckpt_files) == 2
+    assert any("glitchbench" in f for f in ckpt_files)
+
+
+def test_evaluator_print_summary_false_suppresses_ascii_box(tmp_path, capsys):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    res = evaluator.evaluate(
+        ds.samples, paradigm="zero-shot", verbose=True, print_summary=False
+    )
+    captured = capsys.readouterr().out
+    assert "Benchmark Results" not in captured
+    assert "[Taxonomy Failure Breakdown]" not in captured
+    assert res["dataset_samples"] == len(ds)

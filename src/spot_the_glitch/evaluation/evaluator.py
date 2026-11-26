@@ -1,6 +1,8 @@
 """End-to-end benchmark evaluation orchestrator."""
 
 import json
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -19,7 +21,7 @@ from spot_the_glitch.analysis.visualizer import print_ascii_summary
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
 from spot_the_glitch.evaluation.metrics import calculate_metrics
-from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
+from spot_the_glitch.models.base import BaseGlitchDetector
 
 
 class BenchmarkEvaluator:
@@ -46,36 +48,93 @@ class BenchmarkEvaluator:
         samples: List[GlitchSample],
         paradigm: str = "zero-shot",
         verbose: bool = True,
+        max_workers: int = 1,
+        resume: bool = False,
+        run_tag: Optional[str] = None,
+        print_summary: bool = True,
     ) -> Dict[str, Any]:
-        """Run benchmark evaluation over given samples."""
+        """Run benchmark evaluation over given samples with optional concurrency & checkpointing."""
         self.cost_tracker.reset()
-        predictions: List[PredictionResult] = []
-        pred_dicts: List[Dict[str, Any]] = []
 
         if hasattr(self.detector, "paradigm"):
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
 
-        if verbose:
+        safe_model_name = self.detector.model_name.replace("/", "_")
+        tag_prefix = f"{run_tag}_" if run_tag else ""
+        ckpt_file = (
+            self.output_dir
+            / f".ckpt_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.jsonl"
+        )
+        cached_by_id: Dict[str, Dict[str, Any]] = {}
+        if resume and ckpt_file.exists():
+            with open(ckpt_file, "r", encoding="utf-8") as ckpt_in:
+                for line in ckpt_in:
+                    stripped = line.strip()
+                    if not stripped:
+                        continue
+                    try:
+                        rec = json.loads(stripped)
+                        if isinstance(rec, dict) and "sample_id" in rec:
+                            cached_by_id[str(rec["sample_id"])] = rec
+                    except json.JSONDecodeError:
+                        continue
+
+        pending_samples = [s for s in samples if s.sample_id not in cached_by_id]
+        if verbose and print_summary:
+            resumed_note = (
+                f" ({len(samples) - len(pending_samples)} resumed from checkpoint)"
+                if resume and cached_by_id
+                else ""
+            )
             print(
-                f"\n[Evaluator] Running {self.detector.model_name} ({paradigm}) on {len(samples)} samples..."
+                f"\n[Evaluator] Running {self.detector.model_name} ({paradigm}) on "
+                f"{len(samples)} samples{resumed_note}..."
             )
 
-        for sample in tqdm(
-            samples, desc=f"Evaluating {self.detector.model_name}", disable=not verbose
-        ):
-            res = self.detector.predict(sample)
-            predictions.append(res)
-            pred_dicts.append(res.to_dict())
+        write_lock = threading.Lock()
 
-            # Track tokens & cost
+        def _record_checkpoint(pred_dict: Dict[str, Any]) -> None:
+            if not resume:
+                return
+            with write_lock:
+                with open(ckpt_file, "a", encoding="utf-8") as ckpt_out:
+                    ckpt_out.write(json.dumps(pred_dict) + "\n")
+
+        def _run_one(sample: GlitchSample) -> Dict[str, Any]:
+            pred_dict = self.detector.predict(sample).to_dict()
+            _record_checkpoint(pred_dict)
+            return pred_dict
+
+        if max_workers > 1 and len(pending_samples) > 1:
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                futures = {pool.submit(_run_one, s): s for s in pending_samples}
+                for fut in tqdm(
+                    as_completed(futures),
+                    total=len(pending_samples),
+                    desc=f"Evaluating {self.detector.model_name}",
+                    disable=not verbose,
+                ):
+                    pred_dict = fut.result()
+                    cached_by_id[str(pred_dict["sample_id"])] = pred_dict
+        else:
+            for sample in tqdm(
+                pending_samples,
+                desc=f"Evaluating {self.detector.model_name}",
+                disable=not verbose,
+            ):
+                pred_dict = _run_one(sample)
+                cached_by_id[str(pred_dict["sample_id"])] = pred_dict
+
+        pred_dicts = [cached_by_id[s.sample_id] for s in samples]
+        for pred_dict in pred_dicts:
             self.cost_tracker.record_inference(
-                prompt_tokens=res.prompt_tokens,
-                completion_tokens=res.completion_tokens,
+                prompt_tokens=int(pred_dict.get("prompt_tokens", 0)),
+                completion_tokens=int(pred_dict.get("completion_tokens", 0)),
                 image_count=1,
             )
 
         y_true = [s.is_glitched for s in samples]
-        y_pred = [p.is_glitched for p in predictions]
+        y_pred = [bool(p.get("is_glitched", False)) for p in pred_dicts]
 
         metrics = calculate_metrics(y_true, y_pred)
         cost_summary = self.cost_tracker.get_summary()
@@ -93,9 +152,9 @@ class BenchmarkEvaluator:
         }
 
         # Save results artifact with semantic version prefix
-        safe_model_name = self.detector.model_name.replace("/", "_")
         out_file = (
-            self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
+            self.output_dir
+            / f"eval_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.json"
         )
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)
@@ -103,7 +162,7 @@ class BenchmarkEvaluator:
         if hasattr(self.detector, "paradigm"):
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
 
-        if verbose:
+        if verbose and print_summary:
             print_ascii_summary(
                 f"{self.detector.model_name} Benchmark Results ({self.artifact_version})",
                 {

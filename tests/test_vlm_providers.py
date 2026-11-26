@@ -105,6 +105,45 @@ def test_build_vlm_prediction_result():
     assert res.completion_tokens == 50
 
 
+def test_build_vlm_prediction_result_handles_null_fields():
+    """Verify null JSON glitch_type/confidence map safely to CLEAN/OTHER and default confidence."""
+    clean_res = build_vlm_prediction_result(
+        sample_id="s_clean",
+        parsed={"is_glitched": False, "confidence": None, "glitch_type": None, "explanation": None},
+        raw_text='{"is_glitched": false, "glitch_type": null}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert clean_res.is_glitched is False
+    assert clean_res.predicted_type == GlitchCategory.CLEAN
+    assert clean_res.confidence == pytest.approx(0.5)
+    assert clean_res.explanation == ""
+
+    glitch_res = build_vlm_prediction_result(
+        sample_id="s_glitch",
+        parsed={"is_glitched": True, "confidence": 0.8, "glitch_type": None},
+        raw_text='{"is_glitched": true, "glitch_type": null}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert glitch_res.predicted_type == GlitchCategory.OTHER
+
+    word_conf_res = build_vlm_prediction_result(
+        sample_id="s_word",
+        parsed={"is_glitched": "false", "confidence": "high", "glitch_type": "clean"},
+        raw_text='{"is_glitched": "false", "confidence": "high"}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert word_conf_res.is_glitched is False
+    assert word_conf_res.confidence == pytest.approx(0.90)
+
+    pct_conf_res = build_vlm_prediction_result(
+        sample_id="s_pct",
+        parsed={"is_glitched": True, "confidence": "85%", "glitch_type": "ui"},
+        raw_text='{"is_glitched": true, "confidence": "85%"}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert pct_conf_res.confidence == pytest.approx(0.85)
+
+
 def test_cost_tracker_exact_usd_math_and_summary():
     """Verify exact per-million-token USD math, summary totals, and zero-image guard."""
     tracker = CostTracker(model_name="claude-3-5-sonnet")
@@ -126,3 +165,128 @@ def test_cost_tracker_exact_usd_math_and_summary():
     assert summary["total_completion_tokens"] == 600
     assert summary["total_cost_usd"] == pytest.approx(0.018)
     assert summary["cost_per_image_usd"] == pytest.approx(0.009)
+
+
+def test_vlm_missing_sdk_vs_placeholder_key_errors(tmp_path, monkeypatch):
+    """Verify BaseVLMDetector distinguishes missing SDK from placeholder API keys."""
+    from spot_the_glitch.models import vlm_gemini
+
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    placeholder_det = GeminiVLMDetector(api_key="your_gemini_api_key_here")
+    with pytest.raises(RuntimeError, match="Gemini API key not configured"):
+        placeholder_det.predict(sample)
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    missing_sdk_det = GeminiVLMDetector(api_key="AIza-test-key")
+    with pytest.raises(RuntimeError, match="SDK not installed"):
+        missing_sdk_det.predict(sample)
+
+
+def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
+    """Verify GeminiVLMDetector retries 429 rate-limit errors before failing."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class FakeUsage:
+        prompt_token_count = 300
+        candidates_token_count = 50
+
+    class FakeResponse:
+        text = '{"is_glitched": true, "confidence": 0.9, "glitch_type": "clipping", "explanation": "ok"}'
+        usage_metadata = FakeUsage()
+
+    class FlakyClient:
+        def __init__(self):
+            self.calls = 0
+            self.last_contents = []
+            self.last_kwargs = {}
+
+        def generate_content(self, contents, **kwargs):
+            self.calls += 1
+            self.last_contents = contents
+            self.last_kwargs = kwargs
+            if self.calls == 1:
+                raise RuntimeError("429 ResourceExhausted: rate limit exceeded")
+            return FakeResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    fake_client = FlakyClient()
+    det._client = fake_client
+    monkeypatch.setattr("spot_the_glitch.models.vlm_gemini.time.sleep", lambda _s: None)
+
+    res = det.predict(sample)
+    assert fake_client.calls == 2
+    jpeg_blobs = [item for item in fake_client.last_contents if isinstance(item, dict)]
+    assert len(jpeg_blobs) >= 1
+    assert all(b["mime_type"] == "image/jpeg" for b in jpeg_blobs)
+    assert fake_client.last_kwargs["request_options"]["timeout"] == 120
+    assert fake_client.last_kwargs["generation_config"]["response_mime_type"] == "application/json"
+    assert res.is_glitched is True
+    assert res.predicted_type == GlitchCategory.CLIPPING
+
+
+def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path, monkeypatch):
+    """Verify GeminiVLMDetector includes billed thoughts_token_count in completion_tokens."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class ThinkingUsage:
+        prompt_token_count = 500
+        candidates_token_count = 100
+        thoughts_token_count = 400
+
+    class ThinkingResponse:
+        text = '{"is_glitched": false, "confidence": 0.95, "glitch_type": "clean", "explanation": "ok"}'
+        usage_metadata = ThinkingUsage()
+
+    class StubClient:
+        def generate_content(self, contents, **kwargs):
+            return ThinkingResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    det._client = StubClient()
+    res = det.predict(sample)
+    assert res.prompt_tokens == 500
+    assert res.completion_tokens == 500
+
+
+def test_gemini_handles_empty_candidate_response_without_crashing(tmp_path, monkeypatch):
+    """Verify GeminiVLMDetector survives response.text ValueError (empty candidate parts)."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    monkeypatch.setattr("spot_the_glitch.models.vlm_gemini.time.sleep", lambda _s: None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class EmptyResponse:
+        candidates = []
+        usage_metadata = None
+
+        @property
+        def text(self):
+            raise ValueError("Invalid operation: The `response.text` quick accessor requires a Part")
+
+    class EmptyClient:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_content(self, contents, **kwargs):
+            self.calls += 1
+            return EmptyResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    client = EmptyClient()
+    det._client = client
+    res = det.predict(sample)
+    assert client.calls == 2
+    assert res.is_glitched is False
+    assert res.predicted_type == GlitchCategory.CLEAN

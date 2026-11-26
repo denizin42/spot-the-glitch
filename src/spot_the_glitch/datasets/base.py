@@ -130,3 +130,67 @@ class BaseGlitchDataset(ABC):
             train_samples.extend(group[:split_idx])
             test_samples.extend(group[split_idx:])
         return train_samples, test_samples
+
+
+def stratified_subsample(
+    samples: List[GlitchSample],
+    limit: Optional[int],
+    random_seed: int = 42,
+) -> List[GlitchSample]:
+    """Return a deterministic stratified subset of at most `limit` samples by glitch_type."""
+    if limit is None or limit <= 0 or limit >= len(samples):
+        return list(samples)
+
+    groups: Dict[GlitchCategory, List[GlitchSample]] = defaultdict(list)
+    for sample in samples:
+        groups[sample.glitch_type].append(sample)
+
+    rng = random.Random(random_seed)
+    total = len(samples)
+    quotas: Dict[GlitchCategory, int] = {}
+    remainders: List[Tuple[float, GlitchCategory]] = []
+
+    for cat, group in groups.items():
+        exact = (len(group) / total) * limit
+        base_take = int(exact)
+        quotas[cat] = base_take
+        remainders.append((exact - base_take, cat))
+
+    remaining = limit - sum(quotas.values())
+    for _, cat in sorted(remainders, key=lambda pair: (-pair[0], pair[1].value)):
+        if remaining <= 0:
+            break
+        if quotas[cat] < len(groups[cat]):
+            quotas[cat] += 1
+            remaining -= 1
+
+    selected: List[GlitchSample] = []
+    for cat in sorted(groups.keys(), key=lambda c: c.value):
+        group_copy = list(groups[cat])
+        rng.shuffle(group_copy)
+        selected.extend(group_copy[: quotas[cat]])
+
+    rng.shuffle(selected)
+    return selected
+
+
+def balanced_category_subsample(
+    samples: List[GlitchSample],
+    per_category: int = 21,
+    categories: Optional[List[GlitchCategory]] = None,
+    random_seed: int = 42,
+) -> List[GlitchSample]:
+    """Select up to `per_category` deterministic random samples from each target glitch category."""
+    target_cats = categories or GlitchCategory.benchmark_glitch_types()
+    groups: Dict[GlitchCategory, List[GlitchSample]] = defaultdict(list)
+    for sample in samples:
+        if sample.glitch_type in target_cats:
+            groups[sample.glitch_type].append(sample)
+
+    rng = random.Random(random_seed)
+    selected: List[GlitchSample] = []
+    for cat in target_cats:
+        group_copy = list(groups.get(cat, []))
+        rng.shuffle(group_copy)
+        selected.extend(group_copy[:per_category])
+    return selected

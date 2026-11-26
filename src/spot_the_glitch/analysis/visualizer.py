@@ -129,7 +129,7 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
     x = np.arange(len(labels))
     width = 0.25
 
-    fig, ax = plt.subplots(figsize=(9.0, 4.8))
+    fig, ax = plt.subplots(figsize=(10.2, 4.8))
     ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
     ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
     ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
@@ -188,7 +188,7 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
     x = np.arange(len(categories))
     width = 0.8 / max(1, len(model_names))
 
-    fig, ax = plt.subplots(figsize=(9.5, 4.8))
+    fig, ax = plt.subplots(figsize=(10.4, 5.0))
     for idx, model_name in enumerate(model_names):
         rep = reports_by_model[model_name]
         recalls = [rep.category_stats.get(k, {}).get("recall", 0.0) * 100.0 for k in cat_keys]
@@ -199,14 +199,14 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
     ax.set_xticks(x)
     ax.set_xticklabels(categories, fontsize=8.5)
     ax.set_ylabel("Detection Recall (%)", fontsize=10)
-    ax.set_ylim(0, 122)
+    ax.set_ylim(0, 126)
     ax.set_title(
         "RQ3: Glitch Detection Recall Across the Glitch Taxonomy",
         fontsize=11,
         fontweight="bold",
     )
     ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="upper center", ncol=2, fontsize=8.5, frameon=True)
+    ax.legend(loc="upper center", ncol=3, fontsize=8.0, frameon=True)
     fig.tight_layout()
     return fig
 
