@@ -76,3 +76,33 @@ def test_clip_feature_extractor_caches_weights_and_embeddings(tmp_path):
     clip_baseline._EMBEDDING_CACHE.clear()
     feat3 = ext2.extract_features(sample.image_path)
     assert np.allclose(feat1, feat3)
+
+
+def test_clip_extract_features_batch_and_predict_batch_match_single(tmp_path):
+    from spot_the_glitch.models import clip_baseline
+
+    clip_baseline._EMBEDDING_CACHE.clear()
+    ds = get_dataset("sample")
+    samples = ds.samples
+
+    ext = CLIPFeatureExtractor(cache_dir=tmp_path)
+    batch_mat = ext.extract_features_batch([s.image_path for s in samples], batch_size=3)
+    assert batch_mat.shape == (len(samples), 512)
+    norms = np.linalg.norm(batch_mat, axis=1)
+    assert np.allclose(norms, 1.0, atol=1e-3)
+
+    single_mat = np.stack([ext.extract_features(s.image_path) for s in samples])
+    assert np.allclose(batch_mat, single_mat, atol=1e-4)
+
+    detector = CLIPLinearProbeDetector(c_param=1.0, random_seed=42)
+    detector.feature_extractor = ext
+    detector.fit(samples, train_split=0.50)
+
+    single_preds = [detector.predict(s) for s in samples]
+    batch_preds = detector.predict_batch(samples)
+    assert len(batch_preds) == len(single_preds)
+    for sp, bp in zip(single_preds, batch_preds):
+        assert bp.sample_id == sp.sample_id
+        assert bp.is_glitched == sp.is_glitched
+        assert bp.predicted_type == sp.predicted_type
+        assert abs(bp.confidence - sp.confidence) < 1e-4

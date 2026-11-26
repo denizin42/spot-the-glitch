@@ -157,6 +157,93 @@ class CLIPFeatureExtractor:
                     pass
         return result
 
+    def extract_features_batch(
+        self,
+        images: List[Union[Image.Image, Path, str]],
+        batch_size: int = 32,
+    ) -> np.ndarray:
+        """Extract an (N, 512) float32 matrix of L2-normalized embeddings using batched inference."""
+        if not images:
+            return np.empty((0, 512), dtype=np.float32)
+
+        use_hf = self._try_init_hf_clip()
+        backend = "hf" if use_hf else "offline"
+        results: List[Optional[np.ndarray]] = [None] * len(images)
+        missing_indices: List[int] = []
+        missing_keys: List[Optional[str]] = []
+
+        for idx, image in enumerate(images):
+            emb_key = self._embedding_cache_key(image, backend)
+            cached: Optional[np.ndarray] = None
+            if emb_key is not None:
+                if emb_key in _EMBEDDING_CACHE:
+                    cached = _EMBEDDING_CACHE[emb_key]
+                elif self.cache_dir is not None:
+                    disk_file = self.cache_dir / f"{emb_key}.npy"
+                    if disk_file.is_file():
+                        try:
+                            cached = np.load(disk_file).astype(np.float32)
+                            _EMBEDDING_CACHE[emb_key] = cached
+                        except Exception:
+                            cached = None
+            if cached is not None:
+                results[idx] = cached
+            else:
+                missing_indices.append(idx)
+                missing_keys.append(emb_key)
+
+        if missing_indices:
+            if use_hf:
+                import torch
+
+                for start in range(0, len(missing_indices), max(1, batch_size)):
+                    chunk_idxs = missing_indices[start : start + batch_size]
+                    chunk_keys = missing_keys[start : start + batch_size]
+                    pil_batch = [load_image(images[i]) for i in chunk_idxs]
+                    model_inputs = self._hf_processor(images=pil_batch, return_tensors="pt")
+                    model_inputs = {
+                        k: v.to(self._device) for k, v in model_inputs.items()
+                    }
+                    with torch.no_grad():
+                        vision_outputs = self._hf_model.vision_model(**model_inputs)
+                        image_embeddings = self._hf_model.visual_projection(
+                            vision_outputs.pooler_output
+                        )
+                    vecs = image_embeddings.cpu().numpy().astype(np.float32)
+                    norms = np.linalg.norm(vecs, axis=1, keepdims=True)
+                    vecs = np.divide(vecs, norms, out=np.zeros_like(vecs), where=norms > 0.0)
+
+                    for local_i, orig_idx in enumerate(chunk_idxs):
+                        vec = vecs[local_i]
+                        results[orig_idx] = vec
+                        emb_key = chunk_keys[local_i]
+                        if emb_key is not None:
+                            _EMBEDDING_CACHE[emb_key] = vec
+                            if self.cache_dir is not None:
+                                try:
+                                    self.cache_dir.mkdir(parents=True, exist_ok=True)
+                                    np.save(self.cache_dir / f"{emb_key}.npy", vec)
+                                except OSError:
+                                    pass
+            else:
+                for orig_idx, emb_key in zip(missing_indices, missing_keys):
+                    vec = self._offline_descriptor(load_image(images[orig_idx]))
+                    norm = float(np.linalg.norm(vec))
+                    if norm > 0.0:
+                        vec = vec / norm
+                    vec = vec.astype(np.float32)
+                    results[orig_idx] = vec
+                    if emb_key is not None:
+                        _EMBEDDING_CACHE[emb_key] = vec
+                        if self.cache_dir is not None:
+                            try:
+                                self.cache_dir.mkdir(parents=True, exist_ok=True)
+                                np.save(self.cache_dir / f"{emb_key}.npy", vec)
+                            except OSError:
+                                pass
+
+        return np.stack([r for r in results if r is not None]).astype(np.float32)
+
     @staticmethod
     def _offline_descriptor(img: Image.Image) -> np.ndarray:
         """Deterministic 512-dim fallback (256 thumbnail pixels + 256-bin brightness histogram)."""
@@ -222,8 +309,8 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         if len(set(labels.tolist())) < 2:
             raise ValueError("Linear probe needs at least one glitched and one clean training sample.")
 
-        feature_matrix = np.stack(
-            [self.feature_extractor.extract_features(sample.image_path) for sample in selected_samples]
+        feature_matrix = self.feature_extractor.extract_features_batch(
+            [sample.image_path for sample in selected_samples]
         ).astype(np.float64)
 
         self.classifier = LogisticRegression(
@@ -282,3 +369,40 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             explanation=explanation,
             latency_ms=latency_ms,
         )
+
+    def predict_batch(self, samples: List[GlitchSample]) -> List[PredictionResult]:
+        """Vectorized batch prediction using batched CLIP extraction and a single NumPy/sklearn call."""
+        if not samples:
+            return []
+
+        start_time = time.perf_counter()
+        feature_matrix = self.feature_extractor.extract_features_batch(
+            [sample.image_path for sample in samples]
+        ).astype(np.float64)
+
+        if self.is_trained and self.classifier is not None:
+            probs = self.classifier.predict_proba(feature_matrix)[:, 1]
+            is_glitched_arr = probs >= 0.5
+            conf_arr = np.where(is_glitched_arr, probs, 1.0 - probs)
+        else:
+            probs = np.full(len(samples), 0.5, dtype=np.float64)
+            is_glitched_arr = np.zeros(len(samples), dtype=bool)
+            conf_arr = np.full(len(samples), 0.5, dtype=np.float64)
+
+        per_sample_ms = ((time.perf_counter() - start_time) * 1000.0) / len(samples)
+        trained = self.is_trained and self.classifier is not None
+        return [
+            PredictionResult(
+                sample_id=sample.sample_id,
+                is_glitched=bool(glitched),
+                confidence=float(conf),
+                predicted_type=GlitchCategory.OTHER if glitched else GlitchCategory.CLEAN,
+                explanation=(
+                    f"Linear probe glitch probability: {float(prob):.3f}"
+                    if trained
+                    else "Linear probe not trained; returning uninformative default."
+                ),
+                latency_ms=per_sample_ms,
+            )
+            for sample, prob, glitched, conf in zip(samples, probs, is_glitched_arr, conf_arr)
+        ]
