@@ -6,10 +6,41 @@ team-annotated or local ground-truth labels if provided.
 """
 
 import json
-from typing import Dict
+from pathlib import Path
+from typing import Any, Dict
+
+import pyarrow.parquet as pq
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample
+
+
+def export_glitchbench_category_labels(raw_dir: Path, filtered_dir: Path) -> Path:
+    """Export GlitchBench `glitch-type` and `game` metadata from raw Parquet into `labels.json`."""
+    shards = sorted((raw_dir / "data").glob("*.parquet")) or sorted(raw_dir.glob("*.parquet"))
+    if not shards:
+        raise FileNotFoundError(f"No GlitchBench Parquet shards found under {raw_dir}")
+
+    labels: Dict[str, Dict[str, Any]] = {}
+    for shard in shards:
+        with pq.ParquetFile(shard) as pf:
+            cols = [c for c in ("id", "glitch-type", "game") if c in pf.schema_arrow.names]
+            if "id" not in cols or "glitch-type" not in cols:
+                continue
+            for rg in range(pf.num_row_groups):
+                tbl = pf.read_row_group(rg, columns=cols)
+                for row in tbl.to_pylist():
+                    sid = str(row["id"])
+                    labels[sid] = {
+                        "is_glitched": True,
+                        "category": str(row.get("glitch-type") or ""),
+                        "game": str(row.get("game") or "UnknownGame"),
+                    }
+
+    filtered_dir.mkdir(parents=True, exist_ok=True)
+    out_path = filtered_dir / "labels.json"
+    out_path.write_text(json.dumps(labels, indent=2) + "\n", encoding="utf-8")
+    return out_path
 
 
 class GlitchBenchDataset(BaseGlitchDataset):
@@ -49,11 +80,11 @@ class GlitchBenchDataset(BaseGlitchDataset):
                 break
 
         # Scan image files
-        valid_exts = {".png", ".jpg", ".jpeg", ".webp"}
+        valid_exts = {".png", ".jpg", ".jpeg", ".webp", ".bmp"}
         image_files = sorted([p for p in images_dir.iterdir() if p.suffix.lower() in valid_exts])
 
         for p in image_files:
-            ann = labels_map.get(p.name, {})
+            ann = labels_map.get(p.name) or labels_map.get(p.stem, {})
             # If labels are withheld, default is_glitched to True (as GlitchBench focuses on glitches)
             # or use annotated value
             is_glitched = ann.get("is_glitched", True)
@@ -70,6 +101,6 @@ class GlitchBenchDataset(BaseGlitchDataset):
                 game_name=ann.get("game", "UnknownGame"),
                 reference_image_path=None,
                 description=ann.get("description", "GlitchBench unlabelled test image"),
-                metadata={"labels_withheld": len(labels_map) == 0, **ann},
+                metadata={"labels_withheld": not bool(ann), **ann},
             )
             self._samples.append(sample)

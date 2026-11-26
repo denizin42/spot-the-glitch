@@ -179,6 +179,49 @@ def test_stratified_subsample_preserves_classes_and_caps_size():
     assert len(stratified_subsample(ds.samples, limit=100)) == len(ds)
 
 
+def test_balanced_category_subsample_and_glitchbench_label_export(tmp_path):
+    import pandas as pd
+
+    from spot_the_glitch.datasets.base import balanced_category_subsample
+    from spot_the_glitch.datasets.glitchbench import (
+        GlitchBenchDataset,
+        export_glitchbench_category_labels,
+    )
+
+    raw_dir = tmp_path / "raw_gb" / "data"
+    raw_dir.mkdir(parents=True)
+    pd.DataFrame(
+        {
+            "id": ["s1", "s2", "s3", "s4"],
+            "glitch-type": [
+                "Physics, Collision, and Spawn Issues",
+                "Animation and Pose Errors",
+                "Rendering and Texture Issues",
+                "Camera, User Interface and Lighting Issues",
+            ],
+            "game": ["GameA", "GameB", "GameC", "GameD"],
+        }
+    ).to_parquet(raw_dir / "test.parquet", index=False)
+
+    filt_dir = tmp_path / "filt_gb"
+    (filt_dir / "images").mkdir(parents=True)
+    for sid in ("s1", "s2", "s3", "s4"):
+        (filt_dir / "images" / f"{sid}.png").write_bytes(b"fake")
+
+    labels_path = export_glitchbench_category_labels(tmp_path / "raw_gb", filt_dir)
+    assert labels_path.exists()
+
+    gb_ds = GlitchBenchDataset(filt_dir)
+    assert len(gb_ds) == 4
+    cats = {s.glitch_type for s in gb_ds.samples}
+    assert cats == set(GlitchCategory.benchmark_glitch_types())
+    assert all(not s.metadata["labels_withheld"] for s in gb_ds.samples)
+
+    balanced = balanced_category_subsample(gb_ds.samples, per_category=1, random_seed=42)
+    assert len(balanced) == 4
+    assert {s.glitch_type for s in balanced} == set(GlitchCategory.benchmark_glitch_types())
+
+
 def test_videogameqa_parquet_loader(tmp_path):
     import pandas as pd
 

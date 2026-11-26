@@ -112,3 +112,21 @@ def test_evaluator_checkpoint_resume_skips_completed_samples(tmp_path):
     assert len(calls) == len(ds)
     assert [p["sample_id"] for p in full_res["predictions"]] == [s.sample_id for s in ds.samples]
     assert full_res["total_images"] == len(ds)
+
+
+def test_evaluator_run_tag_isolates_output_and_checkpoint_files(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, resume=True)
+    evaluator.evaluate(
+        ds.samples, paradigm="zero-shot", verbose=False, resume=True, run_tag="glitchbench"
+    )
+
+    eval_files = sorted(p.name for p in tmp_path.glob("eval_*.json"))
+    ckpt_files = sorted(p.name for p in tmp_path.glob(".ckpt_*.jsonl"))
+    assert len(eval_files) == 2
+    assert any("glitchbench" in f for f in eval_files)
+    assert len(ckpt_files) == 2
+    assert any("glitchbench" in f for f in ckpt_files)

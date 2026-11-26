@@ -172,3 +172,25 @@ def stratified_subsample(
 
     rng.shuffle(selected)
     return selected
+
+
+def balanced_category_subsample(
+    samples: List[GlitchSample],
+    per_category: int = 21,
+    categories: Optional[List[GlitchCategory]] = None,
+    random_seed: int = 42,
+) -> List[GlitchSample]:
+    """Select up to `per_category` deterministic random samples from each target glitch category."""
+    target_cats = categories or GlitchCategory.benchmark_glitch_types()
+    groups: Dict[GlitchCategory, List[GlitchSample]] = defaultdict(list)
+    for sample in samples:
+        if sample.glitch_type in target_cats:
+            groups[sample.glitch_type].append(sample)
+
+    rng = random.Random(random_seed)
+    selected: List[GlitchSample] = []
+    for cat in target_cats:
+        group_copy = list(groups.get(cat, []))
+        rng.shuffle(group_copy)
+        selected.extend(group_copy[:per_category])
+    return selected

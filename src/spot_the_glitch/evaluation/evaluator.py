@@ -50,6 +50,7 @@ class BenchmarkEvaluator:
         verbose: bool = True,
         max_workers: int = 1,
         resume: bool = False,
+        run_tag: Optional[str] = None,
     ) -> Dict[str, Any]:
         """Run benchmark evaluation over given samples with optional concurrency & checkpointing."""
         self.cost_tracker.reset()
@@ -58,8 +59,10 @@ class BenchmarkEvaluator:
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
 
         safe_model_name = self.detector.model_name.replace("/", "_")
+        tag_prefix = f"{run_tag}_" if run_tag else ""
         ckpt_file = (
-            self.output_dir / f".ckpt_{self.artifact_version}_{safe_model_name}_{paradigm}.jsonl"
+            self.output_dir
+            / f".ckpt_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.jsonl"
         )
         cached_by_id: Dict[str, Dict[str, Any]] = {}
         if resume and ckpt_file.exists():
@@ -149,7 +152,8 @@ class BenchmarkEvaluator:
 
         # Save results artifact with semantic version prefix
         out_file = (
-            self.output_dir / f"eval_{self.artifact_version}_{safe_model_name}_{paradigm}.json"
+            self.output_dir
+            / f"eval_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.json"
         )
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)

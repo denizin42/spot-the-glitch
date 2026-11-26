@@ -17,6 +17,20 @@ def test_glitch_category_from_str():
     assert GlitchCategory.from_str("unknown_nonsense_123") == GlitchCategory.OTHER
 
 
+def test_glitch_category_maps_glitchbench_taxonomy_strings():
+    assert (
+        GlitchCategory.from_str("Physics, Collision, and Spawn Issues")
+        == GlitchCategory.CLIPPING
+    )
+    assert GlitchCategory.from_str("Physics, Collision, and Spawn") == GlitchCategory.CLIPPING
+    assert GlitchCategory.from_str("Animation and Pose Errors") == GlitchCategory.ANIMATION_POSE
+    assert GlitchCategory.from_str("Rendering and Texture Issues") == GlitchCategory.TEXTURE
+    assert (
+        GlitchCategory.from_str("Camera, User Interface and Lighting Issues")
+        == GlitchCategory.UI
+    )
+
+
 def test_benchmark_glitch_types():
     types = GlitchCategory.benchmark_glitch_types()
     assert len(types) == 4
