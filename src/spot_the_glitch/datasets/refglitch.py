@@ -10,6 +10,20 @@ from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import BaseGlitchDataset, GlitchSample
 
 
+def _parse_bool_label(val: object) -> bool:
+    """Safely parse boolean or string label values without treating 'false'/'0'/'clean' as True."""
+    if isinstance(val, bool):
+        return val
+    if isinstance(val, (int, float)):
+        return bool(val)
+    if isinstance(val, str):
+        norm = val.strip().lower()
+        if norm in {"false", "0", "no", "clean", "normal", "none", ""}:
+            return False
+        return True
+    return bool(val)
+
+
 class RefGlitchDataset(BaseGlitchDataset):
     """Loader for RefGlitch-Bench dataset.
 
@@ -62,9 +76,9 @@ class RefGlitchDataset(BaseGlitchDataset):
             ref_path = (base_frames_dir / str(ref_name)) if ref_name else None
 
             if "is_glitched" in rec:
-                is_glitched = bool(rec["is_glitched"])
+                is_glitched = _parse_bool_label(rec["is_glitched"])
             elif "label" in rec:
-                is_glitched = bool(rec["label"])
+                is_glitched = _parse_bool_label(rec["label"])
             else:
                 is_glitched = True
 

@@ -14,6 +14,7 @@ except ImportError:
 
 from spot_the_glitch import __version__, format_semver_tag
 from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
+from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.analysis.visualizer import print_ascii_summary
 from spot_the_glitch.datasets.base import GlitchSample
 from spot_the_glitch.evaluation.cost_tracker import CostTracker
@@ -33,7 +34,9 @@ class BenchmarkEvaluator:
     ):
         self.detector = detector
         self.cost_tracker = cost_tracker or CostTracker(model_name=detector.model_name)
-        self.error_analyzer = ErrorAnalyzer()
+        self.error_analyzer = ErrorAnalyzer(
+            target_categories=[*GlitchCategory.benchmark_glitch_types(), GlitchCategory.OTHER]
+        )
         self.output_dir = output_dir or Path("outputs")
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.artifact_version = format_semver_tag(artifact_version)
@@ -45,6 +48,7 @@ class BenchmarkEvaluator:
         verbose: bool = True,
     ) -> Dict[str, Any]:
         """Run benchmark evaluation over given samples."""
+        self.cost_tracker.reset()
         predictions: List[PredictionResult] = []
         pred_dicts: List[Dict[str, Any]] = []
 

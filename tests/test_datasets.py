@@ -142,6 +142,29 @@ def test_refglitch_loader(tmp_path):
     assert ds.samples[1].glitch_type == GlitchCategory.CLEAN
 
 
+def test_refglitch_loader_string_labels(tmp_path):
+    import json
+
+    frames_dir = tmp_path / "frames"
+    frames_dir.mkdir()
+    (frames_dir / "f1.png").write_bytes(b"img")
+    (frames_dir / "f2.png").write_bytes(b"img")
+    (frames_dir / "f3.png").write_bytes(b"img")
+
+    pairs = [
+        {"id": "rg_false", "test_frame": "f1.png", "label": "false"},
+        {"id": "rg_zero", "test_frame": "f2.png", "label": "0"},
+        {"id": "rg_clean", "test_frame": "f3.png", "label": "clean"},
+    ]
+    (tmp_path / "pairs.json").write_text(json.dumps(pairs), encoding="utf-8")
+
+    ds = RefGlitchDataset(tmp_path, split="test")
+    assert len(ds) == 3
+    for s in ds.samples:
+        assert s.is_glitched is False
+        assert s.glitch_type == GlitchCategory.CLEAN
+
+
 def test_videogameqa_parquet_loader(tmp_path):
     import pandas as pd
 

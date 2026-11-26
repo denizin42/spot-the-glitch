@@ -56,3 +56,23 @@ def test_evaluator_propagates_paradigm_to_detector(tmp_path):
     assert ref_res["predictions"][0]["metadata"]["paradigm"] == "reference-based"
     assert zero_res["total_prompt_tokens"] != few_res["total_prompt_tokens"]
     assert few_res["total_prompt_tokens"] != ref_res["total_prompt_tokens"]
+
+
+def test_evaluator_resets_cost_tracker_and_includes_other_category(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    first = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False)
+    second = evaluator.evaluate(ds.samples, paradigm="few-shot", verbose=False)
+
+    assert first["total_images"] == len(ds)
+    assert second["total_images"] == len(ds)
+    assert "other" in first["taxonomy_breakdown"]
+
+
+def test_cost_tracker_handles_clip_prefix_and_local_image_cost():
+    tracker = CostTracker(model_name="clip-linear-probe(openai/clip-vit-base-patch32)")
+    cost = tracker.record_inference(prompt_tokens=0, completion_tokens=0, image_count=2)
+    assert cost > 0.0
+    assert tracker.pricing.model_name == "clip-linear-probe"
