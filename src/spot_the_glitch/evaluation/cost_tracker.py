@@ -32,7 +32,8 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
     "clip": ModelPricing("clip-baseline", 0.0, 0.0, 0.000005),
     "clip-linear-probe": ModelPricing("clip-linear-probe", 0.0, 0.0, 0.000005),
     # Google Gemini Models
-    "gemini-2.5-flash": ModelPricing("gemini-2.5-flash", 0.075, 0.30, 258),
+    "gemini-2.5-flash-lite": ModelPricing("gemini-2.5-flash-lite", 0.10, 0.40, 258),
+    "gemini-2.5-flash": ModelPricing("gemini-2.5-flash", 0.30, 2.50, 258),
     "gemini-1.5-flash": ModelPricing("gemini-1.5-flash", 0.075, 0.30, 258),
     "gemini-1.5-pro": ModelPricing("gemini-1.5-pro", 1.25, 5.00, 258),
     # OpenAI Models

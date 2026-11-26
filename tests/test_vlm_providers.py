@@ -177,3 +177,28 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
     assert fake_client.calls == 2
     assert res.is_glitched is True
     assert res.predicted_type == GlitchCategory.CLIPPING
+
+
+def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path):
+    """Verify GeminiVLMDetector includes billed thoughts_token_count in completion_tokens."""
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class ThinkingUsage:
+        prompt_token_count = 500
+        candidates_token_count = 100
+        thoughts_token_count = 400
+
+    class ThinkingResponse:
+        text = '{"is_glitched": false, "confidence": 0.95, "glitch_type": "clean", "explanation": "ok"}'
+        usage_metadata = ThinkingUsage()
+
+    class StubClient:
+        def generate_content(self, contents):
+            return ThinkingResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    det._client = StubClient()
+    res = det.predict(sample)
+    assert res.prompt_tokens == 500
+    assert res.completion_tokens == 500

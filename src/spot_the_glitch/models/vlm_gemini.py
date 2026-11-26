@@ -74,8 +74,11 @@ class GeminiVLMDetector(BaseVLMDetector):
         prompt_toks = 350
         comp_toks = 80
         if hasattr(response, "usage_metadata") and response.usage_metadata:
-            prompt_toks = getattr(response.usage_metadata, "prompt_token_count", prompt_toks)
-            comp_toks = getattr(response.usage_metadata, "candidates_token_count", comp_toks)
+            usage = response.usage_metadata
+            prompt_toks = getattr(usage, "prompt_token_count", prompt_toks) or prompt_toks
+            cand_toks = getattr(usage, "candidates_token_count", comp_toks) or 0
+            thought_toks = getattr(usage, "thoughts_token_count", 0) or 0
+            comp_toks = (cand_toks + thought_toks) or comp_toks
 
         return build_vlm_prediction_result(
             sample.sample_id, parsed, raw_text, (latency_ms, prompt_toks, comp_toks)

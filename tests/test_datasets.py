@@ -165,6 +165,20 @@ def test_refglitch_loader_string_labels(tmp_path):
         assert s.glitch_type == GlitchCategory.CLEAN
 
 
+def test_stratified_subsample_preserves_classes_and_caps_size():
+    from spot_the_glitch.datasets.base import stratified_subsample
+
+    ds = get_dataset("sample")
+    sub = stratified_subsample(ds.samples, limit=4, random_seed=42)
+    assert len(sub) == 4
+    assert any(s.is_glitched for s in sub)
+    assert any(not s.is_glitched for s in sub)
+    assert [s.sample_id for s in sub] == [
+        s.sample_id for s in stratified_subsample(ds.samples, limit=4, random_seed=42)
+    ]
+    assert len(stratified_subsample(ds.samples, limit=100)) == len(ds)
+
+
 def test_videogameqa_parquet_loader(tmp_path):
     import pandas as pd
 

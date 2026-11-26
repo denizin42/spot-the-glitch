@@ -76,3 +76,39 @@ def test_cost_tracker_handles_clip_prefix_and_local_image_cost():
     cost = tracker.record_inference(prompt_tokens=0, completion_tokens=0, image_count=2)
     assert cost > 0.0
     assert tracker.pricing.model_name == "clip-linear-probe"
+
+
+def test_evaluator_concurrent_workers_preserve_order(tmp_path):
+    ds = get_dataset("sample")
+    detector = MockVLMDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    seq_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, max_workers=1)
+    par_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, max_workers=4)
+
+    assert [p["sample_id"] for p in par_res["predictions"]] == [s.sample_id for s in ds.samples]
+    assert par_res["accuracy"] == seq_res["accuracy"]
+    assert par_res["total_images"] == len(ds)
+
+
+def test_evaluator_checkpoint_resume_skips_completed_samples(tmp_path):
+    ds = get_dataset("sample")
+    calls = []
+
+    class CountingDetector(MockVLMDetector):
+        def predict(self, sample):
+            calls.append(sample.sample_id)
+            return super().predict(sample)
+
+    detector = CountingDetector(model_name="mock-vlm")
+    evaluator = BenchmarkEvaluator(detector=detector, output_dir=tmp_path)
+
+    # First run evaluates only the first 3 samples with checkpointing enabled
+    evaluator.evaluate(ds.samples[:3], paradigm="zero-shot", verbose=False, resume=True)
+    assert len(calls) == 3
+
+    # Second run on full dataset resumes from checkpoint and only predicts remaining samples
+    full_res = evaluator.evaluate(ds.samples, paradigm="zero-shot", verbose=False, resume=True)
+    assert len(calls) == len(ds)
+    assert [p["sample_id"] for p in full_res["predictions"]] == [s.sample_id for s in ds.samples]
+    assert full_res["total_images"] == len(ds)
