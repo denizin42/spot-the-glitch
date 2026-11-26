@@ -34,7 +34,7 @@ Detailed system design, API references, and Mermaid architecture diagrams live i
 - **[Architecture & Class Diagrams (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** — Package dependency graph, dataset/detector class hierarchies, and full module reference
 - **[Datasets & Sampling (`docs/DATASETS.md`)](docs/DATASETS.md)** — VideoGameQA-Bench, GlitchBench (`glitch-type` 4-category export), RefGlitch, filtering, and anti-leakage samplers
 - **[Models & Evaluation Pipeline (`docs/MODELS_AND_EVALUATION.md`)](docs/MODELS_AND_EVALUATION.md)** — CLIP baseline, Gemini REST + 640px JPEG compression, concurrent `BenchmarkEvaluator`, JSONL checkpoint resume, `run_tag` isolation, `CostTracker`, and MLflow tracking/tracing
-- **[Results, Reproduction & Interpretation Guide (`docs/RESULTS_AND_INTERPRETATION.md`)](docs/RESULTS_AND_INTERPRETATION.md)** — Teammate quick-reference for inspecting saved `v1.2.0` / `v1.1.0` results (`make mlflow-ui`), metric formulas, verified tables, figure-to-RQ mapping, and experimental caveats
+- **[Results, Reproduction & Interpretation Guide (`docs/RESULTS_AND_INTERPRETATION.md`)](docs/RESULTS_AND_INTERPRETATION.md)** — Teammate quick-reference for inspecting saved `v1.2.0` / `v1.1.0` results (`make mlflow-ui`), metric formulas, verified tables, and figure-to-RQ mapping
 - **[Visual QA Oracle FSM & QA Gates (`docs/ORACLE_FSM_AND_QA.md`)](docs/ORACLE_FSM_AND_QA.md)** — `VisualQAOracleFSM` state transitions, alert-fatigue decision flow, 9-mutant catalog, and CI pipeline
 - **[Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md)** — Claude Code, Codex/Copilot, Gemini CLI, and ZenHub setup
 

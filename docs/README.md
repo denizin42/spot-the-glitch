@@ -9,7 +9,7 @@ Welcome to the technical documentation for **Spot the Glitch** (`v1.2.0`), an au
 | [Architecture Overview](./ARCHITECTURE.md) | Package layout, module dependency graph, class hierarchies, and API map |
 | [Datasets & Sampling](./DATASETS.md) | VideoGameQA-Bench, GlitchBench, RefGlitch, static-image filtering, and stratified/balanced splits |
 | [Models & Evaluation Pipeline](./MODELS_AND_EVALUATION.md) | CLIP linear probe, Gemini/OpenAI/Claude/Mock VLMs, REST + JPEG upload optimization, checkpointing, cost tracking, and MLflow tracking/tracing |
-| [Results, Reproduction & Interpretation](./RESULTS_AND_INTERPRETATION.md) | Zero-cost inspection (`make mlflow-ui`), metric glossary, verified `v1.2.0` / `v1.1.0` tables, figure-to-RQ map, and experimental caveats |
+| [Results, Reproduction & Interpretation](./RESULTS_AND_INTERPRETATION.md) | Zero-cost inspection (`make mlflow-ui`), metric glossary, verified `v1.2.0` / `v1.1.0` tables, and figure-to-RQ map |
 | [Visual QA Oracle FSM & QA Gates](./ORACLE_FSM_AND_QA.md) | `VisualQAOracleFSM` state machine, alert-fatigue gating, 9-mutant mutation harness, and CI checks |
 | [Multi-Agent AI & ZenHub Guide](./AI_AND_ZENHUB_GUIDE.md) | Claude Code, Codex/Copilot, Gemini CLI setup, and ZenHub issue workflow |
 
