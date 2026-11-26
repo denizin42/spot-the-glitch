@@ -251,3 +251,37 @@ def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path, monkeypatc
     res = det.predict(sample)
     assert res.prompt_tokens == 500
     assert res.completion_tokens == 500
+
+
+def test_gemini_handles_empty_candidate_response_without_crashing(tmp_path, monkeypatch):
+    """Verify GeminiVLMDetector survives response.text ValueError (empty candidate parts)."""
+    from spot_the_glitch.models import vlm_gemini
+
+    monkeypatch.setattr(vlm_gemini, "genai", None)
+    monkeypatch.setattr("spot_the_glitch.models.vlm_gemini.time.sleep", lambda _s: None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class EmptyResponse:
+        candidates = []
+        usage_metadata = None
+
+        @property
+        def text(self):
+            raise ValueError("Invalid operation: The `response.text` quick accessor requires a Part")
+
+    class EmptyClient:
+        def __init__(self):
+            self.calls = 0
+
+        def generate_content(self, contents, **kwargs):
+            self.calls += 1
+            return EmptyResponse()
+
+    det = GeminiVLMDetector(api_key="AIza-test-key")
+    client = EmptyClient()
+    det._client = client
+    res = det.predict(sample)
+    assert client.calls == 2
+    assert res.is_glitched is False
+    assert res.predicted_type == GlitchCategory.CLEAN

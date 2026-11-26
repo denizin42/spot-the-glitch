@@ -17,6 +17,23 @@ from spot_the_glitch.models.base import (
 from spot_the_glitch.models.prompts import parse_vlm_json_response
 
 
+def _extract_response_text(response: Any) -> str:
+    """Safely extract text from a Gemini response even when candidate parts are empty."""
+    if response is None:
+        return ""
+    try:
+        return response.text or ""
+    except (ValueError, AttributeError):
+        candidates = getattr(response, "candidates", None) or []
+        for cand in candidates:
+            content = getattr(cand, "content", None)
+            parts = getattr(content, "parts", None) or []
+            texts = [getattr(p, "text", "") for p in parts if getattr(p, "text", "")]
+            if texts:
+                return "\n".join(texts)
+        return ""
+
+
 class GeminiVLMDetector(BaseVLMDetector):
     """VLM Detector utilizing Google Gemini multimodal API."""
 
@@ -51,8 +68,10 @@ class GeminiVLMDetector(BaseVLMDetector):
         contents.extend([test_img, prompt_text])
 
         response = None
+        raw_text = ""
         gen_config = {"response_mime_type": "application/json", "temperature": 0.0}
         req_opts = {"timeout": 120}
+        empty_retries = 0
         for attempt in range(5):
             try:
                 response = client.generate_content(
@@ -60,7 +79,11 @@ class GeminiVLMDetector(BaseVLMDetector):
                     generation_config=gen_config,
                     request_options=req_opts,
                 )
-                break
+                raw_text = _extract_response_text(response)
+                if raw_text or empty_retries >= 1:
+                    break
+                empty_retries += 1
+                time.sleep(1.0)
             except Exception as exc:
                 msg = str(exc).lower()
                 is_transient = any(
@@ -85,10 +108,9 @@ class GeminiVLMDetector(BaseVLMDetector):
 
         latency_ms = (time.time() - t0) * 1000.0
 
-        raw_text = response.text or ""
         parsed = parse_vlm_json_response(raw_text)
         if "explanation" not in parsed and "reasoning" not in parsed:
-            parsed["explanation"] = raw_text[:200]
+            parsed["explanation"] = raw_text[:200] or "Empty Gemini response (no content parts)."
 
         prompt_toks = 350
         comp_toks = 80
