@@ -98,9 +98,30 @@ def plot_clip_probe_scaling(split_results: List[Dict[str, Any]]) -> matplotlib.f
     return fig
 
 
+def _short_model_label(model_name: str) -> str:
+    """Shorten verbose HF model IDs in plot labels for readability."""
+    if model_name.startswith("clip-linear-probe(") and model_name.endswith(")"):
+        return "clip-linear-probe"
+    return model_name
+
+
+def _escape_latex(text: str) -> str:
+    """Escape LaTeX special characters in table cells."""
+    return (
+        str(text)
+        .replace("\\", r"\textbackslash{}")
+        .replace("&", r"\&")
+        .replace("%", r"\%")
+        .replace("_", r"\_")
+    )
+
+
 def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
     """Plot grouped bar chart comparing Accuracy, F1, and FPR across baselines and VLM paradigms."""
-    labels = [f"{r.get('model', 'Model')}\n({r.get('paradigm', '')})" for r in benchmark_results]
+    labels = [
+        f"{_short_model_label(str(r.get('model', 'Model')))}\n({r.get('paradigm', '')})"
+        for r in benchmark_results
+    ]
     accs = [r.get("accuracy", 0.0) * 100.0 for r in benchmark_results]
     f1s = [r.get("f1", 0.0) * 100.0 for r in benchmark_results]
     fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in benchmark_results]
@@ -108,7 +129,7 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
     x = np.arange(len(labels))
     width = 0.25
 
-    fig, ax = plt.subplots(figsize=(8.5, 4.5))
+    fig, ax = plt.subplots(figsize=(9.0, 4.8))
     ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
     ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
     ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
@@ -117,12 +138,12 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=9)
     ax.set_ylabel("Percentage (%)", fontsize=10)
-    ax.set_ylim(0, 110)
+    ax.set_ylim(0, 122)
     ax.set_title(
         "RQ1 & RQ2: CLIP Baseline vs. VLM Prompting Paradigms", fontsize=11, fontweight="bold"
     )
     ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="upper center", ncol=4, fontsize=8.5, frameon=True)
     fig.tight_layout()
     return fig
 
@@ -133,7 +154,7 @@ def plot_cost_vs_accuracy_pareto(
     """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier."""
     fig, ax = plt.subplots(figsize=(6.8, 4.2))
     for r in benchmark_results:
-        label = f"{r.get('model', 'Model')} ({r.get('paradigm', '')})"
+        label = f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})"
         cost_1k = r.get("cost_per_image_usd", 0.0) * 1000.0
         acc = r.get("accuracy", 0.0) * 100.0
         ax.scatter(cost_1k, acc, s=90, label=label)
@@ -158,30 +179,34 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
     """Plot detection recall (%) across the 4 glitch taxonomy categories for each evaluated model."""
     model_names = list(reports_by_model.keys())
     first_report = next(iter(reports_by_model.values()))
-    categories = [stats.get("display_name", k) for k, stats in first_report.category_stats.items()]
+    categories = [
+        stats.get("display_name", k).replace(" / ", "\n")
+        for k, stats in first_report.category_stats.items()
+    ]
     cat_keys = list(first_report.category_stats.keys())
 
     x = np.arange(len(categories))
     width = 0.8 / max(1, len(model_names))
 
-    fig, ax = plt.subplots(figsize=(8.0, 4.3))
+    fig, ax = plt.subplots(figsize=(9.5, 4.8))
     for idx, model_name in enumerate(model_names):
         rep = reports_by_model[model_name]
         recalls = [rep.category_stats.get(k, {}).get("recall", 0.0) * 100.0 for k in cat_keys]
         offset = (idx - (len(model_names) - 1) / 2.0) * width
-        ax.bar(x + offset, recalls, width, label=model_name)
+        short_name = model_name.replace("(openai/clip-vit-base-patch32)", "")
+        ax.bar(x + offset, recalls, width, label=short_name)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(categories, fontsize=9)
+    ax.set_xticklabels(categories, fontsize=8.5)
     ax.set_ylabel("Detection Recall (%)", fontsize=10)
-    ax.set_ylim(0, 110)
+    ax.set_ylim(0, 122)
     ax.set_title(
-        "RQ3: Glitch Detection Recall Across the 4-Category Taxonomy",
+        "RQ3: Glitch Detection Recall Across the Glitch Taxonomy",
         fontsize=11,
         fontweight="bold",
     )
     ax.grid(axis="y", linestyle="--", alpha=0.4)
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="upper center", ncol=2, fontsize=8.5, frameon=True)
     fig.tight_layout()
     return fig
 
@@ -203,8 +228,8 @@ def generate_uise_latex_table(benchmark_results: List[Dict[str, Any]]) -> str:
     ]
 
     for res in benchmark_results:
-        name = res.get("model", "Unknown")
-        paradigm = res.get("paradigm", "Zero-Shot")
+        name = _escape_latex(str(res.get("model", "Unknown")))
+        paradigm = _escape_latex(str(res.get("paradigm", "Zero-Shot")))
         acc = f"{res.get('accuracy', 0.0) * 100:.1f}"
         fpr = f"{res.get('false_positive_rate', 0.0) * 100:.1f}"
         f1 = f"{res.get('f1', 0.0):.2f}"

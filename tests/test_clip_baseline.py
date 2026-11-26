@@ -37,3 +37,17 @@ def test_clip_linear_probe_training_and_inference():
     assert isinstance(pred.is_glitched, bool)
     assert 0.0 <= pred.confidence <= 1.0
     assert pred.latency_ms > 0
+
+
+def test_clip_linear_probe_no_matmul_warnings():
+    import warnings
+
+    ds = get_dataset("sample")
+    detector = CLIPLinearProbeDetector(c_param=1.0)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always", RuntimeWarning)
+        detector.fit(ds.samples, train_split=0.50)
+        detector.predict(ds.samples[0])
+
+    matmul_warnings = [w for w in caught if "matmul" in str(w.message)]
+    assert matmul_warnings == []

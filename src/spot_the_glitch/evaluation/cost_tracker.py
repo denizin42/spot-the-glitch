@@ -13,13 +13,17 @@ class ModelPricing:
     output_cost_per_million: float
     image_token_cost: float  # Typical tokens per image
 
-    def calculate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
-        """Calculate total USD cost for a single query.
-        """
-        if self.input_cost_per_million > 0 and self.output_cost_per_million > 0:
-            return ((prompt_tokens / 1000000) * self.input_cost_per_million) + ((completion_tokens / 1000000 ) * self.output_cost_per_million)
-        else:
-            return 0
+    def calculate_cost(
+        self, prompt_tokens: int, completion_tokens: int, image_count: int = 1
+    ) -> float:
+        """Calculate total USD cost for a single query or local image batch."""
+        if self.input_cost_per_million > 0 or self.output_cost_per_million > 0:
+            return ((prompt_tokens / 1000000) * self.input_cost_per_million) + (
+                (completion_tokens / 1000000) * self.output_cost_per_million
+            )
+        if self.image_token_cost > 0:
+            return image_count * self.image_token_cost
+        return 0.0
 
 
 # Model Pricing Registry (USD, as of standard pricing schedules)
@@ -50,7 +54,21 @@ class CostTracker:
 
     def __init__(self, model_name: str = "gemini-2.5-flash"):
         self.model_name = model_name
-        self.pricing = PRICING_TABLE.get(model_name.lower(), PRICING_TABLE["gemini-2.5-flash"])
+        lower_name = model_name.lower()
+        pricing = PRICING_TABLE.get(lower_name)
+        if pricing is None:
+            for key in sorted(PRICING_TABLE, key=len, reverse=True):
+                if lower_name.startswith(key):
+                    pricing = PRICING_TABLE[key]
+                    break
+        self.pricing = pricing or PRICING_TABLE["gemini-2.5-flash"]
+        self.total_prompt_tokens = 0
+        self.total_completion_tokens = 0
+        self.total_images = 0
+        self.total_cost_usd = 0.0
+
+    def reset(self) -> None:
+        """Reset accumulated token, image, and cost counters."""
         self.total_prompt_tokens = 0
         self.total_completion_tokens = 0
         self.total_images = 0
@@ -67,7 +85,9 @@ class CostTracker:
         self.total_completion_tokens += completion_tokens
         self.total_images += image_count
 
-        cost = self.pricing.calculate_cost(prompt_tokens, completion_tokens)
+        cost = self.pricing.calculate_cost(
+            prompt_tokens, completion_tokens, image_count=image_count
+        )
         self.total_cost_usd += cost
         return cost
 

@@ -140,3 +140,20 @@ def test_plot_dataset_gallery_single_and_empty_samples():
 
     fig_zero = plot_dataset_gallery([], max_samples=4)
     assert isinstance(fig_zero, matplotlib.figure.Figure)
+
+
+def test_generate_uise_latex_table_escapes_special_chars():
+    benchmark_results = [
+        {
+            "model": "clip_probe",
+            "paradigm": "linear-probe-20%",
+            "accuracy": 0.70,
+            "false_positive_rate": 0.45,
+            "f1": 0.74,
+            "cost_per_image_usd": 0.000005,
+        }
+    ]
+    latex = generate_uise_latex_table(benchmark_results)
+    assert r"clip\_probe" in latex
+    assert r"linear-probe-20\%" in latex
+    assert "linear-probe-20% &" not in latex

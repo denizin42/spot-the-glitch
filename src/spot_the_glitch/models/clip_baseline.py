@@ -155,6 +155,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             C=self.c_param,
             max_iter=1000,
             random_state=self.random_seed,
+            solver="liblinear",
         )
 
         self.classifier.fit(feature_matrix, labels)
