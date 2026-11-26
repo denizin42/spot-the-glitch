@@ -1,9 +1,10 @@
-.PHONY: help install install-dev hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-ui clean mock-run
+.PHONY: help install install-dev setup hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-ui clean mock-run
 
 help:
 	@echo "Available commands for Group 2 Spot the Glitch project:"
 	@echo "  make install       - Install core dependencies in editable mode"
-	@echo "  make install-dev   - Install development & VLM dependencies"
+	@echo "  make install-dev   - Install development, VLM, and MLflow dependencies"
+	@echo "  make setup         - Run initial environment setup script"
 	@echo "  make hooks         - Configure Git pre-commit linter & test hooks"
 	@echo "  make test          - Run all unit, FSM, and mutation tests"
 	@echo "  make fsm-test      - Run Finite State Machine (FSM) oracle tests"
@@ -11,7 +12,7 @@ help:
 	@echo "  make lint          - Run static code checker & Ruff linter"
 	@echo "  make format        - Auto-format code with Ruff"
 	@echo "  make baseline      - Run CLIP linear probe baseline (on sample/dataset)"
-	@echo "  make benchmark     - Run VLM benchmark evaluation"
+	@echo "  make benchmark     - Run VLM benchmark evaluation (gemini-2.5-flash-lite)"
 	@echo "  make analysis      - Run failure taxonomy error analysis"
 	@echo "  make mlflow-sync   - Sync saved outputs/eval_*.json runs into local MLflow"
 	@echo "  make mlflow-ui     - Launch local MLflow tracking UI on http://127.0.0.1:5000"
@@ -22,7 +23,7 @@ install:
 	pip install -e .
 
 install-dev:
-	pip install -e ".[vlm,dev]"
+	pip install -e ".[vlm,dev,tracking]"
 
 setup:
 	./scripts/setup.sh
@@ -49,24 +50,24 @@ format:
 	ruff format src/ tests/ scripts/
 
 baseline:
-	python3 scripts/run_clip_baseline.py --dataset sample --model vit_b32
+	PYTHONPATH=src python3 scripts/run_clip_baseline.py --dataset sample --model-name openai/clip-vit-base-patch32
 
 benchmark:
-	python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-2.5-flash
+	PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-2.5-flash-lite
 
 analysis:
-	python3 scripts/run_failure_analysis.py
+	PYTHONPATH=src python3 scripts/run_failure_analysis.py
 
 mlflow-sync:
 	PYTHONPATH=src python3 scripts/sync_mlflow.py
 
 mlflow-ui:
-	mkdir -p mlruns && mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
+	mkdir -p mlruns && python3 -m mlflow ui --backend-store-uri sqlite:///mlruns/mlflow.db --port 5000
 
 mock-run:
-	python3 scripts/run_clip_baseline.py --mock --split 0.2
-	python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm
-	python3 scripts/run_failure_analysis.py --mock
+	PYTHONPATH=src python3 scripts/run_clip_baseline.py --mock --split 0.2
+	PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm
+	PYTHONPATH=src python3 scripts/run_failure_analysis.py --mock
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +

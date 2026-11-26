@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Makefile & CLI Hardening (`Makefile`, `scripts/run_vlm_benchmark.py`, `scripts/sync_mlflow.py`, `tests/test_makefile.py`):** Added `setup` to `.PHONY`/`help`, fixed `make baseline` (`--model-name openai/clip-vit-base-patch32`), updated `make benchmark` (`gemini-2.5-flash-lite` + `.env` auto-loading via `python-dotenv`), added `tracking` to `make install-dev`, added `PYTHONPATH=src` across targets and `python3 -m mlflow ui`, and added TDD Makefile target/tab/dry-run parity tests.
 - *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.
 
 ---
