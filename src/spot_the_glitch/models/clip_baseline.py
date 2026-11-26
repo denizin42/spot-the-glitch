@@ -342,12 +342,14 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         feature_vector = self.feature_extractor.extract_features(sample.image_path)
 
         if self.is_trained and self.classifier is not None:
-
-            glitch_probability = float(
-                self.classifier.predict_proba(
-                    feature_vector.reshape(1, -1).astype(np.float64)
-                )[0, 1]
-            )
+            feat_row = feature_vector.reshape(1, -1).astype(np.float64)
+            if not np.all(np.isfinite(feat_row)):
+                raise ValueError("Non-finite values in CLIP feature vector.")
+            # Apple Silicon Accelerate BLAS can set spurious FPU flags during float64 matmul
+            with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+                glitch_probability = float(self.classifier.predict_proba(feat_row)[0, 1])
+            if not np.isfinite(glitch_probability):
+                raise FloatingPointError("Non-finite probability returned by CLIP linear probe.")
 
             is_glitched = glitch_probability >= 0.5
             confidence = glitch_probability if is_glitched else 1.0 - glitch_probability
@@ -381,7 +383,13 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         ).astype(np.float64)
 
         if self.is_trained and self.classifier is not None:
-            probs = self.classifier.predict_proba(feature_matrix)[:, 1]
+            if not np.all(np.isfinite(feature_matrix)):
+                raise ValueError("Non-finite values in CLIP feature matrix.")
+            # Apple Silicon Accelerate BLAS can set spurious FPU flags during float64 dgemm
+            with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+                probs = self.classifier.predict_proba(feature_matrix)[:, 1]
+            if not np.all(np.isfinite(probs)):
+                raise FloatingPointError("Non-finite probabilities returned by CLIP linear probe.")
             is_glitched_arr = probs >= 0.5
             conf_arr = np.where(is_glitched_arr, probs, 1.0 - probs)
         else:

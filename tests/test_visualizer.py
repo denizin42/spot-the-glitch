@@ -151,12 +151,60 @@ def test_generate_uise_latex_table_escapes_special_chars():
             "false_positive_rate": 0.45,
             "f1": 0.74,
             "cost_per_image_usd": 0.000005,
-        }
+        },
+        {
+            "model": "clip-linear-probe(openai/clip-vit-base-patch32)",
+            "paradigm": "linear-probe-50%",
+            "accuracy": 0.73,
+            "false_positive_rate": 0.35,
+            "f1": 0.76,
+            "cost_per_image_usd": 0.000005,
+        },
     ]
     latex = generate_uise_latex_table(benchmark_results)
     assert r"clip\_probe" in latex
     assert r"linear-probe-20\%" in latex
     assert "linear-probe-20% &" not in latex
+    assert "CLIP ViT-B/32" in latex
+    assert "openai/clip-vit-base-patch32" not in latex
+
+
+def test_plot_cost_vs_accuracy_pareto_adds_legend_and_right_padding():
+    benchmark_results = [
+        {
+            "model": "clip-linear-probe(openai/clip-vit-base-patch32)",
+            "paradigm": "linear-probe-20%",
+            "accuracy": 0.68,
+            "cost_per_image_usd": 0.000005,
+        },
+        {
+            "model": "clip-linear-probe(openai/clip-vit-base-patch32)",
+            "paradigm": "linear-probe-50%",
+            "accuracy": 0.733,
+            "cost_per_image_usd": 0.000005,
+        },
+        {
+            "model": "gemini-2.5-flash-lite",
+            "paradigm": "zero-shot",
+            "accuracy": 0.673,
+            "cost_per_image_usd": 0.000064,
+        },
+        {
+            "model": "gemini-2.5-flash-lite",
+            "paradigm": "reference-based",
+            "accuracy": 0.613,
+            "cost_per_image_usd": 0.000242,
+        },
+    ]
+    fig = plot_cost_vs_accuracy_pareto(benchmark_results)
+    ax = fig.axes[0]
+    assert ax.get_legend() is not None
+    x_min, x_max = ax.get_xlim()
+    assert x_min < 0.0
+    assert x_max > 0.242 * 1.08
+    # Rightmost point annotation should be right-aligned to prevent clipping past the right spine
+    rightmost_ann = ax.texts[-1]
+    assert rightmost_ann.get_ha() == "right"
 
 
 def test_build_taxonomy_matrix_dataframe_pivots_and_drops_empty_categories():

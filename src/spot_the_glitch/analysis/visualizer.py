@@ -194,26 +194,59 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
 def plot_cost_vs_accuracy_pareto(
     benchmark_results: List[Dict[str, Any]],
 ) -> matplotlib.figure.Figure:
-    """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier."""
-    fig, ax = plt.subplots(figsize=(6.8, 4.2))
-    for r in benchmark_results:
-        label = f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})"
-        cost_1k = r.get("cost_per_image_usd", 0.0) * 1000.0
-        acc = r.get("accuracy", 0.0) * 100.0
-        ax.scatter(cost_1k, acc, s=90, label=label)
+    """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier without overlapping labels."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    markers = ["o", "s", "D", "^", "v", "P", "X"]
+
+    points = [
+        (
+            r.get("cost_per_image_usd", 0.0) * 1000.0,
+            r.get("accuracy", 0.0) * 100.0,
+            f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})",
+            str(r.get("paradigm", "")),
+        )
+        for r in benchmark_results
+    ]
+    max_cost = max((p[0] for p in points), default=0.1)
+    x_span = max(0.05, max_cost)
+    placed: List[Tuple[float, float]] = []
+
+    for idx, (cost_1k, acc, full_label, paradigm) in enumerate(points):
+        marker = markers[idx % len(markers)]
+        ax.scatter(cost_1k, acc, s=95, marker=marker, label=full_label, zorder=3)
+
+        # Pick left/right alignment and vertical stagger to prevent overlapping callouts
+        near_right = max_cost > 0 and cost_1k > 0.65 * max_cost
+        ha = "right" if near_right else "left"
+        dx = -8 if near_right else 8
+        dy = 7
+
+        # Check proximity to previously placed points in normalized plot space
+        for px, py in placed:
+            if abs(cost_1k - px) / x_span < 0.28 and abs(acc - py) < 10.0:
+                dy = -14 if acc <= py else 12
+
+        short_tag = f"{paradigm} ({acc:.1f}%)" if paradigm else f"{acc:.1f}%"
         ax.annotate(
-            label,
+            short_tag,
             (cost_1k, acc),
             textcoords="offset points",
-            xytext=(6, 6),
-            fontsize=8,
+            xytext=(dx, dy),
+            ha=ha,
+            va="center",
+            fontsize=8.5,
+            arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.7, "alpha": 0.7},
         )
+        placed.append((cost_1k, acc))
 
+    x_pad = max(0.015, x_span * 0.14)
+    ax.set_xlim(-x_pad * 0.65, max_cost + x_pad)
+    ax.set_ylim(0, 118)
     ax.set_xlabel("Inference Cost per 1,000 Images ($ USD)", fontsize=10)
     ax.set_ylabel("Accuracy (%)", fontsize=10)
-    ax.set_ylim(0, 108)
     ax.set_title("RQ2: Cost vs. Detection Accuracy Trade-Off", fontsize=11, fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.4)
+    ax.legend(loc="upper center", ncol=2, fontsize=8.0, frameon=True)
     fig.tight_layout()
     return fig
 
@@ -271,7 +304,7 @@ def generate_uise_latex_table(benchmark_results: List[Dict[str, Any]]) -> str:
     ]
 
     for res in benchmark_results:
-        name = _escape_latex(str(res.get("model", "Unknown")))
+        name = _escape_latex(_short_model_label(str(res.get("model", "Unknown"))))
         paradigm = _escape_latex(str(res.get("paradigm", "Zero-Shot")))
         acc = f"{res.get('accuracy', 0.0) * 100:.1f}"
         fpr = f"{res.get('false_positive_rate', 0.0) * 100:.1f}"

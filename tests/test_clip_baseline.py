@@ -48,6 +48,7 @@ def test_clip_linear_probe_no_matmul_warnings():
         warnings.simplefilter("always", RuntimeWarning)
         detector.fit(ds.samples, train_split=0.50)
         detector.predict(ds.samples[0])
+        detector.predict_batch(ds.samples * 15)
 
     matmul_warnings = [w for w in caught if "matmul" in str(w.message)]
     assert matmul_warnings == []
