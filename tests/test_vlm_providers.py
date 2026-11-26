@@ -126,6 +126,23 @@ def test_build_vlm_prediction_result_handles_null_fields():
     )
     assert glitch_res.predicted_type == GlitchCategory.OTHER
 
+    word_conf_res = build_vlm_prediction_result(
+        sample_id="s_word",
+        parsed={"is_glitched": "false", "confidence": "high", "glitch_type": "clean"},
+        raw_text='{"is_glitched": "false", "confidence": "high"}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert word_conf_res.is_glitched is False
+    assert word_conf_res.confidence == pytest.approx(0.90)
+
+    pct_conf_res = build_vlm_prediction_result(
+        sample_id="s_pct",
+        parsed={"is_glitched": True, "confidence": "85%", "glitch_type": "ui"},
+        raw_text='{"is_glitched": true, "confidence": "85%"}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert pct_conf_res.confidence == pytest.approx(0.85)
+
 
 def test_cost_tracker_exact_usd_math_and_summary():
     """Verify exact per-million-token USD math, summary totals, and zero-image guard."""

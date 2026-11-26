@@ -125,6 +125,42 @@ class BaseVLMDetector(BaseGlitchDetector):
         return test_img, ref_img, prompt_text
 
 
+_CONFIDENCE_WORDS: Dict[str, float] = {
+    "very high": 0.95,
+    "high": 0.90,
+    "medium-high": 0.75,
+    "medium": 0.60,
+    "moderate": 0.60,
+    "medium-low": 0.40,
+    "low": 0.30,
+    "very low": 0.15,
+}
+
+
+def _parse_confidence(raw_conf: Any, default: float = 0.5) -> float:
+    """Parse numeric, percentage, or qualitative confidence values into [0.0, 1.0]."""
+    if raw_conf is None or isinstance(raw_conf, bool):
+        return default
+    if isinstance(raw_conf, (int, float)):
+        val = float(raw_conf)
+    elif isinstance(raw_conf, str):
+        norm = raw_conf.strip().lower()
+        if norm in _CONFIDENCE_WORDS:
+            return _CONFIDENCE_WORDS[norm]
+        stripped = norm.rstrip("%").strip()
+        try:
+            val = float(stripped)
+            if norm.endswith("%"):
+                val /= 100.0
+        except ValueError:
+            return default
+    else:
+        return default
+    if 1.0 < val <= 100.0:
+        val /= 100.0
+    return max(0.0, min(1.0, val))
+
+
 def build_vlm_prediction_result(
     sample_id: str,
     parsed: Dict[str, Any],
@@ -132,15 +168,18 @@ def build_vlm_prediction_result(
     timing_tokens: Tuple[float, int, int],
 ) -> PredictionResult:
     """Map parsed VLM JSON and usage tuple (latency_ms, prompt_toks, comp_toks) to PredictionResult."""
-    is_glitched = bool(parsed.get("is_glitched", False))
+    raw_glitched = parsed.get("is_glitched", False)
+    if isinstance(raw_glitched, str):
+        is_glitched = raw_glitched.strip().lower() in {"true", "1", "yes"}
+    else:
+        is_glitched = bool(raw_glitched)
     default_type = "clean" if not is_glitched else "other"
     raw_type = parsed.get("glitch_type")
     if not is_glitched and not raw_type:
         predicted_type = GlitchCategory.CLEAN
     else:
         predicted_type = GlitchCategory.from_str(str(raw_type or default_type))
-    raw_conf = parsed.get("confidence", 0.5)
-    confidence = float(raw_conf) if raw_conf is not None else 0.5
+    confidence = _parse_confidence(parsed.get("confidence", 0.5))
     explanation = str(parsed.get("explanation") or parsed.get("reasoning") or "")
     latency_ms, prompt_tokens, completion_tokens = timing_tokens
     return PredictionResult(
