@@ -48,6 +48,9 @@ class BenchmarkEvaluator:
         predictions: List[PredictionResult] = []
         pred_dicts: List[Dict[str, Any]] = []
 
+        if hasattr(self.detector, "paradigm"):
+            self.detector.paradigm = paradigm  # type: ignore[attr-defined]
+
         if verbose:
             print(
                 f"\n[Evaluator] Running {self.detector.model_name} ({paradigm}) on {len(samples)} samples..."
@@ -92,6 +95,9 @@ class BenchmarkEvaluator:
         )
         with open(out_file, "w", encoding="utf-8") as f:
             json.dump(full_results, f, indent=2)
+
+        if hasattr(self.detector, "paradigm"):
+            self.detector.paradigm = paradigm  # type: ignore[attr-defined]
 
         if verbose:
             print_ascii_summary(

@@ -149,7 +149,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
 
         feature_matrix = np.stack(
             [self.feature_extractor.extract_features(sample.image_path) for sample in selected_samples]
-        )
+        ).astype(np.float64)
 
         self.classifier = LogisticRegression(
             C=self.c_param,
@@ -181,7 +181,9 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         if self.is_trained and self.classifier is not None:
 
             glitch_probability = float(
-                self.classifier.predict_proba(feature_vector.reshape(1, -1))[0, 1]
+                self.classifier.predict_proba(
+                    feature_vector.reshape(1, -1).astype(np.float64)
+                )[0, 1]
             )
 
             is_glitched = glitch_probability >= 0.5
