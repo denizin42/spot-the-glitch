@@ -13,6 +13,7 @@ from sklearn.linear_model import LogisticRegression
 
 from spot_the_glitch.analysis.taxonomy import GlitchCategory
 from spot_the_glitch.datasets.base import GlitchSample
+from spot_the_glitch.evaluation.mlflow_tracing import set_span_io, start_trace_span
 from spot_the_glitch.models.base import BaseGlitchDetector, PredictionResult
 from spot_the_glitch.utils.image_utils import load_image
 
@@ -339,38 +340,56 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
 
         start_time = time.perf_counter()
 
-        feature_vector = self.feature_extractor.extract_features(sample.image_path)
+        with start_trace_span("clip_linear_probe", span_type="TOOL") as span:
+            set_span_io(
+                span,
+                inputs={
+                    "sample_id": sample.sample_id,
+                    "model_name": self.model_name,
+                    "train_split_ratio": self.train_split_ratio,
+                },
+            )
+            feature_vector = self.feature_extractor.extract_features(sample.image_path)
 
-        if self.is_trained and self.classifier is not None:
-            feat_row = feature_vector.reshape(1, -1).astype(np.float64)
-            if not np.all(np.isfinite(feat_row)):
-                raise ValueError("Non-finite values in CLIP feature vector.")
-            # Apple Silicon Accelerate BLAS can set spurious FPU flags during float64 matmul
-            with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
-                glitch_probability = float(self.classifier.predict_proba(feat_row)[0, 1])
-            if not np.isfinite(glitch_probability):
-                raise FloatingPointError("Non-finite probability returned by CLIP linear probe.")
+            if self.is_trained and self.classifier is not None:
+                feat_row = feature_vector.reshape(1, -1).astype(np.float64)
+                if not np.all(np.isfinite(feat_row)):
+                    raise ValueError("Non-finite values in CLIP feature vector.")
+                # Apple Silicon Accelerate BLAS can set spurious FPU flags during float64 matmul
+                with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+                    glitch_probability = float(self.classifier.predict_proba(feat_row)[0, 1])
+                if not np.isfinite(glitch_probability):
+                    raise FloatingPointError("Non-finite probability returned by CLIP linear probe.")
 
-            is_glitched = glitch_probability >= 0.5
-            confidence = glitch_probability if is_glitched else 1.0 - glitch_probability
-            explanation = f"Linear probe glitch probability: {glitch_probability:.3f}"
+                is_glitched = glitch_probability >= 0.5
+                confidence = glitch_probability if is_glitched else 1.0 - glitch_probability
+                explanation = f"Linear probe glitch probability: {glitch_probability:.3f}"
 
-        else:
-            is_glitched = False
-            confidence = 0.5
-            explanation = "Linear probe not trained; returning uninformative default."
+            else:
+                is_glitched = False
+                confidence = 0.5
+                explanation = "Linear probe not trained; returning uninformative default."
 
-        latency_ms = (time.perf_counter() - start_time) * 1000.0
-
-        return PredictionResult(
-            sample_id=sample.sample_id,
-            is_glitched=bool(is_glitched),
-            confidence=float(confidence),
-            # The probe can't tell glitch types apart, so glitched -> OTHER, clean -> CLEAN
-            predicted_type=GlitchCategory.OTHER if is_glitched else GlitchCategory.CLEAN,
-            explanation=explanation,
-            latency_ms=latency_ms,
-        )
+            latency_ms = (time.perf_counter() - start_time) * 1000.0
+            result = PredictionResult(
+                sample_id=sample.sample_id,
+                is_glitched=bool(is_glitched),
+                confidence=float(confidence),
+                # The probe can't tell glitch types apart, so glitched -> OTHER, clean -> CLEAN
+                predicted_type=GlitchCategory.OTHER if is_glitched else GlitchCategory.CLEAN,
+                explanation=explanation,
+                latency_ms=latency_ms,
+            )
+            set_span_io(
+                span,
+                outputs={
+                    "is_glitched": result.is_glitched,
+                    "confidence": round(result.confidence, 4),
+                    "predicted_type": result.predicted_type.value,
+                    "latency_ms": round(result.latency_ms, 2),
+                },
+            )
+            return result
 
     def predict_batch(self, samples: List[GlitchSample]) -> List[PredictionResult]:
         """Vectorized batch prediction using batched CLIP extraction and a single NumPy/sklearn call."""
