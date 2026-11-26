@@ -33,7 +33,8 @@ Detailed system design, API references, and Mermaid architecture diagrams live i
 - **[Documentation Hub (`docs/README.md`)](docs/README.md)** — High-level end-to-end pipeline overview and doc index
 - **[Architecture & Class Diagrams (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** — Package dependency graph, dataset/detector class hierarchies, and full module reference
 - **[Datasets & Sampling (`docs/DATASETS.md`)](docs/DATASETS.md)** — VideoGameQA-Bench, GlitchBench (`glitch-type` 4-category export), RefGlitch, filtering, and anti-leakage samplers
-- **[Models & Evaluation Pipeline (`docs/MODELS_AND_EVALUATION.md`)](docs/MODELS_AND_EVALUATION.md)** — CLIP baseline, Gemini REST + 640px JPEG compression, concurrent `BenchmarkEvaluator`, JSONL checkpoint resume, `run_tag` isolation, and `CostTracker`
+- **[Models & Evaluation Pipeline (`docs/MODELS_AND_EVALUATION.md`)](docs/MODELS_AND_EVALUATION.md)** — CLIP baseline, Gemini REST + 640px JPEG compression, concurrent `BenchmarkEvaluator`, JSONL checkpoint resume, `run_tag` isolation, `CostTracker`, and MLflow tracking/tracing
+- **[Results, Reproduction & Interpretation Guide (`docs/RESULTS_AND_INTERPRETATION.md`)](docs/RESULTS_AND_INTERPRETATION.md)** — Teammate quick-reference for inspecting saved `v1.2.0` / `v1.1.0` results (`make mlflow-ui`), metric formulas, verified tables, figure-to-RQ mapping, and experimental caveats
 - **[Visual QA Oracle FSM & QA Gates (`docs/ORACLE_FSM_AND_QA.md`)](docs/ORACLE_FSM_AND_QA.md)** — `VisualQAOracleFSM` state transitions, alert-fatigue decision flow, 9-mutant catalog, and CI pipeline
 - **[Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md)** — Claude Code, Codex/Copilot, Gemini CLI, and ZenHub setup
 
@@ -142,7 +143,7 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ### 🛠️ Implementation Status (`Issues #1–#8`)
 
-Core algorithmic modules (`Issues #1–#7`) are implemented and verified with **85 passing tests**. Only **Issue #8** (100% human-authored report prose) remains open:
+Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **112 passing tests (92% coverage)**. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
 
 | Issue | Status | Notebook Step | Core Modules | Verification Command |
 | :--- | :---: | :--- | :--- | :--- |
@@ -223,7 +224,7 @@ We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-
 1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.2.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 101-test `pytest` suite (including FSM, mutation, Makefile, MLflow, and notebook symbol checks).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 112-test `pytest` suite (including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, and notebook symbol checks).
 
 ```bash
 # Enable the Git pre-commit hook locally:
@@ -240,7 +241,7 @@ make lint
 ### 1. Clone & Setup Environment
 
 ```bash
-cd final_project/spot-the-glitch
+cd spot-the-glitch
 pip install -e ".[dev]"
 make hooks
 ```
@@ -253,28 +254,37 @@ make test
 make mutation-test
 ```
 
-### 3. Run CLIP Linear-Probe Baseline (Small Split: 20%)
+### 3. Inspect Saved Results & GenAI Traces Locally (No API Key Needed)
+
+```bash
+make mlflow-ui
+# Open http://127.0.0.1:5000/#/experiments/1/runs (or /overview?workflowType=genai)
+```
+
+See [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) for the complete figure-to-RQ map, metric glossary, and verified `v1.2.0` / `v1.1.0` tables.
+
+### 4. Run CLIP Linear-Probe Baseline (Small Split: 20%)
 
 ```bash
 python3 scripts/run_clip_baseline.py --split 0.20
 # or: make baseline
 ```
 
-### 4. Run VLM Benchmark (Offline Mock or Live API)
+### 5. Run VLM Benchmark (Offline Mock or Live API)
 
 ```bash
 # Offline simulation (no API keys required):
 python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm --paradigm zero-shot
 
 # Live Gemini VLM (requires GEMINI_API_KEY in .env):
-python3 scripts/run_vlm_benchmark.py --model gemini-2.5-flash-lite --paradigm zero-shot
+python3 scripts/run_vlm_benchmark.py --model gemini-3.8-flash --paradigm zero-shot
 ```
 
 > **Live Notebook Configuration (`CS440_Group2_Final_Project.ipynb` Step 4B & Step 6):** Copy `.env.example` to `.env`, set `GEMINI_API_KEY`, and set `USE_LIVE_GEMINI = True`. Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`, set to `None` for all 843), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
 
 > **⚠️ CS 440 Academic Integrity & AI Usage Policy:** Per CS 440 course policy, **AI may NOT be used to write the project report**. All narrative interpretation blocks in `CS440_Group2_Final_Project.ipynb` are isolated as `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders enforced by `check_notebook_academic_integrity`.
 
-### 5. Generate Failure Taxonomy Report & SemVer Paper Table
+### 6. Generate Failure Taxonomy Report & SemVer Paper Table
 
 ```bash
 python3 scripts/run_failure_analysis.py
