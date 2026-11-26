@@ -122,17 +122,3 @@ Source artifacts: `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0
 | **RQ2 (FPR & Cost Pareto)** | `v1.2.0_rq2_model_comparison.png`, `v1.2.0_rq2_cost_vs_accuracy_pareto.png`, `v1.2.0_uise_benchmark_table.tex` | `src/spot_the_glitch/evaluation/metrics.py`, `cost_tracker.py` |
 | **RQ3 (Failure Taxonomy)** | `reports/figures/v1.2.0_rq3_taxonomy_recall.png` | `src/spot_the_glitch/analysis/error_analyzer.py`, `taxonomy.py` |
 | **Two-Tier Oracle & QA Gates** | FSM diagram in [`docs/ORACLE_FSM_AND_QA.md`](./ORACLE_FSM_AND_QA.md), MLflow trace in `make mlflow-ui` | `src/spot_the_glitch/evaluation/fsm.py`, `mutation_runner.py` |
-
----
-
-## 6. Important Experimental Caveats to Keep in Mind
-
-1. **Two Distinct Benchmarks for Different Questions:**
-   - **VideoGameQA-Bench** (`n = 150` stratified sample from 843 static images) contains **both clean and glitched** frames, so it evaluates **Accuracy, FPR, and F1** (RQ1 & RQ2). Its raw metadata only provides binary clean/glitch labels, not the 4 UISE defect categories.
-   - **GlitchBench** (`n = 84` balanced, 21 per category) contains **only glitched** frames with 4-category labels (`clipping`, `animation_pose`, `texture`, `ui`), so it evaluates **per-category Recall** (RQ3), **not** FPR.
-2. **Precision/FPR vs. Recall/Cost Trade-Off Across Model Tiers (`v1.1.0` vs. `v1.2.0`):**
-   - `v1.1.0` `gemini-2.5-flash-lite` (`few-shot`) was the **only** configuration meeting `FPR < 5%` (`1.4% FPR` at `$0.118/1k`), but at very low sensitivity (`0.20 F1`, `15.5%` GlitchBench recall).
-   - `v1.2.0` `gemini-3.8-flash` achieved much stronger detection (`74.0%` Acc, `0.77 F1`, `84.5%` GlitchBench macro recall, `95.2%` on Texture), but at higher FPR (`38.0%–43.7%`) and higher inference cost (`$1.13–$1.38/1k`, ~`227x–276x` CLIP).
-   - Together, these two points directly explain the engineering motivation behind the **two-tier `VisualQAOracleFSM`** (cheap CLIP pre-filter + VLM escalation + confidence-gated alert suppression).
-3. **`RefGlitch` HuggingFace Access:** `asgaardlab/RefGlitch` is a gated repository (`401 GatedRepoError`), so `reference-based` evaluations pair frames with intra-dataset clean reference images rather than RefGlitch ground-truth pairs.
-4. **Total Live API Spend:** The complete `v1.2.0` `gemini-3.8-flash` sweep (`150 x 3` VideoGameQA + `84 x 3` GlitchBench = `702` live VLM inferences) cost **`$0.8811` USD** total.
