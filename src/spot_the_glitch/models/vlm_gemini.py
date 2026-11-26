@@ -51,16 +51,30 @@ class GeminiVLMDetector(BaseVLMDetector):
         contents.extend([test_img, prompt_text])
 
         response = None
+        gen_config = {"response_mime_type": "application/json", "temperature": 0.0}
+        req_opts = {"timeout": 60}
         for attempt in range(4):
             try:
-                response = client.generate_content(contents)
+                response = client.generate_content(
+                    contents,
+                    generation_config=gen_config,
+                    request_options=req_opts,
+                )
                 break
             except Exception as exc:
                 msg = str(exc).lower()
-                is_rate_limit = any(
-                    tok in msg for tok in ("429", "resourceexhausted", "rate limit", "quota")
+                is_transient = any(
+                    tok in msg
+                    for tok in (
+                        "429",
+                        "resourceexhausted",
+                        "rate limit",
+                        "quota",
+                        "timeout",
+                        "deadline",
+                    )
                 )
-                if not is_rate_limit or attempt == 3:
+                if not is_transient or attempt == 3:
                     raise
                 time.sleep(2.0 * (2**attempt))
 

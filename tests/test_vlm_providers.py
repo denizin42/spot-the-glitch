@@ -105,6 +105,28 @@ def test_build_vlm_prediction_result():
     assert res.completion_tokens == 50
 
 
+def test_build_vlm_prediction_result_handles_null_fields():
+    """Verify null JSON glitch_type/confidence map safely to CLEAN/OTHER and default confidence."""
+    clean_res = build_vlm_prediction_result(
+        sample_id="s_clean",
+        parsed={"is_glitched": False, "confidence": None, "glitch_type": None, "explanation": None},
+        raw_text='{"is_glitched": false, "glitch_type": null}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert clean_res.is_glitched is False
+    assert clean_res.predicted_type == GlitchCategory.CLEAN
+    assert clean_res.confidence == pytest.approx(0.5)
+    assert clean_res.explanation == ""
+
+    glitch_res = build_vlm_prediction_result(
+        sample_id="s_glitch",
+        parsed={"is_glitched": True, "confidence": 0.8, "glitch_type": None},
+        raw_text='{"is_glitched": true, "glitch_type": null}',
+        timing_tokens=(10.0, 300, 80),
+    )
+    assert glitch_res.predicted_type == GlitchCategory.OTHER
+
+
 def test_cost_tracker_exact_usd_math_and_summary():
     """Verify exact per-million-token USD math, summary totals, and zero-image guard."""
     tracker = CostTracker(model_name="claude-3-5-sonnet")
@@ -164,9 +186,11 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
     class FlakyClient:
         def __init__(self):
             self.calls = 0
+            self.last_kwargs = {}
 
-        def generate_content(self, contents):
+        def generate_content(self, contents, **kwargs):
             self.calls += 1
+            self.last_kwargs = kwargs
             if self.calls == 1:
                 raise RuntimeError("429 ResourceExhausted: rate limit exceeded")
             return FakeResponse()
@@ -178,6 +202,8 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
 
     res = det.predict(sample)
     assert fake_client.calls == 2
+    assert fake_client.last_kwargs["request_options"]["timeout"] == 60
+    assert fake_client.last_kwargs["generation_config"]["response_mime_type"] == "application/json"
     assert res.is_glitched is True
     assert res.predicted_type == GlitchCategory.CLIPPING
 
@@ -200,7 +226,7 @@ def test_gemini_counts_thinking_tokens_in_completion_tokens(tmp_path, monkeypatc
         usage_metadata = ThinkingUsage()
 
     class StubClient:
-        def generate_content(self, contents):
+        def generate_content(self, contents, **kwargs):
             return ThinkingResponse()
 
     det = GeminiVLMDetector(api_key="AIza-test-key")
