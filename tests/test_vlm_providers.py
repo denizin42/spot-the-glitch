@@ -219,7 +219,7 @@ def test_gemini_retries_transient_rate_limit(tmp_path, monkeypatch):
 
     res = det.predict(sample)
     assert fake_client.calls == 2
-    assert fake_client.last_kwargs["request_options"]["timeout"] == 60
+    assert fake_client.last_kwargs["request_options"]["timeout"] == 120
     assert fake_client.last_kwargs["generation_config"]["response_mime_type"] == "application/json"
     assert res.is_glitched is True
     assert res.predicted_type == GlitchCategory.CLIPPING

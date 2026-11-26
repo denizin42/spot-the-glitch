@@ -36,7 +36,7 @@ class GeminiVLMDetector(BaseVLMDetector):
         )
 
     def _create_client(self) -> Any:
-        genai.configure(api_key=self.api_key)
+        genai.configure(api_key=self.api_key, transport="rest")
         return genai.GenerativeModel(self.model_name)
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
@@ -52,8 +52,8 @@ class GeminiVLMDetector(BaseVLMDetector):
 
         response = None
         gen_config = {"response_mime_type": "application/json", "temperature": 0.0}
-        req_opts = {"timeout": 60}
-        for attempt in range(4):
+        req_opts = {"timeout": 120}
+        for attempt in range(5):
             try:
                 response = client.generate_content(
                     contents,
@@ -67,14 +67,19 @@ class GeminiVLMDetector(BaseVLMDetector):
                     tok in msg
                     for tok in (
                         "429",
+                        "503",
+                        "504",
                         "resourceexhausted",
                         "rate limit",
                         "quota",
                         "timeout",
                         "deadline",
+                        "unavailable",
+                        "stream removed",
+                        "connection",
                     )
                 )
-                if not is_transient or attempt == 3:
+                if not is_transient or attempt == 4:
                     raise
                 time.sleep(2.0 * (2**attempt))
 
