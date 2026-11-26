@@ -75,8 +75,16 @@ To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch
 Passing `run_tag` isolates multi-dataset runs inside `outputs/`:
 
 - Default (`run_tag=None`):
-  - Checkpoint: `outputs/.ckpt_v1.0.0_<model>_<paradigm>.jsonl`
-  - Final artifact: `outputs/eval_v1.0.0_<model>_<paradigm>.json`
+  - Checkpoint: `outputs/.ckpt_v1.1.0_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.1.0_<model>_<paradigm>.json`
 - Tagged (`run_tag="glitchbench"`):
-  - Checkpoint: `outputs/.ckpt_v1.0.0_glitchbench_<model>_<paradigm>.jsonl`
-  - Final artifact: `outputs/eval_v1.0.0_glitchbench_<model>_<paradigm>.json`
+  - Checkpoint: `outputs/.ckpt_v1.1.0_glitchbench_<model>_<paradigm>.jsonl`
+  - Final artifact: `outputs/eval_v1.1.0_glitchbench_<model>_<paradigm>.json`
+
+## Local MLflow Experiment Tracking (`MLflowExperimentTracker`)
+
+[`src/spot_the_glitch/evaluation/mlflow_tracker.py`](../src/spot_the_glitch/evaluation/mlflow_tracker.py) provides optional, CI-safe local SQLite tracking (`sqlite:///mlruns/mlflow.db`) with zero external service accounts required:
+
+- **Automatic logging during evaluation:** Pass `mlflow_tracker=MLflowExperimentTracker()` to `BenchmarkEvaluator(...)` to log params, accuracy/FPR/F1/cost metrics, non-empty taxonomy recalls, `meets_5pct_fpr`, and the saved JSON artifact automatically.
+- **Idempotent backfill:** Run `make mlflow-sync` (or `PYTHONPATH=src python3 scripts/sync_mlflow.py --version v1.1.0`) to import saved `outputs/eval_*.json` runs plus matching `reports/figures/v*.png` and `reports/tables/v*.tex` artifacts without creating duplicates.
+- **Browse runs locally:** Run `make mlflow-ui` and open `http://127.0.0.1:5000`.

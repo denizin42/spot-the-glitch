@@ -1,11 +1,11 @@
 {
   "track_id": "live_experiments_and_v1_release_20261126",
-  "title": "Live Multi-Dataset Experiments, DataFrame Reporting & v1.0.0 Release",
-  "status": "in_progress",
-  "version": "1.0.0",
-  "target_version": "1.0.0",
+  "title": "Live Multi-Dataset Experiments, DataFrame Reporting & v1.1.0 Release",
+  "status": "completed",
+  "version": "1.1.0",
+  "target_version": "1.1.0",
   "created_at": "2026-11-26T00:18:00-06:00",
-  "updated_at": "2026-11-26T00:18:00-06:00",
+  "updated_at": "2026-11-26T01:49:00-06:00",
   "repository": "https://github.com/denizin42/spot-the-glitch",
   "pull_request": "https://github.com/denizin42/spot-the-glitch/pull/28",
   "owners": [

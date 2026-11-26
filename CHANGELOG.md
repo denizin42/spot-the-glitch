@@ -7,20 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8) and optional RefGlitch paired evaluation once HuggingFace gated access is approved.
+
+---
+
+## [1.1.0] - 2026-11-26
+
 ### Added
+
+- **Readable Executive DataFrames (`analysis/visualizer.py`, `CS440_Group2_Final_Project.ipynb`):** Added `build_taxonomy_matrix_dataframe()` (compact Model × Category recall matrices), shortened model labels (`CLIP ViT-B/32`), added `Meets <5% FPR?` alert-fatigue flags, suppressed raw console dumps via `print_summary=False`, and added structured Markdown headers for every notebook DataFrame.
+- **CLIP 20% & 50% Comparison Parity (`CS440_Group2_Final_Project.ipynb`, `analysis/visualizer.py`):** Included both `linear-probe-20%` (small-split) and `linear-probe-50%` (strongest CLIP split) across RQ2 comparison tables, Pareto plots, GlitchBench RQ3 taxonomy matrices, and UISE LaTeX tables.
+- **Conductor Tracks for Remaining Work (`conductor/`):** Added Track 2 (`live_experiments_and_v1_release_20261126`) and Track 3 (`final_submission_and_report_20261126`) linked to GitHub Issues `#8` and `#29`–`#32`.
 
 - **Technical Documentation Hub (`docs/`):** Added [`docs/README.md`](docs/README.md), [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DATASETS.md`](docs/DATASETS.md), [`docs/MODELS_AND_EVALUATION.md`](docs/MODELS_AND_EVALUATION.md), and [`docs/ORACLE_FSM_AND_QA.md`](docs/ORACLE_FSM_AND_QA.md) with Mermaid 12.0.0 flowcharts, class hierarchies, sequence diagrams, and FSM state graphs.
 - **GlitchBench 4-Category RQ3 Support (`datasets/glitchbench.py`, `datasets/base.py`, `analysis/taxonomy.py`):** Added `export_glitchbench_category_labels()` to export `glitch-type` and `game` metadata from raw GlitchBench Parquet shards into `labels.json`, added `balanced_category_subsample()` (`21 × 4 = 84` balanced RQ3 samples across Clipping, Animation/Pose, Texture, and UI), and expanded `GlitchCategory.from_str()` keyword heuristics to map all GlitchBench `glitch-type` labels.
 - **Concurrent Evaluation, Checkpointing & Run Isolation (`evaluation/evaluator.py`, `datasets/base.py`):** Added `ThreadPoolExecutor` concurrency (`max_workers`), thread-locked per-sample JSONL checkpointing and resume (`resume=True`), dataset-scoped `run_tag` output/checkpoint isolation, and `stratified_subsample()` for `VLM_EVAL_LIMIT` alignment across notebook Steps 4B–7B.
 - **Multi-Dataset Notebook Check (Step 7C):** Added Step 7C in `CS440_Group2_Final_Project.ipynb` evaluating the trained 20% CLIP probe on GlitchBench and optionally evaluating RefGlitch when populated.
-- **Expanded TDD Regression Suite (`tests/`):** Expanded the test suite to **85 passing tests** covering LaTeX escaping, `CostTracker` prefix/local-image billing, evaluator reset & `run_tag` isolation, concurrent/resumable evaluation, GlitchBench label export & balanced subsampling, RefGlitch string booleans, qualitative/percentage VLM confidence parsing, REST/JSON/timeout Gemini retries, empty-candidate recovery, and CI stub-client parity.
+- **Local MLflow Experiment Tracking (`evaluation/mlflow_tracker.py`, `scripts/sync_mlflow.py`, `Makefile`):** Added optional local SQLite MLflow tracking (`sqlite:///mlruns/mlflow.db`) with `BenchmarkEvaluator(..., mlflow_tracker=...)`, idempotent artifact backfill (`make mlflow-sync`), local UI target (`make mlflow-ui`), optional `tracking` extra in `pyproject.toml`, and notebook Step 7D DataFrame sync.
+- **CLIP Caching & Batched Vectorized Inference (`models/clip_baseline.py`, `utils/image_utils.py`, `CS440_Group2_Final_Project.ipynb`):** Added 3-layer CLIP caching (`local_files_only=True` HuggingFace load, process-wide `_HF_MODEL_CACHE`, and in-memory + disk `data/cache/clip_embeddings/*.npy` embedding cache), batched GPU extraction (`extract_features_batch(batch_size=32)`), vectorized NumPy `CLIPLinearProbeDetector.predict_batch()`, `with Image.open(...)` file-handle closing, and a Cell 1 dataset-download guard.
+- **Expanded TDD Regression Suite (`tests/`):** Expanded the test suite to **96 passing tests** covering MLflow stub & SQLite roundtrip tracking, LaTeX escaping, Pareto layout padding/legend, `CostTracker` prefix/local-image billing, evaluator reset & `run_tag` isolation, concurrent/resumable evaluation, CLIP caching & batched parity, macOS Accelerate batch `matmul` warning suppression, GlitchBench label export & balanced subsampling, RefGlitch string booleans, qualitative/percentage VLM confidence parsing, REST/JSON/timeout Gemini retries, empty-candidate recovery, and CI stub-client parity.
 
 ### Changed
 
 - **Gemini Live Evaluation Performance (`models/vlm_gemini.py`, `CS440_Group2_Final_Project.ipynb`):** Switched `GeminiVLMDetector` to `transport="rest"`, compressed inline image uploads to `max_dim=640` JPEG blobs (`quality=80`, ~20× smaller than default PNG), enabled deterministic JSON mode (`response_mime_type="application/json"`, `temperature=0.0`), raised request timeout to `120s` with 5-attempt exponential retry backoff, updated notebook live default to `gemini-2.5-flash-lite` (`VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`), and updated Cell 1 to `load_dotenv(..., override=True)`.
 - **Gemini 2.5 Pricing & Thinking-Token Accounting (`evaluation/cost_tracker.py`, `models/vlm_gemini.py`):** Added `gemini-2.5-flash-lite` (`$0.10 / $0.40` per 1M tokens), updated `gemini-2.5-flash` rates (`$0.30 / $2.50` per 1M tokens), and included `thoughts_token_count` in Gemini `completion_tokens`.
-- **Plot & Table Readability (`analysis/visualizer.py`):** Shortened long CLIP labels in comparison/Pareto charts, wrapped category names in `plot_taxonomy_recall`, and moved bar-chart legends to `upper center` to prevent overlapping bars and tick labels.
-- **CLIP Linear Probe Stability (`models/clip_baseline.py`):** Switched `LogisticRegression` to `solver="liblinear"` to eliminate macOS arm64 `lbfgs` `matmul` `RuntimeWarning`s.
+- **Plot & Table Readability (`analysis/visualizer.py`):** Shortened long CLIP labels in comparison/Pareto charts and LaTeX tables (`CLIP ViT-B/32`), added non-overlapping Pareto callouts with distinct markers, top 2-column legend, and right-edge alignment/padding, wrapped category names in `plot_taxonomy_recall`, and moved bar-chart legends to `upper center`.
+- **CLIP Linear Probe Stability (`models/clip_baseline.py`):** Switched `LogisticRegression` to `solver="liblinear"` and added finite-input/output guards with scoped `np.errstate` around `predict_proba()` to eliminate spurious Apple Silicon Accelerate BLAS `matmul` `RuntimeWarning`s during batched inference.
 
 ### Fixed
 
@@ -87,7 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Lightweight `CLIPLinearProbeDetector` baseline and `GeminiVLMDetector` / `OpenAIVLMDetector` / `MockVLMDetector` wrappers.
 - Core evaluation metrics (`calculate_metrics`), `CostTracker`, and `ErrorAnalyzer`.
 
-[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/denizin42/spot-the-glitch/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/denizin42/spot-the-glitch/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/denizin42/spot-the-glitch/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/denizin42/spot-the-glitch/releases/tag/v0.1.0

@@ -1,6 +1,7 @@
 """Visualizers, notebook plotting utilities, and table generators for UISE 2027."""
 
 import math
+import re
 from pathlib import Path
 from typing import Any, Dict, List, Tuple, Union
 
@@ -13,16 +14,33 @@ from spot_the_glitch import __version__, format_semver_tag
 from spot_the_glitch.analysis.error_analyzer import FailureReport
 
 
+def _short_model_label(model_name: str) -> str:
+    """Shorten verbose HF model IDs in tables and plot labels for readability."""
+    return re.sub(r"clip-linear-probe\([^)]*\)", "CLIP ViT-B/32", model_name)
+
+
+_SHORT_CATEGORY_NAMES: Dict[str, str] = {
+    "clipping": "Clipping",
+    "animation_pose": "Animation / Pose",
+    "texture": "Texture",
+    "ui": "UI / HUD",
+    "other": "Other Glitch",
+    "clean": "Clean",
+}
+
+
 def build_comparison_dataframe(benchmark_results: List[Dict[str, Any]]) -> pd.DataFrame:
     """Build a structured pandas DataFrame comparing model accuracy, FPR, F1, and cost."""
     rows = []
     for res in benchmark_results:
+        fpr = res.get("false_positive_rate", 0.0)
         rows.append(
             {
-                "Model / Baseline": res.get("model", "Unknown"),
+                "Model / Baseline": _short_model_label(str(res.get("model", "Unknown"))),
                 "Paradigm": res.get("paradigm", "zero-shot"),
                 "Accuracy (%)": round(res.get("accuracy", 0.0) * 100.0, 2),
-                "FPR (%)": round(res.get("false_positive_rate", 0.0) * 100.0, 2),
+                "FPR (%)": round(fpr * 100.0, 2),
+                "FPR < 5%?": "PASS" if fpr < 0.05 else "FAIL",
                 "FNR (%)": round(res.get("false_negative_rate", 0.0) * 100.0, 2),
                 "Precision": round(res.get("precision", 0.0), 3),
                 "Recall": round(res.get("recall", 0.0), 3),
@@ -30,6 +48,38 @@ def build_comparison_dataframe(benchmark_results: List[Dict[str, Any]]) -> pd.Da
                 "Cost / 1k Images ($)": round(res.get("cost_per_image_usd", 0.0) * 1000.0, 4),
             }
         )
+    return pd.DataFrame(rows)
+
+
+def build_taxonomy_matrix_dataframe(
+    reports_by_model: Dict[str, FailureReport],
+    drop_empty: bool = True,
+) -> pd.DataFrame:
+    """Build a compact Model x Category recall matrix (%) instead of stacked long tables."""
+    if not reports_by_model:
+        return pd.DataFrame()
+
+    first_report = next(iter(reports_by_model.values()))
+    active_cats = [
+        (cat_key, stats.get("total", 0))
+        for cat_key, stats in first_report.category_stats.items()
+        if not drop_empty or stats.get("total", 0) > 0
+    ]
+
+    rows = []
+    for model_label, report in reports_by_model.items():
+        row: Dict[str, Any] = {"Model / Paradigm": _short_model_label(model_label)}
+        recalls: List[float] = []
+        for cat_key, total in active_cats:
+            rec_pct = round(report.category_stats.get(cat_key, {}).get("recall", 0.0) * 100.0, 1)
+            short_cat = _SHORT_CATEGORY_NAMES.get(cat_key, cat_key)
+            row[f"{short_cat} (n={total}) %"] = rec_pct
+            recalls.append(rec_pct)
+        row["Macro Avg Recall (%)"] = round(sum(recalls) / max(1, len(recalls)), 1)
+        row["Missed (FN)"] = len(report.false_negative_samples)
+        row["False Alarms (FP)"] = len(report.false_positive_samples)
+        rows.append(row)
+
     return pd.DataFrame(rows)
 
 
@@ -98,13 +148,6 @@ def plot_clip_probe_scaling(split_results: List[Dict[str, Any]]) -> matplotlib.f
     return fig
 
 
-def _short_model_label(model_name: str) -> str:
-    """Shorten verbose HF model IDs in plot labels for readability."""
-    if model_name.startswith("clip-linear-probe(") and model_name.endswith(")"):
-        return "clip-linear-probe"
-    return model_name
-
-
 def _escape_latex(text: str) -> str:
     """Escape LaTeX special characters in table cells."""
     return (
@@ -151,26 +194,59 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
 def plot_cost_vs_accuracy_pareto(
     benchmark_results: List[Dict[str, Any]],
 ) -> matplotlib.figure.Figure:
-    """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier."""
-    fig, ax = plt.subplots(figsize=(6.8, 4.2))
-    for r in benchmark_results:
-        label = f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})"
-        cost_1k = r.get("cost_per_image_usd", 0.0) * 1000.0
-        acc = r.get("accuracy", 0.0) * 100.0
-        ax.scatter(cost_1k, acc, s=90, label=label)
+    """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier without overlapping labels."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    markers = ["o", "s", "D", "^", "v", "P", "X"]
+
+    points = [
+        (
+            r.get("cost_per_image_usd", 0.0) * 1000.0,
+            r.get("accuracy", 0.0) * 100.0,
+            f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})",
+            str(r.get("paradigm", "")),
+        )
+        for r in benchmark_results
+    ]
+    max_cost = max((p[0] for p in points), default=0.1)
+    x_span = max(0.05, max_cost)
+    placed: List[Tuple[float, float]] = []
+
+    for idx, (cost_1k, acc, full_label, paradigm) in enumerate(points):
+        marker = markers[idx % len(markers)]
+        ax.scatter(cost_1k, acc, s=95, marker=marker, label=full_label, zorder=3)
+
+        # Pick left/right alignment and vertical stagger to prevent overlapping callouts
+        near_right = max_cost > 0 and cost_1k > 0.65 * max_cost
+        ha = "right" if near_right else "left"
+        dx = -8 if near_right else 8
+        dy = 7
+
+        # Check proximity to previously placed points in normalized plot space
+        for px, py in placed:
+            if abs(cost_1k - px) / x_span < 0.28 and abs(acc - py) < 10.0:
+                dy = -14 if acc <= py else 12
+
+        short_tag = f"{paradigm} ({acc:.1f}%)" if paradigm else f"{acc:.1f}%"
         ax.annotate(
-            label,
+            short_tag,
             (cost_1k, acc),
             textcoords="offset points",
-            xytext=(6, 6),
-            fontsize=8,
+            xytext=(dx, dy),
+            ha=ha,
+            va="center",
+            fontsize=8.5,
+            arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.7, "alpha": 0.7},
         )
+        placed.append((cost_1k, acc))
 
+    x_pad = max(0.015, x_span * 0.14)
+    ax.set_xlim(-x_pad * 0.65, max_cost + x_pad)
+    ax.set_ylim(0, 118)
     ax.set_xlabel("Inference Cost per 1,000 Images ($ USD)", fontsize=10)
     ax.set_ylabel("Accuracy (%)", fontsize=10)
-    ax.set_ylim(0, 108)
     ax.set_title("RQ2: Cost vs. Detection Accuracy Trade-Off", fontsize=11, fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.4)
+    ax.legend(loc="upper center", ncol=2, fontsize=8.0, frameon=True)
     fig.tight_layout()
     return fig
 
@@ -193,7 +269,7 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
         rep = reports_by_model[model_name]
         recalls = [rep.category_stats.get(k, {}).get("recall", 0.0) * 100.0 for k in cat_keys]
         offset = (idx - (len(model_names) - 1) / 2.0) * width
-        short_name = model_name.replace("(openai/clip-vit-base-patch32)", "")
+        short_name = _short_model_label(model_name)
         ax.bar(x + offset, recalls, width, label=short_name)
 
     ax.set_xticks(x)
@@ -228,7 +304,7 @@ def generate_uise_latex_table(benchmark_results: List[Dict[str, Any]]) -> str:
     ]
 
     for res in benchmark_results:
-        name = _escape_latex(str(res.get("model", "Unknown")))
+        name = _escape_latex(_short_model_label(str(res.get("model", "Unknown"))))
         paradigm = _escape_latex(str(res.get("paradigm", "Zero-Shot")))
         acc = f"{res.get('accuracy', 0.0) * 100:.1f}"
         fpr = f"{res.get('false_positive_rate', 0.0) * 100:.1f}"

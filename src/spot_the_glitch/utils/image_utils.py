@@ -15,7 +15,8 @@ def load_image(source: Union[str, Path, Image.Image]) -> Image.Image:
     path = Path(source)
     if not path.exists():
         raise FileNotFoundError(f"Image not found at: {path}")
-    return Image.open(path).convert("RGB")
+    with Image.open(path) as img:
+        return img.convert("RGB")
 
 
 def resize_with_aspect(image: Image.Image, max_dim: int = 1024) -> Image.Image:
