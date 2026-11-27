@@ -151,6 +151,19 @@ All hyperparameters (`C` and `decision_threshold`) are selected strictly via 5-f
 | **Step 3a** | **`gpt-6-luna` (`conservative` prompt)** | Low-FPR prompt | 58.0 | 22.5 | No | 40.5 | 0.504 | — | `$0.276` |
 | **Step 3b** | **`gemini-3.8-flash` (`conservative` prompt)** | Low-FPR prompt | 71.3 | 36.6 | No | 78.5 | 0.743 | — | `$1.368` |
 
+### Top Two-Tier FSM Combinations (`VisualQAOracleFSM`, `min_alert_confidence=0.75`, `clip_clean_threshold=0.50`)
+
+Evaluated across all 32 Stage 1 × Stage 2 combinations on held-out VideoGameQA-Bench (`n = 150`, `$0.00` via `ReplayDetector`):
+
+| Rank | Stage 1 (Local Gate) | Stage 2 (Cloud VLM) | Escalated (%) | Acc (%) | FPR (%) | `< 5%` FPR? | Recall (%) | F1 | Est. $/1k |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | **`CLIP+SigLIP cal-fpr5`** | **`gemini-3.8-flash (few-shot)`** | 52.0 | **91.3** | **0.0** | **Yes** | **83.5** | **0.910** | **`$0.722`** |
+| **2** | **`CLIP+SigLIP cal-fpr5`** | **`gemini-3.8-flash (zero-shot)`** | 52.0 | **90.7** | **0.0** | **Yes** | 82.3 | **0.903** | **`$0.595`** |
+| **3** | `CLIP+SigLIP cal-fpr5` | `gemini-3.8-flash (ref)` | 52.0 | 90.0 | 1.4 | Yes | 82.3 | 0.896 | `$0.648` |
+| **4** | `CLIP+SigLIP cal-maxf1` | `gemini-3.8-flash (few-shot)` | 50.7 | 90.0 | 0.0 | Yes | 81.0 | 0.895 | `$0.703` |
+| **5** | `CLIP cal-maxf1` | `gemini-3.8-flash (ref)` | 48.0 | 88.7 | 0.0 | Yes | 78.5 | 0.879 | `$0.599` |
+| **6** | `CLIP cal-fpr5` | `gemini-3.8-flash (ref)` | 46.7 | 85.3 | 0.0 | Yes | 72.2 | 0.838 | `$0.582` |
+
 ### Calibration & Paradigm Tag Glossary
 
 | Tag / Parameter | Definition |
