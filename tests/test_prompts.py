@@ -25,6 +25,13 @@ def test_build_prompt_reference():
     assert "Reference Clean Frame" in prompt or "Image 1" in prompt
 
 
+def test_build_prompt_conservative():
+    prompt = build_prompt("conservative")
+    assert "false positive" in prompt.lower() or "false-positive" in prompt.lower()
+    assert "is_glitched" in prompt
+    assert "confidence" in prompt
+
+
 def test_parse_vlm_json_response_empty_and_none():
     assert parse_vlm_json_response("") == {}
     assert parse_vlm_json_response("   \n\t ") == {}

@@ -8,7 +8,7 @@
 
 You do **not** need a `GEMINI_API_KEY` or paid API calls to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
-1. **Launch the local MLflow UI (36 saved runs + 13 GenAI traces across Gemini & OpenAI):**
+1. **Launch the local MLflow UI (38 saved runs + 13 GenAI traces across Gemini & OpenAI):**
 
 ```bash
 make mlflow-ui
@@ -148,4 +148,17 @@ All hyperparameters (`C` and `decision_threshold`) are selected strictly via 5-f
 | **Step 2b** | **`CLIP+SigLIP (1280d)` (`calibrated-maxf1`)** | `C=10.0, thr=0.50` | **91.3** | 7.0 | No | 89.9 | **0.916** | 63.1 | `$0.005` |
 | **Step 2c** | **Two-Tier FSM (`CLIP+SigLIP` → `gemini-3.8-flash`)** | `39.3%` escalated | **82.7** | **0.0** | **Yes** | 67.1 | **0.803** | — | `$0.486` |
 | **Step 2d** | **Two-Tier FSM (`CLIP+SigLIP` → `gpt-6-luna`)** | `39.3%` escalated | **75.3** | **0.0** | **Yes** | 53.2 | **0.694** | — | `$0.104` |
+| **Step 3a** | **`gpt-6-luna` (`conservative` prompt)** | Low-FPR prompt | 58.0 | 22.5 | No | 40.5 | 0.504 | — | `$0.276` |
+| **Step 3b** | **`gemini-3.8-flash` (`conservative` prompt)** | Low-FPR prompt | 71.3 | 36.6 | No | 78.5 | 0.743 | — | `$1.368` |
+
+### Calibration & Paradigm Tag Glossary
+
+| Tag / Parameter | Definition |
+| :--- | :--- |
+| **`C` (Regularization)** | Inverse L2 penalty in `LogisticRegression`. Default `C=1.0` over-regularizes small L2-normalized embeddings; higher `C` (`5.0`–`20.0`) allows finer linear boundaries. |
+| **`thr` (`decision_threshold`)** | Minimum predicted glitch probability required to flag a frame (`0.50` default). Higher `thr` lowers FPR at the cost of some recall. |
+| **`calibrated-fpr5`** | `fit_calibrated(..., target_fpr=0.05)`: 5-fold CV strictly on `train_pool` selecting `(C, thr)` maximizing out-of-fold F1 subject to `FPR <= 5%`. |
+| **`calibrated-maxf1`** | `fit_calibrated(..., target_fpr=None)`: 5-fold CV strictly on `train_pool` selecting `C` maximizing out-of-fold F1 at standard `thr = 0.50` (no FPR cap). |
+| **`clip-siglip-1280d` (`fused-calibrated-*`)** | Same calibration modes over horizontally concatenated `CLIP ViT-B/32` (`512`-dim) + `SigLIP-base-p16` (`768`-dim) = `1280`-dim embeddings. |
+| **`conservative`** | `CONSERVATIVE_SYSTEM_PROMPT` in `prompts.py`: instructs VLMs to default to `is_glitched: false` unless objective rendering/physics defect evidence is present (target `< 5%` FPR). |
 
