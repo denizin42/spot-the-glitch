@@ -311,3 +311,59 @@ def test_build_taxonomy_matrix_dataframe_pivots_and_drops_empty_categories():
     assert "Missed (FN)" in matrix_df.columns
     assert "False Alarms (FP)" in matrix_df.columns
     assert not any("Other" in c for c in matrix_df.columns)  # 0 samples in sample dataset -> dropped
+
+
+def test_short_model_label_distinguishes_clip_siglip_and_fused():
+    from spot_the_glitch.analysis.visualizer import _short_model_label
+
+    assert _short_model_label("clip-linear-probe(openai/clip-vit-base-patch32)") == "CLIP ViT-B/32"
+    assert (
+        _short_model_label("clip-linear-probe(google/siglip-base-patch16-224)") == "SigLIP-base-p16"
+    )
+    assert (
+        _short_model_label(
+            "clip-linear-probe(openai/clip-vit-base-patch32+google/siglip-base-patch16-224)"
+        )
+        == "CLIP+SigLIP (1280d)"
+    )
+
+
+def test_plot_clip_probe_scaling_renders_side_by_side_for_multiple_backbones():
+    from spot_the_glitch.analysis.visualizer import plot_clip_probe_scaling
+
+    multi_results = [
+        {
+            "model": "clip-linear-probe(openai/clip-vit-base-patch32)",
+            "split": 0.20,
+            "accuracy": 0.68,
+            "false_positive_rate": 0.49,
+            "f1": 0.73,
+        },
+        {
+            "model": "clip-linear-probe(openai/clip-vit-base-patch32)",
+            "split": 0.50,
+            "accuracy": 0.73,
+            "false_positive_rate": 0.35,
+            "f1": 0.76,
+        },
+        {
+            "model": "clip-linear-probe(google/siglip-base-patch16-224)",
+            "split": 0.20,
+            "accuracy": 0.63,
+            "false_positive_rate": 0.58,
+            "f1": 0.70,
+        },
+        {
+            "model": "clip-linear-probe(google/siglip-base-patch16-224)",
+            "split": 0.50,
+            "accuracy": 0.65,
+            "false_positive_rate": 0.59,
+            "f1": 0.73,
+        },
+    ]
+    fig = plot_clip_probe_scaling(multi_results)
+    assert len(fig.axes) == 2
+    titles = [ax.get_title() for ax in fig.axes]
+    assert any("CLIP ViT-B/32" in t for t in titles)
+    assert any("SigLIP-base-p16" in t for t in titles)
+    plt.close(fig)

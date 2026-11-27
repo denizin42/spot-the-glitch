@@ -8,7 +8,7 @@
 
 You do **not** need a `GEMINI_API_KEY` or `OPENAI_API_KEY` to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
-1. **Launch the local MLflow UI (38 saved runs + 13 GenAI traces across Gemini & OpenAI):**
+1. **Launch the local MLflow UI (45 saved runs + 13 GenAI traces across Gemini, OpenAI, & Anthropic Claude):**
 
 ```bash
 make mlflow-ui
@@ -116,6 +116,9 @@ Source artifacts: [`v1.3.0_uise_benchmark_table.tex`](../reports/tables/v1.3.0_u
 | `v1.2.0` | `gemini-3.8-flash` | `zero-shot` | 72.0 | 43.7 | No | 0.76 | `$1.1340` |
 | `v1.2.0` | `gemini-3.8-flash` | `few-shot` | 72.7 | 43.7 | No | 0.77 | `$1.3780` |
 | `v1.2.0` | `gemini-3.8-flash` | `reference-based` | **74.0** | 38.0 | No | **0.77** | `$1.2370` |
+| `v1.3.0` | `claude-sonnet-5-5` | `zero-shot` | 70.0 | 47.9 | No | 0.75 | `$6.4910` |
+| `v1.3.0` | `claude-sonnet-5-5` | `few-shot` | 71.3 | 46.5 | No | 0.76 | `$8.5950` |
+| `v1.3.0` | `claude-sonnet-5-5` | `reference-based` | 64.7 | 31.0 | No | 0.64 | `$8.1950` |
 
 ### RQ3 — GlitchBench 4-Category Failure Taxonomy (`n = 84` Balanced, 21 Frames per Category)
 
@@ -136,6 +139,9 @@ Source artifacts: `outputs/eval_v1.3.0_glitchbench_*.json`, `outputs/eval_v1.2.0
 | `v1.2.0` | `gemini-3.8-flash` | `zero-shot` | 57.1 | 76.2 | 85.7 | 85.7 | 76.2 |
 | `v1.2.0` | `gemini-3.8-flash` | `few-shot` | **76.2** | **85.7** | **95.2** | 81.0 | **84.5** |
 | `v1.2.0` | `gemini-3.8-flash` | `reference-based` | **76.2** | **85.7** | **95.2** | 81.0 | **84.5** |
+| `v1.3.0` | `claude-sonnet-5-5` | `zero-shot` | 66.7 | 81.0 | 90.5 | 81.0 | 79.8 |
+| `v1.3.0` | `claude-sonnet-5-5` | `few-shot` | 61.9 | 81.0 | 90.5 | 61.9 | 73.8 |
+| `v1.3.0` | `claude-sonnet-5-5` | `reference-based` | 42.9 | 47.6 | 66.7 | 57.1 | 53.6 |
 
 ---
 
@@ -167,6 +173,7 @@ All hyperparameters (`C` and `decision_threshold`) are selected strictly via 5-f
 | **Step 2d** | **Two-Tier FSM (`CLIP+SigLIP` → `gpt-6-luna`)** | `39.3%` escalated | **75.3** | **0.0** | **Yes** | 53.2 | **0.694** | — | `$0.104` |
 | **Step 3a** | **`gpt-6-luna` (`conservative` prompt)** | Low-FPR prompt | 58.0 | 22.5 | No | 40.5 | 0.504 | — | `$0.276` |
 | **Step 3b** | **`gemini-3.8-flash` (`conservative` prompt)** | Low-FPR prompt | 71.3 | 36.6 | No | 78.5 | 0.743 | — | `$1.368` |
+| **Step 3c** | **`claude-sonnet-5-5` (`conservative` prompt)** | Low-FPR prompt | 58.0 | 36.6 | No | 53.2 | 0.571 | — | `$7.603` |
 
 ### Top Two-Tier FSM Combinations (`VisualQAOracleFSM`, `min_alert_confidence=0.75`, `clip_clean_threshold=0.50`)
 
