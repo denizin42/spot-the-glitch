@@ -61,8 +61,8 @@ echo -e "Active environment Python: ${BOLD}$(which python)${NC}"
 python -m pip install --upgrade pip >/dev/null 2>&1 || true
 
 # 3. Install dependencies in editable mode
-echo -e "\n${CYAN}[3/5] Installing spot-the-glitch in editable mode with dev & VLM dependencies...${NC}"
-pip install -e ".[vlm,dev]"
+echo -e "\n${CYAN}[3/5] Installing spot-the-glitch in editable mode with VLM, dev, & MLflow dependencies...${NC}"
+pip install -e ".[vlm,dev,tracking]"
 
 # 4. Configure Git Pre-Commit Hooks
 echo -e "\n${CYAN}[4/5] Configuring Git pre-commit hooks...${NC}"
@@ -109,13 +109,13 @@ case "$AGENT_CHOICE" in
     gemini)
         echo -e "${GREEN}${BOLD}✓ Ready for Google Gemini & Antigravity!${NC}"
         echo -e "  • Instructions file: ${BOLD}GEMINI.md${NC}"
-        echo -e "  • Make sure ${BOLD}GEMINI_API_KEY${NC} is set in ${BOLD}.env${NC} if running live Gemini 2.5 Flash / 1.5 Pro benchmarks."
+        echo -e "  • Make sure ${BOLD}GEMINI_API_KEY${NC} is set in ${BOLD}.env${NC} if running live Gemini 3.8 Flash benchmarks."
         ;;
     codex|cursor|copilot)
         echo -e "${GREEN}${BOLD}✓ Ready for ${AGENT_CHOICE}!${NC}"
         echo -e "  • Instructions file: ${BOLD}AGENTS.md${NC}"
         echo -e "  • Codex sandbox profiles: ${BOLD}.codex/config.toml${NC}"
-        echo -e "  • Make sure ${BOLD}OPENAI_API_KEY${NC} is set in ${BOLD}.env${NC} if running live GPT-4o / GPT-4o-mini benchmarks."
+        echo -e "  • Make sure ${BOLD}OPENAI_API_KEY${NC} is set in ${BOLD}.env${NC} if running live gpt-6-luna / GPT-4o benchmarks."
         ;;
     *)
         echo -e "${GREEN}${BOLD}✓ Standard setup complete!${NC}"
