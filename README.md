@@ -143,7 +143,7 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ### 🛠️ Implementation Status (`Issues #1–#8`)
 
-Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **115 passing tests (92% coverage)**. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
+Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **117 passing tests (92% coverage)**. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
 
 | Issue | Status | Notebook Step | Core Modules | Verification Command |
 | :--- | :---: | :--- | :--- | :--- |

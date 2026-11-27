@@ -8,7 +8,7 @@
 
 You do **not** need a `GEMINI_API_KEY` or paid API calls to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
-1. **Launch the local MLflow UI (28 saved runs + 13 GenAI traces across Gemini & OpenAI):**
+1. **Launch the local MLflow UI (32 saved runs + 13 GenAI traces across Gemini & OpenAI):**
 
 ```bash
 make mlflow-ui
@@ -132,3 +132,16 @@ Source artifacts: `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0
 | **RQ2 (FPR & Cost Pareto)** | `v1.2.0_rq2_model_comparison.png`, `v1.2.0_rq2_cost_vs_accuracy_pareto.png`, `v1.2.0_uise_benchmark_table.tex` | `src/spot_the_glitch/evaluation/metrics.py`, `cost_tracker.py` |
 | **RQ3 (Failure Taxonomy)** | `reports/figures/v1.2.0_rq3_taxonomy_recall.png` | `src/spot_the_glitch/analysis/error_analyzer.py`, `taxonomy.py` |
 | **Two-Tier Oracle & QA Gates** | FSM diagram in [`docs/ORACLE_FSM_AND_QA.md`](./ORACLE_FSM_AND_QA.md), MLflow trace in `make mlflow-ui` | `src/spot_the_glitch/evaluation/fsm.py`, `mutation_runner.py` |
+
+---
+
+## 6. Controlled Tuning Ablation Log (`VideoGameQA-Bench`, `n = 150` Held-Out)
+
+All hyperparameters (`C` and `decision_threshold`) are selected strictly via 5-fold cross-validation on `train_pool` (`n = 843`, zero overlap with the `150` held-out frames):
+
+| Step | Configuration | Selected Params | Acc (%) | FPR (%) | `< 5%` FPR? | Recall (%) | F1 | GlitchBench Macro (%) | Cost / 1k ($) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Baseline | `CLIP ViT-B/32` (`50%`) | `C=1.0, thr=0.50` | 73.3 | 35.2 | No | 81.0 | 0.762 | 64.3 | `$0.005` |
+| **Step 1a** | **`CLIP ViT-B/32` (`calibrated-fpr5`)** | `C=5.0, thr=0.66` | **84.7** | **1.4** | **Yes** | 72.2 | **0.832** | 46.4 | `$0.005` |
+| **Step 1b** | **`CLIP ViT-B/32` (`calibrated-maxf1`)** | `C=20.0, thr=0.50` | **90.0** | 5.6 | No | 86.1 | **0.901** | 61.9 | `$0.005` |
+
