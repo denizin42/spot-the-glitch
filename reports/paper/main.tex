@@ -1,0 +1,138 @@
+% CS 440 Group 2 Final Project — IEEE Two-Column (IEEEtran) Report Template
+% ACADEMIC INTEGRITY: Strictly structural LaTeX scaffold (NO AI-generated prose).
+% All report text below must be 100% human-authored by Group 2 members.
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\graphicspath{{../figures/}}
+
+\begin{document}
+
+\title{Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games}
+
+\author{
+\IEEEauthorblockN{David Jablonski, James Richardson, Chris Mills}
+\IEEEauthorblockA{Department of Computer Science, Colorado State University (CS 440 — Group 2)\\
+Fort Collins, CO, USA\\
+Target Venue: UISE 2027 (ICSE 2027 Workshop)}
+}
+
+\maketitle
+
+\begin{abstract}
+% [HUMAN-AUTHORED — NO AI]
+\end{abstract}
+
+\begin{IEEEkeywords}
+% [HUMAN-AUTHORED — NO AI]
+\end{IEEEkeywords}
+
+\section{Introduction}
+% [HUMAN-AUTHORED — NO AI]
+
+\section{Related Work}
+% [HUMAN-AUTHORED — NO AI]
+
+\section{Methodology}
+% [HUMAN-AUTHORED — NO AI]
+
+\subsection{Datasets and Preprocessing}
+% [HUMAN-AUTHORED — NO AI]
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{v1.3.0_dataset_gallery.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:dataset_gallery}
+% \end{figure}
+
+\subsection{Models, Prompting Paradigms, and Calibration}
+% [HUMAN-AUTHORED — NO AI]
+
+\subsection{Two-Tier Visual QA Test Oracle FSM}
+% [HUMAN-AUTHORED — NO AI]
+
+\section{Experimental Results}
+% [HUMAN-AUTHORED — NO AI]
+
+\subsection{RQ1: Local Baseline vs.\ Vision-Language Models}
+% [HUMAN-AUTHORED — NO AI]
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{v1.3.0_rq1_clip_probe_scaling.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:rq1_scaling}
+% \end{figure}
+
+\subsection{RQ2: Cost-Performance Pareto Frontier and Alert Fatigue}
+% [HUMAN-AUTHORED — NO AI]
+\input{../tables/v1.3.0_uise_benchmark_table.tex}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{v1.3.0_rq2_model_comparison.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:rq2_comparison}
+% \end{figure}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{v1.3.0_rq2_cost_vs_accuracy_pareto.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:rq2_pareto}
+% \end{figure}
+
+\subsection{RQ3: Failure Taxonomy Breakdown}
+% [HUMAN-AUTHORED — NO AI]
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\columnwidth]{v1.3.0_rq3_taxonomy_recall.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:rq3_taxonomy}
+% \end{figure}
+
+\subsection{Controlled Tuning Ablation and Two-Tier FSM Matrix}
+% [HUMAN-AUTHORED — NO AI]
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{v1.3.0_tuning_progression.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:tuning_progression}
+% \end{figure*}
+
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{v1.3.0_all_vs_all_matrix.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:all_vs_all}
+% \end{figure*}
+
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{v1.3.0_fsm_triage_and_matrix.png}
+%   \caption{[Human-authored caption]}
+%   \label{fig:fsm_matrix}
+% \end{figure*}
+
+\section{Discussion and Threats to Validity}
+% [HUMAN-AUTHORED — NO AI]
+
+\section{Conclusion and Future Work}
+% [HUMAN-AUTHORED — NO AI]
+
+\begin{thebibliography}{1}
+\bibitem{videogameqa}
+M.~R.~Taesiri \emph{et al.}, ``Evaluating Vision-Language Models for Video Game Quality Assurance,'' \emph{NeurIPS}, 2025.
+
+\bibitem{glitchbench}
+M.~R.~Taesiri \emph{et al.}, ``GlitchBench: Can large multimodal models detect video game glitches?'' \emph{CVPR}, 2024.
+
+\bibitem{refglitch}
+N.~Barman \emph{et al.}, ``A Benchmark for Reference-based Gameplay Glitch Detection with Vision-Language Models,'' 2026.
+\end{thebibliography}
+
+\end{document}

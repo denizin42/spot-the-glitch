@@ -70,3 +70,15 @@ Thumbs.db
 # Experiment tracking
 wandb/
 mlruns/
+
+# LaTeX build artifacts (keep reports/paper/main.tex tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+reports/paper/*.pdf
