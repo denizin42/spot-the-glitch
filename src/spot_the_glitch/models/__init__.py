@@ -35,7 +35,7 @@ def get_detector(
         return ClaudeVLMDetector(model_name=name, api_key=api_key, paradigm=paradigm)
 
     raise ValueError(
-        f"Unknown detector model '{name}'. Available: clip, gemini-2.5-flash, gpt-4o, claude-3-5-sonnet, mock-vlm"
+        f"Unknown detector model '{name}'. Available: clip, gemini-2.5-flash, gpt-4o, claude-sonnet-5-5, mock-vlm"
     )
 
 

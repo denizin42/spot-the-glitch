@@ -1,6 +1,8 @@
 """Tests for VLM prompt templates."""
 
 from spot_the_glitch.models.prompts import (
+    CLAUDE_CONSERVATIVE_SYSTEM_PROMPT,
+    CLAUDE_FEW_SHOT_SYSTEM_PROMPT,
     build_prompt,
     parse_vlm_json_response,
 )
@@ -63,3 +65,11 @@ def test_parse_vlm_json_response_keyword_fallback():
 
     clean_parsed = parse_vlm_json_response("Everything looks clean with no glitch visible.")
     assert clean_parsed["is_glitched"] is False
+
+
+def test_claude_prompts_do_not_request_chain_of_thought():
+    """Claude refuses prompts asking for its chain-of-thought; its variants must avoid that."""
+    for claude_prompt in (CLAUDE_FEW_SHOT_SYSTEM_PROMPT, CLAUDE_CONSERVATIVE_SYSTEM_PROMPT):
+        assert "Chain-of-Thought" not in claude_prompt
+        assert '"reasoning"' not in claude_prompt
+        assert "is_glitched" in claude_prompt

@@ -48,7 +48,9 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
     "gpt-4.1-mini": ModelPricing("gpt-4.1-mini", 0.40, 1.60, 1100),
     "gpt-4o-mini": ModelPricing("gpt-4o-mini", 0.15, 0.60, 2833),
     "gpt-4o": ModelPricing("gpt-4o", 2.50, 10.00, 2833),
-    # Anthropic
+    # Anthropic (Claude Platform list prices, prompts up to 100K tokens)
+    "claude-sonnet-5-5": ModelPricing("claude-sonnet-5-5", 2.00, 10.00, 1600),
+    "claude-haiku-5-5": ModelPricing("claude-haiku-5-5", 0.10, 0.50, 1600),
     "claude-3-5-sonnet": ModelPricing("claude-3-5-sonnet", 3.00, 15.00, 1600),
     "claude-3-5-sonnet-latest": ModelPricing("claude-3-5-sonnet-latest", 3.00, 15.00, 1600),
     "claude-3-7-sonnet": ModelPricing("claude-3-7-sonnet", 3.00, 15.00, 1600),
