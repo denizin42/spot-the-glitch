@@ -1,4 +1,4 @@
-.PHONY: help install install-dev setup hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-trace mlflow-ui clean mock-run
+.PHONY: help install install-dev setup hooks test fsm-test mutation-test lint format baseline benchmark analysis mlflow-sync mlflow-trace mlflow-ui clean mock-run smoke-test
 
 help:
 	@echo "Available commands for Group 2 Spot the Glitch project:"
@@ -18,6 +18,7 @@ help:
 	@echo "  make mlflow-trace  - Run traced VisualQAOracleFSM sample into MLflow GenAI Traces"
 	@echo "  make mlflow-ui     - Launch local MLflow tracking UI on http://127.0.0.1:5000"
 	@echo "  make mock-run      - Run end-to-end dry run with synthetic data"
+	@echo "  make smoke-test    - Alias for make mock-run (offline end-to-end smoke test)"
 	@echo "  make clean         - Remove temporary files and caches"
 
 install:
@@ -72,6 +73,8 @@ mock-run:
 	PYTHONPATH=src python3 scripts/run_clip_baseline.py --mock --split 0.2
 	PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm
 	PYTHONPATH=src python3 scripts/run_failure_analysis.py --mock
+
+smoke-test: mock-run
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
