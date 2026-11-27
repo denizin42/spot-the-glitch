@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8), walkthrough video (Issue #31), and Track 3 `group_2.zip` Canvas packaging (Issue #32).
+
+---
+
+## [1.3.0] - 2026-11-26
+
+### Added
+
 - **Full Two-Tier FSM Combination Matrix (`CS440_Group2_Final_Project.ipynb`, `docs/RESULTS_AND_INTERPRETATION.md`):** Expanded Step 7A to evaluate all Stage 1 local probes (`CLIP-20%`, `CLIP-50%`, `CLIP cal-*`, `CLIP+SigLIP cal-*`) × all Stage 2 VLM runs (`gemini-3.8-flash` & `gpt-6-luna`) via `ReplayDetector` (`$0.00`), surfacing the top operating point (`CLIP+SigLIP cal-fpr5` → `gemini-3.8-flash few-shot`: **`91.3% Acc`, `0.0% FPR`, `0.910 F1`, `$0.722/1k`**).
 - **Clean Notebook Logging & Section 7 Context (`models/clip_baseline.py`, `CS440_Group2_Final_Project.ipynb`):** Scoped `transformers` logging to `ERROR` while loading `AutoProcessor`/`AutoModel` (silencing harmless upstream SigLIP `bos_token_id`/`eos_token_id` warnings), updated Step 7 header to `v1.2.0`, and added concise Markdown explainers before Steps 7A, 7B, 7C, and 7D.
 - **Tuning Step 3 — Conservative Low-FPR VLM Prompt Mode & Calibration Glossary (`models/prompts.py`, `tests/test_prompts.py`, `CS440_Group2_Final_Project.ipynb`, `docs/RESULTS_AND_INTERPRETATION.md`, `docs/MODELS_AND_EVALUATION.md`):** Added `CONSERVATIVE_SYSTEM_PROMPT` (`paradigm="conservative"`) with unit test and Notebook Cell 9 update; evaluated live on `gpt-6-luna` (`FPR 42.2% -> 22.5%`, `58.0% Acc`, `$0.276/1k`) and `gemini-3.8-flash` (`FPR 43.7% -> 36.6%`, `71.3% Acc`, `$1.368/1k`), synced `+2` MLflow runs (`38` total), added calibration tag glossary (`calibrated-fpr5`, `calibrated-maxf1`, `C`, `thr`, `conservative`) to `docs/RESULTS_AND_INTERPRETATION.md`, and verified **119 passing tests**.
