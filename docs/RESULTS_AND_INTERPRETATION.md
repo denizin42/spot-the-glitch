@@ -8,7 +8,7 @@
 
 You do **not** need a `GEMINI_API_KEY` or paid API calls to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
-1. **Launch the local MLflow UI (32 saved runs + 13 GenAI traces across Gemini & OpenAI):**
+1. **Launch the local MLflow UI (36 saved runs + 13 GenAI traces across Gemini & OpenAI):**
 
 ```bash
 make mlflow-ui
@@ -144,4 +144,8 @@ All hyperparameters (`C` and `decision_threshold`) are selected strictly via 5-f
 | Baseline | `CLIP ViT-B/32` (`50%`) | `C=1.0, thr=0.50` | 73.3 | 35.2 | No | 81.0 | 0.762 | 64.3 | `$0.005` |
 | **Step 1a** | **`CLIP ViT-B/32` (`calibrated-fpr5`)** | `C=5.0, thr=0.66` | **84.7** | **1.4** | **Yes** | 72.2 | **0.832** | 46.4 | `$0.005` |
 | **Step 1b** | **`CLIP ViT-B/32` (`calibrated-maxf1`)** | `C=20.0, thr=0.50` | **90.0** | 5.6 | No | 86.1 | **0.901** | 61.9 | `$0.005` |
+| **Step 2a** | **`CLIP+SigLIP (1280d)` (`calibrated-fpr5`)** | `C=20.0, thr=0.79` | **84.0** | **2.8** | **Yes** | 72.2 | **0.826** | 39.3 | `$0.005` |
+| **Step 2b** | **`CLIP+SigLIP (1280d)` (`calibrated-maxf1`)** | `C=10.0, thr=0.50` | **91.3** | 7.0 | No | 89.9 | **0.916** | 63.1 | `$0.005` |
+| **Step 2c** | **Two-Tier FSM (`CLIP+SigLIP` → `gemini-3.8-flash`)** | `39.3%` escalated | **82.7** | **0.0** | **Yes** | 67.1 | **0.803** | — | `$0.486` |
+| **Step 2d** | **Two-Tier FSM (`CLIP+SigLIP` → `gpt-6-luna`)** | `39.3%` escalated | **75.3** | **0.0** | **Yes** | 53.2 | **0.694** | — | `$0.104` |
 

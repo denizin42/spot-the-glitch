@@ -177,3 +177,37 @@ def test_clip_linear_probe_fit_calibrated_selects_c_and_threshold():
     assert detector.c_param == info["selected_c"]
     assert detector.decision_threshold == info["decision_threshold"]
     assert "cv_fpr" in info and "cv_f1" in info
+
+
+def test_clip_linear_probe_multi_backbone_fusion(tmp_path):
+    """Verify multi-backbone fusion concatenates embeddings and aligns predict/predict_batch."""
+    from spot_the_glitch.models import clip_baseline
+
+    clip_baseline._EMBEDDING_CACHE.clear()
+    ds = get_dataset("sample")
+    samples = ds.samples
+
+    ext_a = CLIPFeatureExtractor(model_name="offline-a", cache_dir=tmp_path / "a")
+    ext_a._initialized = True
+    ext_b = CLIPFeatureExtractor(model_name="offline-b", cache_dir=tmp_path / "b")
+    ext_b._initialized = True
+
+    detector = CLIPLinearProbeDetector(
+        backbone_names=["offline-a", "offline-b"],
+        random_seed=42,
+    )
+    detector.feature_extractors = [ext_a, ext_b]
+    detector.feature_extractor = ext_a
+
+    mat = detector._extract_feature_matrix(samples)
+    assert mat.shape == (len(samples), 1024)
+
+    info = detector.fit_calibrated(samples, train_split=1.0, c_grid=(1.0, 5.0), target_fpr=0.05, cv_folds=3)
+    assert detector.is_trained is True
+    assert info["selected_c"] in (1.0, 5.0)
+
+    single = [detector.predict(s) for s in samples]
+    batch = detector.predict_batch(samples)
+    for sp, bp in zip(single, batch):
+        assert bp.is_glitched == sp.is_glitched
+        assert abs(bp.confidence - sp.confidence) < 1e-4
