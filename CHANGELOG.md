@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Multi-Provider Notebook Evaluation (`CS440_Group2_Final_Project.ipynb`):** Upgraded Step 4B (Cell 10) and Step 6 (Cell 15) from an exclusive `if/elif` single-provider check to a `vlm_detectors` list so all enabled live providers (`gemini-3.8-flash` and `gpt-6-luna`) run and compare side by side in a single notebook pass with JSONL checkpoint reuse.
 - **OpenAI `gpt-6-luna` & SigLIP (`google/siglip-base-patch16-224`) Cross-Provider Benchmark (`models/vlm_openai.py`, `models/clip_baseline.py`, `evaluation/cost_tracker.py`, `scripts/run_traced_oracle.py`, `tests/`, `docs/`, `README.md`, `TEAM_ONBOARDING.md`):**
   - Upgraded `OpenAIVLMDetector` to use `max_completion_tokens=1536` (supporting reasoning models like `gpt-6-luna`), 5-attempt exponential retry on transient `429`/5xx/timeouts, and opt-in MLflow GenAI `LLM` span tracing (`openai_vlm_predict`).
   - Added verified OpenAI pricing for `gpt-6-luna` (`$0.10/$0.50`), `gpt-5-mini` (`$0.25/$2.00`), and `gpt-4.1-mini` (`$0.40/$1.60`) in `CostTracker`.
