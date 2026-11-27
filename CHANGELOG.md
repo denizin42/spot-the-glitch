@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Publication Figure Polish for 10-Series `v1.3.0` Plots (`analysis/visualizer.py`):** Rotated x-axis labels (`22°`) and dynamically widened `plot_model_comparison()` for `>6` series, moved the `plot_cost_vs_accuracy_pareto()` legend outside above the plot area, and added bottom-to-top greedy vertical collision resolution so 10-series `v1.3.0` PNGs have zero overlapping labels or crossed leader lines.
 - *(Planned)* Final human-authored CS 440 IEEEtran report (Issue #8), walkthrough video (Issue #31), and Track 3 `group_2.zip` Canvas packaging (Issue #32).
 
 ---

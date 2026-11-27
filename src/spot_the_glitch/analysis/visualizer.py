@@ -172,14 +172,18 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
     x = np.arange(len(labels))
     width = 0.25
 
-    fig, ax = plt.subplots(figsize=(10.2, 4.8))
+    fig_w = max(10.2, 1.15 * len(labels))
+    fig, ax = plt.subplots(figsize=(fig_w, 5.2 if len(labels) > 6 else 4.8))
     ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
     ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
     ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
     ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.2, label="5% Max FPR Target")
 
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=9)
+    if len(labels) > 6:
+        ax.set_xticklabels(labels, fontsize=8.5, rotation=22, ha="right")
+    else:
+        ax.set_xticklabels(labels, fontsize=9)
     ax.set_ylabel("Percentage (%)", fontsize=10)
     ax.set_ylim(0, 122)
     ax.set_title(
@@ -195,66 +199,87 @@ def plot_cost_vs_accuracy_pareto(
     benchmark_results: List[Dict[str, Any]],
 ) -> matplotlib.figure.Figure:
     """Plot Cost ($ per 1k images) vs. Accuracy (%) Pareto frontier without overlapping labels."""
-    fig, ax = plt.subplots(figsize=(7.6, 4.8))
-    markers = ["o", "s", "D", "^", "v", "P", "X"]
+    markers = ["o", "s", "D", "^", "v", "P", "X", "*", "h", "d"]
 
     points = [
         (
-            r.get("cost_per_image_usd", 0.0) * 1000.0,
+            r.get("cost_per_image_usd", r.get("cost_per_image", 0.0)) * 1000.0,
             r.get("accuracy", 0.0) * 100.0,
             f"{_short_model_label(str(r.get('model', 'Model')))} ({r.get('paradigm', '')})",
             str(r.get("paradigm", "")),
         )
         for r in benchmark_results
     ]
+    n_pts = len(points)
+    n_legend_rows = max(1, (n_pts + 1) // 2)
+    fig_h = 5.4 + 0.28 * max(0, n_legend_rows - 2)
+    fig, ax = plt.subplots(figsize=(8.8 if n_pts > 6 else 7.6, fig_h))
+
     max_cost = max((p[0] for p in points), default=0.1)
     x_span = max(0.05, max_cost)
-    placed: List[Tuple[float, float, int]] = []
 
-    for idx, (cost_1k, acc, full_label, paradigm) in enumerate(points):
+    # Scatter in original order so legend order matches benchmark_results
+    for idx, (cost_1k, acc, full_label, _paradigm) in enumerate(points):
         marker = markers[idx % len(markers)]
         ax.scatter(cost_1k, acc, s=95, marker=marker, label=full_label, zorder=3)
 
-        # Pick left/right alignment and vertical stagger to prevent overlapping callouts
+    # Sort bottom-to-top within horizontal clusters so leader lines never cross or overlap
+    cluster_width = max(x_span * 0.14, 1e-6)
+    indexed_sorted = sorted(
+        enumerate(points),
+        key=lambda item: (round(item[1][0] / cluster_width), item[1][1]),
+    )
+    placed_labels: List[Tuple[float, float]] = []
+    min_y_gap = 6.4
+    max_label_y = 100.0
+
+    for _idx, (cost_1k, acc, _full_label, paradigm) in indexed_sorted:
         near_right = max_cost > 0 and cost_1k > 0.65 * max_cost
         ha = "right" if near_right else "left"
-        dx = -10 if near_right else 10
+        label_x = cost_1k - x_span * 0.045 if near_right else cost_1k + x_span * 0.045
+        label_y = acc
 
-        nearby_pts = [
-            (px, py, pdy)
-            for px, py, pdy in placed
-            if abs(cost_1k - px) / x_span < 0.30 and abs(acc - py) < 12.0
-        ]
-        if not nearby_pts:
-            dy = 8
-        elif near_right:
-            dy = -18 if len(nearby_pts) == 1 else 24
-        else:
-            # Keep higher-accuracy point above and lower-accuracy point below so leader lines never cross
-            above_prev = all(acc >= py for _, py, _ in nearby_pts)
-            dy = 16 if above_prev else -14
+        # Shift upward if any previously placed label in the same horizontal cluster is too close
+        x_thresh = 0.24 if near_right else 0.15
+        while any(
+            abs(cost_1k - px) / x_span < x_thresh and abs(label_y - py) < min_y_gap
+            for px, py in placed_labels
+        ):
+            label_y += min_y_gap
 
+        max_label_y = max(max_label_y, label_y)
         short_tag = f"{paradigm} ({acc:.1f}%)" if paradigm else f"{acc:.1f}%"
         ax.annotate(
             short_tag,
-            (cost_1k, acc),
-            textcoords="offset points",
-            xytext=(dx, dy),
+            xy=(cost_1k, acc),
+            xytext=(label_x, label_y),
+            textcoords="data",
             ha=ha,
             va="center",
-            fontsize=8.5,
-            arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.7, "alpha": 0.7},
+            fontsize=8.3,
+            arrowprops={"arrowstyle": "-", "color": "#888888", "lw": 0.75, "alpha": 0.75},
         )
-        placed.append((cost_1k, acc, dy))
+        placed_labels.append((cost_1k, label_y))
 
-    x_pad = max(0.015, x_span * 0.14)
-    ax.set_xlim(-x_pad * 0.65, max_cost + x_pad)
-    ax.set_ylim(0, 118)
+    x_pad = max(0.015, x_span * 0.16)
+    ax.set_xlim(-x_pad * 0.6, max_cost + x_pad)
+    ax.set_ylim(0, max(104.0, max_label_y + 6.0))
     ax.set_xlabel("Inference Cost per 1,000 Images ($ USD)", fontsize=10)
     ax.set_ylabel("Accuracy (%)", fontsize=10)
-    ax.set_title("RQ2: Cost vs. Detection Accuracy Trade-Off", fontsize=11, fontweight="bold")
     ax.grid(True, linestyle="--", alpha=0.4)
-    ax.legend(loc="upper center", ncol=2, fontsize=8.0, frameon=True)
+    ax.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.02),
+        ncol=2,
+        fontsize=8.2,
+        frameon=True,
+    )
+    ax.set_title(
+        "RQ2: Cost vs. Detection Accuracy Trade-Off",
+        fontsize=11.5,
+        fontweight="bold",
+        pad=12 + 15 * n_legend_rows,
+    )
     fig.tight_layout()
     return fig
 
