@@ -9,7 +9,11 @@ except ImportError:
     OpenAI = None
 
 from spot_the_glitch.datasets.base import GlitchSample
-from spot_the_glitch.evaluation.mlflow_tracing import set_span_io, start_trace_span
+from spot_the_glitch.evaluation.mlflow_tracing import (
+    record_vlm_span_outputs,
+    set_span_io,
+    start_trace_span,
+)
 from spot_the_glitch.models.base import (
     BaseVLMDetector,
     PredictionResult,
@@ -122,23 +126,5 @@ class OpenAIVLMDetector(BaseVLMDetector):
             result = build_vlm_prediction_result(
                 sample.sample_id, parsed, raw_text, (latency_ms, prompt_toks, comp_toks)
             )
-            set_span_io(
-                span,
-                outputs={
-                    "is_glitched": result.is_glitched,
-                    "predicted_type": result.predicted_type.value,
-                    "confidence": round(result.confidence, 4),
-                    "explanation": result.explanation,
-                    "raw_response": raw_text,
-                },
-                attributes={
-                    "mlflow.llm.model": self.model_name,
-                    "mlflow.llm.provider": "openai",
-                    "mlflow.chat.tokenUsage": {
-                        "input_tokens": int(prompt_toks),
-                        "output_tokens": int(comp_toks),
-                        "total_tokens": int(prompt_toks + comp_toks),
-                    },
-                },
-            )
+            record_vlm_span_outputs(span, result, raw_text, self.model_name, "openai")
             return result
