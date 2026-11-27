@@ -52,6 +52,8 @@ def test_cost_tracker_supports_claude_openai_and_gemini_pricing():
         "claude-3-5-sonnet",
         "claude-3-5-sonnet-latest",
         "claude-3-5-haiku",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5",
     ]:
         tracker = CostTracker(model_name=model_name)
         cost = tracker.record_inference(prompt_tokens=1000, completion_tokens=200, image_count=1)
