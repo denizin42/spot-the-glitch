@@ -17,9 +17,9 @@
 
 ---
 
-## 1. Team Roles & Work Breakdown Structure (Current Status: `v1.2.0`)
+## 1. Team Roles & Work Breakdown Structure (Current Status: `v1.3.0`)
 
-All engineering modules (`Issues #1–#7`, `#29`, `#30`) are complete and verified on `main` (`112` passing tests, `92%` coverage, `9/9` mutants killed). Only **Track 3** deliverables (`#8`, `#31`, `#32`) remain open:
+All engineering modules (`Issues #1–#7`, `#29`, `#30`) are complete and verified on `main` (`123` passing tests, `92%` coverage, `9/9` mutants killed). Only **Track 3** deliverables (`#8`, `#31`, `#32`) remain open:
 
 | Track / Role | GitHub Issues | Core Modules & Deliverables | Verification Command |
 | :--- | :--- | :--- | :--- |

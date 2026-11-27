@@ -9,14 +9,14 @@ Welcome to the technical documentation for **Spot the Glitch** (`v1.3.0`), an au
 | [Architecture Overview](./ARCHITECTURE.md) | Package layout, module dependency graph, class hierarchies, and API map |
 | [Datasets & Sampling](./DATASETS.md) | VideoGameQA-Bench, GlitchBench, RefGlitch, static-image filtering, and stratified/balanced splits |
 | [Models & Evaluation Pipeline](./MODELS_AND_EVALUATION.md) | CLIP linear probe, Gemini/OpenAI/Claude/Mock VLMs, REST + JPEG upload optimization, checkpointing, cost tracking, and MLflow tracking/tracing |
-| [Results, Reproduction & Interpretation](./RESULTS_AND_INTERPRETATION.md) | Zero-cost inspection (`make mlflow-ui`), metric glossary, verified `v1.2.0` / `v1.1.0` tables, and figure-to-RQ map |
+| [Results, Reproduction & Interpretation](./RESULTS_AND_INTERPRETATION.md) | Zero-cost inspection (`make mlflow-ui`), metric glossary, verified `v1.3.0` (`v1.2.0` / `v1.1.0`) tables, and figure-to-RQ map |
 | [Visual QA Oracle FSM & QA Gates](./ORACLE_FSM_AND_QA.md) | `VisualQAOracleFSM` state machine, alert-fatigue gating, 9-mutant mutation harness, and CI checks |
 | [Multi-Agent AI & ZenHub Guide](./AI_AND_ZENHUB_GUIDE.md) | Claude Code, Codex/Copilot, Gemini CLI setup, and ZenHub issue workflow |
 
 ## Related Top-Level Files
 
 - [Project README](../README.md) — Executive summary, quick start, and Group 2 roster
-- [Changelog](../CHANGELOG.md) — Semantic Versioning release history (`v0.1.0` through `v1.2.0` + `Unreleased`)
+- [Changelog](../CHANGELOG.md) — Semantic Versioning release history (`v0.1.0` through `v1.3.0` + `Unreleased`)
 - [Contributing Guide](../CONTRIBUTING.md) — Branch rules, code style, and PR review checklist
 
 ## End-to-End Pipeline Overview
@@ -32,6 +32,6 @@ flowchart LR
     Eval --> Metrics["Metrics, CostTracker & ErrorAnalyzer"]
     Clip --> Fsm["VisualQAOracleFSM Two-Tier Triage"]
     Vlm --> Fsm
-    Metrics --> Artifacts["Versioned Artifacts (v1.2.0 JSON, PNG, LaTeX, MLflow)"]
+    Metrics --> Artifacts["Versioned Artifacts (v1.3.0 JSON, PNG, LaTeX, MLflow)"]
     Fsm --> Artifacts
 ```

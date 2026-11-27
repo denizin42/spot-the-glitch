@@ -1,7 +1,7 @@
 # 🎮 "Spot the Glitch": Can Vision-Language Models Replace Manual Visual QA in Games?
 
 [![CI](https://github.com/denizin42/spot-the-glitch/actions/workflows/ci.yml/badge.svg)](https://github.com/denizin42/spot-the-glitch/actions)
-[![Version: v1.2.0](https://img.shields.io/badge/version-v1.2.0-green.svg)](CHANGELOG.md)
+[![Version: v1.3.0](https://img.shields.io/badge/version-v1.3.0-green.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Target: UISE 2027](https://img.shields.io/badge/Conference_Target-UISE_2027-purple.svg)](#target-and-research-questions-uise-2027)
@@ -34,7 +34,7 @@ Detailed system design, API references, and Mermaid architecture diagrams live i
 - **[Architecture & Class Diagrams (`docs/ARCHITECTURE.md`)](docs/ARCHITECTURE.md)** — Package dependency graph, dataset/detector class hierarchies, and full module reference
 - **[Datasets & Sampling (`docs/DATASETS.md`)](docs/DATASETS.md)** — VideoGameQA-Bench, GlitchBench (`glitch-type` 4-category export), RefGlitch, filtering, and anti-leakage samplers
 - **[Models & Evaluation Pipeline (`docs/MODELS_AND_EVALUATION.md`)](docs/MODELS_AND_EVALUATION.md)** — CLIP baseline, Gemini REST + 640px JPEG compression, concurrent `BenchmarkEvaluator`, JSONL checkpoint resume, `run_tag` isolation, `CostTracker`, and MLflow tracking/tracing
-- **[Results, Reproduction & Interpretation Guide (`docs/RESULTS_AND_INTERPRETATION.md`)](docs/RESULTS_AND_INTERPRETATION.md)** — Teammate quick-reference for inspecting saved `v1.2.0` / `v1.1.0` results (`make mlflow-ui`), metric formulas, verified tables, and figure-to-RQ mapping
+- **[Results, Reproduction & Interpretation Guide (`docs/RESULTS_AND_INTERPRETATION.md`)](docs/RESULTS_AND_INTERPRETATION.md)** — Teammate quick-reference for inspecting saved `v1.3.0` (plus `v1.2.0` / `v1.1.0`) results (`make mlflow-ui`), metric formulas, verified tables, and figure-to-RQ mapping
 - **[Visual QA Oracle FSM & QA Gates (`docs/ORACLE_FSM_AND_QA.md`)](docs/ORACLE_FSM_AND_QA.md)** — `VisualQAOracleFSM` state transitions, alert-fatigue decision flow, 9-mutant catalog, and CI pipeline
 - **[Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md)** — Claude Code, Codex/Copilot, Gemini CLI, and ZenHub setup
 
@@ -112,6 +112,7 @@ spot-the-glitch/
 ├── outputs/                         # SemVer-tagged evaluation JSONs & .ckpt_*.jsonl checkpoints
 ├── reports/
 │   ├── figures/                     # SemVer-tagged figures (v1.0.0–v1.3.0_*.png)
+│   ├── paper/                       # Prose-free IEEEtran LaTeX template (main.tex) for human authoring
 │   └── tables/                      # SemVer-tagged UISE 2027 LaTeX tables (v1.0.0–v1.3.0_*.tex)
 ├── scripts/
 │   ├── filter_datasets.py           # Static-image dataset filter & storage report
@@ -128,7 +129,7 @@ spot-the-glitch/
 │   ├── evaluation/                  # Metrics, CostTracker, Evaluator, VisualQAOracleFSM, Mutation
 │   ├── models/                      # CLIP/SigLIP Linear Probe, BaseVLMDetector, Gemini, OpenAI, Claude, Mock
 │   └── utils/                       # Image utilities & static code/hygiene checker
-├── tests/                           # Unit, FSM, linter, & mutation test suite (122 passing tests)
+├── tests/                           # Unit, FSM, linter, & mutation test suite (123 passing tests)
 │   └── conftest.py                  # Supports --strict-todo verification mode
 ├── CHANGELOG.md                     # Keep a Changelog & SemVer release notes
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
@@ -144,7 +145,7 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ### 🛠️ Implementation Status (`Issues #1–#8`)
 
-Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **122 passing tests (92% coverage)** via `PYTHONPATH=src pytest tests/`. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
+Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **123 passing tests (92% coverage)** via `PYTHONPATH=src pytest tests/`. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
 
 | Issue | Status | Notebook Step | Core Modules | Verification Command |
 | :--- | :---: | :--- | :--- | :--- |
@@ -227,7 +228,7 @@ We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-
 1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.3.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full **122-test `pytest` suite** (`PYTHONPATH=src pytest tests/`, `92%` coverage — including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, SigLIP/CLIP, and notebook symbol checks).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full **123-test `pytest` suite** (`PYTHONPATH=src pytest tests/`, `92%` coverage — including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, SigLIP/CLIP, and notebook symbol checks).
 
 ```bash
 # Enable the Git pre-commit hook locally:
@@ -264,7 +265,7 @@ make mlflow-ui
 # Open http://127.0.0.1:5000/#/experiments/1/runs (or /overview?workflowType=genai)
 ```
 
-See [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) for the complete figure-to-RQ map, metric glossary, and verified `v1.2.0` / `v1.1.0` tables.
+See [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) for the complete figure-to-RQ map, metric glossary, and verified `v1.3.0` (`v1.2.0` / `v1.1.0`) tables.
 
 ### 4. Run CLIP Linear-Probe Baseline (Small Split: 20%)
 
@@ -285,7 +286,7 @@ python3 scripts/run_vlm_benchmark.py --model gemini-3.8-flash --paradigm zero-sh
 
 > **Dataset Split & Sample Alignment (`1,686 → 843 / 843 → 150`):** `VideoGameQA-Bench` contains `1,686` filtered static frames, split 50/50 (`stratified_split(train_ratio=0.50, random_seed=42)`) into `843` training frames (`train_pool`) and `843` held-out evaluation frames (`eval_samples`, zero overlap). Live VLM runs evaluate a stratified `150`-frame held-out slice (`VLM_EVAL_LIMIT = 150`, `71` clean / `79` glitched, `random_seed=42`; set `None` for all `843`), and every CLIP, SigLIP, Gemini, OpenAI, and Two-Tier FSM comparison is aligned to those **exact same `150` held-out `sample_id`s** (persisted in `outputs/eval_v*.json`).
 
-> **Live Notebook Configuration (`CS440_Group2_Final_Project.ipynb` Step 4B, Step 6, & Step 6B):** Copy `.env.example` to `.env`, set `GEMINI_API_KEY` / `OPENAI_API_KEY`, and toggle `USE_LIVE_GEMINI` / `USE_LIVE_OPENAI`. Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
+> **Live Notebook Configuration (`CS440_Group2_Final_Project.ipynb` Step 4B, Step 6, & Step 6B):** Copy `.env.example` to `.env`, set `GEMINI_API_KEY` / `OPENAI_API_KEY`, and toggle `USE_LIVE_GEMINI` / `USE_LIVE_OPENAI` (missing or placeholder keys automatically fall back to `MockVLMDetector` so offline runs never fail). Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
 
 > **⚠️ CS 440 Academic Integrity & AI Usage Policy:** Per CS 440 course policy, **AI may NOT be used to write the project report**. All narrative interpretation blocks in `CS440_Group2_Final_Project.ipynb` are isolated as `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders enforced by `check_notebook_academic_integrity`.
 

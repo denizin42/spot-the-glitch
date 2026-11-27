@@ -15,16 +15,16 @@ Welcome to the **Conductor** project management and workflow directory for **"Sp
 
 ---
 
-## Executive Summary & Current Status (`v1.2.0`)
+## Executive Summary & Current Status (`v1.3.0`)
 
 | Dimension | Status / Details |
 | :--- | :--- |
 | **Repository** | [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch) |
 | **Team Roster (Group 2)** | David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`) |
-| **Current SemVer Release** | `v1.2.0` ([CHANGELOG.md](../CHANGELOG.md)) |
+| **Current SemVer Release** | `v1.3.0` ([CHANGELOG.md](../CHANGELOG.md)) |
 | **Primary Notebook** | [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) |
-| **Automated Test Suite** | **101 passing tests** (`pytest`), **9/9 mutants killed (100%)**, **12 validated Mermaid diagrams** |
-| **Experiment Tracking** | Local SQLite MLflow (`mlruns/mlflow.db`) synced with `v1.1.0` (`gemini-2.5-flash-lite`) & `v1.2.0` (`gemini-3.8-flash`) runs |
+| **Automated Test Suite** | **123 passing tests** (`pytest`, `92%` coverage), **9/9 mutants killed (100%)**, **12 validated Mermaid diagrams** |
+| **Experiment Tracking** | Local SQLite MLflow (`mlruns/mlflow.db`) synced with `38` runs & `13` GenAI traces (`v1.1.0`–`v1.3.0`, Gemini + OpenAI + CLIP/SigLIP) |
 | **Active Track** | Track 3 (`final_submission_and_report_20261126`) — Due Sat, Nov 28, 2026 at 1:59 AM MST |
 
 ---
