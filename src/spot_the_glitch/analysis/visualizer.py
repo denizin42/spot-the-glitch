@@ -409,6 +409,16 @@ def plot_all_vs_all_matrix(
     text_grid: List[List[str]] = [["" for _ in range(n_cols)] for _ in range(n_rows)]
     pass_grid = np.zeros((n_rows, n_cols), dtype=bool)
 
+    best_cell: Optional[Tuple[int, int]] = None
+    best_score = (-1, -1.0)
+
+    def _consider_best(r_i: int, c_j: int, fpr_pct: float, f1_val: float) -> None:
+        nonlocal best_cell, best_score
+        score = (1 if fpr_pct < 5.0 else 0, f1_val)
+        if score > best_score:
+            best_score = score
+            best_cell = (r_i, c_j)
+
     # Top row: Standalone VLMs
     for c_idx, s2_name in enumerate(col_labels[1:], start=1):
         m = stage2_standalone[s2_name]
@@ -416,6 +426,7 @@ def plot_all_vs_all_matrix(
         f1_grid[0, c_idx] = f1
         pass_grid[0, c_idx] = fpr < 5.0
         text_grid[0][c_idx] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
+        _consider_best(0, c_idx, fpr, f1)
 
     # Left column: Standalone Local Probes
     for r_idx, s1_name in enumerate(row_labels[1:], start=1):
@@ -424,12 +435,11 @@ def plot_all_vs_all_matrix(
         f1_grid[r_idx, 0] = f1
         pass_grid[r_idx, 0] = fpr < 5.0
         text_grid[r_idx][0] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
+        _consider_best(r_idx, 0, fpr, f1)
 
     # Interior grid: Two-Tier FSM combinations
     row_index = {name: i for i, name in enumerate(row_labels)}
     col_index = {name: j for j, name in enumerate(col_labels)}
-    best_cell: Optional[Tuple[int, int]] = None
-    best_score = (-1, -1.0)
     for _, row in fsm_matrix_df.iterrows():
         r_i = row_index.get(str(row["Stage 1 (Local)"]))
         c_j = col_index.get(str(row["Stage 2 (VLM)"]))
@@ -442,10 +452,7 @@ def plot_all_vs_all_matrix(
         passed = fpr < 5.0
         pass_grid[r_i, c_j] = passed
         text_grid[r_i][c_j] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
-        score = (1 if passed else 0, f1)
-        if score > best_score:
-            best_score = score
-            best_cell = (r_i, c_j)
+        _consider_best(r_i, c_j, fpr, f1)
 
     fig, ax = plt.subplots(figsize=(max(11.0, 1.35 * n_cols), max(5.4, 0.72 * n_rows)))
     cmap = plt.get_cmap("YlGn").copy()
