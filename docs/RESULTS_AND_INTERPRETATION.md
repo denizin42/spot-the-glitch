@@ -69,10 +69,10 @@ All binary classification metrics are implemented in [`src/spot_the_glitch/evalu
 | Metric | Formula | Practical QA Meaning |
 | :--- | :--- | :--- |
 | **Accuracy** | `(TP + TN) / (TP + TN + FP + FN)` | Overall fraction of frames classified correctly (clean vs. glitched). |
-| **FPR** (False Positive Rate) | `FP / (FP + TN)` | Fraction of **clean** frames wrongly flagged as glitches. High FPR causes **developer alert fatigue**. Target threshold: **`FPR < 5%`**. |
+| **FPR** (False Positive Rate) | `FP / (FP + TN)` | Fraction of **clean** frames wrongly flagged as glitches. High FPR causes **developer alert fatigue**. Target threshold: **strict `FPR < 5%`** (e.g., `1/20 = 5.0%` fails). **Unavailable (`N/A`)** on GlitchBench's all-positive frames (`FP + TN = 0`). |
 | **FNR** (False Negative Rate) | `FN / (FN + TP)` | Fraction of **real glitches** missed by the detector (`1 - Recall`). |
 | **Precision** | `TP / (TP + FP)` | Fraction of flagged alerts that are genuine glitches. |
-| **Recall** (TPR) | `TP / (TP + FN)` | Fraction of true glitches caught. On **GlitchBench RQ3** (all samples are glitched), per-category Recall is the primary metric. |
+| **Recall** (TPR) | `TP / (TP + FN)` | Fraction of true glitches caught. On **GlitchBench RQ3** (`n=84`, 21 per category, all glitched), this measures **binary detection recall grouped by ground-truth defect category** (whether a glitched frame is flagged as glitched, not multi-class category classification accuracy). |
 | **F1 Score** | `2 * (Prec * Rec) / (Prec + Rec)` | Harmonic mean balancing Precision and Recall. |
 | **Cost / 1k Frames** | `(total_cost_usd / n) * 1000` | Estimated USD to evaluate 1,000 gameplay frames (from `CostTracker`, including input/output/thinking tokens for VLMs or `$0.005/1k` local compute for CLIP). |
 | **Mutation Score** | `killed_mutants / total_mutants` | Fault-injection test oracle strength (`9/9 = 100%` in `mutation_runner.py`). |

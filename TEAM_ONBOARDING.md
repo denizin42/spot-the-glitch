@@ -2,7 +2,7 @@
 
 **Repository:** [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
 **Project:** *Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games* (Target: ICSE 2027 UISE Workshop)  
-**Release:** `v1.3.0` (`119` passing tests, `92%` coverage, `9/9` mutants killed)  
+**Release:** `v1.3.0` (`122` passing tests, `92%` coverage, `9/9` mutants killed)  
 **Team:** David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
 **Primary Working File:** [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)  
 **Results & Metrics Reference:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md)  

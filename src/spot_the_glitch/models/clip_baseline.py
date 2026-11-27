@@ -395,7 +395,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
                         fpr_val == best_fallback[2] and f1_val > best_fallback[3]
                     ):
                         best_fallback = (float(c_val), float(thr), fpr_val, f1_val)
-                    if target_fpr is None or fpr_val <= target_fpr:
+                    if target_fpr is None or fpr_val < target_fpr:
                         if best_feasible is None or f1_val > best_feasible[3]:
                             best_feasible = (float(c_val), float(thr), fpr_val, f1_val)
 
