@@ -129,7 +129,7 @@ spot-the-glitch/
 │   ├── evaluation/                  # Metrics, CostTracker, Evaluator, VisualQAOracleFSM, Mutation
 │   ├── models/                      # CLIP/SigLIP Linear Probe, BaseVLMDetector, Gemini, OpenAI, Claude, Mock
 │   └── utils/                       # Image utilities & static code/hygiene checker
-├── tests/                           # Unit, FSM, linter, & mutation test suite (123 passing tests)
+├── tests/                           # Unit, FSM, linter, & mutation test suite (132 passing tests)
 │   └── conftest.py                  # Supports --strict-todo verification mode
 ├── CHANGELOG.md                     # Keep a Changelog & SemVer release notes
 ├── CONTRIBUTING.md                  # Group 2 branching rules, roles & PR checklist
@@ -145,7 +145,7 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ### 🛠️ Implementation Status (`Issues #1–#8`)
 
-Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **123 passing tests (92% coverage)** via `PYTHONPATH=src pytest tests/`. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
+Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **132 passing tests (92% coverage)** via `PYTHONPATH=src pytest tests/`. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
 
 | Issue | Status | Notebook Step | Core Modules | Verification Command |
 | :--- | :---: | :--- | :--- | :--- |
@@ -228,7 +228,7 @@ We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-
 1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.3.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full **123-test `pytest` suite** (`PYTHONPATH=src pytest tests/`, `92%` coverage — including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, SigLIP/CLIP, and notebook symbol checks).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full **132-test `pytest` suite** (`PYTHONPATH=src pytest tests/`, `92%` coverage — including FSM, mutation, Makefile, MLflow tracking/tracing, saved-eval replay, packaging, provider stubs, SigLIP/CLIP, and notebook symbol checks).
 
 ```bash
 # Enable the Git pre-commit hook locally:
@@ -286,7 +286,30 @@ python3 scripts/run_vlm_benchmark.py --model gemini-3.8-flash --paradigm zero-sh
 
 > **Dataset Split & Sample Alignment (`1,686 → 843 / 843 → 150`):** `VideoGameQA-Bench` contains `1,686` filtered static frames, split 50/50 (`stratified_split(train_ratio=0.50, random_seed=42)`) into `843` training frames (`train_pool`) and `843` held-out evaluation frames (`eval_samples`, zero overlap). Live VLM runs evaluate a stratified `150`-frame held-out slice (`VLM_EVAL_LIMIT = 150`, `71` clean / `79` glitched, `random_seed=42`; set `None` for all `843`), and every CLIP, SigLIP, Gemini, OpenAI, and Two-Tier FSM comparison is aligned to those **exact same `150` held-out `sample_id`s** (persisted in `outputs/eval_v*.json`).
 
-> **Live Notebook Configuration (`CS440_Group2_Final_Project.ipynb` Step 4B, Step 6, & Step 6B):** Copy `.env.example` to `.env`, set `GEMINI_API_KEY` / `OPENAI_API_KEY`, and toggle `USE_LIVE_GEMINI` / `USE_LIVE_OPENAI` (missing or placeholder keys automatically fall back to `MockVLMDetector` so offline runs never fail). Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
+### 5B. Switching Between Live APIs, Cached Replay (`$0.00`), and Offline Mock
+
+In [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) **Step 4B (Cell 10)**, each VLM provider is controlled by its `USE_LIVE_*` flag and its `.env` API key:
+
+1. **Configure API keys (only needed for live API calls):**
+   ```bash
+   cp .env.example .env
+   ```
+   Open `.env` and uncomment/set only the provider key(s) you want to query live (`GEMINI_API_KEY`, `OPENAI_API_KEY`, and/or `ANTHROPIC_API_KEY`). Keep unused keys commented out (placeholder `your_*_here` values are automatically treated as unset).
+2. **Toggle provider flags in Step 4B (Cell 10):**
+   ```python
+   USE_LIVE_GEMINI = True   # GeminiVLMDetector  ("gemini-3.8-flash")
+   USE_LIVE_OPENAI = True   # OpenAIVLMDetector  ("gpt-6-luna")
+   USE_LIVE_CLAUDE = True   # ClaudeVLMDetector  ("claude-sonnet-5-5")
+   ```
+3. **How each provider resolves automatically at runtime:**
+
+| `USE_LIVE_*` Flag | Valid API Key in `.env`? | Saved Files in `outputs/`? | What Runs | API Cost |
+| :---: | :---: | :---: | :--- | :---: |
+| `True` | **Yes** | Any | **Live API** (resumes existing `.ckpt_v1.3.0_*.jsonl` so completed frames are not re-billed) | Paid (new frames only) |
+| `False` *(or `True`)* | **No** *(or `USE_LIVE_* = False`)* | **Yes** (`eval_v1.3.0_*.json` or `.ckpt_v1.3.0_*.jsonl`) | **Cached Replay** via `SavedEvalReplayDetector` (exact teammate predictions, tokens & costs) | **`$0.00`** |
+| Any | **No** | **No** (for all providers) | **Offline Mock** via deterministic `MockVLMDetector` | **`$0.00`** |
+
+> **Tip (Zero-Cost Full Reproduction):** To reproduce every chart, LaTeX table, RQ3 matrix, and Step 7A FSM result using the team's saved `v1.3.0` checkpoints (`gemini-3.8-flash`, `gpt-6-luna`, `claude-sonnet-5-5`) with **zero API keys**, simply set `USE_LIVE_GEMINI = False`, `USE_LIVE_OPENAI = False`, `USE_LIVE_CLAUDE = False` (or leave `.env` unset) and run the notebook! Live runs automatically use REST transport, 640px JPEG compression, `VLM_MAX_WORKERS = 6`, stratified capping (`VLM_EVAL_LIMIT = 150`), and per-sample JSONL checkpointing (`VLM_RESUME_CHECKPOINT = True`).
 
 > **⚠️ CS 440 Academic Integrity & AI Usage Policy:** Per CS 440 course policy, **AI may NOT be used to write the project report**. All narrative interpretation blocks in `CS440_Group2_Final_Project.ipynb` are isolated as `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders enforced by `check_notebook_academic_integrity`.
 

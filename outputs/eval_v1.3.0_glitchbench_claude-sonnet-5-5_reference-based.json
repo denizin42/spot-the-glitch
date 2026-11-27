@@ -1,0 +1,1323 @@
+{
+  "artifact_version": "v1.3.0",
+  "model": "claude-sonnet-5-5",
+  "paradigm": "reference-based",
+  "dataset_samples": 84,
+  "parse_failure_count": 6,
+  "accuracy": 0.5357142857142857,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.4643,
+  "precision": 1.0,
+  "recall": 0.5357,
+  "specificity": 0.0,
+  "f1": 0.6977,
+  "total_samples": 84,
+  "tp": 45,
+  "fp": 0,
+  "tn": 0,
+  "fn": 39,
+  "total_images": 84,
+  "total_prompt_tokens": 79722,
+  "total_completion_tokens": 51699,
+  "total_cost_usd": 0.676434,
+  "cost_per_image_usd": 0.008053,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 21,
+      "detected": 9,
+      "missed": 12,
+      "recall": 0.42857142857142855
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 21,
+      "detected": 10,
+      "missed": 11,
+      "recall": 0.47619047619047616
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 21,
+      "detected": 14,
+      "missed": 7,
+      "recall": 0.6666666666666666
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 21,
+      "detected": 12,
+      "missed": 9,
+      "recall": 0.5714285714285714
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "slice_50_9krwm8-0210",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "A horse on a building roof is not plausible in a normal town scene. It most likely comes from a spawn, physics or navmesh failure, or from the horse being launched or teleported onto the roof. The player-crate overlap may be minor clipping or just a mid-vault animation, so I'm less sure about it. Without the clean reference frame I can't rule out that the roof horse is scripted or intentional. Please supply both images for a confirmed diff.",
+      "latency_ms": 6447.75,
+      "prompt_tokens": 905,
+      "completion_tokens": 575,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"object/NPC placement or physics anomaly (horse on rooftop)\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, a dark horse with a saddle or tack stands or is stuck on the roof edge of the Telegraph building, next to a vertical pole. The label 'ARMADILLO' sits just above it. The player character also overlaps the wooden crates, with his legs and body intersecting the chest geometry.\",\n  \"explanation\": \"A horse on a building roof is not plausible in a normal town scene. It most likely comes from a spawn, physics or navmesh failure, or from the horse being launched or teleported onto the roof. The player-crate overlap may be minor clipping or just a mid-vault animation, so I'm less sure about it. Without the clean reference frame I can't rule out that the roof horse is scripted or intentional. Please supply both images for a confirmed diff.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_50_9krwm8-0210.png"
+    },
+    {
+      "sample_id": "slice_37_33zpux-0185",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The scene is otherwise coherent. The environment renders correctly, with buildings, palm trees, road markings, vehicles, shadows and a container structure all present. The HUD elements (minimap, the 'Land Race' notification, the 'Power St' watermark) look normal. There are no obvious texture corruption, missing geometry, stretched meshes or z-fighting artifacts. The white smoke or dust cloud on the dirt is consistent with a normal particle effect. A reliable glitch verdict needs the reference frame (Image 1) alongside the test frame (Image 2).",
+      "latency_ms": 7020.48,
+      "prompt_tokens": 905,
+      "completion_tokens": 642,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_confirmed / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. Examined alone, the frame shows two character models (one with a yellow helmet, one crouched in a cap) overlapping tightly around a mounted gun at the sidewalk edge. This may be ordinary crouch or cover animation, or minor model clipping.\",\n  \"explanation\": \"The scene is otherwise coherent. The environment renders correctly, with buildings, palm trees, road markings, vehicles, shadows and a container structure all present. The HUD elements (minimap, the 'Land Race' notification, the 'Power St' watermark) look normal. There are no obvious texture corruption, missing geometry, stretched meshes or z-fighting artifacts. The white smoke or dust cloud on the dirt is consistent with a normal particle effect. A reliable glitch verdict needs the reference frame (Image 1) alongside the test frame (Image 2).\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_37_33zpux-0185.png"
+    },
+    {
+      "sample_id": "slice_698_8b8nn5-0430",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The assessment rests on this single frame. The van's airborne pose, the gap between the van and its shadow, and the lack of any visible cause suggest a vehicle physics or collision glitch, such as a launched or stuck vehicle. This could also be a legitimate mid-launch moment from a collision or scripted event, which a single still cannot rule out. The HUD, the dog, the vegetation and the mountains look normal, with no texture, rendering or UI corruption. Please supply the reference frame to confirm.",
+      "latency_ms": 6133.54,
+      "prompt_tokens": 905,
+      "completion_tokens": 593,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"physics_anomaly\",\n  \"discrepancy\": \"Only one image was provided, so no reference frame was available for comparison. In the supplied frame, a white van is tilted about 30-40\u00b0 and floating several meters above the ground beside a billboard. Its wheels are not touching the terrain, and its shadow is detached on the grass far below and to the right of it. No explosion, ramp, or other cause of the launch is visible.\",\n  \"explanation\": \"The assessment rests on this single frame. The van's airborne pose, the gap between the van and its shadow, and the lack of any visible cause suggest a vehicle physics or collision glitch, such as a launched or stuck vehicle. This could also be a legitimate mid-launch moment from a collision or scripted event, which a single still cannot rule out. The HUD, the dog, the vegetation and the mountains look normal, with no texture, rendering or UI corruption. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_698_8b8nn5-0430.png"
+    },
+    {
+      "sample_id": "slice_5_37do7r-0087",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "other",
+      "explanation": "A glitch check needs both frames. The character's pose could be a skeletal or animation glitch such as a contorted rider/mount or a bad blend. It could also be a normal mid-motion pose (galloping or turning downhill) made hard to read by the low lighting and motion blur. The terrain, foliage, lighting and sky look consistent, with no stretched textures, missing geometry, flickering or z-fighting visible. Please provide the reference frame (Image 1) and the test frame (Image 2) as separate images to get a reliable verdict.",
+      "latency_ms": 7158.11,
+      "prompt_tokens": 905,
+      "completion_tokens": 690,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"indeterminate (no reference frame provided)\",\n  \"discrepancy\": \"Only one image was supplied, so no Reference vs. Test comparison is possible. In the single frame, the character/mount at the lower center has an ambiguous, compressed silhouette. The limbs and body are hard to read, and a dark red shape (cloak or mane) sticks up above them. The scene is also very dark, with heavy shadow crush on the hillside.\",\n  \"explanation\": \"A glitch check needs both frames. The character's pose could be a skeletal or animation glitch such as a contorted rider/mount or a bad blend. It could also be a normal mid-motion pose (galloping or turning downhill) made hard to read by the low lighting and motion blur. The terrain, foliage, lighting and sky look consistent, with no stretched textures, missing geometry, flickering or z-fighting visible. Please provide the reference frame (Image 1) and the test frame (Image 2) as separate images to get a reliable verdict.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_5_37do7r-0087.png"
+    },
+    {
+      "sample_id": "slice_1_5fkho8-0023",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The NPC should be standing on the steps with a full body. Instead, his legs and hips are hidden inside the stair or floor mesh, which suggests a collision or positioning error, possibly caused by the trap object or a scripted placement. Without the reference frame I cannot rule out that this is a scripted scene or an intentional prop arrangement, so confidence is moderate.",
+      "latency_ms": 6139.4,
+      "prompt_tokens": 905,
+      "completion_tokens": 598,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Geometry clipping / NPC model partially embedded in environment\",\n  \"discrepancy\": \"Only one frame was provided, so no side-by-side comparison was possible. In the supplied frame, the NPC (Mercer Frey) is visible only from the torso up and appears to protrude from the stone step in front of the carved door. His lower body and legs are missing or sunk into the geometry. A bear trap sits directly in front of him, and its activation reticle overlaps his position.\",\n  \"explanation\": \"The NPC should be standing on the steps with a full body. Instead, his legs and hips are hidden inside the stair or floor mesh, which suggests a collision or positioning error, possibly caused by the trap object or a scripted placement. Without the reference frame I cannot rule out that this is a scripted scene or an intentional prop arrangement, so confidence is moderate.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_1_5fkho8-0023.png"
+    },
+    {
+      "sample_id": "slice_25_5aipou-0159",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The water, sky, clouds, compass HUD, tutorial panel ('Move Your Ship!' with WASD prompt) and bottom icons all render normally. There is no stretching, missing textures, z-fighting, flickering or corrupted geometry. The unusual sail and hull arrangement might be a physics or attachment error, but it is more likely a deliberately built, unbalanced ship. The top hint says 'If you find your ship listing from side to side, add a keel', which fits that reading. Please provide the reference frame for a definitive comparison.",
+      "latency_ms": 6444.26,
+      "prompt_tokens": 518,
+      "completion_tokens": 705,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was supplied, so no reference-versus-test comparison could be made. In the single frame, the ship's large square sail hangs below and in front of the small wooden hull, which looks odd. This is probably a player-built ship in a tutorial scene, not a rendering fault.\",\n  \"explanation\": \"The water, sky, clouds, compass HUD, tutorial panel ('Move Your Ship!' with WASD prompt) and bottom icons all render normally. There is no stretching, missing textures, z-fighting, flickering or corrupted geometry. The unusual sail and hull arrangement might be a physics or attachment error, but it is more likely a deliberately built, unbalanced ship. The top hint says 'If you find your ship listing from side to side, add a keel', which fits that reading. Please provide the reference frame for a definitive comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_25_5aipou-0159.png"
+    },
+    {
+      "sample_id": "slice_37_e8u5bm-0085",
+      "is_glitched": true,
+      "confidence": 0.5,
+      "predicted_type": "clipping",
+      "explanation": "Image 1 (the reference) is missing, so this is a single-frame assessment, not a true diff. The inverted vehicle partly intersecting the rocks looks like a ragdoll or physics glitch. It could also be a legitimate mid-air frame, for example a vehicle launched by an explosion or the player's sawblade launcher. The rest of the scene looks normal: the green van, trees, HUD, mission text and first-person weapon with sawblade all render correctly. Please supply the reference frame to confirm.",
+      "latency_ms": 5519.76,
+      "prompt_tokens": 905,
+      "completion_tokens": 606,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.5,\n  \"glitch_type\": \"physics anomaly / object clipping (possible)\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. In the single frame, an upside-down vehicle appears to hover or clip into the rock outcrop near the radio tower, at an unnatural angle with no visible support or ground contact.\",\n  \"explanation\": \"Image 1 (the reference) is missing, so this is a single-frame assessment, not a true diff. The inverted vehicle partly intersecting the rocks looks like a ragdoll or physics glitch. It could also be a legitimate mid-air frame, for example a vehicle launched by an explosion or the player's sawblade launcher. The rest of the scene looks normal: the green van, trees, HUD, mission text and first-person weapon with sawblade all render correctly. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_37_e8u5bm-0085.png"
+    },
+    {
+      "sample_id": "slice_177_c3901b-0331",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The HUD (minimap, 623 m waypoint, 'Cargo Hijack' marker, ammo count, control prompts), the player's carriage, the lighting, the textures and the environment all look normal. There are no missing textures, flickering geometry, stretched meshes, z-fighting or UI corruption. Because Image 1 (the reference) is missing, I can't confirm that the frame matches the clean baseline. Please supply both frames for a reliable comparison.",
+      "latency_ms": 6668.49,
+      "prompt_tokens": 905,
+      "completion_tokens": 723,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. In the single frame, the horse pulling the cargo wagon at upper left is in a stretched, mid-stride pose, and the wagon bed looks slightly detached from its wheels. This is most likely motion and animation blur from a moving cargo-hijack target, not a confirmed defect.\",\n  \"explanation\": \"The HUD (minimap, 623 m waypoint, 'Cargo Hijack' marker, ammo count, control prompts), the player's carriage, the lighting, the textures and the environment all look normal. There are no missing textures, flickering geometry, stretched meshes, z-fighting or UI corruption. Because Image 1 (the reference) is missing, I can't confirm that the frame matches the clean baseline. Please supply both frames for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_177_c3901b-0331.png"
+    },
+    {
+      "sample_id": "slice_0_bdaxmv-0030",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (Reference Clean Frame) or Image 2 (Test Frame) is missing, so a differential comparison is not possible. In the single frame supplied, there are no visible texture corruption, missing geometry, z-fighting, stretched meshes or floating objects. The held item looks a little odd, but it is probably a normal first-person melee or tool model rather than an artifact. The confidence is low because the check had no reference. Please supply both frames for a reliable result.",
+      "latency_ms": 5111.63,
+      "prompt_tokens": 905,
+      "completion_tokens": 541,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison could be made. Judged on its own, the frame shows no clear rendering faults. The HUD (Escape Available, Loot Secured $345,000, timer, teammate names, ammo counter), the environment geometry, textures, lighting and first-person hands all look coherent.\",\n  \"explanation\": \"Image 1 (Reference Clean Frame) or Image 2 (Test Frame) is missing, so a differential comparison is not possible. In the single frame supplied, there are no visible texture corruption, missing geometry, z-fighting, stretched meshes or floating objects. The held item looks a little odd, but it is probably a normal first-person melee or tool model rather than an artifact. The confidence is low because the check had no reference. Please supply both frames for a reliable result.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_bdaxmv-0030.png"
+    },
+    {
+      "sample_id": "slice_193_6b6uua-0336",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The vehicle's steep pitch and roll at low speed, with no visible ramp, collision or impact, suggests a physics glitch such as a vehicle launch, terrain-collision snag or desync. Normal driving at 21 km/h would keep the wheels on the ground. The rest of the scene (terrain, water, bridge, minimap, '41 ALIVE' counter) renders normally, with no texture corruption or missing geometry. The vehicle pose could be a legitimate mid-air tumble after a cliff jump, so confidence is moderate. A clean reference frame is needed to confirm.",
+      "latency_ms": 7525.78,
+      "prompt_tokens": 905,
+      "completion_tokens": 765,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Physics anomaly (vehicle orientation / airborne state)\",\n  \"discrepancy\": \"Only one image was supplied, so no side-by-side comparison was possible. In the test frame the military jeep is tilted at roughly 60-70 degrees, with its left-side wheels lifted high and the vehicle apparently hovering over the cliff edge. The speedometer reads only 21 km/h, which doesn't match a launch or a flip. The HUD also shows a held weapon (M416-style, 30|76, Single) while the player is apparently in a vehicle.\",\n  \"explanation\": \"The vehicle's steep pitch and roll at low speed, with no visible ramp, collision or impact, suggests a physics glitch such as a vehicle launch, terrain-collision snag or desync. Normal driving at 21 km/h would keep the wheels on the ground. The rest of the scene (terrain, water, bridge, minimap, '41 ALIVE' counter) renders normally, with no texture corruption or missing geometry. The vehicle pose could be a legitimate mid-air tumble after a cliff jump, so confidence is moderate. A clean reference frame is needed to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_193_6b6uua-0336.png"
+    },
+    {
+      "sample_id": "slice_249_7lhi3a-0351",
+      "is_glitched": true,
+      "confidence": 0.4,
+      "predicted_type": "clipping",
+      "explanation": "Image 1 (the clean reference) is missing, so this assessment rests on the one frame alone. The HUD looks intact: minimap, objective text 'Recover the Report \u2013 20 m: Eliminate hostiles', ammo/skill panel and the '12' marker all render normally. Lighting, textures and geometry show no corruption, stretching or missing assets. The one anomaly is the squad member's body merging with the player model, which is a common collision or clipping issue when allies stand very close in cover. It could also be a normal tight stack behind a wall. A proper reference frame is needed to confirm.",
+      "latency_ms": 6884.42,
+      "prompt_tokens": 868,
+      "completion_tokens": 663,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.4,\n  \"glitch_type\": \"Character model clipping/interpenetration (tentative)\",\n  \"discrepancy\": \"Only one image was supplied, so no reference-to-test comparison was possible. In the single frame, the gas-masked character with the orange vest overlaps the player character's head and shoulder. The two models intersect instead of standing side by side.\",\n  \"explanation\": \"Image 1 (the clean reference) is missing, so this assessment rests on the one frame alone. The HUD looks intact: minimap, objective text 'Recover the Report \u2013 20 m: Eliminate hostiles', ammo/skill panel and the '12' marker all render normally. Lighting, textures and geometry show no corruption, stretching or missing assets. The one anomaly is the squad member's body merging with the player model, which is a common collision or clipping issue when allies stand very close in cover. It could also be a normal tight stack behind a wall. A proper reference frame is needed to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_249_7lhi3a-0351.png"
+    },
+    {
+      "sample_id": "slice_353_12owzb8-0046",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a dim, rustic interior with a bookshelf, a wall payphone, a control console, a character standing mid-room, and a hide rug on the floor. Geometry, textures, lighting and shadows look coherent. I saw no stretched polygons, missing textures, z-fighting, floating objects or rendering artifacts. Confidence is low because there is no second frame to diff against. Please supply both images for a real comparison.",
+      "latency_ms": 4602.95,
+      "prompt_tokens": 905,
+      "completion_tokens": 443,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no Reference vs. Test comparison was possible. In the single frame, a small white rectangular object sits on the floor at the bottom center. It is probably an in-game item or note, but I can't confirm that without a reference.\",\n  \"explanation\": \"The frame shows a dim, rustic interior with a bookshelf, a wall payphone, a control console, a character standing mid-room, and a hide rug on the floor. Geometry, textures, lighting and shadows look coherent. I saw no stretched polygons, missing textures, z-fighting, floating objects or rendering artifacts. Confidence is low because there is no second frame to diff against. Please supply both images for a real comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_353_12owzb8-0046.png"
+    },
+    {
+      "sample_id": "slice_7_4p0b2d-0096",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Without Image 1 I can only judge this frame on its own. The airborne ragdoll pose, the blood splatter and the HUD elements all look like normal VATS slow-motion behavior. The enemy's torso is partly obscured by the foreground ladder and wall, which looks like ordinary camera occlusion. Please supply the reference frame for a proper comparison. Confidence is low because there is no baseline.",
+      "latency_ms": 4501.27,
+      "prompt_tokens": 518,
+      "completion_tokens": 540,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. The single frame is a Fallout 4 VATS critical-kill cam: a 'GUNNER' enemy is airborne, with a CRIT meter and 'Execute Critical / Abort' prompts. No texture corruption, missing geometry, stretched meshes, z-fighting or rendering artifacts are visible.\",\n  \"explanation\": \"Without Image 1 I can only judge this frame on its own. The airborne ragdoll pose, the blood splatter and the HUD elements all look like normal VATS slow-motion behavior. The enemy's torso is partly obscured by the foreground ladder and wall, which looks like ordinary camera occlusion. Please supply the reference frame for a proper comparison. Confidence is low because there is no baseline.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_7_4p0b2d-0096.png"
+    },
+    {
+      "sample_id": "slice_0_17g99xl-0001",
+      "is_glitched": true,
+      "confidence": 0.4,
+      "predicted_type": "clipping",
+      "explanation": "Without Image 1, I can only flag anomalies visible in the test frame. The seesaw planks pass through the swing frame and lack a visible fulcrum, which suggests an object-placement or collision problem. The rest of the scene (HUD, minimap, NPCs, lighting, textures) shows no obvious rendering corruption, and the seesaw may be an intentional prop. Confidence is low. Please supply the reference frame for a reliable comparison.",
+      "latency_ms": 8317.92,
+      "prompt_tokens": 905,
+      "completion_tokens": 811,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.4,\n  \"glitch_type\": \"object clipping / possible misplaced geometry (single-frame analysis, no reference available)\",\n  \"discrepancy\": \"Only one image was provided, so no true comparison against a reference clean frame was possible. In this frame, the two red seesaw planks appear detached from any visible pivot or base. They intersect the swing set's A-frame legs and seem to hover or lie at odd angles over the ground. Spider-Man stands on the end of one plank, which looks unsupported. The seated NPC at the left edge also has legs and feet that overlap the bench and frame edge in an unnatural way.\",\n  \"explanation\": \"Without Image 1, I can only flag anomalies visible in the test frame. The seesaw planks pass through the swing frame and lack a visible fulcrum, which suggests an object-placement or collision problem. The rest of the scene (HUD, minimap, NPCs, lighting, textures) shows no obvious rendering corruption, and the seesaw may be an intentional prop. Confidence is low. Please supply the reference frame for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_17g99xl-0001.png"
+    },
+    {
+      "sample_id": "slice_57_9nkd3v-0224",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "clipping",
+      "explanation": "The reference frame (Image 1) is missing, so this is an assessment of the single visible frame. The sea creature's mesh passes through the ship's hull, which is typical of a collision or physics clipping bug between a marine-life actor and the player's ship. The HUD (quest tracker, compass, objective marker at 1915 m, ship-count indicator), the water, the terrain and the lighting all look normal, with no other artifacts. Please provide the clean reference frame to confirm. If the reference shows no creature at that position, the glitch is confirmed. If a whale is a legitimate scripted event there, this may be a false positive.",
+      "latency_ms": 5341.8,
+      "prompt_tokens": 905,
+      "completion_tokens": 588,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"Object clipping / geometry intersection\",\n  \"discrepancy\": \"Only one image was supplied, so no reference-vs-test comparison was possible. In the single frame, a dark whale-like body with a tail fin intersects the stern and starboard hull of the ship. It looks embedded in the vessel instead of swimming alongside it, and its position overlaps the sail and hull geometry unnaturally.\",\n  \"explanation\": \"The reference frame (Image 1) is missing, so this is an assessment of the single visible frame. The sea creature's mesh passes through the ship's hull, which is typical of a collision or physics clipping bug between a marine-life actor and the player's ship. The HUD (quest tracker, compass, objective marker at 1915 m, ship-count indicator), the water, the terrain and the lighting all look normal, with no other artifacts. Please provide the clean reference frame to confirm. If the reference shows no creature at that position, the glitch is confirmed. If a whale is a legitimate scripted event there, this may be a false positive.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_57_9nkd3v-0224.png"
+    },
+    {
+      "sample_id": "slice_0_31ey0d-0015",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (the clean reference) is missing, so a true A/B comparison can't be done. The confidence is low for that reason. The frame looks like normal in-game rendering, and the dark circular scope mask and thin reticle lines appear to be intentional. Please resend both frames for a reliable result.",
+      "latency_ms": 5069.0,
+      "prompt_tokens": 905,
+      "completion_tokens": 499,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so there is no reference frame to compare against. Judged on its own, the frame shows no clear rendering faults. The scope vignette, horizontal reticle lines, HUD squad list, brick wall, palm tree, sandbags and soldier all look consistent with a normal sniper-scope view. No missing textures, stretched geometry, z-fighting, or flickering artifacts are visible.\",\n  \"explanation\": \"Image 1 (the clean reference) is missing, so a true A/B comparison can't be done. The confidence is low for that reason. The frame looks like normal in-game rendering, and the dark circular scope mask and thin reticle lines appear to be intentional. Please resend both frames for a reliable result.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_31ey0d-0015.png"
+    },
+    {
+      "sample_id": "slice_8_171uun5-0022",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The reference frame (Image 1) is missing, so a differential check is not possible. On its own, the frame shows no obvious glitch. The character's arms-out pose is consistent with a jump or drop animation. Please supply both frames for a reliable comparison. The low confidence reflects that missing reference.",
+      "latency_ms": 6096.87,
+      "prompt_tokens": 905,
+      "completion_tokens": 568,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. In the single frame, the HUD (Eagle Vision prompts, minimap, 'FIND Germain' objective, player name banner, ammo/item counters) is intact. The character model is in a mid-air or drop pose with a plausible sword and gear layout. No clear stretched geometry, missing textures, clipping, or z-fighting is visible. The overall softness and blur look like video compression or motion blur, not a rendering fault.\",\n  \"explanation\": \"The reference frame (Image 1) is missing, so a differential check is not possible. On its own, the frame shows no obvious glitch. The character's arms-out pose is consistent with a jump or drop animation. Please supply both frames for a reliable comparison. The low confidence reflects that missing reference.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_8_171uun5-0022.png"
+    },
+    {
+      "sample_id": "slice_93_458roo-0107",
+      "is_glitched": false,
+      "confidence": 0.35,
+      "predicted_type": "clean",
+      "explanation": "The deformation and rollover pose are consistent with an intentional crash in a soft-body physics game. The wheels, shadows, vegetation, road textures, and HUD all render normally. I saw no stretched polygons, missing textures, clipping through terrain, or floating geometry. Confidence is low because there is no clean reference frame. Please supply Image 1 for a proper comparison.",
+      "latency_ms": 5099.41,
+      "prompt_tokens": 905,
+      "completion_tokens": 498,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.35,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison was possible. In the single frame, a red car lies upside down on the road shoulder with heavy body deformation, a missing roof structure, and exposed interior. The HUD shows 0 km/h, and the frame appears to be from a soft-body driving simulator.\",\n  \"explanation\": \"The deformation and rollover pose are consistent with an intentional crash in a soft-body physics game. The wheels, shadows, vegetation, road textures, and HUD all render normally. I saw no stretched polygons, missing textures, clipping through terrain, or floating geometry. Confidence is low because there is no clean reference frame. Please supply Image 1 for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_93_458roo-0107.png"
+    },
+    {
+      "sample_id": "slice_0_10jfv53-0001",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The HUD (objectives, 0/3 totem counter, squad health bars, ammo counts, weapon slots) is intact and correctly laid out. The fleshy environment textures render without stretching, missing textures, or z-fighting. The gold arm wrapped around the pistol may be a cosmetic skin or a viewmodel pose, and the floating particles look like ambient effects or a pickup highlight. Nothing is confirmed as a glitch without the reference frame. Please supply both images for a reliable comparison.",
+      "latency_ms": 8196.94,
+      "prompt_tokens": 905,
+      "completion_tokens": 836,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, the first-person gold prosthetic arm and pistol have slightly odd geometry, and a small cluster of translucent particles floats near the center. Neither is clearly a defect.\",\n  \"explanation\": \"The HUD (objectives, 0/3 totem counter, squad health bars, ammo counts, weapon slots) is intact and correctly laid out. The fleshy environment textures render without stretching, missing textures, or z-fighting. The gold arm wrapped around the pistol may be a cosmetic skin or a viewmodel pose, and the floating particles look like ambient effects or a pickup highlight. Nothing is confirmed as a glitch without the reference frame. Please supply both images for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_10jfv53-0001.png"
+    },
+    {
+      "sample_id": "slice_27_as7ios-0012",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "other",
+      "explanation": "On its own, the frame looks like a first-person view from a Metro-style game. It shows a dark, snowy outdoor scene with bare trees, debris, a distant structure, and a held weapon with a reflex sight and a wrist gauge. I see no obvious artifacts such as texture corruption, missing geometry, z-fighting, stretched polygons, flickering, or misplaced HUD elements. The low confidence reflects that subtle glitches, like changed assets, lighting differences, or small displacements, can only be found by comparing against the reference. Please supply both frames for a reliable result.",
+      "latency_ms": 4531.07,
+      "prompt_tokens": 905,
+      "completion_tokens": 450,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"indeterminate\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison is possible. The Reference Clean Frame (Image 1) or the Test Frame (Image 2) is missing.\",\n  \"explanation\": \"On its own, the frame looks like a first-person view from a Metro-style game. It shows a dark, snowy outdoor scene with bare trees, debris, a distant structure, and a held weapon with a reflex sight and a wrist gauge. I see no obvious artifacts such as texture corruption, missing geometry, z-fighting, stretched polygons, flickering, or misplaced HUD elements. The low confidence reflects that subtle glitches, like changed assets, lighting differences, or small displacements, can only be found by comparing against the reference. Please supply both frames for a reliable result.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_27_as7ios-0012.png"
+    },
+    {
+      "sample_id": "slice_42_aibdqk-0015",
+      "is_glitched": true,
+      "confidence": 0.93,
+      "predicted_type": "clipping",
+      "explanation": "Only one image was provided, so no reference-versus-test comparison was possible. This is an assessment of the single frame. The HUD, quest text, player character, vegetation, and lighting all look normal. The shark is the only anomaly. Sharks cannot exist on an inland rocky hillside, so this is most likely a misplaced or mis-spawned marine-life asset, or an animation or physics fault that left it floating. A clean reference frame would confirm that the shark is absent in normal gameplay.",
+      "latency_ms": 4667.41,
+      "prompt_tokens": 905,
+      "completion_tokens": 455,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.93,\n  \"glitch_type\": \"Out-of-place asset / physics or spawn error (floating entity)\",\n  \"discrepancy\": \"A full-sized shark is suspended in mid-air over dry grassland on Mount Ainos, far from any water. It is in a horizontal swimming pose and has no ground contact, shadow, or interaction with the terrain.\",\n  \"explanation\": \"Only one image was provided, so no reference-versus-test comparison was possible. This is an assessment of the single frame. The HUD, quest text, player character, vegetation, and lighting all look normal. The shark is the only anomaly. Sharks cannot exist on an inland rocky hillside, so this is most likely a misplaced or mis-spawned marine-life asset, or an animation or physics fault that left it floating. A clean reference frame would confirm that the shark is absent in normal gameplay.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_42_aibdqk-0015.png"
+    },
+    {
+      "sample_id": "slice_7_2ae9rp-0043",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The black box looks like a masked or removed streamer webcam region from the 'TOPICAL GAMER' overlay, not a game rendering fault. Everything else looks consistent with normal gameplay. The weapons, HUD (health 20, armor 0, ammo 45/28), fire and lighting effects, stream chat and topic banner show no tearing, texture corruption, missing geometry, or z-fighting. Please supply the reference frame (Image 1) for a reliable comparison. If the black region is absent from the reference, reclassify it as an overlay or capture artifact.",
+      "latency_ms": 6921.71,
+      "prompt_tokens": 905,
+      "completion_tokens": 763,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_confirmed (possible overlay/masking artifact)\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison was possible. The one anomaly in the single frame is a solid black rectangle in the bottom-left corner (about x 0\u2013367, y 363\u2013576). It has hard, perfectly rectangular edges and covers part of the scene.\",\n  \"explanation\": \"The black box looks like a masked or removed streamer webcam region from the 'TOPICAL GAMER' overlay, not a game rendering fault. Everything else looks consistent with normal gameplay. The weapons, HUD (health 20, armor 0, ammo 45/28), fire and lighting effects, stream chat and topic banner show no tearing, texture corruption, missing geometry, or z-fighting. Please supply the reference frame (Image 1) for a reliable comparison. If the black region is absent from the reference, reclassify it as an overlay or capture artifact.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_7_2ae9rp-0043.png"
+    },
+    {
+      "sample_id": "slice_10_f4hxuu-0049",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clipping",
+      "explanation": "The frame shows a normal lockpicking sequence: the lockpick prompt, HUD elements, minimap, weapon and ammo counters, and the player's arm and lockpick on the chest are all consistent with expected rendering. There are no signs of texture corruption, missing assets, stretched meshes, z-fighting, or UI errors. The only questionable area is the body-to-chest overlap, which is too ambiguous to call a confirmed glitch without a clean reference frame. Please supply the reference image for a reliable comparison.",
+      "latency_ms": 6228.06,
+      "prompt_tokens": 828,
+      "completion_tokens": 676,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_confirmed (possible minor geometry clipping)\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be done. In the single frame, the ragdolled body at the bottom right overlaps the chest's lower edge, and the head and shoulder appear to sit partly under or inside the chest geometry. This could be normal body-physics contact or minor mesh clipping.\",\n  \"explanation\": \"The frame shows a normal lockpicking sequence: the lockpick prompt, HUD elements, minimap, weapon and ammo counters, and the player's arm and lockpick on the chest are all consistent with expected rendering. There are no signs of texture corruption, missing assets, stretched meshes, z-fighting, or UI errors. The only questionable area is the body-to-chest overlap, which is too ambiguous to call a confirmed glitch without a clean reference frame. Please supply the reference image for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_10_f4hxuu-0049.png"
+    },
+    {
+      "sample_id": "slice_7_lkfri9-0104",
+      "is_glitched": true,
+      "confidence": 0.8,
+      "predicted_type": "animation_pose",
+      "explanation": "Only one image was provided, so no true reference-vs-test comparison was possible. This verdict rests on the single frame, judged against expected humanoid anatomy and animation. The central NPC's contorted, vertically stretched posture is not plausible for a combat or idle animation, even though the HUD shows combat. The rest of the scene (lighting, geometry, textures, UI) shows no artifacts. Confidence is moderate because the reference frame is missing and the pose could be a rare intentional animation, such as a mid-air knockdown or a frozen frame.",
+      "latency_ms": 6791.83,
+      "prompt_tokens": 905,
+      "completion_tokens": 675,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.8,\n  \"glitch_type\": \"Character animation / skeletal deformation (NPC pose glitch)\",\n  \"discrepancy\": \"The NPC in the center of the road is in an anatomically impossible pose. Both arms are stretched straight up above the head, with a weapon pointing sideways at the top. The torso is elongated and rigid, and the head is not visible or is merged into the arms. The legs are splayed in a stiff stance. This looks like a broken animation state or ragdoll/IK failure. The surrounding NPCs, vehicles and environment look normal.\",\n  \"explanation\": \"Only one image was provided, so no true reference-vs-test comparison was possible. This verdict rests on the single frame, judged against expected humanoid anatomy and animation. The central NPC's contorted, vertically stretched posture is not plausible for a combat or idle animation, even though the HUD shows combat. The rest of the scene (lighting, geometry, textures, UI) shows no artifacts. Confidence is moderate because the reference frame is missing and the pose could be a rare intentional animation, such as a mid-air knockdown or a frozen frame.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_7_lkfri9-0104.png"
+    },
+    {
+      "sample_id": "slice_159_9x2it6-0324",
+      "is_glitched": true,
+      "confidence": 0.8,
+      "predicted_type": "clipping",
+      "explanation": "The oversized, spiky polygons and warped textures do not match any plausible in-game object at this scale. This pattern is typical of a skinning or animation failure, where vertices are pulled far from their bones. The mesh also clips through the fence and the equipped weapon, and the view looks wrongly oriented, which suggests a broken player or ragdoll model near the camera. The HUD and the rest of the environment render normally, so the fault is limited to the 3D model. Confidence is moderate because the reference frame was not provided.",
+      "latency_ms": 6509.05,
+      "prompt_tokens": 905,
+      "completion_tokens": 685,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.8,\n  \"glitch_type\": \"Geometry/mesh distortion (stretched, exploded character or prop mesh) with camera and weapon clipping\",\n  \"discrepancy\": \"Only one frame was supplied, so no pixel-level comparison with a reference was possible. In this frame, large tan and brown mesh fragments with long, antler-like spikes fill the right half of the view. They look like a stretched or exploded character or tent model with distorted textures. They cut through the chain-link fence and the first-person weapon, which is pitched at an odd angle. The surrounding scene is a normal snowy map with intact HUD, minimap, chat and kill feed.\",\n  \"explanation\": \"The oversized, spiky polygons and warped textures do not match any plausible in-game object at this scale. This pattern is typical of a skinning or animation failure, where vertices are pulled far from their bones. The mesh also clips through the fence and the equipped weapon, and the view looks wrongly oriented, which suggests a broken player or ragdoll model near the camera. The HUD and the rest of the environment render normally, so the fault is limited to the 3D model. Confidence is moderate because the reference frame was not provided.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_159_9x2it6-0324.png"
+    },
+    {
+      "sample_id": "slice_3_lch15p-0076",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "This looks like the Star Wars Battlefront II Career/Arcade milestones menu. The grid text and icons are legible and aligned, and the 'Fighting Fit' panel is consistent (725/2,500 progress, 1000 credits reward). The currency counters, FPS counter, and Back button render normally. The cropped character on the right and the blurred background look like intended menu styling, not corruption. There is no visible texture corruption, z-fighting, missing assets, stretched geometry, or overlapping text. Because the reference frame is missing, differences such as changed values, missing elements, or layout shifts could not be checked. Confidence is low for that reason. Please supply both frames for a proper comparison.",
+      "latency_ms": 5607.1,
+      "prompt_tokens": 905,
+      "completion_tokens": 559,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected (comparison not possible)\",\n  \"discrepancy\": \"Only one image was provided, so there is no reference frame to compare against. Judged alone, the frame shows no clear rendering or UI anomalies.\",\n  \"explanation\": \"This looks like the Star Wars Battlefront II Career/Arcade milestones menu. The grid text and icons are legible and aligned, and the 'Fighting Fit' panel is consistent (725/2,500 progress, 1000 credits reward). The currency counters, FPS counter, and Back button render normally. The cropped character on the right and the blurred background look like intended menu styling, not corruption. There is no visible texture corruption, z-fighting, missing assets, stretched geometry, or overlapping text. Because the reference frame is missing, differences such as changed values, missing elements, or layout shifts could not be checked. Confidence is low for that reason. Please supply both frames for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_3_lch15p-0076.png"
+    },
+    {
+      "sample_id": "slice_0_5fu69o-0010",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clipping",
+      "explanation": "A reference-versus-test comparison can't be done without the second image. From this frame alone, there is no clear evidence of a glitch such as missing geometry, texture corruption, or extreme limb distortion. The tangled limb positions might be minor clipping, but they are also plausible for a ground-control animation. Please supply both frames, or a frame sequence, for a reliable verdict.",
+      "latency_ms": 7081.62,
+      "prompt_tokens": 398,
+      "completion_tokens": 762,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"indeterminate (possible character mesh clipping)\",\n  \"discrepancy\": \"Only one image was provided, so there is no Reference Clean Frame to compare against. In the single frame, the grappling fighters' limbs overlap heavily. The top fighter's arm and torso intersect the opponent's torso and neck, and the bottom fighter's head is bent at an awkward angle. This is consistent with normal grappling animation and with minor mesh interpenetration, so it can't be confirmed as a defect. Rendering, textures, canvas logo and lighting look normal, with no stretched polygons, missing textures or flickering.\",\n  \"explanation\": \"A reference-versus-test comparison can't be done without the second image. From this frame alone, there is no clear evidence of a glitch such as missing geometry, texture corruption, or extreme limb distortion. The tangled limb positions might be minor clipping, but they are also plausible for a ground-control animation. Please supply both frames, or a frame sequence, for a reliable verdict.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_5fu69o-0010.png"
+    },
+    {
+      "sample_id": "slice_367_gvpd90-0386",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "other",
+      "explanation": "Image 1 (Reference Clean Frame) was not supplied, so I can't confirm any frame-to-frame discrepancy. The frame appears to be a replay or photo-mode view with a camera-control overlay at the bottom, which is expected UI and not a glitch. The ball-to-face overlap and the stray hand are only weak signs of clipping, and both could be normal perspective or animation. Please supply the reference frame for a reliable verdict.",
+      "latency_ms": 8861.61,
+      "prompt_tokens": 905,
+      "completion_tokens": 880,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"inconclusive - reference frame missing\",\n  \"discrepancy\": \"Only one image was provided, so no comparison with a clean reference frame is possible. In the single frame, the ball overlaps the face of the right-hand player (possible model clipping or a camera-angle effect). A detached-looking hand is also visible at the far-right edge, and the center player's arm and torso pose looks slightly unnatural.\",\n  \"explanation\": \"Image 1 (Reference Clean Frame) was not supplied, so I can't confirm any frame-to-frame discrepancy. The frame appears to be a replay or photo-mode view with a camera-control overlay at the bottom, which is expected UI and not a glitch. The ball-to-face overlap and the stray hand are only weak signs of clipping, and both could be normal perspective or animation. Please supply the reference frame for a reliable verdict.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_367_gvpd90-0386.png"
+    },
+    {
+      "sample_id": "slice_19_56xltv-0149",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "clipping",
+      "explanation": "Without Image 1 as a clean baseline, this assessment rests on the one frame alone. The character's body is contorted over the door and intersects the car model, which is typical of a broken enter/exit animation or a collision/IK failure. The environment (buildings, palm trees, road, NPC with umbrella, HUD) looks coherent, with no texture corruption, missing geometry or rendering artifacts. The dark, hazy sky and rain look like an intentional weather effect. Please supply the reference frame to confirm. If the reference shows the character in a normal seated or standing pose, this is a confirmed animation glitch.",
+      "latency_ms": 6070.86,
+      "prompt_tokens": 905,
+      "completion_tokens": 593,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"Character animation / geometry clipping\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, the player character is bent forward at the waist with his head down, and his torso and legs appear to clip into the open-top car's cockpit and steering wheel area. The pose is not a natural entering, exiting or driving animation.\",\n  \"explanation\": \"Without Image 1 as a clean baseline, this assessment rests on the one frame alone. The character's body is contorted over the door and intersects the car model, which is typical of a broken enter/exit animation or a collision/IK failure. The environment (buildings, palm trees, road, NPC with umbrella, HUD) looks coherent, with no texture corruption, missing geometry or rendering artifacts. The dark, hazy sky and rain look like an intentional weather effect. Please supply the reference frame to confirm. If the reference shows the character in a normal seated or standing pose, this is a confirmed animation glitch.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_19_56xltv-0149.png"
+    },
+    {
+      "sample_id": "slice_148_3j5zo4-0315",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (reference) is missing, so I could not check for differences. The frame looks like a normal sniper-scope view: the scope overlay, range indicator (46m), heart rate (79 bpm), ammo count, and control prompts all render coherently. The scene geometry (sandbags, rocks, foliage) and lighting are consistent. The character pose could be a physics or ragdoll oddity, but it is plausibly a normal downed enemy. Confidence is low because there is no baseline. Please supply both frames for a reliable comparison.",
+      "latency_ms": 5885.68,
+      "prompt_tokens": 905,
+      "completion_tokens": 574,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. Reviewing the single frame alone, a prone character or ragdoll lies in front of the sandbags with a slightly ambiguous, crumpled pose. No clear rendering artifacts, texture corruption, missing geometry, or HUD errors are visible.\",\n  \"explanation\": \"Image 1 (reference) is missing, so I could not check for differences. The frame looks like a normal sniper-scope view: the scope overlay, range indicator (46m), heart rate (79 bpm), ammo count, and control prompts all render coherently. The scene geometry (sandbags, rocks, foliage) and lighting are consistent. The character pose could be a physics or ragdoll oddity, but it is plausibly a normal downed enemy. Confidence is low because there is no baseline. Please supply both frames for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_148_3j5zo4-0315.png"
+    },
+    {
+      "sample_id": "slice_443_c6qf2g-0408",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (Reference Clean Frame) is missing, so I could only inspect this one frame on its own. The character model on the left has intact geometry and textures, with no stretching, clipping or missing mesh. The fire and smoke particles look normal, and the HUD (rocket launcher icon with ammo count 1) is rendered correctly. The environment (stone walls, grass, a wheel structure in the background) has no missing textures, z-fighting or pop-in. The softness and blockiness look like video compression, not an in-engine glitch. Confidence is low because nothing here can be checked against a clean baseline. Please supply the reference frame for a proper comparison.",
+      "latency_ms": 5768.78,
+      "prompt_tokens": 905,
+      "completion_tokens": 548,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. The single frame shows no clear rendering faults.\",\n  \"explanation\": \"Image 1 (Reference Clean Frame) is missing, so I could only inspect this one frame on its own. The character model on the left has intact geometry and textures, with no stretching, clipping or missing mesh. The fire and smoke particles look normal, and the HUD (rocket launcher icon with ammo count 1) is rendered correctly. The environment (stone walls, grass, a wheel structure in the background) has no missing textures, z-fighting or pop-in. The softness and blockiness look like video compression, not an in-engine glitch. Confidence is low because nothing here can be checked against a clean baseline. Please supply the reference frame for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_443_c6qf2g-0408.png"
+    },
+    {
+      "sample_id": "slice_8_4t4qkw-0105",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "A valid comparison needs both a clean reference frame and a test frame. From the one frame provided: the HUD (health and mana bars, spell slots, cooldown timer 6.85) looks intact. The snowy mountains, bare tree, and castle wall render coherently. The swirling magic portal with a purple rune, the red-robed caster with a green glow, and the fire effect on the hand all look like intentional spell effects. The character models and terrain show no clipping or tearing. Confidence is low because there is no baseline to check against. Please provide both frames for a reliable result.",
+      "latency_ms": 4554.29,
+      "prompt_tokens": 518,
+      "completion_tokens": 476,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_detected / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was supplied, so there is no reference/test pair to compare. The single frame shows no obvious rendering faults such as missing textures, stretched geometry, z-fighting, flickering artifacts, or a corrupted HUD.\",\n  \"explanation\": \"A valid comparison needs both a clean reference frame and a test frame. From the one frame provided: the HUD (health and mana bars, spell slots, cooldown timer 6.85) looks intact. The snowy mountains, bare tree, and castle wall render coherently. The swirling magic portal with a purple rune, the red-robed caster with a green glow, and the fire effect on the hand all look like intentional spell effects. The character models and terrain show no clipping or tearing. Confidence is low because there is no baseline to check against. Please provide both frames for a reliable result.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_8_4t4qkw-0105.png"
+    },
+    {
+      "sample_id": "slice_15_59e2pl-0061",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "clipping",
+      "explanation": "The upright limb defies gravity and looks inconsistent with a normal corpse resting on snow. The HUD, weapon model, first-person arms, lighting and environment all look normal, with no texture corruption, missing geometry or UI errors. Without the reference frame I can't confirm that this differs from a clean state, so confidence is moderate. A second frame would show whether the pose persists, which would indicate a real physics glitch rather than a brief death animation.",
+      "latency_ms": 5716.75,
+      "prompt_tokens": 905,
+      "completion_tokens": 565,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"Ragdoll/physics anomaly (possible animation or collision error)\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. In the available frame, a defeated character's body near the metal container is in an unnatural pose. A limb points straight up, as if rigid, while the rest of the body is crumpled on the snow. This looks like a stuck or unresolved ragdoll state, and the limb may be clipping or held up without support.\",\n  \"explanation\": \"The upright limb defies gravity and looks inconsistent with a normal corpse resting on snow. The HUD, weapon model, first-person arms, lighting and environment all look normal, with no texture corruption, missing geometry or UI errors. Without the reference frame I can't confirm that this differs from a clean state, so confidence is moderate. A second frame would show whether the pose persists, which would indicate a real physics glitch rather than a brief death animation.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_15_59e2pl-0061.png"
+    },
+    {
+      "sample_id": "slice_374_fmfbn2-0141",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "animation_pose",
+      "explanation": "The character's raised, over-extended arms and deformed upper-body mesh are consistent with a skeletal animation glitch, where the pose is stuck or the bones are stretched, rather than intended dialogue animation. The HUD, text, lighting, and environment textures render normally. Without the reference frame (Image 1), I can't confirm that the scene differs from a clean state, so confidence is moderate.",
+      "latency_ms": 6598.94,
+      "prompt_tokens": 905,
+      "completion_tokens": 657,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"animation/skeletal pose distortion\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. The frame was judged on its own. The NPC labeled 'Glory' stands with both arms stretched straight above her head, and the arm geometry extends up out of the frame. The limbs look elongated and twisted, and the hands and hat are merged into a bunched, stretched shape. This is not a natural idle or dialogue pose. It looks like a bind-pose or IK/animation failure. A body also appears to clip into the cluttered table in the background.\",\n  \"explanation\": \"The character's raised, over-extended arms and deformed upper-body mesh are consistent with a skeletal animation glitch, where the pose is stuck or the bones are stretched, rather than intended dialogue animation. The HUD, text, lighting, and environment textures render normally. Without the reference frame (Image 1), I can't confirm that the scene differs from a clean state, so confidence is moderate.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_374_fmfbn2-0141.png"
+    },
+    {
+      "sample_id": "slice_0_a11m3l-0001",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "Only one image was provided, so there is no reference frame to compare against. This assessment rests on the single frame, where the NPC's posture does not fit the surrounding geometry. The body is suspended over or through the stool instead of resting on it. Together with the dominoes prompt reporting the game as unavailable, this suggests the NPC's seat or animation state failed, or that a ragdoll or physics glitch occurred. The lighting, rails, lanterns, terrain and HUD show no obvious rendering artifacts. A reference frame would be needed to confirm the NPC's expected state.",
+      "latency_ms": 6285.35,
+      "prompt_tokens": 905,
+      "completion_tokens": 696,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Character pose/physics anomaly (NPC floating or horizontal on a stool)\",\n  \"discrepancy\": \"The NPC in the red shirt is stretched out horizontally at stool height beside the domino table, with no visible support under the torso and legs. The body looks like it is levitating or stuck in a rigid ragdoll/T-pose-like state. A normal NPC would be seated upright at the table or lying on the ground. The 'Dominoes is unavailable' prompt is also shown, which fits a broken table or seat interaction.\",\n  \"explanation\": \"Only one image was provided, so there is no reference frame to compare against. This assessment rests on the single frame, where the NPC's posture does not fit the surrounding geometry. The body is suspended over or through the stool instead of resting on it. Together with the dominoes prompt reporting the game as unavailable, this suggests the NPC's seat or animation state failed, or that a ragdoll or physics glitch occurred. The lighting, rails, lanterns, terrain and HUD show no obvious rendering artifacts. A reference frame would be needed to confirm the NPC's expected state.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_a11m3l-0001.png"
+    },
+    {
+      "sample_id": "slice_49_dfr5le-0209",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a third-person scene on a wooden ship deck. The hooded player character is rendered normally, with no stretched mesh, missing textures or T-posing. A defeated enemy lies on the deck with a 'loot enemy (hold)' prompt, and the ragdoll pose looks physically plausible with no clipping through the geometry. The HUD is intact and consistent: the objective text 'clear the way for the Jackdaw' with its distance, the minimap, the weapon and ammo icons, and the button overlay. Lighting and shadows look coherent. To make a real pass/fail determination, please supply the reference frame.",
+      "latency_ms": 6162.54,
+      "prompt_tokens": 905,
+      "completion_tokens": 616,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected / comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so no Reference Clean Frame exists to compare against. Judged on its own, the frame shows no clear rendering or gameplay glitch. The visible artifacts (moir\u00e9, glare, blur, skewed perspective) come from photographing a TV screen with a camera. They are not in-engine defects.\",\n  \"explanation\": \"The frame shows a third-person scene on a wooden ship deck. The hooded player character is rendered normally, with no stretched mesh, missing textures or T-posing. A defeated enemy lies on the deck with a 'loot enemy (hold)' prompt, and the ragdoll pose looks physically plausible with no clipping through the geometry. The HUD is intact and consistent: the objective text 'clear the way for the Jackdaw' with its distance, the minimap, the weapon and ammo icons, and the button overlay. Lighting and shadows look coherent. To make a real pass/fail determination, please supply the reference frame.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_49_dfr5le-0209.png"
+    },
+    {
+      "sample_id": "slice_14_eccie4-0135",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (the clean reference) is missing, so I judged the frame on its own. The UI text ('Press F5 for help'), the wall poster, the candle sconce, the basket, the wall trim, and the floor all render normally. There are no visible texture stretching, missing geometry, z-fighting, or artifacts. The mirror shows a plausible reflected figure with a held item, matching the player's arm and held object in the foreground. The reflected room does not clearly match the hallway the player is standing in. That may be intended mirror or portal rendering, so I would flag it only for manual review. Please supply the reference frame for a reliable comparison.",
+      "latency_ms": 6792.23,
+      "prompt_tokens": 905,
+      "completion_tokens": 678,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no comparison against a reference frame was possible. In the single frame, the mirror reflection shows a character holding a long object and a bedroom behind him. This could be a normal reflection or a rendering quirk, but nothing can be confirmed without a reference.\",\n  \"explanation\": \"Image 1 (the clean reference) is missing, so I judged the frame on its own. The UI text ('Press F5 for help'), the wall poster, the candle sconce, the basket, the wall trim, and the floor all render normally. There are no visible texture stretching, missing geometry, z-fighting, or artifacts. The mirror shows a plausible reflected figure with a held item, matching the player's arm and held object in the foreground. The reflected room does not clearly match the hallway the player is standing in. That may be intended mirror or portal rendering, so I would flag it only for manual review. Please supply the reference frame for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_14_eccie4-0135.png"
+    },
+    {
+      "sample_id": "slice_0_ys7yn2-0001",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "animation_pose",
+      "explanation": "The HUD says a weapon is equipped and ready, yet the viewmodel shows no weapon and the hands are splayed. This matches a known viewmodel or animation-state desync, such as a weapon-holster or hands-up animation stuck while the weapon is still equipped. The overlapping icons on the right may just be normal pickup notifications, but they hurt legibility. The environment, lighting, textures and minimap look normal, with no other rendering artifacts. Confidence is moderate because there is no clean reference frame, and the pose could be a deliberate animation such as a scripted gesture.",
+      "latency_ms": 7606.45,
+      "prompt_tokens": 905,
+      "completion_tokens": 778,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Animation/model glitch: missing weapon with a broken first-person arm pose\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. The test frame shows both first-person hands empty and held out in an unnatural open-palm pose. The HUD shows a shotgun equipped (M2038 Tactician, ammo 004/0069) and the 'Drop' and 'Reload' prompts are active, but no weapon is rendered. Several loot or notification icons also overlap the objective text 'Do not raise the alarm' on the right side of the HUD.\",\n  \"explanation\": \"The HUD says a weapon is equipped and ready, yet the viewmodel shows no weapon and the hands are splayed. This matches a known viewmodel or animation-state desync, such as a weapon-holster or hands-up animation stuck while the weapon is still equipped. The overlapping icons on the right may just be normal pickup notifications, but they hurt legibility. The environment, lighting, textures and minimap look normal, with no other rendering artifacts. Confidence is moderate because there is no clean reference frame, and the pose could be a deliberate animation such as a scripted gesture.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_ys7yn2-0001.png"
+    },
+    {
+      "sample_id": "slice_60_kbmkl4-0020",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "With no clean reference frame, I can't tell whether the pose is a deviation. The visible frame shows no clear rendering defects: no stretched geometry, missing textures, severe clipping or flickering. The red lighting looks like intentional environmental lighting. The raised-arm pose is the only possible anomaly, and it could be a ragdoll or animation glitch if the reference shows a different pose. The 'Talk' prompt suggests the NPC is interactive and in a valid state. Please supply both frames for a reliable comparison.",
+      "latency_ms": 5740.92,
+      "prompt_tokens": 804,
+      "completion_tokens": 634,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_confirmed / insufficient_data\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. In the single frame, an NPC lies on the floor with both arms raised overhead, holding a blue object, and a 'Talk' prompt is showing. The pose is unusual but could be an intentional scripted animation, such as a downed or injured NPC.\",\n  \"explanation\": \"With no clean reference frame, I can't tell whether the pose is a deviation. The visible frame shows no clear rendering defects: no stretched geometry, missing textures, severe clipping or flickering. The red lighting looks like intentional environmental lighting. The raised-arm pose is the only possible anomaly, and it could be a ragdoll or animation glitch if the reference shows a different pose. The 'Talk' prompt suggests the NPC is interactive and in a valid state. Please supply both frames for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_60_kbmkl4-0020.png"
+    },
+    {
+      "sample_id": "slice_432_gfeul6-0403",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "Only one image was provided, so this is not a true reference comparison. Judged on its own, the frame has a physically implausible airborne object that is not grounded in the scene, which is typical of a physics, streaming or asset-placement bug. Confidence is moderate because there is no clean reference frame to confirm the object is absent there. Please supply Image 1 for a definitive diff.",
+      "latency_ms": 5782.42,
+      "prompt_tokens": 905,
+      "completion_tokens": 542,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Floating object / physics or placement anomaly\",\n  \"discrepancy\": \"A wooden, frame-like object (driftwood or wreckage with a crossbar and dangling lines) hangs in mid-air above the horizon at the upper left. It has no support, no shadow on the sand or water, and no connection to the ground. The rest of the scene (beach, rocks, shelter, signpost, held plant) looks normal.\",\n  \"explanation\": \"Only one image was provided, so this is not a true reference comparison. Judged on its own, the frame has a physically implausible airborne object that is not grounded in the scene, which is typical of a physics, streaming or asset-placement bug. Confidence is moderate because there is no clean reference frame to confirm the object is absent there. Please supply Image 1 for a definitive diff.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_432_gfeul6-0403.png"
+    },
+    {
+      "sample_id": "slice_0_f7qmbm-0016",
+      "is_glitched": true,
+      "confidence": 0.93,
+      "predicted_type": "texture",
+      "explanation": "Only one image was supplied, so no reference frame was available for comparison. This is a standalone assessment, judged against the expected appearance of a Create-a-Sim character. A normal Sim head has smooth, continuous face geometry with sculpted features and properly seated eyes and mouth. Here the face mesh has collapsed into flat polygonal planes and the facial features are misaligned. This is consistent with a broken morph or slider, a face-mesh or skin-overlay loading failure, or a corrupted custom content asset. The surrounding UI, hair, and outfit render correctly, which points to a character-model rendering fault rather than a capture or display artifact.",
+      "latency_ms": 5711.28,
+      "prompt_tokens": 518,
+      "completion_tokens": 583,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.93,\n  \"glitch_type\": \"Mesh/geometry corruption (facial deformation) with texture/skin layering failure\",\n  \"discrepancy\": \"The Sim's face is a flat, angular, low-poly orange-brown mask with hard faceted edges. It has no nose, brow, or cheek contours, and it looks detached from the head. The eyes are glowing cyan spheres in black sockets that float on the surface. The teeth and goatee sit on a separate floating plane, and the chin and jaw are cut away with a white gap below the beard. The hair and neck/torso render normally, so the corruption is limited to the face.\",\n  \"explanation\": \"Only one image was supplied, so no reference frame was available for comparison. This is a standalone assessment, judged against the expected appearance of a Create-a-Sim character. A normal Sim head has smooth, continuous face geometry with sculpted features and properly seated eyes and mouth. Here the face mesh has collapsed into flat polygonal planes and the facial features are misaligned. This is consistent with a broken morph or slider, a face-mesh or skin-overlay loading failure, or a corrupted custom content asset. The surrounding UI, hair, and outfit render correctly, which points to a character-model rendering fault rather than a capture or display artifact.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_f7qmbm-0016.png"
+    },
+    {
+      "sample_id": "slice_78_hybi26-0247",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The proportions and pose are not anatomically or physically plausible. This suggests a skinning or rig-stretching error, or an animation-blend failure during a trick, with the character mesh clipping into the rail geometry. The environment (lighting, rafters, windows, rail) renders normally, so the problem seems confined to the character model. Confidence is moderate because there is no clean reference frame, and motion blur or an extreme trick pose could explain part of the distortion. Please supply the reference frame to confirm.",
+      "latency_ms": 6088.93,
+      "prompt_tokens": 905,
+      "completion_tokens": 623,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Character mesh deformation / animation clipping\",\n  \"discrepancy\": \"Only one image was supplied, so no reference-frame comparison was possible. This is a single-frame assessment. The skater's body looks distorted. The coat or torso is stretched into a long flat horizontal slab. One leg is a rigid, elongated diagonal tube that passes through or behind the red rail. The head and upper body are unnaturally flattened and merged into the clothing. No skateboard is visible under the character, and the limbs do not connect plausibly with the torso.\",\n  \"explanation\": \"The proportions and pose are not anatomically or physically plausible. This suggests a skinning or rig-stretching error, or an animation-blend failure during a trick, with the character mesh clipping into the rail geometry. The environment (lighting, rafters, windows, rail) renders normally, so the problem seems confined to the character model. Confidence is moderate because there is no clean reference frame, and motion blur or an extreme trick pose could explain part of the distortion. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_78_hybi26-0247.png"
+    },
+    {
+      "sample_id": "202310281446_116_bug",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The input has a single frame, a rustic wooden interior with a round table under a gray tablecloth. On the table are a dark pitcher, clay cups, a tray, plates, a bowl, and a checkered napkin. Without a second frame I cannot tell whether anything has changed, such as missing or displaced objects, texture corruption, or geometry clipping. Taken alone, this frame shows no obvious rendering artifacts. The textures, lighting, and cloth drape look coherent, and the objects rest plausibly on the table. Please supply both the reference frame and the test frame for a valid comparison.",
+      "latency_ms": 5031.49,
+      "prompt_tokens": 1497,
+      "completion_tokens": 520,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"none_determinable\",\n  \"discrepancy\": \"Only one image was provided, so there is no reference/test pair to compare.\",\n  \"explanation\": \"The input has a single frame, a rustic wooden interior with a round table under a gray tablecloth. On the table are a dark pitcher, clay cups, a tray, plates, a bowl, and a checkered napkin. Without a second frame I cannot tell whether anything has changed, such as missing or displaced objects, texture corruption, or geometry clipping. Taken alone, this frame shows no obvious rendering artifacts. The textures, lighting, and cloth drape look coherent, and the objects rest plausibly on the table. Please supply both the reference frame and the test frame for a valid comparison.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310281446_116_bug.jpg"
+    },
+    {
+      "sample_id": "202310221026_237_bug",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "Only one image was supplied, so no reference frame was available for a direct comparison. The test frame itself shows clear signs of a rendering fault. The environment (wooden planks, posts, spear tips, rafters) looks normal. A skinned mesh or model has apparently had its vertices thrown far from their intended positions, so it is stretched across the screen and blocks the view. The streaked texture and the unnatural straight-edged slabs are not intentional scene geometry. A reference frame would help confirm this, but the evidence points to a mesh deformation or skinning glitch.",
+      "latency_ms": 4929.63,
+      "prompt_tokens": 1497,
+      "completion_tokens": 490,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Stretched geometry / vertex explosion with texture smearing\",\n  \"discrepancy\": \"A huge dark diagonal polygon covers most of the frame, with a second thinner brownish strip beside it. Both show fine parallel streaks along their length, which is typical of a texture stretched across distorted vertices. The shapes don't match the surrounding wooden scaffolding, floor planks and hanging spears or blades, and they cut through the scene with no sensible depth or perspective.\",\n  \"explanation\": \"Only one image was supplied, so no reference frame was available for a direct comparison. The test frame itself shows clear signs of a rendering fault. The environment (wooden planks, posts, spear tips, rafters) looks normal. A skinned mesh or model has apparently had its vertices thrown far from their intended positions, so it is stretched across the screen and blocks the view. The streaked texture and the unnatural straight-edged slabs are not intentional scene geometry. A reference frame would help confirm this, but the evidence points to a mesh deformation or skinning glitch.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310221026_237_bug.jpg"
+    },
+    {
+      "sample_id": "slice_0_kiby9w-0047",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "animation_pose",
+      "explanation": "Only one image was provided, so there is no reference frame to compare against, and this assessment rests on the test frame alone. The NPC's geometry looks inconsistent with a normal humanoid pose, even allowing for the motion blur and impact of a melee hit. That points to a skinning, ragdoll or animation-blend error rather than an intended effect. The confidence is moderate because the distortion could partly be a motion-blur frame captured mid-hit. Please supply the reference frame to confirm.",
+      "latency_ms": 6709.5,
+      "prompt_tokens": 905,
+      "completion_tokens": 726,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Character model deformation (stretched or distorted NPC mesh, likely ragdoll or animation failure)\",\n  \"discrepancy\": \"The NPC in the blue garment at the center of the frame has a distorted body. The torso is elongated, the head and hair are smeared and stretched sideways, and the limbs are bent and splayed in ways that don't match a normal hit reaction. The blue garment looks like a hollow, collapsed shell with blood decals on it. The rest of the scene (first-person arm, gold bat, HUD, minimap, skyline, vehicle) renders normally.\",\n  \"explanation\": \"Only one image was provided, so there is no reference frame to compare against, and this assessment rests on the test frame alone. The NPC's geometry looks inconsistent with a normal humanoid pose, even allowing for the motion blur and impact of a melee hit. That points to a skinning, ragdoll or animation-blend error rather than an intended effect. The confidence is moderate because the distortion could partly be a motion-blur frame captured mid-hit. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_kiby9w-0047.png"
+    },
+    {
+      "sample_id": "slice_329_f124aw-0378",
+      "is_glitched": true,
+      "confidence": 0.85,
+      "predicted_type": "clipping",
+      "explanation": "The character mesh is visibly corrupted. The skull is disconnected from the torso, the jacket is deformed, and stray geometry pokes through the model. This fits an invalid clothing or prop variation (Type -1) being applied to the ped, or a mod or asset conflict, rather than intended rendering. The room environment looks normal. The damaged closet door slat is probably intentional scene damage and not part of the glitch. A reference frame is needed to confirm which of these anomalies are baseline.",
+      "latency_ms": 6473.99,
+      "prompt_tokens": 905,
+      "completion_tokens": 618,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.85,\n  \"glitch_type\": \"Character model mesh distortion / clothing and skeleton clipping\",\n  \"discrepancy\": \"Only one image was provided, so no reference frame was available for comparison. This is a single-frame assessment. The character's skull head floats detached above the suit collar with no neck. The jacket shoulders are warped into a hunched, stretched shape. Pink, flesh-colored spikes and wing-like protrusions stick out of the back and head, and a thin line extends across the room. A clawed, shell-like object sits at the bottom of the frame. The Ponsonbys clothing menu shows 'Type -1' and 'Texture 0', which suggests an invalid clothing variation is applied.\",\n  \"explanation\": \"The character mesh is visibly corrupted. The skull is disconnected from the torso, the jacket is deformed, and stray geometry pokes through the model. This fits an invalid clothing or prop variation (Type -1) being applied to the ped, or a mod or asset conflict, rather than intended rendering. The room environment looks normal. The damaged closet door slat is probably intentional scene damage and not part of the glitch. A reference frame is needed to confirm which of these anomalies are baseline.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_329_f124aw-0378.png"
+    },
+    {
+      "sample_id": "slice_55_3xhiii-0220",
+      "is_glitched": true,
+      "confidence": 0.4,
+      "predicted_type": "texture",
+      "explanation": "The NPC's face looks like a stretched or untextured mesh, which could be a face-morph, LOD or texture-streaming failure. It could also be an intentional hood or mask asset. Without the clean reference frame (Image 1) I can't confirm a regression. Please provide both frames for a reliable diff. The 0.4 confidence reflects that uncertainty.",
+      "latency_ms": 6855.22,
+      "prompt_tokens": 720,
+      "completion_tokens": 728,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.4,\n  \"glitch_type\": \"Possible character model/face mesh or texture distortion (no reference frame available for comparison)\",\n  \"discrepancy\": \"Only one image was supplied, so no true reference-vs-test comparison was possible. In the single frame, the NPC in the foreground (interaction prompt 'E' above, apparently a blacksmith) has an elongated, flat, mask-like face with a pointed nose and no clear eyes or mouth. This does not match the surrounding character fidelity, e.g. Geralt behind the NPC. The environment, HUD, minimap, sky and lighting show no obvious artifacts.\",\n  \"explanation\": \"The NPC's face looks like a stretched or untextured mesh, which could be a face-morph, LOD or texture-streaming failure. It could also be an intentional hood or mask asset. Without the clean reference frame (Image 1) I can't confirm a regression. Please provide both frames for a reliable diff. The 0.4 confidence reflects that uncertainty.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_55_3xhiii-0220.png"
+    },
+    {
+      "sample_id": "202310281446_7_bug",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "clipping",
+      "explanation": "The tablecloth's physics or mesh looks broken. It has hard polygonal shading, a hem that doesn't drape naturally, and geometry that clips through the table base and the left stool. The pure white block at the bottom looks like an untextured or clipped mesh rather than the dark wood used elsewhere in the scene. The rest of the scene (wooden walls, floor, stools, shield, jug) looks consistent. This verdict rests on a single frame and should be confirmed against the actual clean reference image.",
+      "latency_ms": 5503.91,
+      "prompt_tokens": 1497,
+      "completion_tokens": 591,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"cloth/mesh clipping and missing texture\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. In this frame the white tablecloth has a faceted, low-poly shape with a jagged hem. A blocky, untextured white shape (the table's pedestal base) sticks out below the cloth near the floor. The cloth also hangs unevenly and seems to intersect the stool and the table base.\",\n  \"explanation\": \"The tablecloth's physics or mesh looks broken. It has hard polygonal shading, a hem that doesn't drape naturally, and geometry that clips through the table base and the left stool. The pure white block at the bottom looks like an untextured or clipped mesh rather than the dark wood used elsewhere in the scene. The rest of the scene (wooden walls, floor, stools, shield, jug) looks consistent. This verdict rests on a single frame and should be confirmed against the actual clean reference image.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310281446_7_bug.jpg"
+    },
+    {
+      "sample_id": "slice_20_am75in-0068",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "other",
+      "explanation": "Only one frame was provided, so no reference clean frame was available for a direct comparison. Judging from the single frame, the character mesh is clearly corrupted, which looks like skeletal animation or vertex data failing and exploding the model. A normal menu would show an intact SpongeBob model that doesn't cover the text. The menu's 2D elements render normally, so the fault appears limited to the 3D character model rather than a full-frame rendering failure. The capture also looks like a photo of a screen, but that doesn't explain the geometry distortion.",
+      "latency_ms": 5537.95,
+      "prompt_tokens": 905,
+      "completion_tokens": 601,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Geometry/mesh corruption (vertex distortion of a 3D model)\",\n  \"discrepancy\": \"The SpongeBob 3D model at the bottom center of the pause/collectibles menu is badly deformed. It shows stretched, jagged yellow polygons, a large warped mass in the upper body, and a row of repeated, stacked face/body segments along the bottom-left. The model overlaps and obscures the 'ACROSS THE DREAMSCAPE' text and the 'RETURN TO GAME' label. The rest of the HUD (lives, counters, bamboo frame, golden spatula row) looks intact.\",\n  \"explanation\": \"Only one frame was provided, so no reference clean frame was available for a direct comparison. Judging from the single frame, the character mesh is clearly corrupted, which looks like skeletal animation or vertex data failing and exploding the model. A normal menu would show an intact SpongeBob model that doesn't cover the text. The menu's 2D elements render normally, so the fault appears limited to the 3D character model rather than a full-frame rendering failure. The capture also looks like a photo of a screen, but that doesn't explain the geometry distortion.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_20_am75in-0068.png"
+    },
+    {
+      "sample_id": "slice_0_ddvsdt-0035",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "texture",
+      "explanation": "Image 1 (the reference clean frame) was not supplied, so this verdict rests on visual plausibility alone. The NPC's malformed head, near-undressed T-pose-like body and the flat, untextured cyan areas on the cliff look like a failed asset load, such as a missing texture or a broken skeleton or mesh. Some artifacts may come from the capture itself, since the frame looks like a photo of a monitor with glare, moir\u00e9 and color banding. The HUD (enemy name bar, stamina bar, crosshair) and the player's hand casting a fire spell look normal. Confidence is moderate, and the reference frame is needed to confirm.",
+      "latency_ms": 8563.55,
+      "prompt_tokens": 905,
+      "completion_tokens": 849,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"Texture/mesh corruption (suspected); reference comparison not possible\",\n  \"discrepancy\": \"Only one image was provided, so no frame-to-frame diff could be done. Judged on its own, the frame shows: (1) the 'Vampiro inesperto' NPC has a distorted head and neck, with strand-like artifacts and stretched limbs, and appears to be missing its armor/clothing mesh; (2) the snow/ice patches on the rock face on the right render as flat, saturated cyan polygons with hard edges and no texture detail; (3) the sky/background is an overexposed, uniformly saturated blue with no visible detail.\",\n  \"explanation\": \"Image 1 (the reference clean frame) was not supplied, so this verdict rests on visual plausibility alone. The NPC's malformed head, near-undressed T-pose-like body and the flat, untextured cyan areas on the cliff look like a failed asset load, such as a missing texture or a broken skeleton or mesh. Some artifacts may come from the capture itself, since the frame looks like a photo of a monitor with glare, moir\u00e9 and color banding. The HUD (enemy name bar, stamina bar, crosshair) and the player's hand casting a fire spell look normal. Confidence is moderate, and the reference frame is needed to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_ddvsdt-0035.png"
+    },
+    {
+      "sample_id": "202310220944_253_bug",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "The single provided frame (assumed to be the reference) shows a dark wooden interior with a lidded wooden bucket with a metal handle, a cloth-covered clay jar and a small sack, and a spear leaning on the left. It has no visible artifacts: textures are consistent, geometry is coherent, no objects clip or float, and there is no stretching or missing texture. Without a test frame, I can't determine whether a glitch occurred. Please supply Image 2.",
+      "latency_ms": 2908.71,
+      "prompt_tokens": 1497,
+      "completion_tokens": 254,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0,\n  \"glitch_type\": \"insufficient_input\",\n  \"discrepancy\": \"Only one image was provided. Image 2 (Test Frame) is missing, so no comparison against the reference could be performed.\",\n  \"explanation\": \"The single provided frame (assumed to be the reference) shows a dark wooden interior with a lidded wooden bucket with a metal handle, a cloth-covered clay jar and a small sack, and a spear leaning on the left. It has no visible artifacts: textures are consistent, geometry is coherent, no objects clip or float, and there is no stretching or missing texture. Without a test frame, I can't determine whether a glitch occurred. Please supply Image 2.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310220944_253_bug.jpg"
+    },
+    {
+      "sample_id": "slice_0_zrt564-0001",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The two characters look like they are sitting on thin air and intersecting the truck's wheel and body. This is consistent with a ragdoll, animation-state or attachment failure, or a character-to-vehicle collision error. The lighting, HUD and road signs look normal, and there are no texture or rendering artifacts elsewhere. The flag rests on the character placement alone. It could be an intentional cutscene pose, so please supply the clean reference frame to confirm.",
+      "latency_ms": 6556.44,
+      "prompt_tokens": 905,
+      "completion_tokens": 655,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Character clipping / animation or pose anomaly (no reference frame available)\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, a police officer and a figure in a brown coat are in a seated pose with no seat or support under them. They hover in front of the GCPD armored truck's rear wheel and overlap its geometry. Dust or smoke at their base suggests they are moving, but their bodies do not match the vehicle or ground.\",\n  \"explanation\": \"The two characters look like they are sitting on thin air and intersecting the truck's wheel and body. This is consistent with a ragdoll, animation-state or attachment failure, or a character-to-vehicle collision error. The lighting, HUD and road signs look normal, and there are no texture or rendering artifacts elsewhere. The flag rests on the character placement alone. It could be an intentional cutscene pose, so please supply the clean reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_zrt564-0001.png"
+    },
+    {
+      "sample_id": "202310220944_87_bug",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "The single frame shows a thatched-roof wooden building corner with a snowy ground and a partly cloudy sky. There are no obvious hard glitches such as missing geometry, severe z-fighting, or corrupted textures. Some areas could be minor rendering artifacts if they differ from a clean reference. The right wall and corner post have low-resolution, stretched textures. The shadow edges on the right wall are blocky and stepped. The snow texture is blurry and over-bright. These could also be normal low-LOD or shadow-cascade behavior. Please supply both frames for a reliable verdict.",
+      "latency_ms": 5067.15,
+      "prompt_tokens": 1497,
+      "completion_tokens": 476,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_determinable\",\n  \"discrepancy\": \"Only one image was provided, so no Reference vs. Test comparison was possible. The test frame (Image 2) is missing.\",\n  \"explanation\": \"The single frame shows a thatched-roof wooden building corner with a snowy ground and a partly cloudy sky. There are no obvious hard glitches such as missing geometry, severe z-fighting, or corrupted textures. Some areas could be minor rendering artifacts if they differ from a clean reference. The right wall and corner post have low-resolution, stretched textures. The shadow edges on the right wall are blocky and stepped. The snow texture is blurry and over-bright. These could also be normal low-LOD or shadow-cascade behavior. Please supply both frames for a reliable verdict.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310220944_87_bug.jpg"
+    },
+    {
+      "sample_id": "202310281446_24_bug",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "texture",
+      "explanation": "The rest of the scene looks normal: the Viking village, boats, barrel, banner, mountains and water all render with consistent textures and lighting. The white stool-like object does not fit. It has a flat, unlit white look with a dithered transparency pattern, which usually means a placeholder material, a failed texture load, or a placement-preview hologram left in the world. Without the reference frame I can't confirm whether it is absent from the clean image. If Image 1 is meant to be a separate clean frame, this object is probably the unexpected artifact. Please supply the reference image to confirm.",
+      "latency_ms": 5411.04,
+      "prompt_tokens": 1497,
+      "completion_tokens": 562,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Missing texture / placeholder mesh (possible untextured build-preview ghost object)\",\n  \"discrepancy\": \"Only one image was provided, so no direct comparison with a reference frame was possible. In the supplied frame, a white, semi-transparent, checkerboard-dithered object shaped like a tall stool or chair stands on the dock. It has no material, lighting or shadow that matches the rest of the scene, which is dark weathered wood and snow.\",\n  \"explanation\": \"The rest of the scene looks normal: the Viking village, boats, barrel, banner, mountains and water all render with consistent textures and lighting. The white stool-like object does not fit. It has a flat, unlit white look with a dithered transparency pattern, which usually means a placeholder material, a failed texture load, or a placement-preview hologram left in the world. Without the reference frame I can't confirm whether it is absent from the clean image. If Image 1 is meant to be a separate clean frame, this object is probably the unexpected artifact. Please supply the reference image to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310281446_24_bug.jpg"
+    },
+    {
+      "sample_id": "slice_1_8668vu-0058",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "other",
+      "explanation": "The character's geometry looks like a vertex or skinning error, such as a broken rig, stretched vertices or a failed LOD/animation state. The environment, UI and first-person weapon show no artifacts, so the problem seems limited to this one model. Confidence is moderate because the reference frame is missing. The shape could be an unusual but intentional pose or gadget overlapping an operator, so please supply Image 1 to confirm.",
+      "latency_ms": 7197.28,
+      "prompt_tokens": 905,
+      "completion_tokens": 687,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Mesh/model deformation (corrupted character geometry)\",\n  \"discrepancy\": \"Only one image was provided, so no side-by-side comparison was possible. In the single frame, the character model left of center is badly distorted. It has a collapsed, hunched silhouette, jagged spiky shards and wing-like planes sticking out of its back and head, and thin black spikes radiating from the torso. This does not look like a normal operator model, gadget or prop. The rest of the scene looks normal: HUD, timer (0:39, Round 1, Preparation Phase), weapon model (416-C Carbine, 31/210), scattered papers, textures and lighting.\",\n  \"explanation\": \"The character's geometry looks like a vertex or skinning error, such as a broken rig, stretched vertices or a failed LOD/animation state. The environment, UI and first-person weapon show no artifacts, so the problem seems limited to this one model. Confidence is moderate because the reference frame is missing. The shape could be an unusual but intentional pose or gadget overlapping an operator, so please supply Image 1 to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_1_8668vu-0058.png"
+    },
+    {
+      "sample_id": "202310221026_385_bug",
+      "is_glitched": true,
+      "confidence": 0.8,
+      "predicted_type": "texture",
+      "explanation": "The dark wood interior, round table with white cloth, stools and window openings look like normal, coherent game assets. The opaque black slab and the stretched line artifacts are typical of mesh or vertex corruption, such as a skinned or physics object with broken vertex data, or a failed asset or LOD load. The slab intersects the table and tablecloth in a way that no real prop would. Without the reference frame I cannot confirm exactly what is missing, but these artifacts are very likely a rendering or geometry glitch.",
+      "latency_ms": 6761.79,
+      "prompt_tokens": 1497,
+      "completion_tokens": 575,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.8,\n  \"glitch_type\": \"Geometry corruption / stretched vertices with missing-texture black polygon\",\n  \"discrepancy\": \"Only one image was supplied, so no side-by-side comparison was possible. This frame was assessed on its own as the test frame. A large flat black polygon covers the left third of the frame and cuts diagonally through the scene. It clips through the tablecloth and table base and hides part of the room. Several long, thin, straight streaks radiate across the scene from around the table and its props. They run from the ceiling, the wall and the right edge toward the tabletop, and look like vertices stretched far from their meshes. The streaks and the black plane do not belong to the room's props or architecture.\",\n  \"explanation\": \"The dark wood interior, round table with white cloth, stools and window openings look like normal, coherent game assets. The opaque black slab and the stretched line artifacts are typical of mesh or vertex corruption, such as a skinned or physics object with broken vertex data, or a failed asset or LOD load. The slab intersects the table and tablecloth in a way that no real prop would. Without the reference frame I cannot confirm exactly what is missing, but these artifacts are very likely a rendering or geometry glitch.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310221026_385_bug.jpg"
+    },
+    {
+      "sample_id": "slice_86_90u6li-0256",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Without Image 1, I cannot verify a deviation from the clean frame. The HUD (health and mana bars, ability icon, crosshair), the lighting, the textures and the geometry all look normal, with no stretched polygons, missing textures, z-fighting or corrupted pixels. The raised-arm NPC pose is the only possible anomaly, and it is not enough to call a glitch. Please provide the reference frame for a reliable comparison.",
+      "latency_ms": 5765.92,
+      "prompt_tokens": 905,
+      "completion_tokens": 586,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_confirmed (reference frame missing)\",\n  \"discrepancy\": \"Only one image was supplied, so no reference-versus-test comparison is possible. In the single frame, an NPC stands partly hidden behind a diagonal steel beam with both arms raised in an unusual pose. The pose could be an animation or ragdoll artifact, or it could be a normal in-game action, and the beam occlusion looks consistent with correct depth ordering.\",\n  \"explanation\": \"Without Image 1, I cannot verify a deviation from the clean frame. The HUD (health and mana bars, ability icon, crosshair), the lighting, the textures and the geometry all look normal, with no stretched polygons, missing textures, z-fighting or corrupted pixels. The raised-arm NPC pose is the only possible anomaly, and it is not enough to call a glitch. Please provide the reference frame for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_86_90u6li-0256.png"
+    },
+    {
+      "sample_id": "slice_0_z5qk37-0001",
+      "is_glitched": true,
+      "confidence": 0.35,
+      "predicted_type": "animation_pose",
+      "explanation": "Image 1 (Reference Clean Frame) is missing, so this verdict rests on the test frame alone. The environment (firing range, floor markings, distant targets, lighting) shows no tearing, missing textures, z-fighting or corrupted geometry. The viewmodel pose, with the muzzle aimed at the camera instead of down-range, is atypical for a standard hip-fire or ADS stance. It could be a weapon-inspect, sprint or reload animation caught mid-transition, or a viewmodel bone/animation glitch. Confidence is low. Please supply the reference frame to confirm.",
+      "latency_ms": 8769.62,
+      "prompt_tokens": 905,
+      "completion_tokens": 874,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.35,\n  \"glitch_type\": \"Viewmodel/animation anomaly (possible weapon orientation glitch)\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, the weapon's gold suppressor/muzzle points almost directly at the camera and fills the right side of the screen. The gloved hand and receiver are twisted at an unusual angle, and the crosshair is at screen center, nowhere near the barrel's line of fire. The build/debug string at the bottom right is a development overlay, not a rendering glitch.\",\n  \"explanation\": \"Image 1 (Reference Clean Frame) is missing, so this verdict rests on the test frame alone. The environment (firing range, floor markings, distant targets, lighting) shows no tearing, missing textures, z-fighting or corrupted geometry. The viewmodel pose, with the muzzle aimed at the camera instead of down-range, is atypical for a standard hip-fire or ADS stance. It could be a weapon-inspect, sprint or reload animation caught mid-transition, or a viewmodel bone/animation glitch. Confidence is low. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_z5qk37-0001.png"
+    },
+    {
+      "sample_id": "202310220944_152_bug",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "A valid comparison needs both the Reference Clean Frame (Image 1) and the Test Frame (Image 2). The only frame here appears visually coherent. The crates rest plausibly on each other and the floor, and the stairs and walls are consistently textured. The pale cream crate in the center is somewhat brighter and less detailed than the others, but this could be an intentional asset variation. The low confidence reflects the missing second image. Please supply both frames for a proper discrepancy check.",
+      "latency_ms": 4421.9,
+      "prompt_tokens": 1497,
+      "completion_tokens": 511,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_detected / insufficient_data\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. The single visible frame shows a dark wooden interior with an open-tread staircase, stacked crates, barrels, sacks and a bench. I saw no clear rendering artifacts such as stretched textures, missing geometry, z-fighting, floating objects or corrupted shading.\",\n  \"explanation\": \"A valid comparison needs both the Reference Clean Frame (Image 1) and the Test Frame (Image 2). The only frame here appears visually coherent. The crates rest plausibly on each other and the floor, and the stairs and walls are consistently textured. The pale cream crate in the center is somewhat brighter and less detailed than the others, but this could be an intentional asset variation. The low confidence reflects the missing second image. Please supply both frames for a proper discrepancy check.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310220944_152_bug.jpg"
+    },
+    {
+      "sample_id": "202310281446_78_bug",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "texture",
+      "explanation": "The ladder's white, semi-transparent checker look is typical of a missing albedo or alpha texture, or of a stuck interaction-highlight shader. It is the clearest anomaly. The rest of the scene (wooden structures, snowy mountains, lighting) looks consistent and intact. Confidence is moderate because the ladder could be an intentional build-mode or interaction outline, and Image 1 is missing, so I could not confirm the clean state.",
+      "latency_ms": 5274.22,
+      "prompt_tokens": 1497,
+      "completion_tokens": 537,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"missing/corrupted texture (possible placeholder or highlight shader artifact)\",\n  \"discrepancy\": \"Only one image was supplied, so no reference comparison was possible. In the single frame, the rope ladder on the left is rendered in flat, glowing white with a gray-and-white checkerboard pattern, which does not match the dark, weathered wood and materials elsewhere in the scene. The water at the lower right also shows a high-contrast, noisy blue pattern that looks over-saturated and may be a texture or shader artifact.\",\n  \"explanation\": \"The ladder's white, semi-transparent checker look is typical of a missing albedo or alpha texture, or of a stuck interaction-highlight shader. It is the clearest anomaly. The rest of the scene (wooden structures, snowy mountains, lighting) looks consistent and intact. Confidence is moderate because the ladder could be an intentional build-mode or interaction outline, and Image 1 is missing, so I could not confirm the clean state.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310281446_78_bug.jpg"
+    },
+    {
+      "sample_id": "202310220944_258_bug",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "The frame shows an empty wooden shelf unit beside a dark plank door with an iron latch. A metal-banded tool handle leans on the right, and the floor is wood plank. Geometry, textures and lighting look consistent. There is no stretching, missing texture, clipping, z-fighting or corruption. The scene is very dark, which could hide subtle problems. The small bright specks at the top right are the only possible anomaly, and they are most likely intentional particle effects. A proper verdict needs both the reference and test frames.",
+      "latency_ms": 4225.42,
+      "prompt_tokens": 1497,
+      "completion_tokens": 462,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison is possible. In the single frame, the only oddities are a few tiny bright specks near the top-right edge, probably dust particles or minor specular artifacts.\",\n  \"explanation\": \"The frame shows an empty wooden shelf unit beside a dark plank door with an iron latch. A metal-banded tool handle leans on the right, and the floor is wood plank. Geometry, textures and lighting look consistent. There is no stretching, missing texture, clipping, z-fighting or corruption. The scene is very dark, which could hide subtle problems. The small bright specks at the top right are the only possible anomaly, and they are most likely intentional particle effects. A proper verdict needs both the reference and test frames.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310220944_258_bug.jpg"
+    },
+    {
+      "sample_id": "202310220944_281_bug",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (reference) and Image 2 (test) were not both supplied, so I cannot confirm a regression. The rest of the scene looks normal: the wooden plank walls, thatched roof, carved pillar capitals and window all render correctly, with no stretching, z-fighting, missing geometry or corruption. The grey object could be a low-detail decorative prop, or it could be a missing-texture or placeholder asset, or a floating or clipped mesh. Please send the reference frame to verify. If the object is absent or textured in the reference, treat this frame as a likely asset or texture glitch.",
+      "latency_ms": 8501.53,
+      "prompt_tokens": 1497,
+      "completion_tokens": 866,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_confirmed / insufficient_data\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. In the single frame, a flat, smooth, untextured grey disc-shaped object (like an axe blade or shield with cutouts) hangs at the left beam with no visible handle or mount. It looks out of place against the detailed wooden surroundings.\",\n  \"explanation\": \"Image 1 (reference) and Image 2 (test) were not both supplied, so I cannot confirm a regression. The rest of the scene looks normal: the wooden plank walls, thatched roof, carved pillar capitals and window all render correctly, with no stretching, z-fighting, missing geometry or corruption. The grey object could be a low-detail decorative prop, or it could be a missing-texture or placeholder asset, or a floating or clipped mesh. Please send the reference frame to verify. If the object is absent or textured in the reference, treat this frame as a likely asset or texture glitch.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310220944_281_bug.jpg"
+    },
+    {
+      "sample_id": "202310221026_417_bug",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "The beams are stretched along one axis and intersect the pot, which points to physics or collision failure or bad UV or vertex data. The hole in the pot's wall and the stray black line support a mesh or rendering fault. Some of this could be intentional damage, such as a broken pot or a collapsed scaffold. The verdict is therefore moderately confident and should be rechecked against the actual clean reference frame.",
+      "latency_ms": 5544.14,
+      "prompt_tokens": 1497,
+      "completion_tokens": 625,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"geometry clipping / texture stretching / missing mesh\",\n  \"discrepancy\": \"Only one image was supplied, so no true reference comparison was possible. Judged on its own, the frame shows several anomalies. (1) Wooden beams in the upper left have heavily stretched, streaked textures. (2) A long plank passes straight through the left clay pot's body, which is clipping. (3) The left pot has a dark, sharp-edged gap in its wall just above the carved band, which looks like missing or broken geometry. (4) A thin black vertical line near the left pot's base looks like a stray polygon or line artifact.\",\n  \"explanation\": \"The beams are stretched along one axis and intersect the pot, which points to physics or collision failure or bad UV or vertex data. The hole in the pot's wall and the stray black line support a mesh or rendering fault. Some of this could be intentional damage, such as a broken pot or a collapsed scaffold. The verdict is therefore moderately confident and should be rechecked against the actual clean reference frame.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/202310221026_417_bug.jpg"
+    },
+    {
+      "sample_id": "slice_36_j2okea-0184",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "other",
+      "explanation": "The task needs a clean reference frame (Image 1) and a test frame (Image 2), but only one frame was supplied. Apart from the red smear, the frame looks consistent: the HUD, minimap, subtitle 'Collect the Supplies.', character model, weapon, vehicle, lighting and environment geometry all render normally, with no texture stretching, missing geometry or clipping. Please supply the second image for a proper comparison.",
+      "latency_ms": 5103.5,
+      "prompt_tokens": 905,
+      "completion_tokens": 546,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": null,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"indeterminate_no_reference_frame\",\n  \"discrepancy\": \"Only one image was provided, so no reference-vs-test comparison is possible. In the single frame, a dark red blood-like smear sits at the rear-left of the pickup truck's bed and extends above the tailgate. It could be an intended blood decal or particle effect, or a floating or misplaced decal.\",\n  \"explanation\": \"The task needs a clean reference frame (Image 1) and a test frame (Image 2), but only one frame was supplied. Apart from the red smear, the frame looks consistent: the HUD, minimap, subtitle 'Collect the Supplies.', character model, weapon, vehicle, lighting and environment geometry all render normally, with no texture stretching, missing geometry or clipping. Please supply the second image for a proper comparison.\"\n}\n```",
+        "parse_failed": true
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_36_j2okea-0184.png"
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0078",
+      "is_glitched": true,
+      "confidence": 0.85,
+      "predicted_type": "clipping",
+      "explanation": "The floating landmass breaks physical and visual plausibility. The rest of the scene (city skyline, lake, hills, vehicle, bow, HUD and quest text) looks normal and coherent. The floating strip has terrain texturing and shading matching the surrounding hills but is suspended against the sky, which points to a rendering or streaming fault such as an LOD or terrain-chunk error. Confidence is not higher because the reference frame is missing, so I could not confirm the artifact is absent from the clean frame or rule out other differences.",
+      "latency_ms": 5245.3,
+      "prompt_tokens": 905,
+      "completion_tokens": 546,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.85,\n  \"glitch_type\": \"Geometry/terrain mesh artifact (floating terrain fragment)\",\n  \"discrepancy\": \"A thin, elongated strip of grassy terrain floats in mid-air above the horizon, near the upper center-right of the frame. It is detached from the ground and the distant hills, and it has no supporting geometry. It looks like a stray terrain or LOD mesh piece that is mispositioned or failed to unload. Only one image was supplied, so no reference frame was available for comparison. The finding rests on the scene's internal inconsistency.\",\n  \"explanation\": \"The floating landmass breaks physical and visual plausibility. The rest of the scene (city skyline, lake, hills, vehicle, bow, HUD and quest text) looks normal and coherent. The floating strip has terrain texturing and shading matching the surrounding hills but is suspended against the sky, which points to a rendering or streaming fault such as an LOD or terrain-chunk error. Confidence is not higher because the reference frame is missing, so I could not confirm the artifact is absent from the clean frame or rule out other differences.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_28_a2xdvl-0078.png"
+    },
+    {
+      "sample_id": "slice_265_orbunp-0357",
+      "is_glitched": true,
+      "confidence": 0.4,
+      "predicted_type": "other",
+      "explanation": "Without Image 1 I can't tell intended visuals from a defect. The stretched geometry, smeared textures, and floating translucent planes at the frame edges are consistent with skinning or vertex deformation errors or a clipping artifact. The frame could also be a stylized or extreme close-up cutscene shot. Please supply the reference clean frame to confirm. Confidence is low for that reason.",
+      "latency_ms": 6362.68,
+      "prompt_tokens": 905,
+      "completion_tokens": 691,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.4,\n  \"glitch_type\": \"Possible geometry/mesh distortion (unverified, no reference frame supplied)\",\n  \"discrepancy\": \"Only one image was provided, so no Reference vs. Test comparison was possible. The single frame shows a heavily warped, stretched character or object mesh, with a large round helmet or lens-like shape and a chain-like strand curving along the left. Smeared, spiky, hair-like texture streaks cross the central surface. Flat, semi-transparent light polygons also sit in the top-left and bottom-left corners, and they don't match the surrounding scene.\",\n  \"explanation\": \"Without Image 1 I can't tell intended visuals from a defect. The stretched geometry, smeared textures, and floating translucent planes at the frame edges are consistent with skinning or vertex deformation errors or a clipping artifact. The frame could also be a stylized or extreme close-up cutscene shot. Please supply the reference clean frame to confirm. Confidence is low for that reason.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_265_orbunp-0357.png"
+    },
+    {
+      "sample_id": "slice_48_8ut8cn-0205",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Without a clean reference frame I can only judge this frame on its own. The dark silhouette is probably backlighting from the blue barrel and orange light in a dim mine. The floating white specks and dark vignette look like an intentional atmospheric or status effect, which fits the 'Side Effects' mission. The HUD (objective text, 'Inside Search Zone' banner, compass, ammo counter) renders normally. The geometry, wooden beams and rock walls show no stretching, clipping or missing textures. A black, texture-less character model could still be a lighting or shader failure, so please supply the reference frame to confirm.",
+      "latency_ms": 5486.15,
+      "prompt_tokens": 518,
+      "completion_tokens": 619,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison was possible. In the single frame, the character in the center is an untextured black silhouette, and small white particles are scattered across the scene.\",\n  \"explanation\": \"Without a clean reference frame I can only judge this frame on its own. The dark silhouette is probably backlighting from the blue barrel and orange light in a dim mine. The floating white specks and dark vignette look like an intentional atmospheric or status effect, which fits the 'Side Effects' mission. The HUD (objective text, 'Inside Search Zone' banner, compass, ammo counter) renders normally. The geometry, wooden beams and rock walls show no stretching, clipping or missing textures. A black, texture-less character model could still be a lighting or shader failure, so please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_48_8ut8cn-0205.png"
+    },
+    {
+      "sample_id": "slice_1382_divdas-0446",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a dark jungle scene with the 'Ghost Town' location label, a health/stamina bar at top left, and a minimap with a 132m objective marker at bottom right. The HUD is intact, with no stretched geometry, missing textures, corrupted pixels, or z-fighting. The dark shard near the center is most likely a palm frond or leaf silhouette. I can't rule out a subtle difference from the clean frame without Image 1, so this verdict is low confidence. Please supply both frames for a proper comparison.",
+      "latency_ms": 5708.33,
+      "prompt_tokens": 905,
+      "completion_tokens": 613,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected_insufficient_reference\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. In the single frame, a thin dark blade-like shape floats near the center, and a white running-figure icon with a progress bar sits at the lower center. Both look like a foliage leaf and an in-game HUD indicator, not defects.\",\n  \"explanation\": \"The frame shows a dark jungle scene with the 'Ghost Town' location label, a health/stamina bar at top left, and a minimap with a 132m objective marker at bottom right. The HUD is intact, with no stretched geometry, missing textures, corrupted pixels, or z-fighting. The dark shard near the center is most likely a palm frond or leaf silhouette. I can't rule out a subtle difference from the clean frame without Image 1, so this verdict is low confidence. Please supply both frames for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_1382_divdas-0446.png"
+    },
+    {
+      "sample_id": "slice_298_6exmxh-0369",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "Only one image was supplied, so no reference frame was available for comparison. This verdict rests on the visible content of the test frame alone. The white area is not a plausible sky or environment. It shows plants rendered without any ground or water surface, which points to failed terrain or texture streaming or a missing mesh. The 'RETURN TO THE COMBAT AREA 0:08' out-of-bounds countdown suggests the player is outside the playable area, where the world may not render. The HUD elements (squad gauge, 'Alec joined US ARMY' message) look normal and are not part of the glitch.",
+      "latency_ms": 5576.37,
+      "prompt_tokens": 905,
+      "completion_tokens": 511,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Missing geometry / texture failure (terrain not rendering)\",\n  \"discrepancy\": \"The upper-left and central part of the frame is a flat white void where the rice paddy ground, water and terrain should be. The rice plants float in this void with no ground beneath them. Only a small strip of dirt embankment in the lower right renders normally.\",\n  \"explanation\": \"Only one image was supplied, so no reference frame was available for comparison. This verdict rests on the visible content of the test frame alone. The white area is not a plausible sky or environment. It shows plants rendered without any ground or water surface, which points to failed terrain or texture streaming or a missing mesh. The 'RETURN TO THE COMBAT AREA 0:08' out-of-bounds countdown suggests the player is outside the playable area, where the world may not render. The HUD elements (squad gauge, 'Alec joined US ARMY' message) look normal and are not part of the glitch.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_298_6exmxh-0369.png"
+    },
+    {
+      "sample_id": "slice_16_4na7it-0063",
+      "is_glitched": true,
+      "confidence": 0.4,
+      "predicted_type": "clipping",
+      "explanation": "Without Image 1 I can only judge this frame on its own. The central dark plane has no visible texture or lighting response and cuts across the scene at an unnatural angle. That suggests a camera or near-plane clipping artifact, or a mis-rendered mesh, rather than intended level geometry. It could also be a legitimate close-up of a dark wall or panel while the player climbs or vaults, which is why confidence is low. The HUD (location name 'OMNISTAT TUNNELS', collectible counters, objective marker) renders normally apart from tight text spacing. Please supply the reference frame to confirm.",
+      "latency_ms": 7340.86,
+      "prompt_tokens": 905,
+      "completion_tokens": 713,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.4,\n  \"glitch_type\": \"geometry clipping / possible camera occlusion\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. In the supplied frame, a large flat, dark, untextured slab with a hard diagonal edge covers the center of the view and hides most of the scene. The player's hands are on either side of it, and the right hand appears to overlap or pass through it.\",\n  \"explanation\": \"Without Image 1 I can only judge this frame on its own. The central dark plane has no visible texture or lighting response and cuts across the scene at an unnatural angle. That suggests a camera or near-plane clipping artifact, or a mis-rendered mesh, rather than intended level geometry. It could also be a legitimate close-up of a dark wall or panel while the player climbs or vaults, which is why confidence is low. The HUD (location name 'OMNISTAT TUNNELS', collectible counters, objective marker) renders normally apart from tight text spacing. Please supply the reference frame to confirm.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_16_4na7it-0063.png"
+    },
+    {
+      "sample_id": "slice_393_5c5u3g-0392",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "ui",
+      "explanation": "The missing ground and world geometry suggest the camera is below or outside the map, or that terrain and LOD failed to load, leaving only the skybox and distant backdrop. The HUD is intact, so the fault looks like a world-rendering problem rather than a UI one. Confidence is moderate because the Image 1 reference is missing. The frame could instead be a heavy fog or cloud layer, or a loading or transition effect. Please resend both frames for a definitive comparison.",
+      "latency_ms": 6285.46,
+      "prompt_tokens": 905,
+      "completion_tokens": 651,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"missing_geometry / out-of-bounds camera (possible)\",\n  \"discrepancy\": \"Only one image was provided, so no direct comparison with a reference frame was possible. In the single frame, the lower ~55% of the screen is a flat, featureless lavender-white plane with no terrain, water, props or character. Distant floating rock formations and a sun flare appear only in the upper half. The HUD (compass, quest tracker 'Report to a First Auridon Marine at Firsthold', stamina bar, sheathed-weapon icon) renders normally.\",\n  \"explanation\": \"The missing ground and world geometry suggest the camera is below or outside the map, or that terrain and LOD failed to load, leaving only the skybox and distant backdrop. The HUD is intact, so the fault looks like a world-rendering problem rather than a UI one. Confidence is moderate because the Image 1 reference is missing. The frame could instead be a heavy fog or cloud layer, or a loading or transition effect. Please resend both frames for a definitive comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_393_5c5u3g-0392.png"
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0077",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Only a single first-person frame (bow, parked car, tree, quest HUD) was supplied, so Image 1 and Image 2 cannot be compared. In this frame, geometry, textures, lighting and shadows look consistent. The HUD quest text is legible and the bow, arrow and bowstring are positioned plausibly. Two minor items are probably not glitches: the grey blocks in the top-left HUD, which look like redacted or placeholder health/stamina elements, and the flat blue strip in the background, which is probably distant water or a low-LOD surface. Please supply both the reference and test frames for a valid comparison.",
+      "latency_ms": 5690.57,
+      "prompt_tokens": 905,
+      "completion_tokens": 607,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be done. Reviewed on its own, the frame shows no clear rendering glitch.\",\n  \"explanation\": \"Only a single first-person frame (bow, parked car, tree, quest HUD) was supplied, so Image 1 and Image 2 cannot be compared. In this frame, geometry, textures, lighting and shadows look consistent. The HUD quest text is legible and the bow, arrow and bowstring are positioned plausibly. Two minor items are probably not glitches: the grey blocks in the top-left HUD, which look like redacted or placeholder health/stamina elements, and the flat blue strip in the background, which is probably distant water or a low-LOD surface. Please supply both the reference and test frames for a valid comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_28_a2xdvl-0077.png"
+    },
+    {
+      "sample_id": "slice_104_7ojxdg-0273",
+      "is_glitched": true,
+      "confidence": 0.55,
+      "predicted_type": "clipping",
+      "explanation": "The HUD, minimap, compass and player list all render normally, so this is not a UI fault. The 3D scene has problems, though: an oversized head or hair mesh blocks most of the view, and player limbs intersect solid pipe geometry. These point to camera clipping and collision or model-intersection errors. Confidence is moderate because the reference frame is missing and some of this could be legitimate close-quarters gameplay, such as a player crouched next to the camera or vaulting behind a pipe.",
+      "latency_ms": 6960.52,
+      "prompt_tokens": 905,
+      "completion_tokens": 713,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.55,\n  \"glitch_type\": \"Camera/character model clipping (geometry clipping)\",\n  \"discrepancy\": \"Only one frame was supplied, so no direct comparison with a reference is possible. In the frame provided, a large gray striped mass (it looks like a character's hair or head mesh) fills the center-right of the view, as if the camera is inside or against a player model. Separately, a character's legs at the top-left appear to pass through or sit inside the large metal pipe, and another character near the doorway at the top right appears to float or clip through the wall frame.\",\n  \"explanation\": \"The HUD, minimap, compass and player list all render normally, so this is not a UI fault. The 3D scene has problems, though: an oversized head or hair mesh blocks most of the view, and player limbs intersect solid pipe geometry. These point to camera clipping and collision or model-intersection errors. Confidence is moderate because the reference frame is missing and some of this could be legitimate close-quarters gameplay, such as a player crouched next to the camera or vaulting behind a pipe.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_104_7ojxdg-0273.png"
+    },
+    {
+      "sample_id": "slice_41_naj1ko-0194",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "clipping",
+      "explanation": "Only one image was provided, so no reference frame was available for a direct comparison. This is a standalone assessment of the test frame. The sea should be a continuous plane at one level, but here a raised block of ocean is cut off and shows its side. This points to a failure in the water plane, LOD or culling, or a streaming or tessellation fault. The HUD, character model and dock props look normal, so the glitch is confined to the water rendering. A reference frame would be needed to confirm that this is a deviation from the expected render.",
+      "latency_ms": 4849.08,
+      "prompt_tokens": 905,
+      "completion_tokens": 512,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Water rendering / geometry error (ocean surface clipping and a visible water volume edge)\",\n  \"discrepancy\": \"The ocean forms a giant vertical wall of water. The far water surface sits well above the water level at the dock, and its cross-section is visible as a flat, dark, cliff-like face with a sharp horizontal edge. The nearby water at the dock's base is much lower and has a different texture and shading. The two water levels meet at a hard seam instead of a continuous sea surface.\",\n  \"explanation\": \"Only one image was provided, so no reference frame was available for a direct comparison. This is a standalone assessment of the test frame. The sea should be a continuous plane at one level, but here a raised block of ocean is cut off and shows its side. This points to a failure in the water plane, LOD or culling, or a streaming or tessellation fault. The HUD, character model and dock props look normal, so the glitch is confined to the water rendering. A reference frame would be needed to confirm that this is a deviation from the expected render.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_41_naj1ko-0194.png"
+    },
+    {
+      "sample_id": "slice_0_ab2bk3-0008",
+      "is_glitched": false,
+      "confidence": 0.2,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (the reference clean frame) is missing, so differences cannot be measured. The visible frame has coherent textures, lighting, shadows and geometry. I saw no stretched polygons, missing textures, z-fighting, flickering artifacts or floating objects. The result is low-confidence. Please resend both frames for a proper comparison.",
+      "latency_ms": 5021.39,
+      "prompt_tokens": 308,
+      "completion_tokens": 528,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.2,\n  \"glitch_type\": \"none_detected_comparison_not_possible\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be done. In the single frame, the boarding stairs overlap the front fuselage of the Aegean-liveried turboprop and the ground vehicle in the lower right is partly cut off by the frame edge. Both look like normal simulator ground-service placement and camera framing, not rendering faults.\",\n  \"explanation\": \"Image 1 (the reference clean frame) is missing, so differences cannot be measured. The visible frame has coherent textures, lighting, shadows and geometry. I saw no stretched polygons, missing textures, z-fighting, flickering artifacts or floating objects. The result is low-confidence. Please resend both frames for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_ab2bk3-0008.png"
+    },
+    {
+      "sample_id": "slice_97_8b5jwe-0265",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "ui",
+      "explanation": "The 3D world is rendered rotated about 180\u00b0 while the UI overlay is correctly oriented. That points to a camera roll or flip bug, or a broken render transform, rather than intended gameplay. The 'E Close' prompt suggests a context interaction such as closing a menu or object, which may have left the camera in a bad state. Confidence is moderate because the missing reference frame means I cannot rule out an intentional effect such as a cutscene or special view.",
+      "latency_ms": 6295.38,
+      "prompt_tokens": 905,
+      "completion_tokens": 612,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Camera/world orientation inversion\",\n  \"discrepancy\": \"Only one image was provided, so there is no reference frame to compare against. In the supplied frame the scene is upside down. Tree tops point downward, the sky shows through at the top between the hanging trees, and the terrain and tree line are flipped vertically. The HUD, including the 'E Close' prompt and the corner icons, is upright and unaffected.\",\n  \"explanation\": \"The 3D world is rendered rotated about 180\u00b0 while the UI overlay is correctly oriented. That points to a camera roll or flip bug, or a broken render transform, rather than intended gameplay. The 'E Close' prompt suggests a context interaction such as closing a menu or object, which may have left the camera in a bad state. Confidence is moderate because the missing reference frame means I cannot rule out an intentional effect such as a cutscene or special view.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_97_8b5jwe-0265.png"
+    },
+    {
+      "sample_id": "slice_236_ge7bcc-0348",
+      "is_glitched": false,
+      "confidence": 0.35,
+      "predicted_type": "clean",
+      "explanation": "The murky green view with orange particles is consistent with a death caused by an explosion, such as a gas or fire effect, so it is probably intended. Possible minor anomalies are the camera sitting very close to the terrain and the duplicated kill-feed entries, which may be legitimate repeated events. Neither is conclusive without a clean reference frame. Provide Image 1 for a reliable comparison.",
+      "latency_ms": 5524.81,
+      "prompt_tokens": 942,
+      "completion_tokens": 576,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.35,\n  \"glitch_type\": \"none_confirmed (reference image missing)\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison is possible. The frame is a 'Killed By' death screen showing a heavy green fog tint, large orange explosion particles, and a blurry ground texture. The kill-feed has two identical 'TaeterPeter \u2013 a location' lines. The killer's weapon icon is an explosion, and the killcam portrait shows a boot or leg with an ammo pouch.\",\n  \"explanation\": \"The murky green view with orange particles is consistent with a death caused by an explosion, such as a gas or fire effect, so it is probably intended. Possible minor anomalies are the camera sitting very close to the terrain and the duplicated kill-feed entries, which may be legitimate repeated events. Neither is conclusive without a clean reference frame. Provide Image 1 for a reliable comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_236_ge7bcc-0348.png"
+    },
+    {
+      "sample_id": "slice_0_136xfi4-0001",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 1 (the reference) is missing, so I can't check for differences. On its own, the frame looks coherent. The HUD (compass at 180\u00b0 S, player name Zelvraak, ability icons, ammo 3/4, subtitle from Hollow Man) is intact and readable. The night scene has consistent lighting, with no texture corruption, missing geometry, z-fighting, stretched vertices or artifacting. The heavy vignette looks intentional. The only possible anomaly is the opaque scope lens. Please supply the reference frame, or confirm the expected scope appearance, for a reliable verdict.",
+      "latency_ms": 5484.25,
+      "prompt_tokens": 905,
+      "completion_tokens": 594,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected_insufficient_data\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison is possible. In the single frame, the scope lens is a solid black disc with no magnified view or reticle. This could be a scope-transition or render-target glitch, but it could also be a normal hip-fire or lens-occlusion state.\",\n  \"explanation\": \"Image 1 (the reference) is missing, so I can't check for differences. On its own, the frame looks coherent. The HUD (compass at 180\u00b0 S, player name Zelvraak, ability icons, ammo 3/4, subtitle from Hollow Man) is intact and readable. The night scene has consistent lighting, with no texture corruption, missing geometry, z-fighting, stretched vertices or artifacting. The heavy vignette looks intentional. The only possible anomaly is the opaque scope lens. Please supply the reference frame, or confirm the expected scope appearance, for a reliable verdict.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_0_136xfi4-0001.png"
+    },
+    {
+      "sample_id": "slice_315_kdbitz-0135",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "clipping",
+      "explanation": "Only one image was supplied, so no reference frame was available for a direct comparison. This verdict rests on the scene's internal consistency. Gravity-aligned geometry such as foliage, the sky and the horizon is flipped relative to the upright HUD. That points to a camera roll or flip bug, or to the player or vehicle being physics-flipped, not to intended gameplay. A clean reference frame should show an upright horizon with the sky on top. Confidence is not higher because no reference was provided.",
+      "latency_ms": 6249.62,
+      "prompt_tokens": 905,
+      "completion_tokens": 607,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Camera/world orientation inversion (upside-down render) with likely physics or vehicle state anomaly\",\n  \"discrepancy\": \"The 3D scene is rotated 180\u00b0 and appears upside down. The sky and horizon are at the bottom, vegetation and ground hang from the top, and the red structure and concrete pillar are inverted. The HUD (health bar, minimap, quest text 'Meet Kirk at El Coyote Cojo', interaction prompts) stays upright, so the fault is in the world or camera and not the UI. The context prompts 'Get off / Radio / Watch Dancers' also look inconsistent with a player in this orientation.\",\n  \"explanation\": \"Only one image was supplied, so no reference frame was available for a direct comparison. This verdict rests on the scene's internal consistency. Gravity-aligned geometry such as foliage, the sky and the horizon is flipped relative to the upright HUD. That points to a camera roll or flip bug, or to the player or vehicle being physics-flipped, not to intended gameplay. A clean reference frame should show an upright horizon with the sky on top. Confidence is not higher because no reference was provided.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_315_kdbitz-0135.png"
+    },
+    {
+      "sample_id": "slice_384_o3w63u-0391",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "ui",
+      "explanation": "The environment is rendered inverted relative to the drone and the HUD, which suggests a camera-orientation or world-transform failure, or possibly a mirrored reflection pass drawn over the scene. Normal gameplay would show the city upright above the ground or water. Confidence is moderate because no clean reference frame was supplied. Without one, I cannot rule out an intentional effect such as a reflection or a deliberate camera flip.",
+      "latency_ms": 5392.97,
+      "prompt_tokens": 905,
+      "completion_tokens": 530,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"Inverted / flipped world geometry (camera or render orientation error)\",\n  \"discrepancy\": \"Only one image was provided, so no reference comparison was possible. In this frame the city appears upside down. Buildings, trees, and a bridge hang from the top of the screen with their bases pointing up, while a flat dark blue plane (water or void) fills the bottom. The RC jumper drone sits upright in front of this inverted scene. The minimap and HUD look normal and do not match the flipped 3D view.\",\n  \"explanation\": \"The environment is rendered inverted relative to the drone and the HUD, which suggests a camera-orientation or world-transform failure, or possibly a mirrored reflection pass drawn over the scene. Normal gameplay would show the city upright above the ground or water. Confidence is moderate because no clean reference frame was supplied. Without one, I cannot rule out an intentional effect such as a reflection or a deliberate camera flip.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_384_o3w63u-0391.png"
+    },
+    {
+      "sample_id": "slice_164_l4ymy7-0325",
+      "is_glitched": false,
+      "confidence": 0.3,
+      "predicted_type": "clean",
+      "explanation": "Image 2 (Test Frame) was not supplied, so I could not check for differences against the reference. Judged on its own, this frame looks normal. The partially cropped cars and the blurred left-side car look like intentional framing and depth-of-field. The result is low-confidence. Please provide the test frame for a proper comparison.",
+      "latency_ms": 5634.55,
+      "prompt_tokens": 905,
+      "completion_tokens": 586,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.3,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-to-test comparison could be made. In the single frame, the Hopper Lobby UI (driver list, class badges, track info panel, button prompts) renders coherently, with no overlapping or missing elements. The 3D background (Renault Sport car, white-suited character, pit crew, sky) shows no visible tearing, stretched geometry, missing textures, or corruption.\",\n  \"explanation\": \"Image 2 (Test Frame) was not supplied, so I could not check for differences against the reference. Judged on its own, this frame looks normal. The partially cropped cars and the blurred left-side car look like intentional framing and depth-of-field. The result is low-confidence. Please provide the test frame for a proper comparison.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_164_l4ymy7-0325.png"
+    },
+    {
+      "sample_id": "slice_19_3uor4m-0148",
+      "is_glitched": false,
+      "confidence": 0.35,
+      "predicted_type": "clean",
+      "explanation": "The frame looks like a normal VATS targeting view. It shows the enemy name 'RAIDER SCAVVER' with a health bar, a white VATS silhouette on the target, a 'CRIT' meter, and 'EXECUTE CRITICAL' and 'ABORT' prompts. The environment (blue building, debris, bunting, bare tree, crane, fire in the distance) is coherent and consistently lit. The first-person arm and weapon at left are placed plausibly. The softness and compression artifacts look like video encoding, not engine glitches. The odd sign text 'BADTFL' is probably a low-resolution texture. Confidence is low because there is no clean reference frame. Please supply Image 1 for a proper comparison.",
+      "latency_ms": 5848.06,
+      "prompt_tokens": 905,
+      "completion_tokens": 626,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.35,\n  \"glitch_type\": \"none_detected\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison could be made. The frame was checked on its own. No clear rendering faults were found, such as missing textures, geometry stretching, z-fighting, or flickering or corrupted UI.\",\n  \"explanation\": \"The frame looks like a normal VATS targeting view. It shows the enemy name 'RAIDER SCAVVER' with a health bar, a white VATS silhouette on the target, a 'CRIT' meter, and 'EXECUTE CRITICAL' and 'ABORT' prompts. The environment (blue building, debris, bunting, bare tree, crane, fire in the distance) is coherent and consistently lit. The first-person arm and weapon at left are placed plausibly. The softness and compression artifacts look like video encoding, not engine glitches. The odd sign text 'BADTFL' is probably a low-resolution texture. Confidence is low because there is no clean reference frame. Please supply Image 1 for a proper comparison.\"\n}",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_19_3uor4m-0148.png"
+    },
+    {
+      "sample_id": "slice_2_6jpoty-0068",
+      "is_glitched": true,
+      "confidence": 0.6,
+      "predicted_type": "clipping",
+      "explanation": "Image 1 (the reference clean frame) is missing, so this verdict rests on anomalies in the one frame I can see. The solid black polygon has hard geometric edges and does not match the surrounding scene lighting. That pattern usually means a missing texture, a broken shadow-map or occlusion mesh, or a stray untextured polygon. The thin black sliver on the right looks like a stretched vertex or a rendering artifact. The HUD (pistol icon with 8 ammo, crafting wrench icon) looks normal. Please supply the reference frame to confirm. The black shapes could be intended dark geometry such as a silhouette in deep shadow, which is why confidence is moderate.",
+      "latency_ms": 6519.44,
+      "prompt_tokens": 905,
+      "completion_tokens": 632,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.6,\n  \"glitch_type\": \"missing texture / geometry artifact (shadow or mesh corruption), possible clipping\",\n  \"discrepancy\": \"Only one image was provided, so no reference-versus-test comparison was possible. The single frame has a large flat black angular polygon on the left-center that has no texture or lighting. A thin black spike or sliver also runs vertically along the right edge near the man's face. The camera appears to clip through the hanging fabric or tarp, which partly obscures the characters.\",\n  \"explanation\": \"Image 1 (the reference clean frame) is missing, so this verdict rests on anomalies in the one frame I can see. The solid black polygon has hard geometric edges and does not match the surrounding scene lighting. That pattern usually means a missing texture, a broken shadow-map or occlusion mesh, or a stray untextured polygon. The thin black sliver on the right looks like a stretched vertex or a rendering artifact. The HUD (pistol icon with 8 ammo, crafting wrench icon) looks normal. Please supply the reference frame to confirm. The black shapes could be intended dark geometry such as a silhouette in deep shadow, which is why confidence is moderate.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_2_6jpoty-0068.png"
+    },
+    {
+      "sample_id": "slice_1060_nby61a-0442",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "The car, trees, sky and HUD (score 160,622, timer 0:13) render normally. The terrain under the car shows heavy texture stretching, and part of the screen is blacked out. The blue boxes look like missing-texture or LOD fallback assets. Together these point to a rendering or streaming fault rather than intended art. Confidence is slightly reduced because there was no reference frame to confirm the expected appearance.",
+      "latency_ms": 5572.14,
+      "prompt_tokens": 905,
+      "completion_tokens": 541,
+      "metadata": {
+        "raw_response": "```json\n{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Texture corruption / stretched terrain texture, missing render region, placeholder geometry\",\n  \"discrepancy\": \"Only one image was provided, so no direct comparison with a reference frame was possible. The visible frame has three anomalies. (1) The ground plane has streaky, zig-zag stretched textures, typical of corrupted UVs or a failed texture stream. (2) A solid black rectangle covers the bottom-left corner, which suggests an unrendered or dropped framebuffer tile or a UI/overlay failure. (3) The large blue blocks on the left and center look like flat, untextured placeholder geometry, with no surface detail compared with the surrounding scenery.\",\n  \"explanation\": \"The car, trees, sky and HUD (score 160,622, timer 0:13) render normally. The terrain under the car shows heavy texture stretching, and part of the screen is blacked out. The blue boxes look like missing-texture or LOD fallback assets. Together these point to a rendering or streaming fault rather than intended art. Confidence is slightly reduced because there was no reference frame to confirm the expected appearance.\"\n}\n```",
+        "parse_failed": false
+      },
+      "image_path": "/Users/djablonski/Personal/Education/CS440/final_project/spot-the-glitch/data/processed/filtered_images/glitchbench/images/slice_1060_nby61a-0442.png"
+    }
+  ]
+}

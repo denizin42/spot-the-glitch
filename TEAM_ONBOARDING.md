@@ -2,7 +2,7 @@
 
 **Repository:** [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
 **Project:** *Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games* (Target: ICSE 2027 UISE Workshop)  
-**Release:** `v1.3.0` (`123` passing tests, `92%` coverage, `9/9` mutants killed)  
+**Release:** `v1.3.0` (`132` passing tests, `92%` coverage, `9/9` mutants killed)  
 **Team:** David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
 **Primary Working File:** [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)  
 **Results & Metrics Reference:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md)  
@@ -51,7 +51,9 @@ make mlflow-ui
    - Figures: `reports/figures/v1.3.0_*.png` (8 figures covering dataset gallery, RQ1, RQ2, Pareto, RQ3, 3-step tuning progression, All-vs-All matrix, and Two-Tier FSM triage)
    - LaTeX table: [`reports/tables/v1.3.0_uise_benchmark_table.tex`](reports/tables/v1.3.0_uise_benchmark_table.tex) (preserving `v1.2.0` and `v1.1.0` tables alongside)
    - Prose-free IEEEtran scaffold: [`reports/paper/main.tex`](reports/paper/main.tex) (for 100% human-authored Issue #8 report)
-4. **Run the notebook offline (`$0.00`):** Open [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) — if `GEMINI_API_KEY` / `OPENAI_API_KEY` are not set in `.env`, Step 4B automatically falls back to `MockVLMDetector` (or set valid keys to reproduce live API calls with JSONL checkpoint reuse).
+4. **Run the notebook with cached results (`$0.00`) or live APIs:**
+   - **Use cached team results (no API keys needed):** Open [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) and leave `.env` keys unset (or set `USE_LIVE_GEMINI = False`, `USE_LIVE_OPENAI = False`, `USE_LIVE_CLAUDE = False` in Step 4B Cell 10). Any provider with saved `outputs/eval_v1.3.0_*.json` or `outputs/.ckpt_v1.3.0_*.jsonl` files automatically replays via `SavedEvalReplayDetector` at `$0.00`.
+   - **Run live API calls:** Copy `.env.example` to `.env`, uncomment your key (`GEMINI_API_KEY`, `OPENAI_API_KEY`, or `ANTHROPIC_API_KEY`), and set the matching `USE_LIVE_* = True` in Cell 10. Existing `.ckpt_v1.3.0_*.jsonl` files are automatically resumed so already-evaluated frames are not re-billed.
 
 ---
 
@@ -100,7 +102,7 @@ spot-the-glitch/
 │   └── tables/                        # Escaped IEEEtran LaTeX tables (v1.0.0–v1.3.0_uise_benchmark_table.tex)
 ├── outputs/                           # Saved evaluation JSON artifacts (eval_v1.0.0–v1.3.0_*.json)
 ├── mlruns/mlflow.db                   # Local SQLite MLflow tracking DB (38 runs + 13 GenAI traces)
-├── tests/                             # 123 Pytest tests (unit, FSM, mutation, MLflow, provider stubs, lint)
+├── tests/                             # 132 Pytest tests (unit, FSM, mutation, MLflow, replay, packaging, lint)
 ├── scripts/                           # CLI runners (setup, filter, baseline, vlm, analysis, mlflow-sync/trace)
 ├── conductor/                         # Track specs & plans (Tracks 1 & 2 complete; Track 3 active)
 ├── Makefile                           # Task runner (lint, test, smoke-test, mutation-test, mlflow-ui, mlflow-sync)

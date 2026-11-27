@@ -1,0 +1,2012 @@
+{
+  "artifact_version": "v1.2.0",
+  "model": "gemini-3.8-flash",
+  "paradigm": "conservative",
+  "dataset_samples": 150,
+  "accuracy": 0.7133333333333334,
+  "false_positive_rate": 0.3662,
+  "false_negative_rate": 0.2152,
+  "precision": 0.7045,
+  "recall": 0.7848,
+  "specificity": 0.6338,
+  "f1": 0.7425,
+  "total_samples": 150,
+  "tp": 62,
+  "fp": 26,
+  "tn": 45,
+  "fn": 17,
+  "total_images": 150,
+  "total_prompt_tokens": 189045,
+  "total_completion_tokens": 16920,
+  "total_cost_usd": 0.205234,
+  "cost_per_image_usd": 0.001368,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 34,
+      "detected": 33,
+      "missed": 1,
+      "recall": 0.9705882352941176
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 45,
+      "detected": 29,
+      "missed": 16,
+      "recall": 0.6444444444444445
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "5c35a74b-68fc-4479-a7b2-b3417b174f3c",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches detected. Rendering and HUD elements appear normal.",
+      "latency_ms": 7146.99,
+      "prompt_tokens": 1267,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an outdoor patio setting from Dead Island 2 with the Hollywood hills burning in the distance. The lighting, shadows, foliage, and UI elements all appear properly rendered without clipping, missing textures, or UI corruption.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual glitches detected. Rendering and HUD elements appear normal.\"\n}"
+      }
+    },
+    {
+      "sample_id": "a141571c-d254-47b8-b2b1-bf863c49487a",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The player's flashlight or dynamic light source is rendering as an unnatural, sharply bordered polygon with ghosted overlapping edges across the room geometry instead of a properly blended, smooth cone of light.",
+      "latency_ms": 46778.94,
+      "prompt_tokens": 1267,
+      "completion_tokens": 145,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot exhibits a prominent rendering/lighting glitch in the center of the screen. The dynamic light (flashlight/projected texture) has severe frustum clipping artifacts, producing sharp polygonal/trapezoidal borders and ghosted edges across the environment instead of a smooth, rounded light falloff.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"GRAPHICS\",\n  \"explanation\": \"The player's flashlight or dynamic light source is rendering as an unnatural, sharply bordered polygon with ghosted overlapping edges across the room geometry instead of a properly blended, smooth cone of light.\"\n}"
+      }
+    },
+    {
+      "sample_id": "9237fc2f-bc3a-44f2-bfd4-84deafa03ddf",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A character body is clipping through the solid geometry of the counter desk, with their upper torso and head emerging inverted from underneath while the rest of the body is stuck inside the structure.",
+      "latency_ms": 12950.87,
+      "prompt_tokens": 1267,
+      "completion_tokens": 161,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A character/guard's ragdoll has clipped directly into the solid counter partition. The upside-down upper torso and head are visibly dangling through the bottom edge of the desk geometry, while the spotted contour outline remains standing upright above it. The in-game chat ('ezt f\u00e9nyk\u00e9pezd le' / 'f12') further corroborates players noticing the bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A character body is clipping through the solid geometry of the counter desk, with their upper torso and head emerging inverted from underneath while the rest of the body is stuck inside the structure.\"\n}"
+      }
+    },
+    {
+      "sample_id": "3fe55cfe-0c58-4976-9b63-ea847253bb9b",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows Alta\u00efr standing on a rocky terrain near a haystack and a horse in Assassin's Creed. The character models, animations, terrain collision, and HUD appear entirely normal with no signs of graphical glitches or clipping.",
+      "latency_ms": 6047.96,
+      "prompt_tokens": 1267,
+      "completion_tokens": 93,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows Alta\u00efr standing on a rocky terrain near a haystack and a horse in Assassin's Creed. The character models, animations, terrain collision, and HUD appear entirely normal with no signs of graphical glitches or clipping.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "4ce3574e-90f5-4b0e-819e-5bcf1ea771bb",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an artistic cutscene from Ori and the Blind Forest featuring the Spirit Tree in a storm. The rain, blowing leaves, lighting effects, and stylized tree rendering are completely intended visual art style and cinematic effects.",
+      "latency_ms": 8289.45,
+      "prompt_tokens": 1267,
+      "completion_tokens": 91,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an artistic cutscene from Ori and the Blind Forest featuring the Spirit Tree in a storm. The rain, blowing leaves, lighting effects, and stylized tree rendering are completely intended visual art style and cinematic effects.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "914a926d-82e2-4a4a-be9b-6c01386b331e",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitch detected. The match stats, UI overlay, and background environment render properly.",
+      "latency_ms": 12255.5,
+      "prompt_tokens": 1267,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows the standard end-of-round victory and statistics screen for Insurgency (2014). The UI elements, 3D background scene, and weapon render for 'Weapon of Choice' appear as intended without visual clipping, texture corruption, or HUD errors.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual glitch detected. The match stats, UI overlay, and background environment render properly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4e421689-0339-4281-9f30-a57ad0de5310",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches detected. All environment assets, HUD elements, and weapon models are rendering correctly.",
+      "latency_ms": 5389.04,
+      "prompt_tokens": 1267,
+      "completion_tokens": 103,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows Crysis 3 with normal graphics, intentional Liberty Dome infrastructure in the sky, standard overgrown urban environment, and proper weapon/HUD rendering with no visible visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"explanation\": \"No visual glitches detected. All environment assets, HUD elements, and weapon models are rendering correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4db96149-f2d9-4fd5-b745-9636a4434d72",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A weapon model (AK-47) is clipping through the solid geometry of the corner wall, protruding unnaturally into the open air.",
+      "latency_ms": 10202.29,
+      "prompt_tokens": 1231,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"An AK-47 rifle is visibly clipping directly through the corner of the solid exterior wall, with half of the weapon protruding outside while the rest is embedded inside the geometry.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A weapon model (AK-47) is clipping through the solid geometry of the corner wall, protruding unnaturally into the open air.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c8342213-a97d-4440-98ba-a6ff599dcc8a",
+      "is_glitched": false,
+      "confidence": 0.85,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows player-constructed buildings in ARK: Survival Evolved. While the central structure appears to be floating or suspended (typical of platform saddles, rafts, or custom server/mod building settings), there are no objective visual bugs such as texture errors, polygon stretching, T-poses, or broken UI elements.",
+      "latency_ms": 11037.33,
+      "prompt_tokens": 1267,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows player-constructed buildings in ARK: Survival Evolved. While the central structure appears to be floating or suspended (typical of platform saddles, rafts, or custom server/mod building settings), there are no objective visual bugs such as texture errors, polygon stretching, T-poses, or broken UI elements.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.85,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "0345953a-6fd8-43b1-b69d-6c9f78000d6b",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "Two vehicles have spawned or collided into the same space, causing their meshes, wheels, and front bumpers to clip and intersect unnaturally.",
+      "latency_ms": 17623.99,
+      "prompt_tokens": 1267,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Two vehicle models are unnaturally clipped and overlapping inside each other in the center of the frame. One car is embedded inside another, causing duplicate stacked bumpers, headlights, and wheels clipping through the vehicle's side doors and body panels.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"Two vehicles have spawned or collided into the same space, causing their meshes, wheels, and front bumpers to clip and intersect unnaturally.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0080__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A large white sphere mesh is improperly clipping through the character's torso while the character is stuck in a default A-pose.",
+      "latency_ms": 8856.68,
+      "prompt_tokens": 1256,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in an A-pose with a large, untextured/default white sphere clipping directly through his chest and torso, which is an unmistakable animation pose and clipping defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large white sphere mesh is improperly clipping through the character's torso while the character is stuck in a default A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0061__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A solid white placeholder box is clipping into the character model's chest and shoulder while the character stands in a rigid A-pose.",
+      "latency_ms": 11204.26,
+      "prompt_tokens": 1256,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured white placeholder cube is clipping directly through the character's torso and left arm, and the character appears stuck in an A-pose/bind pose.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A solid white placeholder box is clipping into the character model's chest and shoulder while the character stands in a rigid A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0047__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is frozen in an unnatural, default A-pose bind pose instead of playing an idle or gameplay animation.",
+      "latency_ms": 14933.62,
+      "prompt_tokens": 1256,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is stuck in a rigid A-pose (bind pose) with static arms angled outward and stiff hands, indicating a missing or broken animation state. Additionally, there is an untextured or placeholder flat white rectangular asset floating behind him.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is frozen in an unnatural, default A-pose bind pose instead of playing an idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A solid untextured white cube is clipping into the character's body and arm, causing the arm mesh to be obscured while the hand awkwardly protrudes from underneath.",
+      "latency_ms": 14083.56,
+      "prompt_tokens": 1256,
+      "completion_tokens": 119,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured white cube is clipping through the character model's right arm and torso, with the hand protruding beneath the box. This is an obvious clipping/placeholder asset defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A solid untextured white cube is clipping into the character's body and arm, causing the arm mesh to be obscured while the hand awkwardly protrudes from underneath.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cc823d6a-c60c-4db2-acfb-6d8f45fc7ecb",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The survivor's model is suspended horizontally in an impossible pose and clipping through another character model while an 'UNHOOK' prompt is displayed, indicating a broken animation/hooking state.",
+      "latency_ms": 14349.25,
+      "prompt_tokens": 1267,
+      "completion_tokens": 149,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The survivor model is stuck in an unnatural, distorted horizontal pose floating in mid-air and clipping directly through the killer's neck/torso. The HUD displays an 'UNHOOK' interaction prompt despite the absence of a proper hook animation or alignment, indicating a severe animation/state desync bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The survivor's model is suspended horizontally in an impossible pose and clipping through another character model while an 'UNHOOK' prompt is displayed, indicating a broken animation/hooking state.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ec591355-7a45-499a-abef-e5998b278c73",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows Team Fortress 2 gameplay with a custom HUD on a community server. The wooden beam near/on the stairs appears to be either standard level geometry, a custom map feature, or a spawned prop, with proper texturing and lighting. Characters (Scout jumping/running on stairs, Engineer below) display valid animation poses, and there are no clear missing textures, clipping bugs, or UI rendering errors.",
+      "latency_ms": 35212.82,
+      "prompt_tokens": 1267,
+      "completion_tokens": 131,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows Team Fortress 2 gameplay with a custom HUD on a community server. The wooden beam near/on the stairs appears to be either standard level geometry, a custom map feature, or a spawned prop, with proper texturing and lighting. Characters (Scout jumping/running on stairs, Engineer below) display valid animation poses, and there are no clear missing textures, clipping bugs, or UI rendering errors.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0044__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in a reference bind pose (A-pose) instead of an active animation, and a large untextured placeholder cube is clipping through their left arm.",
+      "latency_ms": 13099.85,
+      "prompt_tokens": 1256,
+      "completion_tokens": 126,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose/T-pose with arms rigid and splayed out, and there is an untextured white placeholder cube clipping through the character's left arm.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in a reference bind pose (A-pose) instead of an active animation, and a large untextured placeholder cube is clipping through their left arm.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0099__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "Two character models have spawned in the same position, severely clipping through one another while stuck in an A-pose.",
+      "latency_ms": 7032.63,
+      "prompt_tokens": 1256,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Two character models are completely overlapping and clipping into each other in a static A-pose, showing two conjoined heads, four arms, and intersecting legs. This is an obvious model overlap and clipping bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"Two character models have spawned in the same position, severely clipping through one another while stuck in an A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "96e914e7-3a7f-4c4c-9d77-42c75b3b3ce1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A zombie is clipping through the closed elevator door geometry, and a green particle/projectile stream has glitched into rigid, sharp-angled lines in mid-air.",
+      "latency_ms": 20354.32,
+      "prompt_tokens": 1231,
+      "completion_tokens": 157,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an infected visibly clipping directly through the closed elevator door/wall. Additionally, the green bile/acid effect is bugged into rigid, straight geometric lines forming an unnatural right-angled loop in mid-air, which prompted the player in chat to type 'WTF/'. Both the clipping through solid elevator geometry and the broken particle effect are unmistakable game glitches.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A zombie is clipping through the closed elevator door geometry, and a green particle/projectile stream has glitched into rigid, sharp-angled lines in mid-air.\"\n}"
+      }
+    },
+    {
+      "sample_id": "5c668c73-0770-4aa8-977f-8bf7f9fc7c01",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a 3D rendered bedroom scene from a visual novel style game with a dialog box and top HUD overlay. All 3D assets, furniture, textures, and UI elements appear properly aligned and rendered without visible clipping, texture glitches, or UI errors.",
+      "latency_ms": 6683.75,
+      "prompt_tokens": 1259,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a 3D rendered bedroom scene from a visual novel style game with a dialog box and top HUD overlay. All 3D assets, furniture, textures, and UI elements appear properly aligned and rendered without visible clipping, texture glitches, or UI errors.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0070__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A large untextured white placeholder cube is clipping through the character's chest while the character is stuck in a default A-pose.",
+      "latency_ms": 8671.53,
+      "prompt_tokens": 1256,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in an unnatural A-pose / bind pose with a completely untextured, primitive white placeholder cube clipping directly through their torso, casting a shadow. This indicates an animation failure and a missing or placeholder asset error.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large untextured white placeholder cube is clipping through the character's chest while the character is stuck in a default A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "2313eb60-1cd9-4008-8799-acd0ceb95738",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a tactical battle from Live A Live HD-2D. The characters, boss sprite, battlefield grid, lighting, and UI elements are rendering as intended with no visible bugs or visual anomalies.",
+      "latency_ms": 5321.9,
+      "prompt_tokens": 1267,
+      "completion_tokens": 88,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a tactical battle from Live A Live HD-2D. The characters, boss sprite, battlefield grid, lighting, and UI elements are rendering as intended with no visible bugs or visual anomalies.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0069__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A large white spherical placeholder or physics object is clipping directly through the character's torso while the character stands frozen in an A-pose.",
+      "latency_ms": 6872.35,
+      "prompt_tokens": 1256,
+      "completion_tokens": 116,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in an A-pose with a large, untextured white sphere/balloon clipping directly through his chest and torso, which represents an obvious asset clipping/spawning defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large white spherical placeholder or physics object is clipping directly through the character's torso while the character stands frozen in an A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0014__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is locked in an A-pose (reference animation pose) rather than playing an idle or gameplay animation, and an untextured/placeholder white geometric plane floats above the character.",
+      "latency_ms": 10272.9,
+      "prompt_tokens": 1256,
+      "completion_tokens": 147,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is stuck in an A-pose (default reference pose) with arms rigidly extended downward at an angle and fingers stiffly spread, indicating a missing or failed idle animation. Additionally, a large untextured white rectangular plane is floating above the character, casting a hard shadow onto the ground.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is locked in an A-pose (reference animation pose) rather than playing an idle or gameplay animation, and an untextured/placeholder white geometric plane floats above the character.\"\n}"
+      }
+    },
+    {
+      "sample_id": "27deabcd-c07a-4718-aea5-4167e38f1aa3",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No glitch detected. The character model and armor are rendered as intended.",
+      "latency_ms": 5482.15,
+      "prompt_tokens": 1271,
+      "completion_tokens": 100,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model shows standard rendering and texturing typical of seventh-generation console games. The helmet, armor, and hair are positioned correctly relative to the body without unnatural clipping or geometry distortion.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No glitch detected. The character model and armor are rendered as intended.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0020__lbl0",
+      "is_glitched": true,
+      "confidence": 0.93,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a default reference A-pose instead of playing a valid idle or gameplay animation.",
+      "latency_ms": 12896.12,
+      "prompt_tokens": 1256,
+      "completion_tokens": 119,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character (along with the adjacent character partially visible on the left) is stuck in a standard reference A-pose with arms rigidly outstretched at roughly 45 degrees and fingers spread, indicating an uninitialized or broken animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.93,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a default reference A-pose instead of playing a valid idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "dcc10ead-fdfa-4ad6-b9aa-194947c69957",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "A survivor character model is floating in mid-air above the player without any physical support, hook, or carrier.",
+      "latency_ms": 8438.87,
+      "prompt_tokens": 1267,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A character model is visibly suspended and floating mid-air in an unnatural bent pose with no supporting geometry, hook, or character carrying them, which is a clear animation/physics desync glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"A survivor character model is floating in mid-air above the player without any physical support, hook, or carrier.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ebff913c-f614-4efd-8796-11252ef186b1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model in the foreground has severely distorted joints and a broken animation pose, where the upper torso and limbs are contorted and clipping unnaturally into the body.",
+      "latency_ms": 7842.79,
+      "prompt_tokens": 1267,
+      "completion_tokens": 138,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The player character model in the foreground bottom center is suffering from a severe skeletal rigging/animation defect: the upper body, arms, and weapon are unnaturally collapsed, distorted, and folded into each other, creating a broken, contorted mesh typical of an animation glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model in the foreground has severely distorted joints and a broken animation pose, where the upper torso and limbs are contorted and clipping unnaturally into the body.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8c09fe33-7cec-4c7c-a82a-f6c6a220fca9",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image displays a narrative/simulation game featuring a retro computer interface with dialogue boxes and surrounding desk elements. There are no visual defects, broken textures, clipping, or overlapping text bugs visible.",
+      "latency_ms": 5068.81,
+      "prompt_tokens": 1259,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a narrative/simulation game featuring a retro computer interface with dialogue boxes and surrounding desk elements. There are no visual defects, broken textures, clipping, or overlapping text bugs visible.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"\"\n}"
+      }
+    },
+    {
+      "sample_id": "1380b835-76aa-413f-a4cd-56f459dcfee9",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The player character's arm mesh is unnaturally elongated and warped into a stretched, rubbery shape underneath the carried object due to an animation or bone-rigging deformation error.",
+      "latency_ms": 8281.92,
+      "prompt_tokens": 1267,
+      "completion_tokens": 119,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character's arm and glove are severely stretched and deformed unnaturally while carrying the large item, showing clear evidence of a skeletal rigging/animation stretching glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The player character's arm mesh is unnaturally elongated and warped into a stretched, rubbery shape underneath the carried object due to an animation or bone-rigging deformation error.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8d8156fa-d239-46b3-a39d-6ab4654f93d6",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows standard Microsoft Flight Simulator gameplay with normal rendering of terrain, volumetric clouds, the aircraft model, and HUD elements. No graphical glitches or UI bugs are visible.",
+      "latency_ms": 8479.4,
+      "prompt_tokens": 1267,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows standard Microsoft Flight Simulator gameplay with normal rendering of terrain, volumetric clouds, the aircraft model, and HUD elements. No graphical glitches or UI bugs are visible.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "413f00c2-9616-4122-b56a-1620b7330cee",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an ornate corridor with a classical statue in a wall niche and an open doorway leading to another room. Textures, geometry, lighting, and HUD elements appear correctly rendered with no clipping, missing textures, or visual glitches.",
+      "latency_ms": 4803.7,
+      "prompt_tokens": 1267,
+      "completion_tokens": 94,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an ornate corridor with a classical statue in a wall niche and an open doorway leading to another room. Textures, geometry, lighting, and HUD elements appear correctly rendered with no clipping, missing textures, or visual glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0058__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an unnatural, rigid A-pose with outstretched arms rather than an active idle or movement animation.",
+      "latency_ms": 9308.29,
+      "prompt_tokens": 1256,
+      "completion_tokens": 127,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a rigid default A-pose (reference/bind pose) with arms stiffly extended, indicating an animation pose failure where animations are not playing. Additionally, there is an untextured/blank white billboard plane directly behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an unnatural, rigid A-pose with outstretched arms rather than an active idle or movement animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0004__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a reference A-pose with stiffly outstretched arms and hands rather than playing an idle or gameplay animation.",
+      "latency_ms": 10294.27,
+      "prompt_tokens": 1256,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a standard default A-pose/bind pose with arms and fingers stiffly extended outwards, indicating an animation failure or missing animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a reference A-pose with stiffly outstretched arms and hands rather than playing an idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0013__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in a default rigging A-pose instead of engaging in an active or idle gameplay animation.",
+      "latency_ms": 8152.85,
+      "prompt_tokens": 1256,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a classic default A-pose/bind pose with arms extended diagonally and stiff hands, indicating a failure to play an idle or gameplay animation.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in a default rigging A-pose instead of engaging in an active or idle gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "106a1abc-fade-45ed-bdd4-ad0898892f89",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows a cinematic scene featuring Sandman with construction debris embedded in his body and sand/dust particle effects. The embedded scaffolding and structure are intentional design elements representing Sandman incorporating urban debris into his sand form, not an unintended clipping or asset glitch.",
+      "latency_ms": 4571.48,
+      "prompt_tokens": 1267,
+      "completion_tokens": 98,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a cinematic scene featuring Sandman with construction debris embedded in his body and sand/dust particle effects. The embedded scaffolding and structure are intentional design elements representing Sandman incorporating urban debris into his sand form, not an unintended clipping or asset glitch.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "281cff19-daec-42e0-859d-2fbc7bcfa137",
+      "is_glitched": true,
+      "confidence": 0.93,
+      "predicted_type": "clipping",
+      "explanation": "The beached ship on the left clips directly into the solid geometry of the stone pier, causing half of its hull to sink beneath the flat terrain.",
+      "latency_ms": 14389.47,
+      "prompt_tokens": 1267,
+      "completion_tokens": 138,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows naval vessels in Total War: Rome II that have landed awkwardly onto a raised stone dock/quay. Specifically, the ship on the left is heavily clipping directly through the stone ground mesh, with its lower hull submerged into the solid pavement rather than floating properly or resting on the surface.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.93,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The beached ship on the left clips directly into the solid geometry of the stone pier, causing half of its hull to sink beneath the flat terrain.\"\n}"
+      }
+    },
+    {
+      "sample_id": "e9d2a3e4-7637-4042-8164-b2c3773ea5df",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay from the retro-styled FPS game 'CULTIC'. The low-resolution pixelated rendering, lighting, corpses on the floor, and HUD elements are all consistent with the intentional art direction and mechanics of the game, with no visual bugs present.",
+      "latency_ms": 5911.63,
+      "prompt_tokens": 1267,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay from the retro-styled FPS game 'CULTIC'. The low-resolution pixelated rendering, lighting, corpses on the floor, and HUD elements are all consistent with the intentional art direction and mechanics of the game, with no visual bugs present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "33851324-d960-47d3-af5b-7e91a75d4707",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a properly rendered in-game cutscene from Resident Evil Village featuring Lady Dimitrescu and her three daughters. Characters, lighting, and environment render as intended without any clipping, missing textures, or animation anomalies.",
+      "latency_ms": 4465.02,
+      "prompt_tokens": 1267,
+      "completion_tokens": 92,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a properly rendered in-game cutscene from Resident Evil Village featuring Lady Dimitrescu and her three daughters. Characters, lighting, and environment render as intended without any clipping, missing textures, or animation anomalies.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "3acd7d34-0e81-40e5-88e5-084c75535a8c",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a visual novel dialogue scene. The 2D character sprites, background art, dialogue box, and UI elements are rendered cleanly with no clipping, texture issues, or interface bugs.",
+      "latency_ms": 3812.68,
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a visual novel dialogue scene. The 2D character sprites, background art, dialogue box, and UI elements are rendered cleanly with no clipping, texture issues, or interface bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "722d5551-d779-4409-aac2-177901443ec5",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay/victory sequence in the card game KARDS. The opponent has surrendered ('\u654c\u65b9\u5df2\u6295\u964d!'), triggering an explosion at their headquarters. UI elements, cards, and VFX render correctly with no visual bugs.",
+      "latency_ms": 4622.63,
+      "prompt_tokens": 1267,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay/victory sequence in the card game KARDS. The opponent has surrendered ('\u654c\u65b9\u5df2\u6295\u964d!'), triggering an explosion at their headquarters. UI elements, cards, and VFX render correctly with no visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "51d0da2c-11d1-46da-a03d-5c7b3845c124",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is marked as unconscious but remains frozen upright in a rigid sitting pose with their head and arms suspended in mid-air rather than collapsing into a ragdoll.",
+      "latency_ms": 11350.07,
+      "prompt_tokens": 1267,
+      "completion_tokens": 129,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character labeled '[UNCONSCIOUS]' is holding a rigid, upright seated posture with arms and head suspended against gravity instead of being in a limp ragdoll state, indicating an animation pose / ragdoll physics freeze bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is marked as unconscious but remains frozen upright in a rigid sitting pose with their head and arms suspended in mid-air rather than collapsing into a ragdoll.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ced5c70f-bc84-4630-b822-d45ba1b7b24f",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The image is a clean, intentional 2D anime illustration/cutscene art featuring a character posing against a sky background. There are no visual defects or glitches.",
+      "latency_ms": 4630.97,
+      "prompt_tokens": 1267,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image is a clean, intentional 2D anime illustration/cutscene art featuring a character posing against a sky background. There are no visual defects or glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "f79ab12c-0511-4ede-9b3e-115ee06e1410",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The front wall of the building structure is missing due to a rendering/culling failure, leaving the door frame isolated without adjacent wall geometry.",
+      "latency_ms": 12217.96,
+      "prompt_tokens": 1267,
+      "completion_tokens": 119,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A building's exterior wall has completely failed to render or has been improperly culled, leaving a freestanding door frame floating in empty space and the interior room (with furniture) directly exposed to the outside terrain.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The front wall of the building structure is missing due to a rendering/culling failure, leaving the door frame isolated without adjacent wall geometry.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0091__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an unnatural A-pose default bind stance rather than playing a normal idle animation, alongside an unintended white primitive quad floating behind the model.",
+      "latency_ms": 7391.16,
+      "prompt_tokens": 1256,
+      "completion_tokens": 135,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose (bind pose) with arms rigidly extended at roughly 45 degrees, and there is an untextured white square asset floating directly behind them, indicating an animation pose failure and debug/placeholder rendering issue.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an unnatural A-pose default bind stance rather than playing a normal idle animation, alongside an unintended white primitive quad floating behind the model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0044__lbl1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The scene is an intentional character lookdev and lighting test render (indicated by the standard A-pose and lighting reference sphere), rather than an in-game defect.",
+      "latency_ms": 12641.06,
+      "prompt_tokens": 1256,
+      "completion_tokens": 142,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a 3D character model displayed in a standard neutral A-pose alongside a lighting calibration sphere (lookdev ball), set in a test/portfolio environment. This is an intentional asset showcase/lookdev render created by a 3D artist, not a live gameplay bug or glitch.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The scene is an intentional character lookdev and lighting test render (indicated by the standard A-pose and lighting reference sphere), rather than an in-game defect.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0023__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an A-pose (bind pose) rather than executing an idle or gameplay animation.",
+      "latency_ms": 9776.36,
+      "prompt_tokens": 1256,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a static, default reference A-pose (arms angled outward at roughly 45 degrees with stiff hands and neutral posture), which is an unmistakable animation failure (ANIMATION_POSE glitch).\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an A-pose (bind pose) rather than executing an idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "755842ae-7157-41d3-97c1-b8d26487cc8d",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay from a wrestling sequence (likely Saints Row: The Third). Characters are in standard combat/idle/downed poses, and the HUD waypoint marker is displayed normally. No objective rendering bugs, severe clipping, or anomalous geometry are visible.",
+      "latency_ms": 8037.75,
+      "prompt_tokens": 1267,
+      "completion_tokens": 99,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay from a wrestling sequence (likely Saints Row: The Third). Characters are in standard combat/idle/downed poses, and the HUD waypoint marker is displayed normally. No objective rendering bugs, severe clipping, or anomalous geometry are visible.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "2c8d66f6-a61a-44c9-aea6-7f466038a233",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows a standard wet-weather racing scene from iRacing. The spray effects, rain streaks, environment geometry, and bridge structure are rendering as expected with no visual bugs or clipping.",
+      "latency_ms": 5942.53,
+      "prompt_tokens": 1267,
+      "completion_tokens": 85,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a standard wet-weather racing scene from iRacing. The spray effects, rain streaks, environment geometry, and bridge structure are rendering as expected with no visual bugs or clipping.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "8030230e-b284-4bbc-9772-7337e0d77f91",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The image is a 2D visual novel CG/illustration featuring an intentional anime art style (wide-spaced eyes characteristic of early 2000s visual novel artists). There are no rendering bugs, texture glitches, or UI defects.",
+      "latency_ms": 5013.33,
+      "prompt_tokens": 1259,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image is a 2D visual novel CG/illustration featuring an intentional anime art style (wide-spaced eyes characteristic of early 2000s visual novel artists). There are no rendering bugs, texture glitches, or UI defects.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "a1fddfdc-bc74-4174-9fb6-4eeb9fbab2ae",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No glitch detected. The gameplay graphics, HUD elements, lighting, and player models appear entirely normal.",
+      "latency_ms": 6952.66,
+      "prompt_tokens": 1267,
+      "completion_tokens": 94,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal Team Fortress 2 gameplay on ctf_well with no visual glitches, clipping, or HUD defects detected.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No glitch detected. The gameplay graphics, HUD elements, lighting, and player models appear entirely normal.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c9881167-c07a-4117-84ab-baebbdf10f24",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitch detected; the petting animation is functioning normally.",
+      "latency_ms": 8530.88,
+      "prompt_tokens": 1231,
+      "completion_tokens": 104,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a standard first-person petting animation from Far Cry Primal where the character's hand pets a tamed wolf. The hand contacts the fur naturally without severe or unnatural clipping, representing normal gameplay functionality.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual glitch detected; the petting animation is functioning normally.\"\n}"
+      }
+    },
+    {
+      "sample_id": "db4149f4-2871-4ba7-bbdc-cdcac3c6eebf",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The red agricultural trailer attached to the tractor has no wheels or running gear touching the ground, leaving it suspended in mid-air due to a missing asset/wheel configuration glitch.",
+      "latency_ms": 15163.2,
+      "prompt_tokens": 1267,
+      "completion_tokens": 124,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The red trailer attached to the tractor is missing its wheels/tires entirely and is unnaturally hovering above the ground, supported only by the tractor's hitch connection with no contact with the terrain.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The red agricultural trailer attached to the tractor has no wheels or running gear touching the ground, leaving it suspended in mid-air due to a missing asset/wheel configuration glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "fdbfaed3-6e59-4bcf-87dd-2902484c02d5",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows characters in a physics-based party game (such as Party Animals) in ragdoll/knocked-out states on and around a pool table. This floppy ragdoll behavior and knocked-out poses are standard gameplay mechanics, with no abnormal clipping, mesh stretching, or rendering bugs.",
+      "latency_ms": 14745.41,
+      "prompt_tokens": 1267,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows characters in a physics-based party game (such as Party Animals) in ragdoll/knocked-out states on and around a pool table. This floppy ragdoll behavior and knocked-out poses are standard gameplay mechanics, with no abnormal clipping, mesh stretching, or rendering bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"\"\n}"
+      }
+    },
+    {
+      "sample_id": "c780adf8-9511-4b2c-82e9-b54a894ec868",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows a cinematic scene featuring characters wearing detailed metallic masks and hoods. The lighting, textures, and geometry are rendered properly with no signs of clipping, texture anomalies, or other visual glitches.",
+      "latency_ms": 6152.22,
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a cinematic scene featuring characters wearing detailed metallic masks and hoods. The lighting, textures, and geometry are rendered properly with no signs of clipping, texture anomalies, or other visual glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "240a3f9b-bb06-4bfc-9549-c27c96e3c16a",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches detected. The game is rendering ships, water, UI, and particle effects correctly.",
+      "latency_ms": 5467.95,
+      "prompt_tokens": 1271,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a naval combat simulation game with a warship under attack. Ship models, water shaders, smoke particles, and UI elements appear completely normal without visual defects.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual glitches detected. The game is rendering ships, water, UI, and particle effects correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "39737a42-878a-4511-80c4-089b8bb17a6b",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a large-scale battle simulation with soldiers firing weapons and fallen ragdoll bodies scattered across the terrain. Projectile tracers fill the sky. There are no noticeable animation bugs, model clipping, broken textures, or UI corruptions present.",
+      "latency_ms": 5306.56,
+      "prompt_tokens": 1267,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a large-scale battle simulation with soldiers firing weapons and fallen ragdoll bodies scattered across the terrain. Projectile tracers fill the sky. There are no noticeable animation bugs, model clipping, broken textures, or UI corruptions present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0060__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "An untextured 3D cube placeholder is clipping through the character's body and right arm, which is frozen in an A-pose stance.",
+      "latency_ms": 6170.46,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A prominent untextured white placeholder cube is stuck to the character, clipping through his right arm and chest while the character stands in a rigid A-pose/bind pose, indicating an asset loading failure or debug/placeholder mesh error.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"An untextured 3D cube placeholder is clipping through the character's body and right arm, which is frozen in an A-pose stance.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0095__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "A massive untextured placeholder cube is attached to the character's right hand, and the character is stuck in a static A-pose.",
+      "latency_ms": 11014.32,
+      "prompt_tokens": 1256,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model appears in an unanimated reference/A-pose and features a large, untextured white placeholder cube attached to the right hand/arm, indicating a missing or placeholder asset/mesh defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"OTHER\",\n  \"explanation\": \"A massive untextured placeholder cube is attached to the character's right hand, and the character is stuck in a static A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "732807dc-02dc-4b8c-be36-9561938e1b9d",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A rifle is clipping horizontally through the torso of the player character in the red suit, penetrating through the character model and extending into the neighboring player.",
+      "latency_ms": 11326.0,
+      "prompt_tokens": 1231,
+      "completion_tokens": 126,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The middle character has a rifle clipping horizontally straight through their torso, with the barrel/receiver penetrating into the adjacent player model. Additionally, weapon attachment/animation desync is visible on the right character whose weapon is floating detached from their hands.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A rifle is clipping horizontally through the torso of the player character in the red suit, penetrating through the character model and extending into the neighboring player.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0085__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A large untextured white sphere is clipping directly through the character's torso and arm, while the character stands frozen in an abnormal A-pose.",
+      "latency_ms": 6481.37,
+      "prompt_tokens": 1256,
+      "completion_tokens": 121,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose/bind pose with a large untextured white sphere clipping directly into the chest and left arm, indicating a debug mesh or asset loading/clipping issue.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large untextured white sphere is clipping directly through the character's torso and arm, while the character stands frozen in an abnormal A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0030__lbl0",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in a default bind/A-pose rather than playing a gameplay animation.",
+      "latency_ms": 8392.6,
+      "prompt_tokens": 1256,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in an unnatural reference A-pose with arms extended downward and outward at 45-degree angles and fingers spread, indicating a missing or failed idle animation.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.96,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in a default bind/A-pose rather than playing a gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0043__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A default/placeholder 3D cube asset is improperly attached to or clipping through the character's right arm, breaking the character model.",
+      "latency_ms": 6520.03,
+      "prompt_tokens": 1256,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured grey/white placeholder cube is clipping through the character's right arm, obscuring parts of the limb and casting an unnatural shadow. The character is also stuck in an idle/T-pose variation.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A default/placeholder 3D cube asset is improperly attached to or clipping through the character's right arm, breaking the character model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "edbe102d-237c-4455-af63-46329d9f4cec",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The player character is stuck in an air-sitting animation pose holding invisible turret handles, indicating an animation/interaction desync glitch.",
+      "latency_ms": 18442.96,
+      "prompt_tokens": 1267,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The operator model is floating in mid-air in a seated mounted-turret animation pose with empty outstretched hands, detached from any turret or weapon, facing directly into a wall.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The player character is stuck in an air-sitting animation pose holding invisible turret handles, indicating an animation/interaction desync glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1e279b3a-9fde-4536-b0fd-44df1263a9f7",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an exterior rooftop patio of a building labeled 'EL POLLO PICANTE' with tables, chairs, and an NPC seated on a chair. There are no clear visual defects such as clipping, broken textures, or distorted animations.",
+      "latency_ms": 7588.16,
+      "prompt_tokens": 1267,
+      "completion_tokens": 95,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an exterior rooftop patio of a building labeled 'EL POLLO PICANTE' with tables, chairs, and an NPC seated on a chair. There are no clear visual defects such as clipping, broken textures, or distorted animations.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "d4f38fde-33e6-44b2-b002-d499d2b79d23",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches detected. The game assets and UI are rendering normally.",
+      "latency_ms": 6328.81,
+      "prompt_tokens": 1259,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay/cinematic battle footage from a space strategy game (Endless Space 2). The HUD, lighting, starship models, engine trails, and celestial bodies render correctly without visual defects.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual glitches detected. The game assets and UI are rendering normally.\"\n}"
+      }
+    },
+    {
+      "sample_id": "e71c46f3-dbe7-4cc2-b352-d9b13685336e",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an ancient architectural scene with statues, NPC characters, and reliefs. There are no clear visual defects such as clipping, broken animations, or texture glitches present.",
+      "latency_ms": 4937.21,
+      "prompt_tokens": 1259,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an ancient architectural scene with statues, NPC characters, and reliefs. There are no clear visual defects such as clipping, broken animations, or texture glitches present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "297ee3d5-77be-4644-b297-cbe1c45c96a6",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an end screen from the rhythm game Rhythm Doctor (specifically level XT-X Options). The cryptic text box and stylistically unusual layout are part of the game's intentional ARG/narrative glitch aesthetic. In accordance with strict low false-positive QA guidelines, intentional stylized glitch effects and level-specific artistic presentations are not flagged as bugs.",
+      "latency_ms": 11486.74,
+      "prompt_tokens": 1267,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an end screen from the rhythm game Rhythm Doctor (specifically level XT-X Options). The cryptic text box and stylistically unusual layout are part of the game's intentional ARG/narrative glitch aesthetic. In accordance with strict low false-positive QA guidelines, intentional stylized glitch effects and level-specific artistic presentations are not flagged as bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0027__lbl0",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a static A-pose reference posture with arms extended outwards, failing to execute normal gameplay animations.",
+      "latency_ms": 20699.26,
+      "prompt_tokens": 1256,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is rendered in a default A-pose (bind/reference pose) rather than an active idle or gameplay animation, accompanied by a floating lighting probe sphere, indicating an uninitialized animation state or debug scene.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a static A-pose reference posture with arms extended outwards, failing to execute normal gameplay animations.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0018__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an A-pose (bind pose), representing an animation failure where skeletal animations are not being evaluated or applied.",
+      "latency_ms": 7377.8,
+      "prompt_tokens": 1256,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a classic default A-pose / bind pose with arms held rigidly out to the sides and relaxed fingers, indicating that idle or locomotion animations have failed to load or play.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an A-pose (bind pose), representing an animation failure where skeletal animations are not being evaluated or applied.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0059__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "An untextured white square polygon is clipping through the character's torso and casting an anomalous shadow onto the ground.",
+      "latency_ms": 9307.45,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured white rectangular plane is clipping through or floating attached to the character model's back, casting a distinct square shadow on the ground. The character is also frozen in an unnatural A-pose, indicating an asset rendering or animation/rigging bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"An untextured white square polygon is clipping through the character's torso and casting an anomalous shadow onto the ground.\"\n}"
+      }
+    },
+    {
+      "sample_id": "fee1a070-3dd8-444a-b9d7-06cb7e334393",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an end-game statistics screen ('Campaign Results') from Thronebreaker: The Witcher Tales. All UI components, text labels, values, and decorative elements render properly without clipping, overlapping, or visual artifacts.",
+      "latency_ms": 5311.62,
+      "prompt_tokens": 1267,
+      "completion_tokens": 91,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an end-game statistics screen ('Campaign Results') from Thronebreaker: The Witcher Tales. All UI components, text labels, values, and decorative elements render properly without clipping, overlapping, or visual artifacts.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "9fe28888-7e78-4cc8-9053-c4530d8eb42a",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "Multiple ladders are stacked into a physics-defying structure where their frames and rungs clip directly into and through one another.",
+      "latency_ms": 26634.38,
+      "prompt_tokens": 1267,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large number of step ladders are stacked in an unnatural, physics-defying tower against the building. Multiple ladders clearly clip directly through each other's rungs, rails, and scaffolding frames, indicating missing or bypassed collision detection between placed prop assets.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"Multiple ladders are stacked into a physics-defying structure where their frames and rungs clip directly into and through one another.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0088__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A large untextured placeholder cube is embedded inside and clipping directly through the character model's torso and left arm while the character is frozen in an A-pose.",
+      "latency_ms": 7797.6,
+      "prompt_tokens": 1256,
+      "completion_tokens": 115,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A default/placeholder white cube mesh is clipping heavily through the character's torso and left arm, and the character appears stuck in an A-pose animation default.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large untextured placeholder cube is embedded inside and clipping directly through the character model's torso and left arm while the character is frozen in an A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "640ac9e4-d4e2-476e-a052-aebd4b439592",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows standard Quidditch gameplay with a scoring notification UI card on the right displaying the Chaser. All UI elements, models, and environments appear to be rendering correctly without visual bugs.",
+      "latency_ms": 8128.08,
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows standard Quidditch gameplay with a scoring notification UI card on the right displaying the Chaser. All UI elements, models, and environments appear to be rendering correctly without visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "fb49a2a3-3330-43cd-8387-626bdb564e48",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No glitch detected. The holographic blue figures and overlay are standard gameplay visuals rendered by the character's Focus scanner.",
+      "latency_ms": 5681.07,
+      "prompt_tokens": 1267,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows Horizon Zero Dawn gameplay where Aloy is using her Focus device. The glowing blue polygonal shapes and augmented reality wireframes are intended in-game holographic projections representing tracked entities/data. There are no visual glitches present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No glitch detected. The holographic blue figures and overlay are standard gameplay visuals rendered by the character's Focus scanner.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0097__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an idle A-pose/bind pose, with a blank default placeholder cube attached to and clipping through their left arm.",
+      "latency_ms": 7177.47,
+      "prompt_tokens": 1256,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in an A-pose / reference bind pose, and their left arm is obscured by a large, untextured white placeholder cube asset attached to the hand/arm.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an idle A-pose/bind pose, with a blank default placeholder cube attached to and clipping through their left arm.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c0f99dda-d52a-4156-afc1-18e5d90c6295",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "clipping",
+      "explanation": "The player character's legs are partially sunken and clipping directly through the solid geometry of the cave floor.",
+      "latency_ms": 6270.65,
+      "prompt_tokens": 1240,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Lara Croft's lower legs are visibly clipping straight through the solid rock floor mesh while caught in an airborne/grappling animation, with physics cables extending awkwardly into the ground.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.96,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The player character's legs are partially sunken and clipping directly through the solid geometry of the cave floor.\"\n}"
+      }
+    },
+    {
+      "sample_id": "9df85f93-e638-4b7b-a153-eb4fdbdd6ab6",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No glitch detected. The frost shockwave, character animations, HUD elements, and environment are displaying normally.",
+      "latency_ms": 5372.85,
+      "prompt_tokens": 1267,
+      "completion_tokens": 120,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows Kratos performing a frost-based runic or ground-slam attack in God of War. Visual effects including frost particles, shockwave rings, and frozen ground decals are rendering as intended during combat. No graphical or animation glitches are observed.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No glitch detected. The frost shockwave, character animations, HUD elements, and environment are displaying normally.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0059__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A solid white placeholder box is clipping through the character's left arm and body while the character stands in a default A-pose.",
+      "latency_ms": 6693.77,
+      "prompt_tokens": 1256,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured white placeholder cube is clipping into/attached to the character's arm and torso, casting a shadow on the ground. The character is also in a rigid A-pose, indicating an asset or animation failure.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A solid white placeholder box is clipping through the character's left arm and body while the character stands in a default A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0052__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is locked in an unintended default A-pose rather than playing an idle or gameplay animation.",
+      "latency_ms": 10860.6,
+      "prompt_tokens": 1256,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a rigid default A-pose (bind pose) with symmetrically extended arms and splayed fingers, indicating a failure to load or transition into an active idle or gameplay animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is locked in an unintended default A-pose rather than playing an idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7f5a810b-91b8-452b-8770-7dfb418e8904",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows gameplay from Dredge (The Iron Rig DLC). The tentacles wrapped around the rig structure are scripted environmental elements fitting the eldritch horror theme. No clipping, texture, or rendering glitches are observed.",
+      "latency_ms": 6213.26,
+      "prompt_tokens": 1267,
+      "completion_tokens": 91,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows gameplay from Dredge (The Iron Rig DLC). The tentacles wrapped around the rig structure are scripted environmental elements fitting the eldritch horror theme. No clipping, texture, or rendering glitches are observed.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "82a0b526-0b05-4f5d-8d97-27444bf739bf",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay from Timberborn with an established colony. UI elements, terrain, water wheels, buildings, and crops are rendered correctly with no visual bugs or glitches present.",
+      "latency_ms": 5173.62,
+      "prompt_tokens": 1267,
+      "completion_tokens": 83,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay from Timberborn with an established colony. UI elements, terrain, water wheels, buildings, and crops are rendered correctly with no visual bugs or glitches present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0060__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A default white 3D cube mesh is clipping through the character's body, indicating a missing asset or placeholder object, accompanied by an incorrect A-pose animation.",
+      "latency_ms": 9168.69,
+      "prompt_tokens": 1256,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A solid, untextured white placeholder cube is clipping directly into the character's chest and torso while the character stands frozen in an unnatural A-pose/bind pose.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A default white 3D cube mesh is clipping through the character's body, indicating a missing asset or placeholder object, accompanied by an incorrect A-pose animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8df69bca-5f66-4de2-b1f7-1b8a05920dd1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual defects detected. The characters and environment are rendered correctly as intended in the cutscene.",
+      "latency_ms": 6846.17,
+      "prompt_tokens": 1267,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an in-game cutscene from Uncharted: The Lost Legacy. All character models, poses, lighting, and environmental assets render naturally without any visual glitches, clipping, or texture errors.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"explanation\": \"No visual defects detected. The characters and environment are rendered correctly as intended in the cutscene.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0047__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The characters are stuck in a default A-pose/bind pose instead of displaying contextual gameplay or idle animations.",
+      "latency_ms": 6207.15,
+      "prompt_tokens": 1256,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The two human character models are frozen in an unnatural default A-pose (arms angled outward with stiff hands/fingers), which indicates missing, failed, or reset skeletal animations.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The characters are stuck in a default A-pose/bind pose instead of displaying contextual gameplay or idle animations.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7569a9a3-7c88-45c1-a9b5-05c3b780e759",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows an ancient Egyptian temple setting with detailed columns, carvings, and lighting. There are no visual anomalies such as texture tearing, misaligned geometry, clipping, or rendering errors.",
+      "latency_ms": 4970.96,
+      "prompt_tokens": 1267,
+      "completion_tokens": 84,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows an ancient Egyptian temple setting with detailed columns, carvings, and lighting. There are no visual anomalies such as texture tearing, misaligned geometry, clipping, or rendering errors.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0019__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an unnatural A-pose / reference pose instead of playing an idle animation, alongside an apparent placeholder untextured mesh floating behind him.",
+      "latency_ms": 7131.47,
+      "prompt_tokens": 1256,
+      "completion_tokens": 131,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose (bind pose) with rigid outstretched arms and splayed fingers, indicative of missing or failed animation playback. Additionally, an untextured white flat plane is floating unnaturally directly behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an unnatural A-pose / reference pose instead of playing an idle animation, alongside an apparent placeholder untextured mesh floating behind him.\"\n}"
+      }
+    },
+    {
+      "sample_id": "68112af7-7f0d-4999-989d-9d2168c9ae66",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The player or camera is clipped beneath the map geometry, exposing the void under the ground brush across the lower half of the screen.",
+      "latency_ms": 7218.86,
+      "prompt_tokens": 1231,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The player's camera is clipping directly through the ground terrain, creating a harsh horizontal boundary across the middle of the screen where geometry cuts off and reveals the empty void underneath the map.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The player or camera is clipped beneath the map geometry, exposing the void under the ground brush across the lower half of the screen.\"\n}"
+      }
+    },
+    {
+      "sample_id": "b50c81eb-968c-4c23-bf1f-5d08ddbed2f8",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "An AI soldier near the dock edge is floating horizontally in mid-air in a prone animation pose over the water, clipping through the edge of the concrete pier.",
+      "latency_ms": 11816.9,
+      "prompt_tokens": 1267,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A soldier near the edge of the pier is in a prone stance floating horizontally over the water / clipping into the concrete ledge, with no physical platform beneath him.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"An AI soldier near the dock edge is floating horizontally in mid-air in a prone animation pose over the water, clipping through the edge of the concrete pier.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0023__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image depicts a 3D character model in an A-pose alongside a diffuse lighting calibration sphere. This setup is typical of a 3D asset showcase, lookdev test, or development engine staging environment rather than a gameplay animation defect.",
+      "latency_ms": 14218.45,
+      "prompt_tokens": 1256,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a 3D character model in an A-pose alongside a diffuse lighting calibration sphere. This setup is typical of a 3D asset showcase, lookdev test, or development engine staging environment rather than a gameplay animation defect.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "1c44f581-abe6-4eb4-ada6-3b340adaa7ad",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "An NPC character is floating in mid-air in a seated pose reading a newspaper, completely detached and misaligned from the nearby bench.",
+      "latency_ms": 6495.05,
+      "prompt_tokens": 1267,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"An NPC in the foreground on the left is locked in a seated animation while reading a newspaper, but is floating in mid-air several feet away from the wooden bench rather than sitting on it.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"An NPC character is floating in mid-air in a seated pose reading a newspaper, completely detached and misaligned from the nearby bench.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0078__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is stuck in an unanimated default A-pose, and an untextured white square mesh is clipping directly behind them.",
+      "latency_ms": 10469.1,
+      "prompt_tokens": 1256,
+      "completion_tokens": 135,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in an unnatural A-pose/reference pose with stiffly extended arms and spread fingers. Additionally, there is a large, untextured flat white quad floating behind the character casting a stark square shadow, indicating an animation pose glitch and/or placeholder geometry/texture defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is stuck in an unanimated default A-pose, and an untextured white square mesh is clipping directly behind them.\"\n}"
+      }
+    },
+    {
+      "sample_id": "98834bb0-83bd-4b71-8e10-6e91c909a424",
+      "is_glitched": true,
+      "confidence": 0.93,
+      "predicted_type": "clipping",
+      "explanation": "Two different weapons (a handgun and a rifle) are rendered in Ellie's hands simultaneously, clipping into each other's geometry.",
+      "latency_ms": 15848.35,
+      "prompt_tokens": 1267,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Ellie is holding two weapons simultaneously at her waist: a wooden-stock rifle and a 9mm pistol are overlapping and clipping directly through each other and her hands, which is a classic weapon model overlap/clipping glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.93,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"Two different weapons (a handgun and a rifle) are rendered in Ellie's hands simultaneously, clipping into each other's geometry.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0000__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a rigid A-pose (default reference pose) without active idle animations, accompanied by an anomalous floating untextured rectangular object hovering above.",
+      "latency_ms": 11362.64,
+      "prompt_tokens": 1256,
+      "completion_tokens": 137,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a default rigging A-pose with stiff arms and spread fingers, indicating an uninitialized or broken animation state. Additionally, an untextured/blank rectangular plane is floating in mid-air above the character, casting a shadow onto the ground.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a rigid A-pose (default reference pose) without active idle animations, accompanied by an anomalous floating untextured rectangular object hovering above.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7ff6582f-fc75-4ef7-9071-5aed4dac1287",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "animation_pose",
+      "explanation": "The player character is floating in mid-air above the deck while locked into the wheel-steering animation.",
+      "latency_ms": 9251.87,
+      "prompt_tokens": 1267,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The pirate character is interacting with the ship's wheel while levitating mid-air above the deck, with their feet suspended well above the floorboards rather than standing properly grounded on the ship deck.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The player character is floating in mid-air above the deck while locked into the wheel-steering animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0097__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is stuck in an A-pose instead of playing a standard idle animation, alongside an apparent placeholder untextured block in the environment.",
+      "latency_ms": 8834.87,
+      "prompt_tokens": 1256,
+      "completion_tokens": 137,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is locked in an unnatural A-pose (default bind pose), indicating an animation failure or missing idle animation state. Additionally, there is a giant, plain untextured cube behind the character casting a flat shadow, which appears to be a debug primitive or missing asset in the scene.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is stuck in an A-pose instead of playing a standard idle animation, alongside an apparent placeholder untextured block in the environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0073__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A large white placeholder sphere is clipping through the character's chest, while the character appears stuck in an unanimated default pose.",
+      "latency_ms": 6322.3,
+      "prompt_tokens": 1256,
+      "completion_tokens": 120,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is standing in a default A-pose/T-pose with a large, untextured white sphere intersecting and clipping directly through the torso and jacket. This represents clear geometric clipping and missing animation/debug asset leakage.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large white placeholder sphere is clipping through the character's chest, while the character appears stuck in an unanimated default pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0063__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a default A-pose/bind pose rather than playing a normal idle or gameplay animation.",
+      "latency_ms": 9472.06,
+      "prompt_tokens": 1256,
+      "completion_tokens": 135,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is stuck in an A-pose (bind pose) with arms extended diagonally and stiff hands, which is an unmistakable animation glitch indicating missing or frozen character animation state. Additionally, there is a billboard behind the character missing its texture (displaying as a flat, untextured blank surface).\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a default A-pose/bind pose rather than playing a normal idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "a9c340f0-dc35-451f-8e20-0a43d56c8c0d",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows two player characters in military gear in an outdoor environment (DayZ style). Models, animations, and environment rendering appear normal with no obvious clipping, texture corruption, or animation bugs.",
+      "latency_ms": 7657.92,
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows two player characters in military gear in an outdoor environment (DayZ style). Models, animations, and environment rendering appear normal with no obvious clipping, texture corruption, or animation bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "b0958ad0-bf26-4168-97ef-8c40ab3c7293",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a sports car parked at a gas pump at night. All models, lighting effects, reflections, and textures appear properly rendered without visual bugs or clipping.",
+      "latency_ms": 4226.64,
+      "prompt_tokens": 1267,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a sports car parked at a gas pump at night. All models, lighting effects, reflections, and textures appear properly rendered without visual bugs or clipping.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "f1d97402-5cf4-4fb0-bea8-5a4d62b499df",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The image shows a dynamic cinematic camera angle during a combat move/grab in Tekken 8. The apparent enlargement of Shaheen's lower body is an intentional extreme wide-angle perspective foreshortening due to the close proximity to the virtual camera lens, rather than a mesh distortion or geometry glitch. No broken bones, polygon tearing, or missing textures are present.",
+      "latency_ms": 17289.89,
+      "prompt_tokens": 1267,
+      "completion_tokens": 121,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a dynamic cinematic camera angle during a combat move/grab in Tekken 8. The apparent enlargement of Shaheen's lower body is an intentional extreme wide-angle perspective foreshortening due to the close proximity to the virtual camera lens, rather than a mesh distortion or geometry glitch. No broken bones, polygon tearing, or missing textures are present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0028__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a default bind pose (A-pose) rather than playing an idle or gameplay animation, alongside an apparent debug lighting sphere floating beside him.",
+      "latency_ms": 15706.62,
+      "prompt_tokens": 1256,
+      "completion_tokens": 140,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in an unnatural A-pose / bind pose with arms rigidly outstretched at an angle and fingers stiffly posed, which indicates a missing or failed animation state (ANIMATION_POSE). Additionally, an anomalous debug/calibration sphere is floating next to the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a default bind pose (A-pose) rather than playing an idle or gameplay animation, alongside an apparent debug lighting sphere floating beside him.\"\n}"
+      }
+    },
+    {
+      "sample_id": "883c36ff-3d64-403f-9658-81bbe8ac95a1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay from Payday 2 during an objective drop-off sequence. The helicopter model, HUD, lighting, and player weapon render as intended with no unmistakable visual bugs or clipping.",
+      "latency_ms": 8839.53,
+      "prompt_tokens": 1267,
+      "completion_tokens": 88,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay from Payday 2 during an objective drop-off sequence. The helicopter model, HUD, lighting, and player weapon render as intended with no unmistakable visual bugs or clipping.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0018__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a default A-pose rather than playing an in-game animation.",
+      "latency_ms": 6044.4,
+      "prompt_tokens": 1256,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is stuck in a classic A-pose (reference/bind pose) with arms extended diagonally and fingers stiffly spread, indicating a missing or failed idle animation.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a default A-pose rather than playing an in-game animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0026__lbl0",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "No glitch detected. The scene is an intentional character lookdev/lighting presentation setup, indicated by the standard A-pose and the diffuse calibration sphere.",
+      "latency_ms": 26791.09,
+      "prompt_tokens": 1256,
+      "completion_tokens": 137,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a 3D character model displayed in a standard A-pose alongside a diffuse lighting calibration sphere. This is a typical lookdev (look development) or asset showcase render used by artists to evaluate materials and lighting under engine conditions, rather than an active gameplay bug or unintended animation failure.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": null,\n  \"explanation\": \"No glitch detected. The scene is an intentional character lookdev/lighting presentation setup, indicated by the standard A-pose and the diffuse calibration sphere.\"\n}"
+      }
+    },
+    {
+      "sample_id": "007e8302-c3a7-4fc0-bf1d-5d7e01e0ffc9",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "Severe missing geometry/culling error where building walls and surrounding terrain failed to render, exposing floating environmental assets and the skybox void.",
+      "latency_ms": 9512.23,
+      "prompt_tokens": 1267,
+      "completion_tokens": 111,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Major portions of the world geometry and building meshes are completely missing, leaving detached props (such as fire escapes, planks, and fixtures) floating in the sky against the skybox.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"TEXTURE\",\n  \"explanation\": \"Severe missing geometry/culling error where building walls and surrounding terrain failed to render, exposing floating environmental assets and the skybox void.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0006__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in an unnatural A-pose / bind pose rather than playing a gameplay animation, alongside an untextured white square asset artifact behind them.",
+      "latency_ms": 11001.1,
+      "prompt_tokens": 1256,
+      "completion_tokens": 127,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a default rigging A-pose with stiff, angled arms and splayed hands. Additionally, there is an anomalous untextured solid white plane floating/protruding from the ground behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in an unnatural A-pose / bind pose rather than playing a gameplay animation, alongside an untextured white square asset artifact behind them.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0009__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is stuck in a default A-pose rather than playing an in-game animation, accompanied by a floating debug calibration sphere.",
+      "latency_ms": 12070.74,
+      "prompt_tokens": 1256,
+      "completion_tokens": 129,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is locked in a static default reference pose (A-pose) with arms held out stiffly and fingers rigid, indicating an animation failure or missing idle animation. Additionally, an untextured floating debug/lighting calibration sphere is present in the scene.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is stuck in a default A-pose rather than playing an in-game animation, accompanied by a floating debug calibration sphere.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0001__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is locked in an unnatural, static A-pose (default bind pose), indicating an animation loading or playback failure.",
+      "latency_ms": 10472.91,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose (bind pose) with arms extended diagonally and fingers slightly curled, alongside another model on the far left also exhibiting a reference pose. This indicates a missing, failed, or reset animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is locked in an unnatural, static A-pose (default bind pose), indicating an animation loading or playback failure.\"\n}"
+      }
+    },
+    {
+      "sample_id": "023e3386-96ce-4550-aede-9b419d229c01",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows a standard cinematic cutscene with two character models properly posed, textured, and lit according to the game's art style. There are no visual anomalies such as model clipping, broken textures, or animation glitches.",
+      "latency_ms": 5768.1,
+      "prompt_tokens": 1267,
+      "completion_tokens": 92,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a standard cinematic cutscene with two character models properly posed, textured, and lit according to the game's art style. There are no visual anomalies such as model clipping, broken textures, or animation glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0029__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an A-pose reference posture rather than playing an appropriate idle or gameplay animation.",
+      "latency_ms": 12540.36,
+      "prompt_tokens": 1256,
+      "completion_tokens": 114,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default bind pose (A-pose) with arms extended rigidly and fingers outstretched, indicating that the character's idle/locomotion animation state failed to load or play.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an A-pose reference posture rather than playing an appropriate idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "774be93f-e267-4523-a6b2-18bb9d4cdc5c",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a properly rendered cutscene in Hogwarts Legacy featuring dialogue with portraits in the Map Chamber. There are no visual artifacts, clipping, or animation issues present.",
+      "latency_ms": 5093.01,
+      "prompt_tokens": 1267,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a properly rendered cutscene in Hogwarts Legacy featuring dialogue with portraits in the Map Chamber. There are no visual artifacts, clipping, or animation issues present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "191006f4-b89a-4974-bf76-279e4bb1c6b2",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "animation_pose",
+      "explanation": "The player character's seated driving animation and position are misaligned, causing him to float/sit at the rear edge of the boat holding an invisible steering wheel while the helm is unoccupied.",
+      "latency_ms": 21947.85,
+      "prompt_tokens": 1267,
+      "completion_tokens": 130,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is positioned at the stern of the moving boat in a driving posture, gripping invisible controls in mid-air, while the actual helm and driver seat in the center of the boat are completely empty.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The player character's seated driving animation and position are misaligned, causing him to float/sit at the rear edge of the boat holding an invisible steering wheel while the helm is unoccupied.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7dc421fc-06aa-498a-a2e5-fa14cff14eb4",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "Two teacups are hovering unnaturally in mid-air in the background with no tables or characters holding them.",
+      "latency_ms": 9404.79,
+      "prompt_tokens": 1267,
+      "completion_tokens": 128,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"There are multiple teacups floating unsupported in mid-air in the background (one to the left of the woman's neck and another near the right edge of the frame), which is an obvious prop placement/physics glitch common in cutscenes where NPC models despawned.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"Two teacups are hovering unnaturally in mid-air in the background with no tables or characters holding them.\"\n}"
+      }
+    },
+    {
+      "sample_id": "700142d3-105c-4d10-9618-7db1bc59539b",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual defects or glitches detected; the cutscene renders correctly according to the game's art style.",
+      "latency_ms": 6024.77,
+      "prompt_tokens": 1267,
+      "completion_tokens": 119,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a standard cutscene from LEGO Harry Potter: Years 5-7 featuring various characters gathered in the ruined Hogwarts courtyard. All models, lighting, effects (such as the dust while Filch sweeps), and animations appear as intentionally rendered.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual defects or glitches detected; the cutscene renders correctly according to the game's art style.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0027__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an un-animated A-pose (bind pose), indicating a missing or failed animation state.",
+      "latency_ms": 10075.73,
+      "prompt_tokens": 1256,
+      "completion_tokens": 116,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose/reference pose with arms held rigidly outward rather than an active idle or gameplay animation. Additionally, a blank white plane is floating awkwardly behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an un-animated A-pose (bind pose), indicating a missing or failed animation state.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0075__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "Both characters exhibit an unnatural A-pose alongside duplicate or improperly rigged hands protruding from their torsos/pelvises.",
+      "latency_ms": 11528.08,
+      "prompt_tokens": 1256,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"Both character models are frozen in an unnatural A-pose, and each character has an extra disembodied/misplaced hand clipping out of the front of their lower torso/pelvis area, indicating an animation or skeletal mesh rigging glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"Both characters exhibit an unnatural A-pose alongside duplicate or improperly rigged hands protruding from their torsos/pelvises.\"\n}"
+      }
+    },
+    {
+      "sample_id": "d91b0253-ce40-4830-a2c9-affedfdea17c",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a standard inventory and looting interface from the S.T.A.L.K.E.R. series. All UI elements, icons, text, and status gauges are rendering properly with no visual bugs.",
+      "latency_ms": 4827.93,
+      "prompt_tokens": 1267,
+      "completion_tokens": 93,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a standard inventory and looting interface from the S.T.A.L.K.E.R. series. All UI elements, icons, text, and status gauges are rendering properly with no visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0083__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "An untextured placeholder white box is clipping directly through the character's upper body.",
+      "latency_ms": 6666.19,
+      "prompt_tokens": 1256,
+      "completion_tokens": 114,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A solid, untextured white cube is clipping directly through the character's torso/chest, while the character appears to be in an unnatural bind/A-pose. This indicates a missing asset/placeholder mesh defect and severe model clipping.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"An untextured placeholder white box is clipping directly through the character's upper body.\"\n}"
+      }
+    },
+    {
+      "sample_id": "350ee105-703d-401f-b2b2-73d65519de69",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal Far Cry 3 co-op gameplay. The character descending via rope from the crane is performing an intended animation, the HUD and viewmodel render correctly, and there are no visual glitches present.",
+      "latency_ms": 7535.49,
+      "prompt_tokens": 1267,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal Far Cry 3 co-op gameplay. The character descending via rope from the crane is performing an intended animation, the HUD and viewmodel render correctly, and there are no visual glitches present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0075__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A plain white placeholder cube is clipping through the character model's chest and torso.",
+      "latency_ms": 10004.15,
+      "prompt_tokens": 1256,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large, untextured white cube geometry is embedded directly inside and clipping through the character's torso while the model stands in an unnatural T/A-pose. This is an obvious rendering/clipping defect or placeholder asset bug.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A plain white placeholder cube is clipping through the character model's chest and torso.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0016__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in a default A-pose rather than playing an in-game idle or locomotion animation.",
+      "latency_ms": 9889.49,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a standard bind pose (A-pose) with arms held rigidly out to the sides and fingers splayed, indicating an animation pose failure or missing idle animation. There is also an untextured/blank white plane behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in a default A-pose rather than playing an in-game idle or locomotion animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4c2bba8b-f9bb-4224-bc1c-56b53a5fca06",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a properly rendered cutscene with normal character geometry, lighting, textures, and subtitle overlay without any visual bugs.",
+      "latency_ms": 4937.31,
+      "prompt_tokens": 1267,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a properly rendered cutscene with normal character geometry, lighting, textures, and subtitle overlay without any visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "6e1d18db-3422-4e8a-8997-37935d9d57ca",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows a high-angle view of Lara Croft standing near two NPCs in a village setting. One NPC is lying down while another crouches beside them, depicting an intentional contextual scene (tending to an injured or resting character). No mesh clipping, T-poses, broken textures, or rendering defects are evident.",
+      "latency_ms": 6127.05,
+      "prompt_tokens": 1267,
+      "completion_tokens": 111,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a high-angle view of Lara Croft standing near two NPCs in a village setting. One NPC is lying down while another crouches beside them, depicting an intentional contextual scene (tending to an injured or resting character). No mesh clipping, T-poses, broken textures, or rendering defects are evident.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0008__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an A-pose default skeletal rigging stance rather than playing a normal idle or gameplay animation.",
+      "latency_ms": 7049.95,
+      "prompt_tokens": 1256,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a rigid A-pose (default bind pose) with arms extended diagonally and hands frozen, indicating an animation failure or missing animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an A-pose default skeletal rigging stance rather than playing a normal idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0018__lbl0",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The image depicts a 3D character model presented in a standard reference/A-pose inside a lookdev or staging environment, complete with a floating lighting/albedo calibration sphere. This is an intentional asset showcase/engine viewport setup rather than an in-game animation failure or glitch.",
+      "latency_ms": 15210.73,
+      "prompt_tokens": 1256,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a 3D character model presented in a standard reference/A-pose inside a lookdev or staging environment, complete with a floating lighting/albedo calibration sphere. This is an intentional asset showcase/engine viewport setup rather than an in-game animation failure or glitch.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "66c7bf77-551a-459d-9376-3e08363d0069",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows normal gameplay from the game Timberborn. The structures, blocky terrain, paths, and roofs conform strictly to the game's grid-based building system without any signs of clipping, texture anomalies, or visual bugs.",
+      "latency_ms": 6545.98,
+      "prompt_tokens": 1267,
+      "completion_tokens": 94,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows normal gameplay from the game Timberborn. The structures, blocky terrain, paths, and roofs conform strictly to the game's grid-based building system without any signs of clipping, texture anomalies, or visual bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "ff835f1e-06ea-4251-ad7b-1c454ce9c490",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The scene shows an interior in PUBG with a player aiming towards a corner. A eliminated player's ragdoll has settled in a seated pose against the wall and a wooden loot crate. Ragdoll physics settling naturally against scene props without extreme stretching or erratic geometry does not constitute an unmistakable visual defect.",
+      "latency_ms": 15794.39,
+      "prompt_tokens": 1267,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The scene shows an interior in PUBG with a player aiming towards a corner. A eliminated player's ragdoll has settled in a seated pose against the wall and a wooden loot crate. Ragdoll physics settling naturally against scene props without extreme stretching or erratic geometry does not constitute an unmistakable visual defect.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0087__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "A large untextured placeholder cube is clipping into the character's body and left hand while the character is stuck in an A-pose.",
+      "latency_ms": 9657.75,
+      "prompt_tokens": 1256,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model appears frozen in a default bind/A-pose with arms extended unnaturally, holding or intersecting with a solid white, untextured placeholder primitive cube that clips directly through the torso and left hand.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"TEXTURE\",\n  \"explanation\": \"A large untextured placeholder cube is clipping into the character's body and left hand while the character is stuck in an A-pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "f37fff96-95c1-4597-b30a-b3fd53c72c46",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a cinematic story cutscene from Mortal Kombat 1 where a character is holding another in a chokehold. The character meshes, facial expressions, and contact points between the characters interact naturally without visible clipping, texture errors, or animation bugs.",
+      "latency_ms": 7166.82,
+      "prompt_tokens": 1267,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a cinematic story cutscene from Mortal Kombat 1 where a character is holding another in a chokehold. The character meshes, facial expressions, and contact points between the characters interact naturally without visible clipping, texture errors, or animation bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0004__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in an A-pose (default reference/bind pose) rather than playing a normal idle or gameplay animation.",
+      "latency_ms": 6330.4,
+      "prompt_tokens": 1256,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a neutral A-pose (bind pose) with arms extended diagonally and stiff hands, indicating a missing or broken animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in an A-pose (default reference/bind pose) rather than playing a normal idle or gameplay animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "30e2f171-715c-4ec6-8ef4-3864b1644511",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual defects are detected. The character model, animations, and lighting render as intended.",
+      "latency_ms": 5452.62,
+      "prompt_tokens": 1267,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character Bayek is holding a glowing artifact in a temple setting. Character model, lighting, clothing, and background geometry all render normally with no signs of clipping, texture anomalies, or animation defects.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"NONE\",\n  \"explanation\": \"No visual defects are detected. The character model, animations, and lighting render as intended.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0020__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in a default A-pose rig state rather than playing an idle or ambient animation.",
+      "latency_ms": 24424.26,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose (bind pose) with rigid arms and fingers spread, indicating an animation failure where animations have not loaded or failed to play. Additionally, an untracked/debug lighting calibration sphere is floating beside the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in a default A-pose rig state rather than playing an idle or ambient animation.\"\n}"
+      }
+    },
+    {
+      "sample_id": "de0020de-5999-43b8-a312-385027c4d4fa",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a bus simulator in third-person view. The bus, other vehicles, environment, and HUD elements render correctly without visual clipping, missing textures, or UI bugs.",
+      "latency_ms": 8849.93,
+      "prompt_tokens": 1267,
+      "completion_tokens": 83,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot shows a bus simulator in third-person view. The bus, other vehicles, environment, and HUD elements render correctly without visual clipping, missing textures, or UI bugs.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "1abbe53b-a51f-4047-9ff8-89c8d17f0bd9",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image displays a stylized, intentional limited-palette retro/pixel-art cutscene depicting a character with glasses and raised hands. There are no visual defects, clipping, or rendering errors present.",
+      "latency_ms": 4625.87,
+      "prompt_tokens": 1267,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a stylized, intentional limited-palette retro/pixel-art cutscene depicting a character with glasses and raised hands. There are no visual defects, clipping, or rendering errors present.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "43c7a595-1f73-493e-8d9f-ab9ba8e573e5",
+      "is_glitched": false,
+      "confidence": 0.85,
+      "predicted_type": "clean",
+      "explanation": "The scene depicts a player-built tavern in Conan Exiles featuring a bartender and patrons who appear to be sitting, slumped, or resting on the floor (typical drunken tavern patron behavior). While bodies are positioned close to furniture, there is no unambiguous, severe clipping, T-posing, or texture corruption that clearly exceeds normal game physics/animation bounds.",
+      "latency_ms": 18043.48,
+      "prompt_tokens": 1238,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The scene depicts a player-built tavern in Conan Exiles featuring a bartender and patrons who appear to be sitting, slumped, or resting on the floor (typical drunken tavern patron behavior). While bodies are positioned close to furniture, there is no unambiguous, severe clipping, T-posing, or texture corruption that clearly exceeds normal game physics/animation bounds.\",\n  \"is_glitched\": false,\n  \"confidence\": 0.85,\n  \"glitch_type\": null,\n  \"explanation\": null\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0096__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A giant white debug sphere is erroneously attached to and clipping through the character's left forearm/wrist.",
+      "latency_ms": 7560.34,
+      "prompt_tokens": 1256,
+      "completion_tokens": 121,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large, untextured white placeholder sphere is attached to or clipping through the character's left wrist/arm, and the character appears to be stuck in a neutral/T-pose stance. The sphere is clearly an unintended debug or placeholder geometry artifact.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A giant white debug sphere is erroneously attached to and clipping through the character's left forearm/wrist.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model is stuck in an un-animated A-pose with a large white debug/placeholder sphere embedded into his right arm.",
+      "latency_ms": 8584.63,
+      "prompt_tokens": 1256,
+      "completion_tokens": 114,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is stuck in an unnatural default A-pose / bind pose, and a large white placeholder/debug sphere is clipping through or attached to the character's right forearm.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character model is stuck in an un-animated A-pose with a large white debug/placeholder sphere embedded into his right arm.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ed38f074-283e-428d-bd2f-fb1aaf45c328",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The loadout drop crate is clipping through the solid floor and railing of the elevated metal walkway.",
+      "latency_ms": 7884.21,
+      "prompt_tokens": 1259,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The loadout drop crate in the center of the screen has clipped directly through the metal catwalk/walkway structure, with its upper half visible above the platform and its lower half protruding beneath it.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"The loadout drop crate is clipping through the solid floor and railing of the elevated metal walkway.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0094__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A massive white sphere object is clipping through the character's right arm, obscuring the forearm while the hand protrudes underneath.",
+      "latency_ms": 8665.67,
+      "prompt_tokens": 1256,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large, untextured white sphere is intersecting and attached to the character's right forearm, through which the hand protrudes. Additionally, the character appears stuck in an A-pose/reference pose with an improper mesh attachment/debug asset visible.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A massive white sphere object is clipping through the character's right arm, obscuring the forearm while the hand protrudes underneath.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1bbfbcc5-85ce-4bab-b206-d6219f3b3ff6",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is locked in a firearm-aiming/holding animation pose, but the weapon model is completely missing from their hands.",
+      "latency_ms": 24019.38,
+      "prompt_tokens": 1267,
+      "completion_tokens": 147,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The player character (a Bane faction henchman) is in a distinct two-handed rifle holding pose (trigger finger positioned on a missing grip, off-hand cupping an invisible barrel/handguard), but the weapon model has failed to render entirely. Additionally, there is severe stretching/untextured geometry visible under the character's left arm.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is locked in a firearm-aiming/holding animation pose, but the weapon model is completely missing from their hands.\"\n}"
+      }
+    },
+    {
+      "sample_id": "0fa250a7-d288-455b-b221-a74af7290ab4",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The player's first-person hands and arms failed to render, leaving the pistol floating detached in the center of the screen.",
+      "latency_ms": 12437.63,
+      "prompt_tokens": 1231,
+      "completion_tokens": 128,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The player is in first-person mode with the USP-S weapon drawn, but the player's hands and arms are completely missing, causing the gun to float unnaturally in mid-air. This is a clear viewmodel rendering/mesh glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The player's first-person hands and arms failed to render, leaving the pistol floating detached in the center of the screen.\"\n}"
+      }
+    },
+    {
+      "sample_id": "daac6df7-9684-4638-a987-221bbc20c9f0",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "ui",
+      "explanation": "The spectating interface displays unresolved placeholder/developer string tokens ('WatchPlayerName' in camelCase and 'Player Name') instead of the actual player's username or properly formatted localized text.",
+      "latency_ms": 15528.45,
+      "prompt_tokens": 1267,
+      "completion_tokens": 139,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The HUD displays 'WatchPlayerName' in camelCase format inside a prompt box at the bottom center, and a spectator/calling card on the right displaying the placeholder string 'Player Name', indicating unlocalized or unresolved developer string keys leaking into the UI.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"UI_DEFECT\",\n  \"explanation\": \"The spectating interface displays unresolved placeholder/developer string tokens ('WatchPlayerName' in camelCase and 'Player Name') instead of the actual player's username or properly formatted localized text.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0071__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A large untextured white sphere is erroneously clipping through the character's chest and jacket.",
+      "latency_ms": 6642.83,
+      "prompt_tokens": 1256,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A prominent, smooth white sphere is clipping directly through the front of the character's torso and jacket. This appears to be a debug shape, untextured placeholder, or misplaced asset erroneously intersecting with the character model.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large untextured white sphere is erroneously clipping through the character's chest and jacket.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0096__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is frozen in an A-pose rather than playing standard idle or gameplay animations.",
+      "latency_ms": 7200.98,
+      "prompt_tokens": 1256,
+      "completion_tokens": 127,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in a default A-pose (reference bind pose) with arms extended at a 45-degree angle, indicating a failure to load or trigger skeletal animations. Additionally, there is a large, untextured, completely flat white geometry block directly behind the character.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is frozen in an A-pose rather than playing standard idle or gameplay animations.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0030__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is stuck in an unnatural A-pose, and an untextured white placeholder rectangle is floating mid-air casting a shadow.",
+      "latency_ms": 8284.49,
+      "prompt_tokens": 1256,
+      "completion_tokens": 133,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character is frozen in a default A-pose (arms angled outward in a bind pose). Additionally, there is a large, untextured white rectangular plane hovering above the character that casts a shadow onto the ground, indicating an unfinished or misplaced developer asset/missing texture defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is stuck in an unnatural A-pose, and an untextured white placeholder rectangle is floating mid-air casting a shadow.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0077__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A large white debug/placeholder sphere is erroneously clipped directly into the character's chest, and the character appears stuck in an un-animated reference pose (A-pose).",
+      "latency_ms": 7251.23,
+      "prompt_tokens": 1256,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A character model is stuck in an A-pose with a large, untextured white sphere intersecting directly through their chest/torso, which is an obvious clipping and placeholder/debug asset defect.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A large white debug/placeholder sphere is erroneously clipped directly into the character's chest, and the character appears stuck in an un-animated reference pose (A-pose).\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0064__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "The character is stuck in a default A-pose bind pose without active gameplay animation, accompanied by a misplaced or untextured white plane behind the model.",
+      "latency_ms": 7615.47,
+      "prompt_tokens": 1256,
+      "completion_tokens": 134,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model is stuck in an unnatural reference/A-pose with arms stiffly extended and unposed hands. Additionally, an untextured/debug white square plane is visible directly behind the character, indicating a development/debug asset or broken mesh/animation state.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"ANIMATION_POSE\",\n  \"explanation\": \"The character is stuck in a default A-pose bind pose without active gameplay animation, accompanied by a misplaced or untextured white plane behind the model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0090__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A massive white debug/placeholder cube is embedded in and clipping through the character's body and right arm.",
+      "latency_ms": 10082.56,
+      "prompt_tokens": 1256,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"A large untextured white placeholder cube is clipping directly into the character's torso and right arm, with the hand detaching/protruding beneath it. This indicates a missing asset or placeholder mesh bug clipping through the model.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"CLIPPING\",\n  \"explanation\": \"A massive white debug/placeholder cube is embedded in and clipping through the character's body and right arm.\"\n}"
+      }
+    }
+  ]
+}

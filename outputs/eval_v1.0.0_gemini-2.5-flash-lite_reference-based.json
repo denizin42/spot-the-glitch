@@ -1,0 +1,2012 @@
+{
+  "artifact_version": "v1.0.0",
+  "model": "gemini-2.5-flash-lite",
+  "paradigm": "reference-based",
+  "dataset_samples": 150,
+  "accuracy": 0.6266666666666667,
+  "false_positive_rate": 0.1831,
+  "false_negative_rate": 0.5443,
+  "precision": 0.7347,
+  "recall": 0.4557,
+  "specificity": 0.8169,
+  "f1": 0.5625,
+  "total_samples": 150,
+  "tp": 36,
+  "fp": 13,
+  "tn": 58,
+  "fn": 43,
+  "total_images": 150,
+  "total_prompt_tokens": 49350,
+  "total_completion_tokens": 13501,
+  "total_cost_usd": 0.010335,
+  "cost_per_image_usd": 6.9e-05,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 34,
+      "detected": 16,
+      "missed": 18,
+      "recall": 0.47058823529411764
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 45,
+      "detected": 20,
+      "missed": 25,
+      "recall": 0.4444444444444444
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "5c35a74b-68fc-4479-a7b2-b3417b174f3c",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the building's wall in the foreground is incorrect, causing a visual artifact. This suggests a potential issue with how the texture is being applied to the 3D model.",
+      "latency_ms": 22305.07,
+      "prompt_tokens": 329,
+      "completion_tokens": 115,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall of the building on the left side of the image is distorted and appears to be stretched or warped.\",\n  \"explanation\": \"The texture mapping on the building's wall in the foreground is incorrect, causing a visual artifact. This suggests a potential issue with how the texture is being applied to the 3D model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "a141571c-d254-47b8-b2b1-bf863c49487a",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture on the table in the foreground is significantly distorted, showing a warped and stretched pattern. This is a clear indication of a texture mapping glitch, where the image texture is not aligned or applied correctly to the surface of the 3D object.",
+      "latency_ms": 12896.1,
+      "prompt_tokens": 329,
+      "completion_tokens": 153,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the table in the center of the image is distorted and appears to be stretched or warped, creating an unnatural visual effect. This is likely a texture mapping issue where the texture is not being applied correctly to the 3D model of the table.\",\n  \"explanation\": \"The texture on the table in the foreground is significantly distorted, showing a warped and stretched pattern. This is a clear indication of a texture mapping glitch, where the image texture is not aligned or applied correctly to the surface of the 3D object.\"\n}"
+      }
+    },
+    {
+      "sample_id": "9237fc2f-bc3a-44f2-bfd4-84deafa03ddf",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The wallpaper texture on the back wall of the jewelry store exhibits significant visual anomalies in the test frame. The repeating pattern is stretched and distorted in a way that is not present in the reference frame, indicating a potential texture mapping or rendering issue.",
+      "latency_ms": 28680.09,
+      "prompt_tokens": 329,
+      "completion_tokens": 139,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall behind the counter is distorted and appears to be stretched or misaligned in the test frame compared to the reference frame. Specifically, the green patterned wallpaper shows a noticeable warping effect.\",\n  \"explanation\": \"The wallpaper texture on the back wall of the jewelry store exhibits significant visual anomalies in the test frame. The repeating pattern is stretched and distorted in a way that is not present in the reference frame, indicating a potential texture mapping or rendering issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "3fe55cfe-0c58-4976-9b63-ea847253bb9b",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches or anomalies were detected.",
+      "latency_ms": 10175.6,
+      "prompt_tokens": 329,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4ce3574e-90f5-4b0e-819e-5bcf1ea771bb",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 19224.87,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "914a926d-82e2-4a4a-be9b-6c01386b331e",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 18420.89,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4e421689-0339-4281-9f30-a57ad0de5310",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies, rendering errors, or unexpected visual changes were detected.",
+      "latency_ms": 16453.19,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies, rendering errors, or unexpected visual changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4db96149-f2d9-4fd5-b745-9636a4434d72",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 23121.14,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c8342213-a97d-4440-98ba-a6ff599dcc8a",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies or glitches were detected.",
+      "latency_ms": 22375.56,
+      "prompt_tokens": 329,
+      "completion_tokens": 75,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies or glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "0345953a-6fd8-43b1-b69d-6c9f78000d6b",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected visual elements were detected.",
+      "latency_ms": 9968.46,
+      "prompt_tokens": 329,
+      "completion_tokens": 76,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected visual elements were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0080__lbl1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 23807.34,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0061__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 47934.88,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0047__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.",
+      "latency_ms": 36124.71,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The cube in the test frame exhibits incorrect texture mapping, resulting in a distorted and unnatural appearance compared to the clean reference frame where the texture is applied uniformly.",
+      "latency_ms": 32788.03,
+      "prompt_tokens": 329,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the cube is not mapped correctly, showing a distorted pattern.\",\n  \"explanation\": \"The cube in the test frame exhibits incorrect texture mapping, resulting in a distorted and unnatural appearance compared to the clean reference frame where the texture is applied uniformly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cc823d6a-c60c-4db2-acfb-6d8f45fc7ecb",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The pants of the survivor being carried by the killer exhibit significant texture warping and stretching, which is not present in the reference image. This indicates a potential texture mapping issue.",
+      "latency_ms": 10877.23,
+      "prompt_tokens": 329,
+      "completion_tokens": 105,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the survivor's pants is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The pants of the survivor being carried by the killer exhibit significant texture warping and stretching, which is not present in the reference image. This indicates a potential texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ec591355-7a45-499a-abef-e5998b278c73",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The corrugated metal wall on the right side of the image exhibits significant texture mapping issues in the test frame. The repeating pattern of the corrugation is warped and stretched in a way that is not present in the reference frame, indicating a rendering or texture loading problem.",
+      "latency_ms": 25015.7,
+      "prompt_tokens": 329,
+      "completion_tokens": 131,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the corrugated metal wall is distorted and appears to be stretched or misaligned in the test frame compared to the reference frame.\",\n  \"explanation\": \"The corrugated metal wall on the right side of the image exhibits significant texture mapping issues in the test frame. The repeating pattern of the corrugation is warped and stretched in a way that is not present in the reference frame, indicating a rendering or texture loading problem.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0044__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a cube with a textured surface, while the test image displays a solid white cube. This indicates a texture mapping issue where the texture is either missing or not being applied correctly to the cube's geometry.",
+      "latency_ms": 48248.55,
+      "prompt_tokens": 329,
+      "completion_tokens": 120,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the cube is not mapped correctly, causing it to appear as a solid white surface with no discernible features.\",\n  \"explanation\": \"The reference image shows a cube with a textured surface, while the test image displays a solid white cube. This indicates a texture mapping issue where the texture is either missing or not being applied correctly to the cube's geometry.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0099__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the pants of the left character is incorrect. It appears to be a mirrored version of the texture on the right character's pants, creating an unnatural and duplicated appearance. This suggests a potential issue with how the texture was applied or loaded for that specific asset.",
+      "latency_ms": 28097.92,
+      "prompt_tokens": 329,
+      "completion_tokens": 133,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the pants of the left character is mirrored and appears to be a duplicate of the right character's pants texture.\",\n  \"explanation\": \"The texture mapping on the pants of the left character is incorrect. It appears to be a mirrored version of the texture on the right character's pants, creating an unnatural and duplicated appearance. This suggests a potential issue with how the texture was applied or loaded for that specific asset.\"\n}"
+      }
+    },
+    {
+      "sample_id": "96e914e7-3a7f-4c4c-9d77-42c75b3b3ce1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame, with no rendering errors, texture issues, or graphical anomalies detected.",
+      "latency_ms": 28151.84,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No visual discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame, with no rendering errors, texture issues, or graphical anomalies detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "5c668c73-0770-4aa8-977f-8bf7f9fc7c01",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 20597.22,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "json\n{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}\n"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0070__lbl1",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.",
+      "latency_ms": 44491.86,
+      "prompt_tokens": 329,
+      "completion_tokens": 75,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "2313eb60-1cd9-4008-8799-acd0ceb95738",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 23393.79,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0069__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The test frame shows a white sphere that lacks proper shading and appears flat, indicating a potential issue with texture mapping or lighting applied to the object. The reference frame displays a sphere with realistic lighting and shading, suggesting it is correctly rendered.",
+      "latency_ms": 29207.65,
+      "prompt_tokens": 329,
+      "completion_tokens": 137,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white sphere object is not rendered correctly. It appears to be a flat, untextured sphere, whereas in the reference image, it has shading and appears to be a 3D object.\",\n  \"explanation\": \"The test frame shows a white sphere that lacks proper shading and appears flat, indicating a potential issue with texture mapping or lighting applied to the object. The reference frame displays a sphere with realistic lighting and shading, suggesting it is correctly rendered.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0014__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame.",
+      "latency_ms": 31807.12,
+      "prompt_tokens": 329,
+      "completion_tokens": 65,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "27deabcd-c07a-4718-aea5-4167e38f1aa3",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 15188.22,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0020__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions are present.",
+      "latency_ms": 44915.94,
+      "prompt_tokens": 329,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No significant visual differences were detected.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "dcc10ead-fdfa-4ad6-b9aa-194947c69957",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "The red shed on the left side of the image exhibits significant texture warping and misalignment in the test frame. This is particularly noticeable on the wooden planks and metal trim, which appear stretched and incorrectly mapped, indicating a potential texture mapping glitch.",
+      "latency_ms": 35048.28,
+      "prompt_tokens": 329,
+      "completion_tokens": 124,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the red shed is distorted and appears to be stretched or misaligned in the test frame compared to the reference frame.\",\n  \"explanation\": \"The red shed on the left side of the image exhibits significant texture warping and misalignment in the test frame. This is particularly noticeable on the wooden planks and metal trim, which appear stretched and incorrectly mapped, indicating a potential texture mapping glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ebff913c-f614-4efd-8796-11252ef186b1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies or glitches were detected when comparing the test frame to the reference clean frame. The scene, including the characters, vehicles, and environment, appears consistent.",
+      "latency_ms": 55772.16,
+      "prompt_tokens": 329,
+      "completion_tokens": 95,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference clean frame.\",\n  \"explanation\": \"No visual anomalies or glitches were detected when comparing the test frame to the reference clean frame. The scene, including the characters, vehicles, and environment, appears consistent.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8c09fe33-7cec-4c7c-a82a-f6c6a220fca9",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "ui",
+      "explanation": "The chat messages displayed in the window are not identical. In the reference image, the chat messages are \"Haruka\u7c73\u4e86\", \"\u4f60\u4eec\u660e\u5e74\u5c31\u8981\u5347\u5b66\u8003\u8bd5\u4e86\", \"\u4e0d\u7ba1\u662f\u4f60\u4eec\u662f\u604b\u4eba\u4e5f\u597d\uff0c\u8fd8\u662f\u6240\u8c13\u7684\u670b\u53cb\", \"\u6211\u662f\u5979\u7684\u76d1\u62a4\u4eba\uff0c\u5979\u5bf9\u4f60\uff0c\u4f60\u90fd\u662f\u4e00\u4e2a\u5173\u952e\u7684\u65f6\u671f\", and \"\u6211\u4e0d\u5e0c\u671b\u4f60\u5f71\u54cd\u5979\u505a\u51fa\u9009\u62e9\". In the test image, the chat messages are \"Haruka\u7c73\u4e86\", \"\u4f60\u4eec\u660e\u5e74\u5c31\u8981\u5347\u5b66\u8003\u8bd5\u4e86\", \"\u4e0d\u7ba1\u662f\u4f60\u4eec\u662f\u604b\u4eba\u4e5f\u597d\uff0c\u8fd8\u662f\u6240\u8c13\u7684\u670b\u53cb\", \"\u6211\u662f\u5979\u7684\u76d1\u62a4\u4eba\uff0c\u5bf9\u5979\u4f60\uff0c\u4f60\u90fd\u662f\u4e00\u4e2a\u5173\u952e\u7684\u65f6\u671f\", and \"\u6211\u4e0d\u5e0c\u671b\u4f60\u5f71\u54cd\u5979\u505a\u51fa\u9009\u62e9\". The third message has a slight difference in wording.",
+      "latency_ms": 72057.87,
+      "prompt_tokens": 329,
+      "completion_tokens": 213,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"text_rendering\",\n  \"discrepancy\": \"The text in the chat window is different between the two images.\",\n  \"explanation\": \"The chat messages displayed in the window are not identical. In the reference image, the chat messages are \\\"Haruka\u7c73\u4e86\\\", \\\"\u4f60\u4eec\u660e\u5e74\u5c31\u8981\u5347\u5b66\u8003\u8bd5\u4e86\\\", \\\"\u4e0d\u7ba1\u662f\u4f60\u4eec\u662f\u604b\u4eba\u4e5f\u597d\uff0c\u8fd8\u662f\u6240\u8c13\u7684\u670b\u53cb\\\", \\\"\u6211\u662f\u5979\u7684\u76d1\u62a4\u4eba\uff0c\u5979\u5bf9\u4f60\uff0c\u4f60\u90fd\u662f\u4e00\u4e2a\u5173\u952e\u7684\u65f6\u671f\\\", and \\\"\u6211\u4e0d\u5e0c\u671b\u4f60\u5f71\u54cd\u5979\u505a\u51fa\u9009\u62e9\\\". In the test image, the chat messages are \\\"Haruka\u7c73\u4e86\\\", \\\"\u4f60\u4eec\u660e\u5e74\u5c31\u8981\u5347\u5b66\u8003\u8bd5\u4e86\\\", \\\"\u4e0d\u7ba1\u662f\u4f60\u4eec\u662f\u604b\u4eba\u4e5f\u597d\uff0c\u8fd8\u662f\u6240\u8c13\u7684\u670b\u53cb\\\", \\\"\u6211\u662f\u5979\u7684\u76d1\u62a4\u4eba\uff0c\u5bf9\u5979\u4f60\uff0c\u4f60\u90fd\u662f\u4e00\u4e2a\u5173\u952e\u7684\u65f6\u671f\\\", and \\\"\u6211\u4e0d\u5e0c\u671b\u4f60\u5f71\u54cd\u5979\u505a\u51fa\u9009\u62e9\\\". The third message has a slight difference in wording.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1380b835-76aa-413f-a4cd-56f459dcfee9",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The character's left arm is significantly elongated and appears to be unnaturally bent, with the skin texture stretched in a way that is not physically plausible. This suggests a rendering or animation glitch where the arm's mesh or texture coordinates are not being processed correctly.",
+      "latency_ms": 54275.61,
+      "prompt_tokens": 329,
+      "completion_tokens": 124,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The character's left arm appears to be stretched and distorted, with its texture mapping incorrectly applied.\",\n  \"explanation\": \"The character's left arm is significantly elongated and appears to be unnaturally bent, with the skin texture stretched in a way that is not physically plausible. This suggests a rendering or animation glitch where the arm's mesh or texture coordinates are not being processed correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8d8156fa-d239-46b3-a39d-6ab4654f93d6",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches were detected.",
+      "latency_ms": 47945.62,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "413f00c2-9616-4122-b56a-1620b7330cee",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 56269.99,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0058__lbl1",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 78163.85,
+      "prompt_tokens": 329,
+      "completion_tokens": 64,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0004__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions were detected.",
+      "latency_ms": 113527.69,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0013__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 71853.49,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "106a1abc-fade-45ed-bdd4-ad0898892f89",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the character's back is incorrect in the test frame, leading to a visually unappealing and distorted appearance. The reference frame shows a clean and correctly applied texture.",
+      "latency_ms": 35865.2,
+      "prompt_tokens": 329,
+      "completion_tokens": 129,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the back of the giant character is distorted and appears to be stretched or warped in the test frame compared to the reference frame. This is particularly noticeable on the shoulder and upper back muscles.\",\n  \"explanation\": \"The texture mapping on the character's back is incorrect in the test frame, leading to a visually unappealing and distorted appearance. The reference frame shows a clean and correctly applied texture.\"\n}"
+      }
+    },
+    {
+      "sample_id": "281cff19-daec-42e0-859d-2fbc7bcfa137",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 42528.18,
+      "prompt_tokens": 329,
+      "completion_tokens": 60,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "e9d2a3e4-7637-4042-8164-b2c3773ea5df",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The wall texture on the left side of the image in the test frame is significantly different from the reference frame. It appears to be stretched and warped, indicating a potential texture mapping issue or a rendering artifact.",
+      "latency_ms": 25056.87,
+      "prompt_tokens": 329,
+      "completion_tokens": 111,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall on the left side of the image appears to be stretched and distorted.\",\n  \"explanation\": \"The wall texture on the left side of the image in the test frame is significantly different from the reference frame. It appears to be stretched and warped, indicating a potential texture mapping issue or a rendering artifact.\"\n}"
+      }
+    },
+    {
+      "sample_id": "33851324-d960-47d3-af5b-7e91a75d4707",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames.",
+      "latency_ms": 60669.0,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "3acd7d34-0e81-40e5-88e5-084c75535a8c",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 36225.61,
+      "prompt_tokens": 329,
+      "completion_tokens": 60,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "722d5551-d779-4409-aac2-177901443ec5",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "ui",
+      "explanation": "The text \"\u654c\u65b9\u5df2\u6295\u964d!\" (The enemy has surrendered!) appears as a notification in the center of the screen in Image 2, indicating a game event. This text is not present in Image 1, which shows the game in a different state or before this event occurred. This is not a visual glitch but rather a change in game state.",
+      "latency_ms": 40902.33,
+      "prompt_tokens": 329,
+      "completion_tokens": 158,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"text_rendering\",\n  \"discrepancy\": \"The text \\\"\u654c\u65b9\u5df2\u6295\u964d!\\\" is displayed in the center of the screen in Image 2, but it is not present in Image 1.\",\n  \"explanation\": \"The text \\\"\u654c\u65b9\u5df2\u6295\u964d!\\\" (The enemy has surrendered!) appears as a notification in the center of the screen in Image 2, indicating a game event. This text is not present in Image 1, which shows the game in a different state or before this event occurred. This is not a visual glitch but rather a change in game state.\"\n}"
+      }
+    },
+    {
+      "sample_id": "51d0da2c-11d1-46da-a03d-5c7b3845c124",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. All elements, including characters, environment, UI, and text, are rendered correctly and in the same positions.",
+      "latency_ms": 19281.09,
+      "prompt_tokens": 329,
+      "completion_tokens": 88,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No visual discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. All elements, including characters, environment, UI, and text, are rendered correctly and in the same positions.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ced5c70f-bc84-4630-b822-d45ba1b7b24f",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame and reference frame are visually identical, showing no signs of graphical glitches or rendering errors.",
+      "latency_ms": 82265.5,
+      "prompt_tokens": 329,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"The test frame and reference frame are visually identical, showing no signs of graphical glitches or rendering errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "f79ab12c-0511-4ede-9b3e-115ee06e1410",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No anomalies or graphical errors were detected.",
+      "latency_ms": 56603.13,
+      "prompt_tokens": 329,
+      "completion_tokens": 74,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No anomalies or graphical errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0091__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a clean and consistent texture on the character's jacket. The test image exhibits significant texture mapping issues, with the fabric appearing stretched and distorted, indicating a rendering or asset loading glitch.",
+      "latency_ms": 106695.55,
+      "prompt_tokens": 329,
+      "completion_tokens": 126,
+      "metadata": {
+        "raw_response": "{\n\"is_glitched\": true,\n\"confidence\": 1.0,\n\"glitch_type\": \"texture_mapping\",\n\"discrepancy\": \"The texture on the character's jacket is distorted and appears to be stretched in several areas, particularly around the shoulders and arms. The pattern of the fabric is not consistent and shows unnatural warping.\",\n\"explanation\": \"The reference image shows a clean and consistent texture on the character's jacket. The test image exhibits significant texture mapping issues, with the fabric appearing stretched and distorted, indicating a rendering or asset loading glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0044__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No visual glitches or anomalies were detected.",
+      "latency_ms": 77674.98,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No visual glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0023__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected changes were detected.",
+      "latency_ms": 156506.56,
+      "prompt_tokens": 329,
+      "completion_tokens": 75,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "755842ae-7157-41d3-97c1-b8d26487cc8d",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The ropes in the wrestling ring exhibit significant texture mapping issues in the test frame. They appear stretched, warped, and misaligned, deviating from the clean and consistent texture seen in the reference frame. This indicates a rendering or texture loading problem.",
+      "latency_ms": 42882.09,
+      "prompt_tokens": 329,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the ropes is distorted and appears to be stretched or misaligned in the test frame compared to the reference frame.\",\n  \"explanation\": \"The ropes in the wrestling ring exhibit significant texture mapping issues in the test frame. They appear stretched, warped, and misaligned, deviating from the clean and consistent texture seen in the reference frame. This indicates a rendering or texture loading problem.\"\n}"
+      }
+    },
+    {
+      "sample_id": "2c8d66f6-a61a-44c9-aea6-7f466038a233",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The test frame exhibits significant aliasing on the grass and track edge textures, creating a pixelated and jagged appearance. This is not present in the reference frame, indicating a visual glitch.",
+      "latency_ms": 8230.31,
+      "prompt_tokens": 329,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_aliasing\",\n  \"discrepancy\": \"The texture on the grass and the track edge is aliased and appears jagged in the test frame, whereas it is smooth in the reference frame.\",\n  \"explanation\": \"The test frame exhibits significant aliasing on the grass and track edge textures, creating a pixelated and jagged appearance. This is not present in the reference frame, indicating a visual glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8030230e-b284-4bbc-9772-7337e0d77f91",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames.",
+      "latency_ms": 8766.96,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "a1fddfdc-bc74-4174-9fb6-4eeb9fbab2ae",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture on the concrete wall in the foreground, specifically on the left side of the image, is significantly distorted and stretched compared to the reference image. This indicates a potential texture mapping or rendering issue.",
+      "latency_ms": 20140.88,
+      "prompt_tokens": 329,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall to the left of the image is distorted and appears to be stretched.\",\n  \"explanation\": \"The texture on the concrete wall in the foreground, specifically on the left side of the image, is significantly distorted and stretched compared to the reference image. This indicates a potential texture mapping or rendering issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c9881167-c07a-4117-84ab-baebbdf10f24",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The wolf's fur texture is significantly different between the two frames. In the test frame, the fur appears stretched and warped, particularly around the head and neck area. This suggests a texture mapping or rendering artifact, as the underlying geometry seems to be the same, but the applied texture is distorted. The reference frame shows a natural and consistent fur texture.",
+      "latency_ms": 22746.83,
+      "prompt_tokens": 329,
+      "completion_tokens": 178,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wolf's fur appears to be stretched and distorted in the test frame compared to the reference frame. Specifically, the fur around the wolf's head and neck shows a significant amount of warping and unnatural patterns, indicating a potential issue with texture mapping or rendering.\",\n  \"explanation\": \"The wolf's fur texture is significantly different between the two frames. In the test frame, the fur appears stretched and warped, particularly around the head and neck area. This suggests a texture mapping or rendering artifact, as the underlying geometry seems to be the same, but the applied texture is distorted. The reference frame shows a natural and consistent fur texture.\"\n}"
+      }
+    },
+    {
+      "sample_id": "db4149f4-2871-4ba7-bbdc-cdcac3c6eebf",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 44953.31,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "fdbfaed3-6e59-4bcf-87dd-2902484c02d5",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The hat texture on the character on the left side of the pool table is not rendering correctly in the test frame. It appears stretched and warped compared to the reference frame, indicating a potential texture mapping issue.",
+      "latency_ms": 9874.14,
+      "prompt_tokens": 329,
+      "completion_tokens": 116,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the hat of the character on the left side of the pool table is distorted and appears to be stretched.\",\n  \"explanation\": \"The hat texture on the character on the left side of the pool table is not rendering correctly in the test frame. It appears stretched and warped compared to the reference frame, indicating a potential texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c780adf8-9511-4b2c-82e9-b54a894ec868",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame matches the reference clean frame exactly. No visual anomalies or glitches were detected.",
+      "latency_ms": 16679.67,
+      "prompt_tokens": 329,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference clean frame.\",\n  \"explanation\": \"The test frame matches the reference clean frame exactly. No visual anomalies or glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "240a3f9b-bb06-4bfc-9549-c27c96e3c16a",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies or glitches were detected.",
+      "latency_ms": 12318.02,
+      "prompt_tokens": 329,
+      "completion_tokens": 71,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies or glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "39737a42-878a-4511-80c4-089b8bb17a6b",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The ground texture in the test frame exhibits significant stretching and warping, particularly in the lower left and central areas. This is not present in the reference frame, indicating a visual glitch. The overall scene and character models appear consistent, so the issue is localized to the ground texture.",
+      "latency_ms": 17475.11,
+      "prompt_tokens": 329,
+      "completion_tokens": 142,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the ground in the foreground appears to be stretched and distorted in the test frame compared to the reference frame. This suggests a potential issue with texture mapping or UV coordinates.\",\n  \"explanation\": \"The ground texture in the test frame exhibits significant stretching and warping, particularly in the lower left and central areas. This is not present in the reference frame, indicating a visual glitch. The overall scene and character models appear consistent, so the issue is localized to the ground texture.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0060__lbl1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 85219.78,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0095__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 27564.36,
+      "prompt_tokens": 329,
+      "completion_tokens": 68,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "732807dc-02dc-4b8c-be36-9561938e1b9d",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 10130.05,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0085__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the character's pants in the test frame appears to be stretched and misaligned compared to the reference frame, indicating a potential rendering glitch.",
+      "latency_ms": 35888.5,
+      "prompt_tokens": 329,
+      "completion_tokens": 96,
+      "metadata": {
+        "raw_response": "{\n\"is_glitched\": true,\n\"confidence\": 1.0,\n\"glitch_type\": \"texture_mapping\",\n\"discrepancy\": \"The texture on the character's pants is not aligned correctly, causing a distorted appearance.\",\n\"explanation\": \"The texture mapping on the character's pants in the test frame appears to be stretched and misaligned compared to the reference frame, indicating a potential rendering glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0030__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 28445.72,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0043__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "other",
+      "explanation": "The test frame (Image 2) shows the character with their left arm completely missing, while the reference frame (Image 1) shows the character with both arms present and holding a box.",
+      "latency_ms": 42595.35,
+      "prompt_tokens": 329,
+      "completion_tokens": 103,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"object_missing\",\n  \"discrepancy\": \"The character's left arm is missing in the test frame.\",\n  \"explanation\": \"The test frame (Image 2) shows the character with their left arm completely missing, while the reference frame (Image 1) shows the character with both arms present and holding a box.\"\n}"
+      }
+    },
+    {
+      "sample_id": "edbe102d-237c-4455-af63-46329d9f4cec",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The wall texture in the reference image is consistent and appears as intended. In the test image, the texture on the wall, particularly in the upper right quadrant, shows significant distortion, with lines appearing stretched and misaligned. This indicates a potential texture mapping issue.",
+      "latency_ms": 19121.47,
+      "prompt_tokens": 329,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall behind the player is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The wall texture in the reference image is consistent and appears as intended. In the test image, the texture on the wall, particularly in the upper right quadrant, shows significant distortion, with lines appearing stretched and misaligned. This indicates a potential texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1e279b3a-9fde-4536-b0fd-44df1263a9f7",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.",
+      "latency_ms": 16632.51,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "d4f38fde-33e6-44b2-b002-d499d2b79d23",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame, indicating no graphical glitches.",
+      "latency_ms": 50770.11,
+      "prompt_tokens": 329,
+      "completion_tokens": 71,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No visual differences found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame, indicating no graphical glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "e71c46f3-dbe7-4cc2-b352-d9b13685336e",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 15303.0,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "297ee3d5-77be-4644-b297-cbe1c45c96a6",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames. The content, layout, and details are consistent.",
+      "latency_ms": 9044.39,
+      "prompt_tokens": 329,
+      "completion_tokens": 84,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference clean frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames. The content, layout, and details are consistent.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0027__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "none",
+      "latency_ms": 28771.61,
+      "prompt_tokens": 329,
+      "completion_tokens": 53,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"none\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0018__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 39825.92,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0059__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions are present.",
+      "latency_ms": 111672.3,
+      "prompt_tokens": 329,
+      "completion_tokens": 81,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No significant visual differences were detected.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "fee1a070-3dd8-444a-b9d7-06cb7e334393",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame.",
+      "latency_ms": 8877.02,
+      "prompt_tokens": 329,
+      "completion_tokens": 63,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "9fe28888-7e78-4cc8-9053-c4530d8eb42a",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The billboard in the background, which should display a clear image, shows a warped and distorted texture in the test frame. This indicates a potential issue with how the texture is being applied to the 3D model.",
+      "latency_ms": 13109.32,
+      "prompt_tokens": 329,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the billboard in the background is distorted and appears to be stretched or incorrectly mapped in the test frame compared to the reference frame.\",\n  \"explanation\": \"The billboard in the background, which should display a clear image, shows a warped and distorted texture in the test frame. This indicates a potential issue with how the texture is being applied to the 3D model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0088__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 74647.61,
+      "prompt_tokens": 329,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "640ac9e4-d4e2-476e-a052-aebd4b439592",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The flag in the top right corner of the image displays a significant visual artifact. The pattern on the flag is severely distorted, appearing stretched and warped, which is not present in the reference image. This indicates a texture mapping issue where the texture is not being applied correctly to the 3D model of the flag.",
+      "latency_ms": 34567.39,
+      "prompt_tokens": 329,
+      "completion_tokens": 135,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the flag in the top right corner is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The flag in the top right corner of the image displays a significant visual artifact. The pattern on the flag is severely distorted, appearing stretched and warped, which is not present in the reference image. This indicates a texture mapping issue where the texture is not being applied correctly to the 3D model of the flag.\"\n}"
+      }
+    },
+    {
+      "sample_id": "fb49a2a3-3330-43cd-8387-626bdb564e48",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies or differences were detected between the test frame and the reference frame. The scene, including the holographic projections, character model, and environment, are consistent.",
+      "latency_ms": 28904.19,
+      "prompt_tokens": 329,
+      "completion_tokens": 94,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual anomalies or differences were detected between the test frame and the reference frame. The scene, including the holographic projections, character model, and environment, are consistent.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0097__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches were detected.",
+      "latency_ms": 40217.96,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "c0f99dda-d52a-4156-afc1-18e5d90c6295",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture on the stone structure in the reference image is clear and shows a repeating pattern. In the test image, this pattern is significantly distorted, stretched, and appears to be incorrectly applied to the geometry of the structure, indicating a texture mapping glitch.",
+      "latency_ms": 12027.63,
+      "prompt_tokens": 329,
+      "completion_tokens": 124,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the stone structure to the right of the character is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The texture on the stone structure in the reference image is clear and shows a repeating pattern. In the test image, this pattern is significantly distorted, stretched, and appears to be incorrectly applied to the geometry of the structure, indicating a texture mapping glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "9df85f93-e638-4b7b-a153-eb4fdbdd6ab6",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The rocks on the left side of the image, particularly in the foreground, exhibit significant texture warping and stretching compared to the reference image. This suggests an issue with how the texture is being applied to the 3D model.",
+      "latency_ms": 17570.76,
+      "prompt_tokens": 329,
+      "completion_tokens": 115,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the rocks in the foreground is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The rocks on the left side of the image, particularly in the foreground, exhibit significant texture warping and stretching compared to the reference image. This suggests an issue with how the texture is being applied to the 3D model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0059__lbl1",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 82567.56,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0052__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical glitches, artifacts, or unexpected changes were detected.",
+      "latency_ms": 40883.06,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical glitches, artifacts, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7f5a810b-91b8-452b-8770-7dfb418e8904",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The visual difference is primarily in the texture mapping of the large, dark tentacles. In the test frame, the texture, which includes circular patterns resembling eyes, is stretched and warped, losing its intended circular shape and appearing elongated along the length of the tentacles. This suggests an issue with how the texture is being applied to the 3D model of the tentacles.",
+      "latency_ms": 17857.35,
+      "prompt_tokens": 329,
+      "completion_tokens": 169,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the tentacles appears to be stretched and distorted in the test frame compared to the reference frame. Specifically, the eye-like patterns on the tentacles are elongated and appear to be misaligned with the curvature of the tentacles.\",\n  \"explanation\": \"The visual difference is primarily in the texture mapping of the large, dark tentacles. In the test frame, the texture, which includes circular patterns resembling eyes, is stretched and warped, losing its intended circular shape and appearing elongated along the length of the tentacles. This suggests an issue with how the texture is being applied to the 3D model of the tentacles.\"\n}"
+      }
+    },
+    {
+      "sample_id": "82a0b526-0b05-4f5d-8d97-27444bf739bf",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.",
+      "latency_ms": 37008.64,
+      "prompt_tokens": 329,
+      "completion_tokens": 76,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0060__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a white square object that appears to be a 3D object with some shading, suggesting it has depth and is interacting with light. The test frame shows a flat, unshaded white surface that does not appear to be a 3D object. This indicates a rendering or texture mapping issue with the object.",
+      "latency_ms": 33296.53,
+      "prompt_tokens": 329,
+      "completion_tokens": 154,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white square object held by the character is not rendered correctly. It appears to be a flat plane with incorrect shading and depth, rather than a solid cube or object with proper lighting.\",\n  \"explanation\": \"The reference image shows a white square object that appears to be a 3D object with some shading, suggesting it has depth and is interacting with light. The test frame shows a flat, unshaded white surface that does not appear to be a 3D object. This indicates a rendering or texture mapping issue with the object.\"\n}"
+      }
+    },
+    {
+      "sample_id": "8df69bca-5f66-4de2-b1f7-1b8a05920dd1",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.",
+      "latency_ms": 32018.84,
+      "prompt_tokens": 329,
+      "completion_tokens": 77,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0047__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The character on the left exhibits a texture difference in their pants between the reference and test frames. The camouflage pattern is significantly altered, indicating a potential texture mapping or asset loading issue.",
+      "latency_ms": 65808.43,
+      "prompt_tokens": 329,
+      "completion_tokens": 149,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the pants of the character on the left is different in Image 2 compared to Image 1. In Image 1, the pants have a camouflage pattern with white splotches, while in Image 2, the pants appear to have a more uniform dark color with some lighter speckles.\",\n  \"explanation\": \"The character on the left exhibits a texture difference in their pants between the reference and test frames. The camouflage pattern is significantly altered, indicating a potential texture mapping or asset loading issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7569a9a3-7c88-45c1-a9b5-05c3b780e759",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 44144.06,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0019__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or rendering errors were detected.",
+      "latency_ms": 44348.09,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "68112af7-7f0d-4999-989d-9d2168c9ae66",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 30927.0,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "b50c81eb-968c-4c23-bf1f-5d08ddbed2f8",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually consistent with the reference clean frame. No graphical anomalies, rendering errors, or unexpected visual changes are present.",
+      "latency_ms": 28219.11,
+      "prompt_tokens": 329,
+      "completion_tokens": 83,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No significant visual differences were detected.\",\n  \"explanation\": \"The test frame is visually consistent with the reference clean frame. No graphical anomalies, rendering errors, or unexpected visual changes are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0023__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame, indicating no graphical glitches.",
+      "latency_ms": 36899.06,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The images are identical.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame, indicating no graphical glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1c44f581-abe6-4eb4-ada6-3b340adaa7ad",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.",
+      "latency_ms": 58101.45,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0078__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.",
+      "latency_ms": 34328.28,
+      "prompt_tokens": 329,
+      "completion_tokens": 74,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancy found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "98834bb0-83bd-4b71-8e10-6e91c909a424",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a clean and correctly mapped texture on Ellie's jacket. The test frame exhibits significant texture warping and stretching, indicating a potential rendering or texture mapping issue.",
+      "latency_ms": 13392.52,
+      "prompt_tokens": 329,
+      "completion_tokens": 117,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on Ellie's jacket is distorted and appears to be stretched or misaligned, particularly on the right sleeve and the lower part of the jacket.\",\n  \"explanation\": \"The reference image shows a clean and correctly mapped texture on Ellie's jacket. The test frame exhibits significant texture warping and stretching, indicating a potential rendering or texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0000__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 32824.87,
+      "prompt_tokens": 329,
+      "completion_tokens": 64,
+      "metadata": {
+        "raw_response": "{\n\"is_glitched\": false,\n\"confidence\": 0.95,\n\"glitch_type\": \"none\",\n\"discrepancy\": \"no discrepancy\",\n\"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7ff6582f-fc75-4ef7-9071-5aed4dac1287",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference frame shows a normal texture on the ship's wheel, while the test frame displays a warped and distorted texture, indicating a potential texture mapping issue.",
+      "latency_ms": 22446.98,
+      "prompt_tokens": 329,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the ship's wheel is distorted and appears to be stretched or incorrectly mapped in the test frame.\",\n  \"explanation\": \"The reference frame shows a normal texture on the ship's wheel, while the test frame displays a warped and distorted texture, indicating a potential texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0097__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.",
+      "latency_ms": 75140.43,
+      "prompt_tokens": 329,
+      "completion_tokens": 77,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0073__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a character with a white, spherical object attached to their chest. The test image displays the same character and object, but the sphere appears to be a simple, untextured geometric shape, lacking any detail or shading that would be expected from a rendered object in a game environment. This suggests a potential issue with texture mapping or rendering of this specific asset.",
+      "latency_ms": 28675.36,
+      "prompt_tokens": 329,
+      "completion_tokens": 150,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white sphere on the character's chest is not properly textured or rendered, appearing as a flat, untextured object.\",\n  \"explanation\": \"The reference image shows a character with a white, spherical object attached to their chest. The test image displays the same character and object, but the sphere appears to be a simple, untextured geometric shape, lacking any detail or shading that would be expected from a rendered object in a game environment. This suggests a potential issue with texture mapping or rendering of this specific asset.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0063__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected changes were detected.",
+      "latency_ms": 31894.06,
+      "prompt_tokens": 329,
+      "completion_tokens": 75,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "a9c340f0-dc35-451f-8e20-0a43d56c8c0d",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "The camouflage pattern on the pants of the character in the foreground is not rendering correctly. It appears stretched and warped in certain areas, which is not consistent with the expected texture mapping in the reference image.",
+      "latency_ms": 30955.63,
+      "prompt_tokens": 329,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the pants of the character in the foreground is distorted and appears to be stretched or incorrectly mapped.\",\n  \"explanation\": \"The camouflage pattern on the pants of the character in the foreground is not rendering correctly. It appears stretched and warped in certain areas, which is not consistent with the expected texture mapping in the reference image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "b0958ad0-bf26-4168-97ef-8c40ab3c7293",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The license plate on the rear of the white car in the test frame displays a different design and color scheme than the license plate in the reference frame. This indicates a potential texture mapping issue or a change in asset rendering.",
+      "latency_ms": 15131.9,
+      "prompt_tokens": 329,
+      "completion_tokens": 128,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The license plate on the car in the test frame has a different texture compared to the reference frame. It appears to be a different design or has a graphical artifact.\",\n  \"explanation\": \"The license plate on the rear of the white car in the test frame displays a different design and color scheme than the license plate in the reference frame. This indicates a potential texture mapping issue or a change in asset rendering.\"\n}"
+      }
+    },
+    {
+      "sample_id": "f1d97402-5cf4-4fb0-bea8-5a4d62b499df",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the character's arm in the foreground is significantly distorted compared to the reference image. The pattern appears stretched and warped, indicating a rendering artifact rather than a deliberate design choice.",
+      "latency_ms": 33677.53,
+      "prompt_tokens": 329,
+      "completion_tokens": 142,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the character's left arm (the one in the foreground) appears to be stretched and distorted, particularly around the elbow and forearm area. This suggests a potential issue with how the texture is being applied or rendered onto the 3D model.\",\n  \"explanation\": \"The texture mapping on the character's arm in the foreground is significantly distorted compared to the reference image. The pattern appears stretched and warped, indicating a rendering artifact rather than a deliberate design choice.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0028__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 112175.36,
+      "prompt_tokens": 329,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "883c36ff-3d64-403f-9658-81bbe8ac95a1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame, indicating no graphical glitches.",
+      "latency_ms": 20746.77,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No visual differences found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame, indicating no graphical glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0018__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical glitches, texture issues, or rendering errors were detected.",
+      "latency_ms": 46152.92,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical glitches, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0026__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 54125.3,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "007e8302-c3a7-4fc0-bf1d-5d7e01e0ffc9",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "The texture mapping on the buildings and billboard in the background is significantly different between the reference and test frames. In the test frame, the textures appear stretched and warped, indicating a potential rendering or texture loading issue.",
+      "latency_ms": 34804.99,
+      "prompt_tokens": 329,
+      "completion_tokens": 130,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the building in the background appears to be stretched and distorted, particularly on the right side of the image. The billboard on the building also seems to have a distorted texture.\",\n  \"explanation\": \"The texture mapping on the buildings and billboard in the background is significantly different between the reference and test frames. In the test frame, the textures appear stretched and warped, indicating a potential rendering or texture loading issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0006__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or rendering errors were detected.",
+      "latency_ms": 49873.02,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0009__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No visual glitches or anomalies were detected.",
+      "latency_ms": 41778.37,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No visual glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0001__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.",
+      "latency_ms": 90952.11,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "023e3386-96ce-4550-aede-9b419d229c01",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies were detected between the reference and test frames.",
+      "latency_ms": 18460.01,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual anomalies were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0029__lbl0",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 42497.5,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "774be93f-e267-4523-a6b2-18bb9d4cdc5c",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.",
+      "latency_ms": 30478.52,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "191006f4-b89a-4974-bf76-279e4bb1c6b2",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected visual elements were detected.",
+      "latency_ms": 20404.93,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, rendering errors, or unexpected visual elements were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "7dc421fc-06aa-498a-a2e5-fa14cff14eb4",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The cup in the background, located to the left of the main character's head, exhibits a clear visual anomaly in the test frame. Its floral pattern is significantly distorted, appearing stretched and out of proportion, which is not present in the reference frame. This indicates a texture mapping issue.",
+      "latency_ms": 25146.29,
+      "prompt_tokens": 329,
+      "completion_tokens": 136,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the cup in the background is distorted and appears to be stretched or warped in the test frame compared to the reference frame.\",\n  \"explanation\": \"The cup in the background, located to the left of the main character's head, exhibits a clear visual anomaly in the test frame. Its floral pattern is significantly distorted, appearing stretched and out of proportion, which is not present in the reference frame. This indicates a texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "700142d3-105c-4d10-9618-7db1bc59539b",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The ground texture in front of the character on the far right is not aligned correctly with the ground geometry, creating a visual artifact.",
+      "latency_ms": 29880.18,
+      "prompt_tokens": 329,
+      "completion_tokens": 99,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the ground in front of the character on the far right is distorted and appears to be floating.\",\n  \"explanation\": \"The ground texture in front of the character on the far right is not aligned correctly with the ground geometry, creating a visual artifact.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0027__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions were detected.",
+      "latency_ms": 97738.71,
+      "prompt_tokens": 329,
+      "completion_tokens": 78,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies, texture issues, or model distortions were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0075__lbl1",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 45425.06,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "d91b0253-ce40-4830-a2c9-affedfdea17c",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. All UI elements, inventory items, character models, and background textures match perfectly.",
+      "latency_ms": 26916.83,
+      "prompt_tokens": 329,
+      "completion_tokens": 82,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. All UI elements, inventory items, character models, and background textures match perfectly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0083__lbl1",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.",
+      "latency_ms": 56828.91,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches or anomalies were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "350ee105-703d-401f-b2b2-73d65519de69",
+      "is_glitched": false,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 29124.21,
+      "prompt_tokens": 329,
+      "completion_tokens": 60,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0075__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a white cube with a consistent texture. The test frame displays the same cube, but it lacks any texture, appearing as a solid, untextured block. This indicates a potential issue with texture mapping or rendering of the object.",
+      "latency_ms": 36933.73,
+      "prompt_tokens": 329,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white cube object is not textured correctly and appears as a flat, untextured surface.\",\n  \"explanation\": \"The reference image shows a white cube with a consistent texture. The test frame displays the same cube, but it lacks any texture, appearing as a solid, untextured block. This indicates a potential issue with texture mapping or rendering of the object.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0016__lbl0",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The shadow on the ground is not accurately representing the object casting it. This indicates a potential issue with lighting or shadow rendering.",
+      "latency_ms": 93253.54,
+      "prompt_tokens": 329,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n\"is_glitched\": true,\n\"confidence\": 1.0,\n\"glitch_type\": \"texture_mapping\",\n\"discrepancy\": \"The shadow cast by the white board is distorted and does not match the shape of the board.\",\n\"explanation\": \"The shadow on the ground is not accurately representing the object casting it. This indicates a potential issue with lighting or shadow rendering.\"\n}"
+      }
+    },
+    {
+      "sample_id": "4c2bba8b-f9bb-4224-bc1c-56b53a5fca06",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.",
+      "latency_ms": 13515.88,
+      "prompt_tokens": 329,
+      "completion_tokens": 77,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "6e1d18db-3422-4e8a-8997-37935d9d57ca",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 40377.47,
+      "prompt_tokens": 329,
+      "completion_tokens": 64,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0008__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No glitches were detected.",
+      "latency_ms": 33863.44,
+      "prompt_tokens": 329,
+      "completion_tokens": 71,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0018__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.",
+      "latency_ms": 36014.3,
+      "prompt_tokens": 329,
+      "completion_tokens": 74,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical anomalies or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "66c7bf77-551a-459d-9376-3e08363d0069",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No anomalies or glitches were detected.",
+      "latency_ms": 34521.29,
+      "prompt_tokens": 329,
+      "completion_tokens": 74,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No anomalies or glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ff835f1e-06ea-4251-ad7b-1c454ce9c490",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No anomalies or glitches were detected.",
+      "latency_ms": 15749.19,
+      "prompt_tokens": 329,
+      "completion_tokens": 74,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No anomalies or glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0087__lbl1",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No visual glitches such as texture pop-in, model deformation, or lighting errors were detected.",
+      "latency_ms": 102994.8,
+      "prompt_tokens": 329,
+      "completion_tokens": 85,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No visual glitches such as texture pop-in, model deformation, or lighting errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "f37fff96-95c1-4597-b30a-b3fd53c72c46",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames.",
+      "latency_ms": 18078.77,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0004__lbl0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 34983.08,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "30e2f171-715c-4ec6-8ef4-3864b1644511",
+      "is_glitched": false,
+      "confidence": 0.0,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames.",
+      "latency_ms": 24327.41,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0020__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.",
+      "latency_ms": 36739.45,
+      "prompt_tokens": 329,
+      "completion_tokens": 79,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical anomalies, texture issues, or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "de0020de-5999-43b8-a312-385027c4d4fa",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "other",
+      "explanation": "N/A",
+      "latency_ms": 28821.41,
+      "prompt_tokens": 329,
+      "completion_tokens": 59,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"N/A\"\n}"
+      }
+    },
+    {
+      "sample_id": "1abbe53b-a51f-4047-9ff8-89c8d17f0bd9",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference clean frame. No graphical glitches or unexpected visual elements were detected.",
+      "latency_ms": 4443.53,
+      "prompt_tokens": 329,
+      "completion_tokens": 76,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference clean frame. No graphical glitches or unexpected visual elements were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "43c7a595-1f73-493e-8d9f-ab9ba8e573e5",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The wall texture in the test frame shows significant visual artifacts, including stretching and misalignment, which are not present in the reference frame. This indicates a potential texture mapping issue.",
+      "latency_ms": 29639.1,
+      "prompt_tokens": 329,
+      "completion_tokens": 104,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the wall behind the bar is distorted and appears to be stretched or misaligned.\",\n  \"explanation\": \"The wall texture in the test frame shows significant visual artifacts, including stretching and misalignment, which are not present in the reference frame. This indicates a potential texture mapping issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0096__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "In the reference image, the white sphere is held by the character's right hand and arm without any visual anomalies. In the test image, the sphere is partially embedded in the character's arm and hand, and its surface appears to have a distorted texture, indicating a rendering or collision detection issue.",
+      "latency_ms": 50111.65,
+      "prompt_tokens": 329,
+      "completion_tokens": 141,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white sphere object is not rendered correctly. It appears to be clipping through the character's arm and hand, and its texture is distorted.\",\n  \"explanation\": \"In the reference image, the white sphere is held by the character's right hand and arm without any visual anomalies. In the test image, the sphere is partially embedded in the character's arm and hand, and its surface appears to have a distorted texture, indicating a rendering or collision detection issue.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The test frame shows significant texture mapping issues on the character's jacket. The fabric pattern is warped and stretched, deviating from the clean and consistent texture seen in the reference frame. This indicates a rendering or asset loading problem.",
+      "latency_ms": 158970.1,
+      "prompt_tokens": 329,
+      "completion_tokens": 133,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the character's jacket is distorted and appears to be stretched in some areas, particularly around the shoulders and sleeves. The pattern is not consistent with the reference image.\",\n  \"explanation\": \"The test frame shows significant texture mapping issues on the character's jacket. The fabric pattern is warped and stretched, deviating from the clean and consistent texture seen in the reference frame. This indicates a rendering or asset loading problem.\"\n}"
+      }
+    },
+    {
+      "sample_id": "ed38f074-283e-428d-bd2f-fb1aaf45c328",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "No visual differences were detected between the reference and test frames.",
+      "latency_ms": 19624.48,
+      "prompt_tokens": 329,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"The test frame is visually identical to the reference clean frame.\",\n  \"explanation\": \"No visual differences were detected between the reference and test frames.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0094__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The character's left arm, specifically the area where it connects to the large white sphere, exhibits a significant texture mapping issue. The texture appears stretched and warped, deviating from the expected clean rendering seen in the reference image.",
+      "latency_ms": 45471.82,
+      "prompt_tokens": 329,
+      "completion_tokens": 114,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The texture on the character's left arm is distorted and appears to be stretched.\",\n  \"explanation\": \"The character's left arm, specifically the area where it connects to the large white sphere, exhibits a significant texture mapping issue. The texture appears stretched and warped, deviating from the expected clean rendering seen in the reference image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "1bbfbcc5-85ce-4bab-b206-d6219f3b3ff6",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. All elements, including the UI, character model, environment, and dialogue, match perfectly.",
+      "latency_ms": 27422.17,
+      "prompt_tokens": 329,
+      "completion_tokens": 83,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. All elements, including the UI, character model, environment, and dialogue, match perfectly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "0fa250a7-d288-455b-b221-a74af7290ab4",
+      "is_glitched": false,
+      "confidence": 1.0,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame.",
+      "latency_ms": 26517.32,
+      "prompt_tokens": 329,
+      "completion_tokens": 62,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame.\"\n}"
+      }
+    },
+    {
+      "sample_id": "daac6df7-9684-4638-a987-221bbc20c9f0",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame, indicating no graphical glitches.",
+      "latency_ms": 21631.34,
+      "prompt_tokens": 329,
+      "completion_tokens": 71,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No visual differences found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame, indicating no graphical glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0071__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The white sphere object is rendered incorrectly, protruding through the character's jacket and not aligning with the character's anatomy. This suggests a potential issue with how the object is attached or rendered in relation to the character model.",
+      "latency_ms": 40530.59,
+      "prompt_tokens": 329,
+      "completion_tokens": 127,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white sphere object is not properly integrated with the character's clothing, appearing to clip through the jacket and not conform to the body's shape.\",\n  \"explanation\": \"The white sphere object is rendered incorrectly, protruding through the character's jacket and not aligning with the character's anatomy. This suggests a potential issue with how the object is attached or rendered in relation to the character model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0096__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 48325.35,
+      "prompt_tokens": 329,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0030__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 43891.29,
+      "prompt_tokens": 329,
+      "completion_tokens": 68,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0077__lbl1",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "texture",
+      "explanation": "The reference image shows a white sphere with subtle shading and highlights, indicating proper rendering and lighting. The test frame displays a completely flat, unshaded white sphere, suggesting a rendering artifact or a missing texture/shader.",
+      "latency_ms": 67910.0,
+      "prompt_tokens": 329,
+      "completion_tokens": 123,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"texture_mapping\",\n  \"discrepancy\": \"The white sphere in the center of the image appears to have a distorted texture or is not rendering correctly, showing a flat, unshaded appearance.\",\n  \"explanation\": \"The reference image shows a white sphere with subtle shading and highlights, indicating proper rendering and lighting. The test frame displays a completely flat, unshaded white sphere, suggesting a rendering artifact or a missing texture/shader.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0064__lbl0",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.",
+      "latency_ms": 52900.04,
+      "prompt_tokens": 329,
+      "completion_tokens": 77,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"No discrepancies found.\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No graphical glitches, artifacts, or unexpected changes were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0090__lbl1",
+      "is_glitched": false,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The test frame is visually identical to the reference frame. No glitches were detected.",
+      "latency_ms": 40547.62,
+      "prompt_tokens": 329,
+      "completion_tokens": 72,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"N/A\",\n  \"discrepancy\": \"N/A\",\n  \"explanation\": \"The test frame is visually identical to the reference frame. No glitches were detected.\"\n}"
+      }
+    }
+  ]
+}

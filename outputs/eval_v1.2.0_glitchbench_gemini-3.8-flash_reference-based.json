@@ -1,0 +1,1154 @@
+{
+  "artifact_version": "v1.2.0",
+  "model": "gemini-3.8-flash",
+  "paradigm": "reference-based",
+  "dataset_samples": 84,
+  "accuracy": 0.8452380952380952,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.1548,
+  "precision": 1.0,
+  "recall": 0.8452,
+  "specificity": 0.0,
+  "f1": 0.9161,
+  "total_samples": 84,
+  "tp": 71,
+  "fp": 0,
+  "tn": 0,
+  "fn": 13,
+  "total_images": 84,
+  "total_prompt_tokens": 98151,
+  "total_completion_tokens": 8483,
+  "total_cost_usd": 0.105425,
+  "cost_per_image_usd": 0.001255,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 21,
+      "detected": 16,
+      "missed": 5,
+      "recall": 0.7619047619047619
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 21,
+      "detected": 18,
+      "missed": 3,
+      "recall": 0.8571428571428571
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 21,
+      "detected": 20,
+      "missed": 1,
+      "recall": 0.9523809523809523
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 21,
+      "detected": 17,
+      "missed": 4,
+      "recall": 0.8095238095238095
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "slice_50_9krwm8-0210",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A horse has improperly spawned or glitched onto the roof structure of the building beneath the 'ARMADILLO' location text, standing unnaturally on the sloped roof/post.",
+      "latency_ms": 11238.12,
+      "prompt_tokens": 1171,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"spawning / physics glitch\",\n  \"discrepancy\": \"A horse is perched vertically on top of the roof and pole of the telegraph building.\",\n  \"explanation\": \"A horse has improperly spawned or glitched onto the roof structure of the building beneath the 'ARMADILLO' location text, standing unnaturally on the sloped roof/post.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_37_33zpux-0185",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The player model is clipping directly into the solid concrete barrier, while the motorcycle is stuck vertically upright on the narrow wall edge, indicating a collision and physics glitch.",
+      "latency_ms": 16191.56,
+      "prompt_tokens": 1171,
+      "completion_tokens": 95,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"physics / clipping\",\n  \"discrepancy\": \"Character model clipping through concrete barrier with unnatural motorcycle orientation\",\n  \"explanation\": \"The player model is clipping directly into the solid concrete barrier, while the motorcycle is stuck vertically upright on the narrow wall edge, indicating a collision and physics glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_698_8b8nn5-0430",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The vehicle is suspended several feet above the ground in an unnatural, tilted orientation, indicating a physics collision or vehicle spawn glitch.",
+      "latency_ms": 7998.41,
+      "prompt_tokens": 1171,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"Physics Bug / Floating Object\",\n  \"discrepancy\": \"A white cultist van is floating in mid-air next to a billboard without any physical support or propulsion.\",\n  \"explanation\": \"The vehicle is suspended several feet above the ground in an unnatural, tilted orientation, indicating a physics collision or vehicle spawn glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_5_37do7r-0087",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The horse (Roach) and rider model are experiencing severe physics and collision glitches, appearing contorted at an unnatural angle with body parts clipping into the terrain.",
+      "latency_ms": 9410.65,
+      "prompt_tokens": 1171,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"physics / clipping\",\n  \"discrepancy\": \"The horse and rider are distorted and clipping into the terrain.\",\n  \"explanation\": \"The horse (Roach) and rider model are experiencing severe physics and collision glitches, appearing contorted at an unnatural angle with body parts clipping into the terrain.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1_5fkho8-0023",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The character Mercer Frey is sinking through the stone staircase geometry, leaving only his torso and head visible above ground due to a collision or pathfinding glitch.",
+      "latency_ms": 6820.69,
+      "prompt_tokens": 1171,
+      "completion_tokens": 94,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"NPC Mercer Frey is clipped halfway into the stone steps/floor.\",\n  \"explanation\": \"The character Mercer Frey is sinking through the stone staircase geometry, leaving only his torso and head visible above ground due to a collision or pathfinding glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_25_5aipou-0159",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "clipping",
+      "explanation": "The player's vessel has capsized and is floating upside-down in mid-air/surface water with its sail pointing downwards, indicating a physics/buoyancy glitch or stability failure during the movement tutorial.",
+      "latency_ms": 13711.22,
+      "prompt_tokens": 1171,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"physics_glitch\",\n  \"discrepancy\": \"Ship is completely inverted and suspended upside-down above the water surface.\",\n  \"explanation\": \"The player's vessel has capsized and is floating upside-down in mid-air/surface water with its sail pointing downwards, indicating a physics/buoyancy glitch or stability failure during the movement tutorial.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_37_e8u5bm-0085",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "clipping",
+      "explanation": "The scene displays a severe physics/collision anomaly where a car is suspended upside-down in the air near the electrical tower, and a van appears merged/clipped with another vehicle on the left side of the road.",
+      "latency_ms": 9347.16,
+      "prompt_tokens": 1171,
+      "completion_tokens": 125,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"physics\",\n  \"discrepancy\": \"A vehicle is flipped upside-down and floating in mid-air above the rocks in the background, while two vehicles appear clipped into each other on the road.\",\n  \"explanation\": \"The scene displays a severe physics/collision anomaly where a car is suspended upside-down in the air near the electrical tower, and a van appears merged/clipped with another vehicle on the left side of the road.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_177_c3901b-0331",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "A horse-drawn cargo carriage marked with the 'Cargo Hijack' objective is floating high in mid-air above the street rather than being situated on the ground.",
+      "latency_ms": 4195.25,
+      "prompt_tokens": 1171,
+      "completion_tokens": 92,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"physics\",\n  \"discrepancy\": \"floating horse-drawn carriage in the air\",\n  \"explanation\": \"A horse-drawn cargo carriage marked with the 'Cargo Hijack' objective is floating high in mid-air above the street rather than being situated on the ground.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_bdaxmv-0030",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies, texture issues, model stretching, or rendering artifacts are detected in the frame. The weapon animation, environment, lighting, and UI elements all appear normal.",
+      "latency_ms": 9606.99,
+      "prompt_tokens": 1171,
+      "completion_tokens": 85,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"No visual anomalies, texture issues, model stretching, or rendering artifacts are detected in the frame. The weapon animation, environment, lighting, and UI elements all appear normal.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_193_6b6uua-0336",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The vehicle is floating or launched high into the air at a steep vertical angle with a low recorded speed (21 km/h), indicative of an unintended physics collision or vehicle launch glitch common in early access builds.",
+      "latency_ms": 7380.19,
+      "prompt_tokens": 1171,
+      "completion_tokens": 111,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"physics glitch\",\n  \"discrepancy\": \"A UAZ vehicle is airborne and suspended at an extreme tilt high above the terrain.\",\n  \"explanation\": \"The vehicle is floating or launched high into the air at a steep vertical angle with a low recorded speed (21 km/h), indicative of an unintended physics collision or vehicle launch glitch common in early access builds.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_249_7lhi3a-0351",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "An NPC or second character model wearing a gas mask is severely clipping and interpenetrating through the player character's body and backpack, resulting in overlapping meshes.",
+      "latency_ms": 8538.63,
+      "prompt_tokens": 1175,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"Character models clipping into each other\",\n  \"explanation\": \"An NPC or second character model wearing a gas mask is severely clipping and interpenetrating through the player character's body and backpack, resulting in overlapping meshes.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_353_12owzb8-0046",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The scene renders correctly without visible visual artifacts, texture corruption, geometry clipping, or missing assets.",
+      "latency_ms": 10648.59,
+      "prompt_tokens": 1171,
+      "completion_tokens": 71,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The scene renders correctly without visible visual artifacts, texture corruption, geometry clipping, or missing assets.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_4p0b2d-0096",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "other",
+      "explanation": "The Gunner enemy ragdoll exhibits a vertex explosion/mesh stretching glitch, where the upper body/torso geometry is unnaturally distorted into a large, elongated polygonal wedge extending downwards.",
+      "latency_ms": 9406.83,
+      "prompt_tokens": 1171,
+      "completion_tokens": 100,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.88,\n  \"glitch_type\": \"geometry_stretch\",\n  \"discrepancy\": \"Severe polygon stretching and mesh deformation on the character model\",\n  \"explanation\": \"The Gunner enemy ragdoll exhibits a vertex explosion/mesh stretching glitch, where the upper body/torso geometry is unnaturally distorted into a large, elongated polygonal wedge extending downwards.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_17g99xl-0001",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "Two seesaw planks appear to be duplicated or misaligned, clipping directly through one another at an unnatural angle. Furthermore, Spider-Man's lower leg clips straight through the upper plank rather than properly colliding with its surface.",
+      "latency_ms": 11343.95,
+      "prompt_tokens": 1171,
+      "completion_tokens": 118,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"Seesaw planks intersecting and clipping through each other, with Spider-Man's leg clipping through the surface.\",\n  \"explanation\": \"Two seesaw planks appear to be duplicated or misaligned, clipping directly through one another at an unnatural angle. Furthermore, Spider-Man's lower leg clips straight through the upper plank rather than properly colliding with its surface.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_57_9nkd3v-0224",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A whale model has collided and intersected abnormally with the ship's geometry, appearing partially lodged inside and through the side of the vessel.",
+      "latency_ms": 6090.9,
+      "prompt_tokens": 1171,
+      "completion_tokens": 95,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"A large marine animal (whale) is clipping directly through the hull of the ship.\",\n  \"explanation\": \"A whale model has collided and intersected abnormally with the ship's geometry, appearing partially lodged inside and through the side of the vessel.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_31ey0d-0015",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A soldier model wearing a ghillie suit is hovering horizontally in mid-air near the palm tree trunk without any visible support or collision surface, indicating a physics, ragdoll, or collision bug.",
+      "latency_ms": 8142.76,
+      "prompt_tokens": 1171,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Physics Glitch\",\n  \"discrepancy\": \"A character model is floating suspended in mid-air.\",\n  \"explanation\": \"A soldier model wearing a ghillie suit is hovering horizontally in mid-air near the palm tree trunk without any visible support or collision surface, indicating a physics, ragdoll, or collision bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_8_171uun5-0022",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "animation_pose",
+      "explanation": "The sword on the player character's back does not follow the character's running posture or rigging; it is frozen completely upright and floating through the coat, alongside anomalous wireframe outlines visible on the cobblestone ground.",
+      "latency_ms": 13560.53,
+      "prompt_tokens": 1171,
+      "completion_tokens": 120,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.88,\n  \"glitch_type\": \"modeling / rigging glitch\",\n  \"discrepancy\": \"The player character's sword is detached and locked in a vertical orientation, clipping through the character's back.\",\n  \"explanation\": \"The sword on the player character's back does not follow the character's running posture or rigging; it is frozen completely upright and floating through the coat, alongside anomalous wireframe outlines visible on the cobblestone ground.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_93_458roo-0107",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows expected game behavior with a damaged vehicle resting by the side of the road. There are no visual rendering artifacts, texture anomalies, or physics explosion glitches observed.",
+      "latency_ms": 5324.06,
+      "prompt_tokens": 1171,
+      "completion_tokens": 86,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The image shows expected game behavior with a damaged vehicle resting by the side of the road. There are no visual rendering artifacts, texture anomalies, or physics explosion glitches observed.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_10jfv53-0001",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The frame renders correctly with no visual anomalies. The stacked white skull icon visible through the wall in the center is an intended in-game outline highlight for a Skull Totem interactable.",
+      "latency_ms": 10997.09,
+      "prompt_tokens": 1171,
+      "completion_tokens": 89,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The frame renders correctly with no visual anomalies. The stacked white skull icon visible through the wall in the center is an intended in-game outline highlight for a Skull Totem interactable.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_27_as7ios-0012",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches or rendering anomalies are observed. The textures, geometry, lighting, and first-person weapon model appear intact and rendered correctly.",
+      "latency_ms": 9381.98,
+      "prompt_tokens": 1171,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"No visual glitches or rendering anomalies are observed. The textures, geometry, lighting, and first-person weapon model appear intact and rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_42_aibdqk-0015",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "An aquatic animal (shark) has spawned or floated onto the inland hillside far from any water body, hovering unnaturally above the ground.",
+      "latency_ms": 4768.61,
+      "prompt_tokens": 1171,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"physics\",\n  \"discrepancy\": \"A shark model is floating in mid-air above dry land.\",\n  \"explanation\": \"An aquatic animal (shark) has spawned or floated onto the inland hillside far from any water body, hovering unnaturally above the ground.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_2ae9rp-0043",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The bottom-left section of the screen is obstructed by an opaque black rectangular block, obscuring gameplay elements and the environment.",
+      "latency_ms": 8109.76,
+      "prompt_tokens": 1171,
+      "completion_tokens": 93,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"rendering artifact\",\n  \"discrepancy\": \"A large solid black rectangular box occludes the bottom-left portion of the viewport.\",\n  \"explanation\": \"The bottom-left section of the screen is obstructed by an opaque black rectangular block, obscuring gameplay elements and the environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_10_f4hxuu-0049",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The player character's arms and torso display severe skeletal rig stretching and deformation while interacting with the chest, resulting in unnaturally elongated limbs reaching across the distance to the lock.",
+      "latency_ms": 10239.09,
+      "prompt_tokens": 1171,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Animation/Rigging Glitch\",\n  \"discrepancy\": \"Character limbs unnaturally stretched and deformed towards the interaction point\",\n  \"explanation\": \"The player character's arms and torso display severe skeletal rig stretching and deformation while interacting with the chest, resulting in unnaturally elongated limbs reaching across the distance to the lock.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_lkfri9-0104",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model in the middle of the road suffers from extreme rigging distortion or mesh stretching ('spaghettification'), causing body parts to elongate far beyond realistic anatomical boundaries.",
+      "latency_ms": 4666.88,
+      "prompt_tokens": 1171,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"animation / rigging glitch\",\n  \"discrepancy\": \"An NPC in the center of the screen has a severely stretched and deformed mesh/skeleton extending unnaturally upwards into the air.\",\n  \"explanation\": \"The character model in the middle of the road suffers from extreme rigging distortion or mesh stretching ('spaghettification'), causing body parts to elongate far beyond realistic anatomical boundaries.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_159_9x2it6-0324",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The player model's arms, fingers, and torso mesh are heavily stretched and distorted into long, twisted appendages spanning across the viewport, indicating a severe skeletal rigging or vertex deformation glitch.",
+      "latency_ms": 5631.01,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"model distortion\",\n  \"discrepancy\": \"Severe deformation and stretching of the character's arm and hand geometry across the screen.\",\n  \"explanation\": \"The player model's arms, fingers, and torso mesh are heavily stretched and distorted into long, twisted appendages spanning across the viewport, indicating a severe skeletal rigging or vertex deformation glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_3_lch15p-0076",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The image shows the Career menu interface rendering cleanly with no visual glitches, artifacting, or rendering anomalies.",
+      "latency_ms": 7526.55,
+      "prompt_tokens": 1171,
+      "completion_tokens": 73,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The image shows the Career menu interface rendering cleanly with no visual glitches, artifacting, or rendering anomalies.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_5fu69o-0010",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The fighter on the bottom exhibits severe ragdoll physics failure, with their spine and neck bent backwards at an anatomically impossible angle and limbs unnaturally contorted, representing a classic physics/animation collision bug.",
+      "latency_ms": 10113.83,
+      "prompt_tokens": 1151,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"physics_ragdoll_glitch\",\n  \"discrepancy\": \"Severe skeletal and anatomical deformation/contortion during grappling interaction.\",\n  \"explanation\": \"The fighter on the bottom exhibits severe ragdoll physics failure, with their spine and neck bent backwards at an anatomically impossible angle and limbs unnaturally contorted, representing a classic physics/animation collision bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_367_gvpd90-0386",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The red-haired player's left arm is severely hyperextended and bent backwards at the elbow at an unnatural, physically impossible angle while holding the basketball, indicating an inverse kinematics or skeletal rigging/animation failure.",
+      "latency_ms": 12204.9,
+      "prompt_tokens": 1171,
+      "completion_tokens": 103,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"animation\",\n  \"discrepancy\": \"Anatomically impossible arm and elbow deformation\",\n  \"explanation\": \"The red-haired player's left arm is severely hyperextended and bent backwards at the elbow at an unnatural, physically impossible angle while holding the basketball, indicating an inverse kinematics or skeletal rigging/animation failure.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_19_56xltv-0149",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The player character's torso and neck are severely warped into an anatomically impossible angle while awkwardly clipping through the driver's seat/body of the convertible car, indicating an animation or ragdoll state failure.",
+      "latency_ms": 7080.7,
+      "prompt_tokens": 1171,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"animation / physics glitch\",\n  \"discrepancy\": \"Character model is unnaturally deformed and contorted while clipping through the vehicle.\",\n  \"explanation\": \"The player character's torso and neck are severely warped into an anatomically impossible angle while awkwardly clipping through the driver's seat/body of the convertible car, indicating an animation or ragdoll state failure.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_148_3j5zo4-0315",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "clipping",
+      "explanation": "The enemy soldier centered in the sniper scope is tilted backwards at an unnatural 45-degree angle without support, indicating a ragdoll or animation/physics glitch.",
+      "latency_ms": 10954.16,
+      "prompt_tokens": 1171,
+      "completion_tokens": 93,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.88,\n  \"glitch_type\": \"physics glitch\",\n  \"discrepancy\": \"Character model stuck in an unnatural leaning pose\",\n  \"explanation\": \"The enemy soldier centered in the sniper scope is tilted backwards at an unnatural 45-degree angle without support, indicating a ragdoll or animation/physics glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_443_c6qf2g-0408",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches or rendering anomalies are detected in the frame. The character model, explosion particle effects, lighting, and HUD appear to render correctly.",
+      "latency_ms": 11048.27,
+      "prompt_tokens": 1171,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"No visual glitches or rendering anomalies are detected in the frame. The character model, explosion particle effects, lighting, and HUD appear to render correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_8_4t4qkw-0105",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "Several humanoid enemy models emerging from or positioned inside the magic vortex/portal are suspended in rigid T-poses with arms extended horizontally, indicating a failure to load or trigger their proper spawning/idle animations.",
+      "latency_ms": 8800.99,
+      "prompt_tokens": 1171,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"animation\",\n  \"discrepancy\": \"Multiple enemy characters floating near the portal effect are stuck in a default T-pose.\",\n  \"explanation\": \"Several humanoid enemy models emerging from or positioned inside the magic vortex/portal are suspended in rigid T-poses with arms extended horizontally, indicating a failure to load or trigger their proper spawning/idle animations.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_15_59e2pl-0061",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The Fallen enemy character model has experienced a physics/ragdoll failure upon death, resulting in its body standing upside down on its head with its leg pointing straight up into the air instead of resting flat on the terrain.",
+      "latency_ms": 7752.75,
+      "prompt_tokens": 1171,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"physics glitch\",\n  \"discrepancy\": \"An enemy corpse is stuck vertically upside down in an unnatural ragdoll pose.\",\n  \"explanation\": \"The Fallen enemy character model has experienced a physics/ragdoll failure upon death, resulting in its body standing upside down on its head with its leg pointing straight up into the air instead of resting flat on the terrain.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_374_fmfbn2-0141",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "animation_pose",
+      "explanation": "The NPC (Piper) is suffering from a broken skeletal animation or rigging bug, causing her arms to bend backwards and upward in an unnatural, distorted pose while interacting or standing.",
+      "latency_ms": 7476.26,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Animation / Rigging Glitch\",\n  \"discrepancy\": \"Character's arms and shoulders are twisted unnaturally upward above her head.\",\n  \"explanation\": \"The NPC (Piper) is suffering from a broken skeletal animation or rigging bug, causing her arms to bend backwards and upward in an unnatural, distorted pose while interacting or standing.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_a11m3l-0001",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "animation_pose",
+      "explanation": "An NPC seated on a stool at the table has their torso and head leaning completely backwards horizontally into the air, indicating an animation or skeletal rig glitch.",
+      "latency_ms": 7267.25,
+      "prompt_tokens": 1171,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"animation glitch\",\n  \"discrepancy\": \"NPC upper body bent horizontally backwards defying gravity\",\n  \"explanation\": \"An NPC seated on a stool at the table has their torso and head leaning completely backwards horizontally into the air, indicating an animation or skeletal rig glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_49_dfr5le-0209",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The defeated enemy's upper body and head are partially submerged into the solid floorboards of the ship's deck due to a ragdoll collision/clipping bug.",
+      "latency_ms": 25727.42,
+      "prompt_tokens": 1171,
+      "completion_tokens": 95,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"NPC corpse is clipping through the wooden deck floor\",\n  \"explanation\": \"The defeated enemy's upper body and head are partially submerged into the solid floorboards of the ship's deck due to a ragdoll collision/clipping bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_14_eccie4-0135",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "The scene renders properly with no noticeable visual glitches, texture corruption, clipping, or rendering artifacts.",
+      "latency_ms": 16783.76,
+      "prompt_tokens": 1171,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The scene renders properly with no noticeable visual glitches, texture corruption, clipping, or rendering artifacts.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ys7yn2-0001",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The player's equipped shotgun is completely invisible despite being registered in the HUD, causing the arms and hands to float in an unnatural, empty gripping pose.",
+      "latency_ms": 7272.28,
+      "prompt_tokens": 1171,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing asset\",\n  \"discrepancy\": \"Invisible weapon model and deformed arm posture\",\n  \"explanation\": \"The player's equipped shotgun is completely invisible despite being registered in the HUD, causing the arms and hands to float in an unnatural, empty gripping pose.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_60_kbmkl4-0020",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "animation_pose",
+      "explanation": "The character lying on the ground exhibits severe skeletal rigging/ragdoll distortion, with arms and shoulders bent and stretched at physically impossible angles.",
+      "latency_ms": 9276.38,
+      "prompt_tokens": 1160,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"rigging_or_animation_error\",\n  \"discrepancy\": \"Unnatural bone deformation and twisted joints on the character model.\",\n  \"explanation\": \"The character lying on the ground exhibits severe skeletal rigging/ragdoll distortion, with arms and shoulders bent and stretched at physically impossible angles.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_432_gfeul6-0403",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A wooden raft or shelter frame is seen floating unnaturally above the beach with no visible support, defying gravity due to a physics or positioning bug.",
+      "latency_ms": 5323.68,
+      "prompt_tokens": 1171,
+      "completion_tokens": 93,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"physics_glitch\",\n  \"discrepancy\": \"Floating wooden raft/frame suspended in mid-air\",\n  \"explanation\": \"A wooden raft or shelter frame is seen floating unnaturally above the beach with no visible support, defying gravity due to a physics or positioning bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_f7qmbm-0016",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The character's face fails to render normal features like skin texture, nose, and lips. Instead, a flat low-poly brown inner head mesh is displayed along with exposed eyeballs, teeth, and a detached floating beard.",
+      "latency_ms": 5528.85,
+      "prompt_tokens": 1171,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"mesh_distortion\",\n  \"discrepancy\": \"Severe facial mesh corruption and missing textures on the character model.\",\n  \"explanation\": \"The character's face fails to render normal features like skin texture, nose, and lips. Instead, a flat low-poly brown inner head mesh is displayed along with exposed eyeballs, teeth, and a detached floating beard.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_78_hybi26-0247",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The character model suffers from an extreme skinning or physics bug, resulting in the limbs and torso stretching unnaturally across the environment.",
+      "latency_ms": 6309.42,
+      "prompt_tokens": 1171,
+      "completion_tokens": 85,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"mesh distortion\",\n  \"discrepancy\": \"Severe character model deformation and elongated limbs.\",\n  \"explanation\": \"The character model suffers from an extreme skinning or physics bug, resulting in the limbs and torso stretching unnaturally across the environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_116_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The small oblong wooden dish containing a spoon is levitating above the circular plate on the right side of the table without making physical contact, indicating a placement or physics glitch.",
+      "latency_ms": 14514.7,
+      "prompt_tokens": 1160,
+      "completion_tokens": 109,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Floating Object\",\n  \"discrepancy\": \"A small wooden dish with a utensil is floating in mid-air above the plate on the right side of the table.\",\n  \"explanation\": \"The small oblong wooden dish containing a spoon is levitating above the circular plate on the right side of the table without making physical contact, indicating a placement or physics glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_237_bug",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "Severe vertex explosion or mesh stretching is visible, causing distorted textured polygons to stretch diagonally across the screen and obstruct the view of the environment.",
+      "latency_ms": 7074.86,
+      "prompt_tokens": 1160,
+      "completion_tokens": 90,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"geometry_stretching\",\n  \"discrepancy\": \"Massive diagonal stretched geometry bands obstructing the screen\",\n  \"explanation\": \"Severe vertex explosion or mesh stretching is visible, causing distorted textured polygons to stretch diagonally across the screen and obstruct the view of the environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_kiby9w-0047",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The NPC directly ahead in the blue tank top suffers from severe rigging/mesh distortion, appearing headless and unnaturally contorted into warped polygonal shapes.",
+      "latency_ms": 6962.53,
+      "prompt_tokens": 1171,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"model deformation\",\n  \"discrepancy\": \"Severe 3D mesh deformation and missing/distorted head on the central NPC\",\n  \"explanation\": \"The NPC directly ahead in the blue tank top suffers from severe rigging/mesh distortion, appearing headless and unnaturally contorted into warped polygonal shapes.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_329_f124aw-0378",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "animation_pose",
+      "explanation": "The character model in the clothing store menu exhibits severe vertex explosion and skeletal rigging failure, resulting in stretched mesh tendrils, distorted facial features, floating body parts, and broken clothing geometry.",
+      "latency_ms": 5872.11,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"rigging_glitch\",\n  \"discrepancy\": \"Severe 3D model distortion, skinning deformation, and stretched vertices\",\n  \"explanation\": \"The character model in the clothing store menu exhibits severe vertex explosion and skeletal rigging failure, resulting in stretched mesh tendrils, distorted facial features, floating body parts, and broken clothing geometry.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_55_3xhiii-0220",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "other",
+      "explanation": "The blacksmith NPC in the center foreground suffers from a severe mesh deformation glitch, causing his facial features to stretch downwards into an unnatural, elongated shape.",
+      "latency_ms": 6860.24,
+      "prompt_tokens": 1142,
+      "completion_tokens": 92,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.96,\n  \"glitch_type\": \"model deformation\",\n  \"discrepancy\": \"The NPC's face mesh is stretched and distorted vertically.\",\n  \"explanation\": \"The blacksmith NPC in the center foreground suffers from a severe mesh deformation glitch, causing his facial features to stretch downwards into an unnatural, elongated shape.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_7_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The tablecloth and the table's wooden base support structure are rendered in stark, flat white with low-polygon shading, indicating missing textures or unassigned materials compared to the rest of the detailed rustic environment.",
+      "latency_ms": 10057.3,
+      "prompt_tokens": 1160,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing_texture\",\n  \"discrepancy\": \"The table support base and tablecloth lack appropriate materials and appear as untextured, flat white meshes.\",\n  \"explanation\": \"The tablecloth and the table's wooden base support structure are rendered in stark, flat white with low-polygon shading, indicating missing textures or unassigned materials compared to the rest of the detailed rustic environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_20_am75in-0068",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "SpongeBob's character model exhibits a 'hall of mirrors' or smearing effect, rendering repeatedly along an arc over the pause screen, obscuring menu elements and text.",
+      "latency_ms": 7875.48,
+      "prompt_tokens": 1171,
+      "completion_tokens": 104,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"rendering artifact\",\n  \"discrepancy\": \"Severe model duplication and ghosting trail across the bottom-center of the pause menu.\",\n  \"explanation\": \"SpongeBob's character model exhibits a 'hall of mirrors' or smearing effect, rendering repeatedly along an arc over the pause screen, obscuring menu elements and text.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ddvsdt-0035",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "other",
+      "explanation": "The target NPC labeled 'Vampiro inesperto' appears upright with an active health bar, but its head mesh is completely invisible or failed to load, leaving only the headless body visible.",
+      "latency_ms": 6189.19,
+      "prompt_tokens": 1171,
+      "completion_tokens": 105,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.96,\n  \"glitch_type\": \"missing_mesh\",\n  \"discrepancy\": \"The humanoid enemy NPC is missing its head model while actively standing and alive.\",\n  \"explanation\": \"The target NPC labeled 'Vampiro inesperto' appears upright with an active health bar, but its head mesh is completely invisible or failed to load, leaving only the headless body visible.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_253_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "While the surrounding wooden planks, pole, and sacks feature detailed high-resolution textures and normal mapping, the cylindrical bucket in the center appears completely untextured or loaded with a flat placeholder material.",
+      "latency_ms": 14036.7,
+      "prompt_tokens": 1160,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing_texture\",\n  \"discrepancy\": \"The central bucket asset appears with a flat, uniform dark material lacking detailed diffuse, normal, or specular textures.\",\n  \"explanation\": \"While the surrounding wooden planks, pole, and sacks feature detailed high-resolution textures and normal mapping, the cylindrical bucket in the center appears completely untextured or loaded with a flat placeholder material.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_zrt564-0001",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "Two character models are hovering in mid-air outside of the GCPD armored vehicle while locked in a seated driving/passenger animation pose, rather than being correctly positioned inside the vehicle cabin.",
+      "latency_ms": 4954.44,
+      "prompt_tokens": 1171,
+      "completion_tokens": 97,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"Characters floating outside vehicle in seated positions\",\n  \"explanation\": \"Two character models are hovering in mid-air outside of the GCPD armored vehicle while locked in a seated driving/passenger animation pose, rather than being correctly positioned inside the vehicle cabin.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_87_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The right section of the building wall and support pillar display an extremely low-resolution, blurred texture without normal maps or grain detail, contrasting sharply with the detailed high-resolution wooden textures immediately to the left.",
+      "latency_ms": 10033.35,
+      "prompt_tokens": 1160,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"lod_issue\",\n  \"discrepancy\": \"Severe texture blurring and low-resolution LOD pop-in on the right wall section\",\n  \"explanation\": \"The right section of the building wall and support pillar display an extremely low-resolution, blurred texture without normal maps or grain detail, contrasting sharply with the detailed high-resolution wooden textures immediately to the left.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_24_bug",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The asset sitting on the dock lacks proper surface textures/materials, showing a pure white default pattern that contrasts starkly with the rest of the textured environment.",
+      "latency_ms": 5705.51,
+      "prompt_tokens": 1160,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"missing_texture\",\n  \"discrepancy\": \"A chest asset placed on the wooden pier is rendered with an untextured, bright white default/checkerboard material.\",\n  \"explanation\": \"The asset sitting on the dock lacks proper surface textures/materials, showing a pure white default pattern that contrasts starkly with the rest of the textured environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1_8668vu-0058",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The player/operator model next to the doorway is experiencing severe skeletal or mesh deformation, causing the limbs and torso to collapse into a jagged, low-poly distorted shape.",
+      "latency_ms": 7025.89,
+      "prompt_tokens": 1171,
+      "completion_tokens": 99,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"model deformation\",\n  \"discrepancy\": \"Severely distorted and crumpled character model in the center-left foreground\",\n  \"explanation\": \"The player/operator model next to the doorway is experiencing severe skeletal or mesh deformation, causing the limbs and torso to collapse into a jagged, low-poly distorted shape.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_385_bug",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "A large distorted triangular polygon cuts across the left half of the view, along with multiple thin stretched geometry spikes radiating outwards from the table assets, indicating corrupted mesh vertices or skinning calculation failures.",
+      "latency_ms": 4900.62,
+      "prompt_tokens": 1160,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"Geometry Glitch\",\n  \"discrepancy\": \"Severe vertex explosion and stretched polygons spanning across the screen from objects on the table.\",\n  \"explanation\": \"A large distorted triangular polygon cuts across the left half of the view, along with multiple thin stretched geometry spikes radiating outwards from the table assets, indicating corrupted mesh vertices or skinning calculation failures.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_86_90u6li-0256",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "An NPC character is embedded directly inside and clipping through the diagonal metal support beam of the bridge truss structure, violating collision boundaries.",
+      "latency_ms": 7956.64,
+      "prompt_tokens": 1171,
+      "completion_tokens": 83,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"Character model clipping through solid geometry\",\n  \"explanation\": \"An NPC character is embedded directly inside and clipping through the diagonal metal support beam of the bridge truss structure, violating collision boundaries.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_z5qk37-0001",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "A bullet casing model appears at an abnormal scale directly in front of the player camera/weapon sight, severely clipping into the viewmodel and obstructing the player's view.",
+      "latency_ms": 9341.5,
+      "prompt_tokens": 1171,
+      "completion_tokens": 105,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"model_clipping\",\n  \"discrepancy\": \"A massively oversized bullet cartridge casing is floating and clipping through the first-person weapon model.\",\n  \"explanation\": \"A bullet casing model appears at an abnormal scale directly in front of the player camera/weapon sight, severely clipping into the viewmodel and obstructing the player's view.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_152_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The crate positioned directly underneath the staircase is missing its wood texture and normal maps, rendering as a flat, untextured light brown/grey model, which clashes with the weathered medieval wooden aesthetic of the surrounding environment and props.",
+      "latency_ms": 8424.4,
+      "prompt_tokens": 1160,
+      "completion_tokens": 116,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing texture\",\n  \"discrepancy\": \"An untextured, flat-colored box is sitting on the floor under the stairs amidst textured wooden crates.\",\n  \"explanation\": \"The crate positioned directly underneath the staircase is missing its wood texture and normal maps, rendering as a flat, untextured light brown/grey model, which clashes with the weathered medieval wooden aesthetic of the surrounding environment and props.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_78_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The ladder asset on the left edge of the image is completely stark white, missing its normal diffuse textures, materials, and lighting, creating an unnatural flat visual artifact against the realistic dark wooden environment.",
+      "latency_ms": 8491.82,
+      "prompt_tokens": 1160,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"texture_glitch\",\n  \"discrepancy\": \"Untextured/pure white rope ladder on the left side of the screen.\",\n  \"explanation\": \"The ladder asset on the left edge of the image is completely stark white, missing its normal diffuse textures, materials, and lighting, creating an unnatural flat visual artifact against the realistic dark wooden environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_258_bug",
+      "is_glitched": false,
+      "confidence": 0.9,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches or rendering anomalies are detected in the frame. The scene geometry, textures, lighting, and ambient occlusion appear consistent and render correctly.",
+      "latency_ms": 27713.97,
+      "prompt_tokens": 1160,
+      "completion_tokens": 80,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"No visual glitches or rendering anomalies are detected in the frame. The scene geometry, textures, lighting, and ambient occlusion appear consistent and render correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_281_bug",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "A decorative shield mount or weapon plaque on the wooden wall lacks its proper diffuse texture and material, rendering instead as a smooth, bright grey placeholder model.",
+      "latency_ms": 6429.55,
+      "prompt_tokens": 1160,
+      "completion_tokens": 102,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing texture\",\n  \"discrepancy\": \"The wall-mounted shield/weapon plaque appears untextured with a flat grey/specular default material.\",\n  \"explanation\": \"A decorative shield mount or weapon plaque on the wooden wall lacks its proper diffuse texture and material, rendering instead as a smooth, bright grey placeholder model.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_417_bug",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "Severe geometry clipping occurs on the upper-left clay pot, where wooden planks/railings intersect and clip directly through the pottery model, breaking visual collision and exposing inner geometry gaps.",
+      "latency_ms": 9625.72,
+      "prompt_tokens": 1160,
+      "completion_tokens": 100,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"A wooden beam penetrates straight through the clay pot on the left.\",\n  \"explanation\": \"Severe geometry clipping occurs on the upper-left clay pot, where wooden planks/railings intersect and clip directly through the pottery model, breaking visual collision and exposing inner geometry gaps.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_36_j2okea-0184",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches or rendering artifacts are detected. The character model, vehicle, environment geometry, lighting, particle effects, and HUD are all rendering correctly as expected in normal gameplay.",
+      "latency_ms": 12715.95,
+      "prompt_tokens": 1171,
+      "completion_tokens": 87,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"No visual glitches or rendering artifacts are detected. The character model, vehicle, environment geometry, lighting, particle effects, and HUD are all rendering correctly as expected in normal gameplay.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0078",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "A long strip of terrain mesh is detached and hovering in the sky above the landscape and water, representing an environmental clipping/geometry bug.",
+      "latency_ms": 5686.55,
+      "prompt_tokens": 1171,
+      "completion_tokens": 85,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"geometry\",\n  \"discrepancy\": \"Floating terrain geometry in mid-air\",\n  \"explanation\": \"A long strip of terrain mesh is detached and hovering in the sky above the landscape and water, representing an environmental clipping/geometry bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_265_orbunp-0357",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The image exhibits severe ghosting or frame buffer retention artifacts, causing character features, geometric edges, and textures to appear duplicated, misaligned, and layered over each other.",
+      "latency_ms": 8601.88,
+      "prompt_tokens": 1171,
+      "completion_tokens": 101,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Ghosting / Temporal Artifact\",\n  \"discrepancy\": \"Heavy ghosting and multiple superimposed rendering layers across the entire frame.\",\n  \"explanation\": \"The image exhibits severe ghosting or frame buffer retention artifacts, causing character features, geometric edges, and textures to appear duplicated, misaligned, and layered over each other.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_48_8ut8cn-0205",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "ui",
+      "explanation": "The player's flashlight clearly illuminates the rock wall and wooden beam directly behind the character, but the character model itself remains completely unlit and appears as a black silhouette due to a lighting or shader error.",
+      "latency_ms": 13393.38,
+      "prompt_tokens": 1171,
+      "completion_tokens": 116,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"lighting\",\n  \"discrepancy\": \"The character directly in front of the player is rendered as a pitch-black silhouette, failing to receive lighting from the flashlight.\",\n  \"explanation\": \"The player's flashlight clearly illuminates the rock wall and wooden beam directly behind the character, but the character model itself remains completely unlit and appears as a black silhouette due to a lighting or shader error.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1382_divdas-0446",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "Stretched or corrupted vertex geometry forms an unnatural sharp dark shard slicing through the center of the view, indicating a geometry explosion, clipping artifact, or mesh rendering error.",
+      "latency_ms": 8933.31,
+      "prompt_tokens": 1171,
+      "completion_tokens": 113,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"geometry glitch\",\n  \"discrepancy\": \"A distorted, sharp black polygon fragment is floating mid-air in the center of the screen, along with clipped or detached geometry on the left.\",\n  \"explanation\": \"Stretched or corrupted vertex geometry forms an unnatural sharp dark shard slicing through the center of the view, indicating a geometry explosion, clipping artifact, or mesh rendering error.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_298_6exmxh-0369",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The ground surface and water in the paddy field where the grass grows have failed to render properly, resulting in a flat, blown-out white void instead of natural muddy water and terrain textures.",
+      "latency_ms": 8904.62,
+      "prompt_tokens": 1171,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing_texture\",\n  \"discrepancy\": \"Missing terrain and water textures in the rice paddy field, rendering as a solid white void.\",\n  \"explanation\": \"The ground surface and water in the paddy field where the grass grows have failed to render properly, resulting in a flat, blown-out white void instead of natural muddy water and terrain textures.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_16_4na7it-0063",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "A massive architectural mesh or collision object is clipping directly through the first-person camera and the player's arms, obstructing the view with abnormal, flat-shaded geometry.",
+      "latency_ms": 8908.05,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"geometry clipping\",\n  \"discrepancy\": \"A large dark geometric plane cuts through the center of the screen, clipping through the player model and view.\",\n  \"explanation\": \"A massive architectural mesh or collision object is clipping directly through the first-person camera and the player's arms, obstructing the view with abnormal, flat-shaded geometry.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_393_5c5u3g-0392",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "other",
+      "explanation": "The player appears to have fallen through the world or world geometry has failed to load, leaving only the skybox, distant floating mountain silhouettes, and HUD elements visible over an empty void.",
+      "latency_ms": 9433.87,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"missing geometry\",\n  \"discrepancy\": \"Environment terrain and ground geometry are completely absent, replaced by a featureless void/fog.\",\n  \"explanation\": \"The player appears to have fallen through the world or world geometry has failed to load, leaving only the skybox, distant floating mountain silhouettes, and HUD elements visible over an empty void.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0077",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "In the background behind the car on the left, an unnatural curved band displaying stretched reflections and skybox geometry cuts through the terrain and world structures. This indicates a rendering artifact such as missing landscape geometry, a misplaced water/reflection plane, or geometry culling issues.",
+      "latency_ms": 10655.3,
+      "prompt_tokens": 1171,
+      "completion_tokens": 121,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"rendering artifact\",\n  \"discrepancy\": \"Distorted horizontal band showing broken reflections/geometry cutting through the landscape on the left.\",\n  \"explanation\": \"In the background behind the car on the left, an unnatural curved band displaying stretched reflections and skybox geometry cuts through the terrain and world structures. This indicates a rendering artifact such as missing landscape geometry, a misplaced water/reflection plane, or geometry culling issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_104_7ojxdg-0273",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The third-person camera has penetrated the player character's hair and model, causing an oversized textured mesh to obstruct a significant portion of the lower viewport.",
+      "latency_ms": 9960.72,
+      "prompt_tokens": 1171,
+      "completion_tokens": 98,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"clipping\",\n  \"discrepancy\": \"The camera is clipping into the player character's head model and surrounding geometry.\",\n  \"explanation\": \"The third-person camera has penetrated the player character's hair and model, causing an oversized textured mesh to obstruct a significant portion of the lower viewport.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_41_naj1ko-0194",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "A section of the ocean plane has failed to render or align properly, resulting in a massive vertical drop-off and void in the water surface rather than a continuous, flat ocean.",
+      "latency_ms": 7939.23,
+      "prompt_tokens": 1171,
+      "completion_tokens": 108,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"geometry_rendering_error\",\n  \"discrepancy\": \"Severe water mesh failure creating an unnatural vertical cliff and missing water volume directly off the pier.\",\n  \"explanation\": \"A section of the ocean plane has failed to render or align properly, resulting in a massive vertical drop-off and void in the water surface rather than a continuous, flat ocean.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ab2bk3-0008",
+      "is_glitched": false,
+      "confidence": 0.95,
+      "predicted_type": "clean",
+      "explanation": "The scene renders correctly without visible visual glitches, texture errors, clipping, or geometry anomalies.",
+      "latency_ms": 14537.88,
+      "prompt_tokens": 1171,
+      "completion_tokens": 70,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"none\",\n  \"discrepancy\": \"none\",\n  \"explanation\": \"The scene renders correctly without visible visual glitches, texture errors, clipping, or geometry anomalies.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_97_8b5jwe-0265",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "ui",
+      "explanation": "The player camera has inverted or clipped below the map geometry, causing the terrain and trees to appear completely upside down while the UI overlay renders normally.",
+      "latency_ms": 8499.97,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"Camera / Inversion Glitch\",\n  \"discrepancy\": \"The entire game world environment is rendered upside down, while the HUD UI element ('E Close') remains upright.\",\n  \"explanation\": \"The player camera has inverted or clipped below the map geometry, causing the terrain and trees to appear completely upside down while the UI overlay renders normally.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_236_ge7bcc-0348",
+      "is_glitched": false,
+      "confidence": 0.85,
+      "predicted_type": "clean",
+      "explanation": "The image shows a standard in-game death screen with damage vignette, screen-space blood splatter effects, fog/gas atmospheric occlusion, and the 'Killed By' player banner. No visual rendering anomalies, texture corruption, or UI glitches are apparent.",
+      "latency_ms": 15233.59,
+      "prompt_tokens": 1146,
+      "completion_tokens": 103,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.85,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": \"None\",\n  \"explanation\": \"The image shows a standard in-game death screen with damage vignette, screen-space blood splatter effects, fog/gas atmospheric occlusion, and the 'Killed By' player banner. No visual rendering anomalies, texture corruption, or UI glitches are apparent.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_136xfi4-0001",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "texture",
+      "explanation": "While aiming down sights (indicated by the heavy screen vignette and centered optic), the interior of the scope displays a solid black, opaque surface instead of rendering the magnified scene or crosshair reticle.",
+      "latency_ms": 12415.77,
+      "prompt_tokens": 1171,
+      "completion_tokens": 112,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.88,\n  \"glitch_type\": \"rendering_error\",\n  \"discrepancy\": \"The sniper rifle scope lens is completely opaque and blacked out with no reticle or view rendered inside.\",\n  \"explanation\": \"While aiming down sights (indicated by the heavy screen vignette and centered optic), the interior of the scope displays a solid black, opaque surface instead of rendering the magnified scene or crosshair reticle.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_315_kdbitz-0135",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "clipping",
+      "explanation": "The player or camera has fallen or clipped through the ground collision, exposing the untextured underside of the game world, floating vegetation meshes, and white void space.",
+      "latency_ms": 5016.05,
+      "prompt_tokens": 1171,
+      "completion_tokens": 107,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"World Clipping / Out of Bounds\",\n  \"discrepancy\": \"Camera is positioned underneath the map geometry, revealing unrendered voids and the undersides of terrain and props.\",\n  \"explanation\": \"The player or camera has fallen or clipped through the ground collision, exposing the untextured underside of the game world, floating vegetation meshes, and white void space.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_384_o3w63u-0391",
+      "is_glitched": true,
+      "confidence": 1.0,
+      "predicted_type": "clipping",
+      "explanation": "The player-controlled RC vehicle has clipped below the ground collision mesh into the void, causing the world geometry, buildings, and vegetation to render from beneath with backface culling exposing empty space.",
+      "latency_ms": 6813.66,
+      "prompt_tokens": 1171,
+      "completion_tokens": 110,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 1.0,\n  \"glitch_type\": \"collision bug / out of bounds\",\n  \"discrepancy\": \"RC jumper vehicle has fallen through the game terrain and is suspended underneath the world map.\",\n  \"explanation\": \"The player-controlled RC vehicle has clipped below the ground collision mesh into the void, causing the world geometry, buildings, and vegetation to render from beneath with backface culling exposing empty space.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_164_l4ymy7-0325",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The player's driver avatar is failing to play an idle animation and is stuck in a default T-pose/A-pose. Additionally, a vehicle behind the menu has suffered a physics collision/spawn error, leaving it flipped vertically in an unnatural position.",
+      "latency_ms": 5759.19,
+      "prompt_tokens": 1171,
+      "completion_tokens": 133,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.98,\n  \"glitch_type\": \"Animation / Physics Glitch\",\n  \"discrepancy\": \"Driver model is locked in an A-pose/T-pose and a car in the background is inverted vertically on its front bumper\",\n  \"explanation\": \"The player's driver avatar is failing to play an idle animation and is stuck in a default T-pose/A-pose. Additionally, a vehicle behind the menu has suffered a physics collision/spawn error, leaving it flipped vertically in an unnatural position.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_19_3uor4m-0148",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The frame shows standard Fallout 4 gameplay in VATS mode with a custom white HUD color. The targeted raider is highlighted in VATS while captured in mid-motion during time dilation. Rendering, lighting, UI, and geometry appear normal with no visual glitches detected.",
+      "latency_ms": 26201.1,
+      "prompt_tokens": 1171,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": false,\n  \"confidence\": 0.92,\n  \"glitch_type\": \"None\",\n  \"discrepancy\": null,\n  \"explanation\": \"The frame shows standard Fallout 4 gameplay in VATS mode with a custom white HUD color. The targeted raider is highlighted in VATS while captured in mid-motion during time dilation. Rendering, lighting, UI, and geometry appear normal with no visual glitches detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_2_6jpoty-0068",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The camera appears to be clipping directly inside environmental geometry, causing low-detail, stretched textures to heavily obstruct the view. In addition, there is a prominent black geometric spike/vertex artifact cutting vertically through the face of the character on the right side of the screen.",
+      "latency_ms": 6779.46,
+      "prompt_tokens": 1171,
+      "completion_tokens": 121,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"camera clipping\",\n  \"discrepancy\": \"Severe camera clipping into internal geometry and polygon distortion artifact across the NPC on the right.\",\n  \"explanation\": \"The camera appears to be clipping directly inside environmental geometry, causing low-detail, stretched textures to heavily obstruct the view. In addition, there is a prominent black geometric spike/vertex artifact cutting vertically through the face of the character on the right side of the screen.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1060_nby61a-0442",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The image exhibits several severe rendering issues: a large solid black rectangle blocks the bottom-left corner of the screen, the terrain underneath the car displays extreme hall-of-mirrors/texture stretching artifacts, and background buildings appear floating and sliced without proper ground attachment or geometry.",
+      "latency_ms": 6552.63,
+      "prompt_tokens": 1171,
+      "completion_tokens": 137,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"visual_artifact\",\n  \"discrepancy\": \"Missing render area causing a large black block in the lower-left, heavily distorted/stretched ground textures, and floating/partially unrendered geometry.\",\n  \"explanation\": \"The image exhibits several severe rendering issues: a large solid black rectangle blocks the bottom-left corner of the screen, the terrain underneath the car displays extreme hall-of-mirrors/texture stretching artifacts, and background buildings appear floating and sliced without proper ground attachment or geometry.\"\n}"
+      }
+    }
+  ]
+}

@@ -61,6 +61,11 @@ class BenchmarkEvaluator:
 
         if hasattr(self.detector, "paradigm"):
             self.detector.paradigm = paradigm  # type: ignore[attr-defined]
+        if hasattr(self.detector, "run_tag"):
+            self.detector.run_tag = run_tag  # type: ignore[attr-defined]
+
+        is_replay = bool(getattr(self.detector, "is_replay", False))
+        use_ckpt_resume = bool(resume) and not is_replay
 
         safe_model_name = self.detector.model_name.replace("/", "_")
         tag_prefix = f"{run_tag}_" if run_tag else ""
@@ -69,7 +74,7 @@ class BenchmarkEvaluator:
             / f".ckpt_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.jsonl"
         )
         cached_by_key: Dict[tuple, Dict[str, Any]] = {}
-        if resume and ckpt_file.exists():
+        if use_ckpt_resume and ckpt_file.exists():
             with open(ckpt_file, "r", encoding="utf-8") as ckpt_in:
                 for line in ckpt_in:
                     stripped = line.strip()
@@ -105,7 +110,7 @@ class BenchmarkEvaluator:
         write_lock = threading.Lock()
 
         def _record_checkpoint(pred_dict: Dict[str, Any]) -> None:
-            if not resume:
+            if not use_ckpt_resume:
                 return
             with write_lock:
                 with open(ckpt_file, "a", encoding="utf-8") as ckpt_out:
@@ -171,13 +176,14 @@ class BenchmarkEvaluator:
             "predictions": pred_dicts,
         }
 
-        # Save results artifact with semantic version prefix
+        # Save results artifact with semantic version prefix (preserve existing JSON on replay)
         out_file = (
             self.output_dir
             / f"eval_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.json"
         )
-        with open(out_file, "w", encoding="utf-8") as f:
-            json.dump(full_results, f, indent=2)
+        if not (is_replay and out_file.exists()):
+            with open(out_file, "w", encoding="utf-8") as f:
+                json.dump(full_results, f, indent=2)
 
         if self.mlflow_tracker is not None:
             run_id = self.mlflow_tracker.log_evaluation_result(
