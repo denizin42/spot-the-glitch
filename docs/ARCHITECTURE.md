@@ -131,7 +131,8 @@ classDiagram
 | `models` | [`prompts.py`](../src/spot_the_glitch/models/prompts.py) | Zero-shot, few-shot CoT, reference-based, and `conservative` low-FPR prompts + resilient JSON parser |
 | `models` | [`vlm_gemini.py`](../src/spot_the_glitch/models/vlm_gemini.py) | Gemini REST multimodal wrapper with 640px JPEG compression, retry backoff, empty-candidate recovery, and MLflow GenAI tracing |
 | `models` | [`vlm_openai.py`](../src/spot_the_glitch/models/vlm_openai.py) | OpenAI (`gpt-6-luna`, `gpt-5-mini`, `gpt-4.1-mini`, `gpt-4o-mini`, `gpt-4o`) Vision wrapper with `max_completion_tokens=1536`, retry, and MLflow GenAI tracing |
-| `models` | [`vlm_claude.py`](../src/spot_the_glitch/models/vlm_claude.py) | Anthropic Claude Vision Messages wrapper |
+| `models` | [`vlm_claude.py`](../src/spot_the_glitch/models/vlm_claude.py) | Anthropic Claude (`claude-sonnet-5-5`, `claude-haiku-5-5`, `claude-3-5-sonnet-latest`) Vision Messages wrapper |
+| `models` | [`vlm_replay.py`](../src/spot_the_glitch/models/vlm_replay.py) | `SavedEvalReplayDetector` zero-key replay of saved `eval_v*.json` and `.ckpt_v*.jsonl` artifacts |
 | `models` | [`vlm_mock.py`](../src/spot_the_glitch/models/vlm_mock.py) | Deterministic `zlib.crc32` paradigm-aware mock detector |
 | `evaluation` | [`evaluator.py`](../src/spot_the_glitch/evaluation/evaluator.py) | Concurrent `BenchmarkEvaluator`, `(image_path, sample_id)` JSONL checkpoints, `parse_failure_count`, and `run_tag` isolation |
 | `evaluation` | [`metrics.py`](../src/spot_the_glitch/evaluation/metrics.py) | Confusion matrix counts, Accuracy, FPR, FNR, Precision, Recall, Specificity, F1 |

@@ -1,0 +1,2013 @@
+{
+  "artifact_version": "v1.3.0",
+  "model": "gpt-6-luna",
+  "paradigm": "reference-based",
+  "dataset_samples": 150,
+  "parse_failure_count": 0,
+  "accuracy": 0.64,
+  "false_positive_rate": 0.4085,
+  "false_negative_rate": 0.3165,
+  "precision": 0.6506,
+  "recall": 0.6835,
+  "specificity": 0.5915,
+  "f1": 0.6666,
+  "total_samples": 150,
+  "tp": 54,
+  "fp": 29,
+  "tn": 42,
+  "fn": 25,
+  "total_images": 150,
+  "total_prompt_tokens": 150035,
+  "total_completion_tokens": 49342,
+  "total_cost_usd": 0.039674,
+  "cost_per_image_usd": 0.000264,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 34,
+      "detected": 33,
+      "missed": 1,
+      "recall": 0.9705882352941176
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 45,
+      "detected": 21,
+      "missed": 24,
+      "recall": 0.4666666666666667
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "5c35a74b-68fc-4479-a7b2-b3417b174f3c",
+      "is_glitched": false,
+      "confidence": 0.93,
+      "predicted_type": "clean",
+      "explanation": "The scene and HUD appear coherent, with no obvious rendering artifacts, corrupted textures, or abnormal geometry.",
+      "latency_ms": 4078.51,
+      "prompt_tokens": 764,
+      "completion_tokens": 199,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.93,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene and HUD appear coherent, with no obvious rendering artifacts, corrupted textures, or abnormal geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "a141571c-d254-47b8-b2b1-bf863c49487a",
+      "is_glitched": true,
+      "confidence": 0.87,
+      "predicted_type": "texture",
+      "explanation": "The lighting and shadow shapes appear fractured rather than naturally blended, suggesting a rendering or shadow-map glitch.",
+      "latency_ms": 6305.07,
+      "prompt_tokens": 764,
+      "completion_tokens": 556,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.87,\"glitch_type\":\"lighting_rendering_artifact\",\"discrepancy\":\"The illuminated area around the table and infected has unusually sharp, angular boundaries and overlapping translucent polygonal patches, with large irregular dark regions cutting across the scene.\",\"explanation\":\"The lighting and shadow shapes appear fractured rather than naturally blended, suggesting a rendering or shadow-map glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "9237fc2f-bc3a-44f2-bfd4-84deafa03ddf",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent. The outlined character and the bodies on the floor are consistent with gameplay highlighting and ragdoll effects, with no obvious rendering corruption or broken geometry.",
+      "latency_ms": 17136.49,
+      "prompt_tokens": 764,
+      "completion_tokens": 981,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene appears visually coherent. The outlined character and the bodies on the floor are consistent with gameplay highlighting and ragdoll effects, with no obvious rendering corruption or broken geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "3fe55cfe-0c58-4976-9b63-ea847253bb9b",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The scene and HUD appear coherently rendered. The character, horse, terrain, and shadows show no obvious corruption, clipping, or other unexpected visual glitch.",
+      "latency_ms": 5874.61,
+      "prompt_tokens": 764,
+      "completion_tokens": 257,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The scene and HUD appear coherently rendered. The character, horse, terrain, and shadows show no obvious corruption, clipping, or other unexpected visual glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "4ce3574e-90f5-4b0e-819e-5bcf1ea771bb",
+      "is_glitched": false,
+      "confidence": 0.89,
+      "predicted_type": "clean",
+      "explanation": "The dark canopy, glowing foliage, rain, and drifting debris appear consistent with the scene; no clear rendering artifacts or corrupted elements are apparent.",
+      "latency_ms": 6542.03,
+      "prompt_tokens": 764,
+      "completion_tokens": 373,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.89,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual anomaly is visible in the test frame.\",\"explanation\":\"The dark canopy, glowing foliage, rain, and drifting debris appear consistent with the scene; no clear rendering artifacts or corrupted elements are apparent.\"}"
+      }
+    },
+    {
+      "sample_id": "914a926d-82e2-4a4a-be9b-6c01386b331e",
+      "is_glitched": true,
+      "confidence": 0.79,
+      "predicted_type": "texture",
+      "explanation": "The post-match screen is otherwise coherent, but the pale, indistinct MVP portrait looks like a missing or incorrectly rendered texture.",
+      "latency_ms": 14752.11,
+      "prompt_tokens": 764,
+      "completion_tokens": 484,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.79,\"glitch_type\":\"UI texture/rendering anomaly\",\"discrepancy\":\"The Insurgent Forces MVP portrait appears as a washed-out, nearly blank green square, unlike the detailed image in the Security Forces MVP panel.\",\"explanation\":\"The post-match screen is otherwise coherent, but the pale, indistinct MVP portrait looks like a missing or incorrectly rendered texture.\"}"
+      }
+    },
+    {
+      "sample_id": "4e421689-0339-4281-9f30-a57ad0de5310",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The scene, weapon, and HUD appear coherently rendered; the large curved foreground structure appears consistent with the environment rather than a glitch.",
+      "latency_ms": 22552.59,
+      "prompt_tokens": 764,
+      "completion_tokens": 389,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The scene, weapon, and HUD appear coherently rendered; the large curved foreground structure appears consistent with the environment rather than a glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "4db96149-f2d9-4fd5-b745-9636a4434d72",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "clipping",
+      "explanation": "A dark limb/body segment is visible extending from behind the wall into the open area, suggesting the model is clipping through the geometry.",
+      "latency_ms": 9393.8,
+      "prompt_tokens": 994,
+      "completion_tokens": 586,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"geometry_clipping\",\"discrepancy\":\"A character model appears to protrude through the concrete wall at the corner near the car.\",\"explanation\":\"A dark limb/body segment is visible extending from behind the wall into the open area, suggesting the model is clipping through the geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "c8342213-a97d-4440-98ba-a6ff599dcc8a",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent, with consistent geometry, textures, lighting, and game UI. The elevated structures and overlays look like ordinary gameplay elements rather than rendering glitches.",
+      "latency_ms": 8981.8,
+      "prompt_tokens": 764,
+      "completion_tokens": 292,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene appears visually coherent, with consistent geometry, textures, lighting, and game UI. The elevated structures and overlays look like ordinary gameplay elements rather than rendering glitches.\"}"
+      }
+    },
+    {
+      "sample_id": "0345953a-6fd8-43b1-b69d-6c9f78000d6b",
+      "is_glitched": true,
+      "confidence": 0.87,
+      "predicted_type": "ui",
+      "explanation": "The identical connection notifications are stacked repeatedly, suggesting a visual duplication glitch rather than a single normal status message.",
+      "latency_ms": 8269.04,
+      "prompt_tokens": 764,
+      "completion_tokens": 533,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.87,\"glitch_type\":\"duplicated UI notifications\",\"discrepancy\":\"The top-left corner shows several repeated \u201cServer: Glory connected.\u201d messages with matching circular icons.\",\"explanation\":\"The identical connection notifications are stacked repeatedly, suggesting a visual duplication glitch rather than a single normal status message.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0080__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The sphere appears unrelated to the character or scene and is an anomalous visual object, indicating a rendering or asset glitch.",
+      "latency_ms": 12073.35,
+      "prompt_tokens": 1301,
+      "completion_tokens": 148,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unexpected object/rendering artifact\",\"discrepancy\":\"A large, smooth white sphere floats in front of and obscures the character\u2019s torso.\",\"explanation\":\"The sphere appears unrelated to the character or scene and is an anomalous visual object, indicating a rendering or asset glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0061__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The cube is inconsistent with the surrounding game scene and appears to be an unintended object or rendering artifact.",
+      "latency_ms": 12257.34,
+      "prompt_tokens": 1301,
+      "completion_tokens": 188,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large plain white cube is floating in front of and obscuring the character's torso.\",\"explanation\":\"The cube is inconsistent with the surrounding game scene and appears to be an unintended object or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0047__lbl0",
+      "is_glitched": false,
+      "confidence": 0.72,
+      "predicted_type": "clean",
+      "explanation": "The character, environment, lighting, and cast shadow appear consistently rendered. The character\u2019s slightly spread-arm stance does not show an obvious animation or rendering artifact.",
+      "latency_ms": 14703.33,
+      "prompt_tokens": 1301,
+      "completion_tokens": 1005,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.72,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The character, environment, lighting, and cast shadow appear consistently rendered. The character\u2019s slightly spread-arm stance does not show an obvious animation or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The cube is inconsistent with the surrounding scene and appears to be an unintended object or placeholder geometry intersecting the character.",
+      "latency_ms": 21681.61,
+      "prompt_tokens": 1301,
+      "completion_tokens": 191,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unintended geometry/rendering artifact\",\"discrepancy\":\"A large featureless white cube overlaps the character\u2019s left side and obscures part of his body and arm.\",\"explanation\":\"The cube is inconsistent with the surrounding scene and appears to be an unintended object or placeholder geometry intersecting the character.\"}"
+      }
+    },
+    {
+      "sample_id": "cc823d6a-c60c-4db2-acfb-6d8f45fc7ecb",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The dark lighting, character poses, environment, and HUD appear consistent with normal gameplay; no obvious rendering artifacts or corruption are visible.",
+      "latency_ms": 9161.02,
+      "prompt_tokens": 764,
+      "completion_tokens": 331,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual anomaly is apparent in the test frame.\",\"explanation\":\"The dark lighting, character poses, environment, and HUD appear consistent with normal gameplay; no obvious rendering artifacts or corruption are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "ec591355-7a45-499a-abef-e5998b278c73",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent. The character suspended beside the stairs is plausibly jumping, and there are no obvious rendering artifacts, corrupted textures, or malformed geometry.",
+      "latency_ms": 5884.2,
+      "prompt_tokens": 764,
+      "completion_tokens": 387,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy indicating a glitch is apparent.\",\"explanation\":\"The scene appears coherent. The character suspended beside the stairs is plausibly jumping, and there are no obvious rendering artifacts, corrupted textures, or malformed geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0044__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "The cube appears unrelated to the scene and is an unexpected visual artifact compared with a clean reference frame.",
+      "latency_ms": 5401.25,
+      "prompt_tokens": 1301,
+      "completion_tokens": 170,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"floating geometry / object clipping\",\"discrepancy\":\"A large, plain white cube floats beside and intersects the character's right side, obscuring part of his arm and torso.\",\"explanation\":\"The cube appears unrelated to the scene and is an unexpected visual artifact compared with a clean reference frame.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0099__lbl1",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "other",
+      "explanation": "The overlapping duplicate character creates an unnatural fused appearance, consistent with a rendering or model duplication glitch.",
+      "latency_ms": 13685.68,
+      "prompt_tokens": 1301,
+      "completion_tokens": 197,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"character duplication and model overlap\",\"discrepancy\":\"Two nearly identical characters are superimposed, with their bodies and limbs visibly intersecting.\",\"explanation\":\"The overlapping duplicate character creates an unnatural fused appearance, consistent with a rendering or model duplication glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "96e914e7-3a7f-4c4c-9d77-42c75b3b3ce1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The long, thin green and yellow lines and colorful distortion around the character are inconsistent with the otherwise normally rendered scene and indicate a visual rendering glitch.",
+      "latency_ms": 14140.26,
+      "prompt_tokens": 994,
+      "completion_tokens": 230,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"rendering_artifact\",\"discrepancy\":\"Bright neon streaks and distorted colors extend from the partially obscured character down to the floor.\",\"explanation\":\"The long, thin green and yellow lines and colorful distortion around the character are inconsistent with the otherwise normally rendered scene and indicate a visual rendering glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "5c668c73-0770-4aa8-977f-8bf7f9fc7c01",
+      "is_glitched": true,
+      "confidence": 0.89,
+      "predicted_type": "texture",
+      "explanation": "The abrupt black strip is visually separate from the bedroom and interface, suggesting an unintended rendering or viewport artifact.",
+      "latency_ms": 8399.14,
+      "prompt_tokens": 841,
+      "completion_tokens": 479,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.89,\"glitch_type\":\"Rendering artifact\",\"discrepancy\":\"A solid black horizontal band spans the bottom of the frame beneath the game scene.\",\"explanation\":\"The abrupt black strip is visually separate from the bedroom and interface, suggesting an unintended rendering or viewport artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0070__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "The cube has sharp, untextured edges and does not fit the scene, indicating an unexpected rendering or asset glitch.",
+      "latency_ms": 12057.91,
+      "prompt_tokens": 1301,
+      "completion_tokens": 164,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unintended geometry / object clipping\",\"discrepancy\":\"A large plain white cube obscures the character\u2019s torso and appears to intersect or attach to his body.\",\"explanation\":\"The cube has sharp, untextured edges and does not fit the scene, indicating an unexpected rendering or asset glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "2313eb60-1cd9-4008-8799-acd0ceb95738",
+      "is_glitched": false,
+      "confidence": 0.88,
+      "predicted_type": "clean",
+      "explanation": "The battle scene, character sprites, boss artwork, and interface appear coherent and normally rendered. The oversized boss artwork appears consistent with an intentional battle presentation.",
+      "latency_ms": 14694.37,
+      "prompt_tokens": 764,
+      "completion_tokens": 478,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.88,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The battle scene, character sprites, boss artwork, and interface appear coherent and normally rendered. The oversized boss artwork appears consistent with an intentional battle presentation.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0069__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The sphere does not fit the character or environment and appears to be an unintended object or rendering artifact.",
+      "latency_ms": 22592.77,
+      "prompt_tokens": 1301,
+      "completion_tokens": 183,
+      "metadata": {
+        "raw_response": "{\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"unexpected_geometry\",\n  \"discrepancy\": \"A large, smooth white sphere is floating in front of and obscuring the character's torso.\",\n  \"explanation\": \"The sphere does not fit the character or environment and appears to be an unintended object or rendering artifact.\"\n}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0014__lbl0",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "texture",
+      "explanation": "The flat rectangle contrasts with the detailed brickwork and textured fabric around it, making it appear to be an unexpected rendering or asset-loading artifact.",
+      "latency_ms": 18782.98,
+      "prompt_tokens": 1301,
+      "completion_tokens": 294,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"missing_texture_or_geometry\",\"discrepancy\":\"A large, featureless beige rectangle with sharp edges covers part of the upper background, obscuring the wall or structure behind it.\",\"explanation\":\"The flat rectangle contrasts with the detailed brickwork and textured fabric around it, making it appear to be an unexpected rendering or asset-loading artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "27deabcd-c07a-4718-aea5-4167e38f1aa3",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The character\u2019s helmet, armor, and surrounding scene appear coherent, with no obvious rendering artifacts or visual corruption.",
+      "latency_ms": 5059.71,
+      "prompt_tokens": 725,
+      "completion_tokens": 224,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The character\u2019s helmet, armor, and surrounding scene appear coherent, with no obvious rendering artifacts or visual corruption.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0020__lbl0",
+      "is_glitched": true,
+      "confidence": 0.72,
+      "predicted_type": "animation_pose",
+      "explanation": "The character\u2019s rigid, spread-arm posture looks inconsistent with a natural standing pose and may indicate an animation or pose glitch. The rest of the scene appears visually coherent.",
+      "latency_ms": 18172.56,
+      "prompt_tokens": 1301,
+      "completion_tokens": 421,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.72,\"glitch_type\":\"character_pose_or_animation\",\"discrepancy\":\"The central character is standing with both arms held unusually far out to the sides in a stiff, near T-pose.\",\"explanation\":\"The character\u2019s rigid, spread-arm posture looks inconsistent with a natural standing pose and may indicate an animation or pose glitch. The rest of the scene appears visually coherent.\"}"
+      }
+    },
+    {
+      "sample_id": "dcc10ead-fdfa-4ad6-b9aa-194947c69957",
+      "is_glitched": true,
+      "confidence": 0.82,
+      "predicted_type": "clipping",
+      "explanation": "The distant character model is not visibly supported by the ground or an object, suggesting a possible animation or physics glitch.",
+      "latency_ms": 9169.65,
+      "prompt_tokens": 764,
+      "completion_tokens": 411,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.82,\"glitch_type\":\"floating_or_misaligned_character_model\",\"discrepancy\":\"A humanoid figure in the background appears suspended in midair in an unnatural, bent-over pose.\",\"explanation\":\"The distant character model is not visibly supported by the ground or an object, suggesting a possible animation or physics glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "ebff913c-f614-4efd-8796-11252ef186b1",
+      "is_glitched": true,
+      "confidence": 0.82,
+      "predicted_type": "animation_pose",
+      "explanation": "The vehicle, terrain, and background characters appear coherent, but the foreground character\u2019s posture looks abnormal compared with a clean, natural character animation.",
+      "latency_ms": 10649.32,
+      "prompt_tokens": 764,
+      "completion_tokens": 443,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.82,\"glitch_type\":\"character animation/pose anomaly\",\"discrepancy\":\"The foreground soldier is folded sharply forward with an unusually contorted, low upper-body pose.\",\"explanation\":\"The vehicle, terrain, and background characters appear coherent, but the foreground character\u2019s posture looks abnormal compared with a clean, natural character animation.\"}"
+      }
+    },
+    {
+      "sample_id": "8c09fe33-7cec-4c7c-a82a-f6c6a220fca9",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The pixel-art scene and overlapping game UI appear coherent, with no apparent corruption, rendering artifacts, or misplaced elements.",
+      "latency_ms": 13387.04,
+      "prompt_tokens": 841,
+      "completion_tokens": 335,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious unexpected visual discrepancy is visible.\",\"explanation\":\"The pixel-art scene and overlapping game UI appear coherent, with no apparent corruption, rendering artifacts, or misplaced elements.\"}"
+      }
+    },
+    {
+      "sample_id": "1380b835-76aa-413f-a4cd-56f459dcfee9",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "other",
+      "explanation": "The test frame shows a long, distorted limb extending diagonally from the character\u2019s torso to the hand, inconsistent with a normal character pose.",
+      "latency_ms": 13093.94,
+      "prompt_tokens": 764,
+      "completion_tokens": 489,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"character_model_distortion\",\"discrepancy\":\"The character\u2019s arm appears unnaturally elongated and stretched beneath the large bag.\",\"explanation\":\"The test frame shows a long, distorted limb extending diagonally from the character\u2019s torso to the hand, inconsistent with a normal character pose.\"}"
+      }
+    },
+    {
+      "sample_id": "8d8156fa-d239-46b3-a39d-6ab4654f93d6",
+      "is_glitched": false,
+      "confidence": 0.88,
+      "predicted_type": "clean",
+      "explanation": "The aircraft, terrain, clouds, and HUD appear coherent, with no clear artifact or unexpected visual corruption.",
+      "latency_ms": 15024.68,
+      "prompt_tokens": 764,
+      "completion_tokens": 487,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.88,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering glitch is apparent.\",\"explanation\":\"The aircraft, terrain, clouds, and HUD appear coherent, with no clear artifact or unexpected visual corruption.\"}"
+      }
+    },
+    {
+      "sample_id": "413f00c2-9616-4122-b56a-1620b7330cee",
+      "is_glitched": false,
+      "confidence": 0.76,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent, with consistent architecture, lighting, and statue geometry. A direct comparison is limited because only one frame is visible.",
+      "latency_ms": 4616.48,
+      "prompt_tokens": 764,
+      "completion_tokens": 246,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.76,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual glitch is apparent in the provided frame.\",\"explanation\":\"The scene appears coherent, with consistent architecture, lighting, and statue geometry. A direct comparison is limited because only one frame is visible.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0058__lbl1",
+      "is_glitched": false,
+      "confidence": 0.87,
+      "predicted_type": "clean",
+      "explanation": "The character, shadows, ground, brickwork, and large backdrop panels appear consistently rendered. The character's stance and the plain panels may be intentional scene elements; there is no obvious corruption, clipping, or missing geometry.",
+      "latency_ms": 18973.7,
+      "prompt_tokens": 1301,
+      "completion_tokens": 504,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.87,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering anomaly is apparent.\",\"explanation\":\"The character, shadows, ground, brickwork, and large backdrop panels appear consistently rendered. The character's stance and the plain panels may be intentional scene elements; there is no obvious corruption, clipping, or missing geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0004__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The sphere is visually out of place in the scene and appears to be an unintended object or rendering artifact.",
+      "latency_ms": 7685.69,
+      "prompt_tokens": 1301,
+      "completion_tokens": 215,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_object\",\"discrepancy\":\"A large, smooth white sphere is floating to the left of the character, with a separate shadow on the ground.\",\"explanation\":\"The sphere is visually out of place in the scene and appears to be an unintended object or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0013__lbl0",
+      "is_glitched": true,
+      "confidence": 0.84,
+      "predicted_type": "texture",
+      "explanation": "The sharply edged, uniformly shaded block stands out from the detailed environment and appears to be unintended or missing its expected texture.",
+      "latency_ms": 19779.72,
+      "prompt_tokens": 1301,
+      "completion_tokens": 361,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.84,\"glitch_type\":\"untextured_geometry\",\"discrepancy\":\"A large, featureless rectangular block is visible on the right side of the scene.\",\"explanation\":\"The sharply edged, uniformly shaded block stands out from the detailed environment and appears to be unintended or missing its expected texture.\"}"
+      }
+    },
+    {
+      "sample_id": "106a1abc-fade-45ed-bdd4-ad0898892f89",
+      "is_glitched": false,
+      "confidence": 0.48,
+      "predicted_type": "clean",
+      "explanation": "The character, debris, and dust effects appear consistent with an intentional cinematic scene. A separate reference frame is not visible, so a direct comparison cannot be confirmed.",
+      "latency_ms": 5609.54,
+      "prompt_tokens": 764,
+      "completion_tokens": 410,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.48,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual glitch is apparent in the provided frame.\",\"explanation\":\"The character, debris, and dust effects appear consistent with an intentional cinematic scene. A separate reference frame is not visible, so a direct comparison cannot be confirmed.\"}"
+      }
+    },
+    {
+      "sample_id": "281cff19-daec-42e0-859d-2fbc7bcfa137",
+      "is_glitched": false,
+      "confidence": 0.67,
+      "predicted_type": "clean",
+      "explanation": "The scene, units, ships, terrain, and HUD appear coherently rendered, with no obvious corruption, distortion, or missing elements.",
+      "latency_ms": 13337.7,
+      "prompt_tokens": 802,
+      "completion_tokens": 309,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.67,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual glitch is apparent in the provided frame.\",\"explanation\":\"The scene, units, ships, terrain, and HUD appear coherently rendered, with no obvious corruption, distortion, or missing elements.\"}"
+      }
+    },
+    {
+      "sample_id": "e9d2a3e4-7637-4042-8164-b2c3773ea5df",
+      "is_glitched": false,
+      "confidence": 0.62,
+      "predicted_type": "clean",
+      "explanation": "The visible frame appears internally consistent, with a stable game scene, weapon, HUD, and lighting. No clear signs of corruption, clipping, or abnormal geometry are visible.",
+      "latency_ms": 6225.46,
+      "prompt_tokens": 764,
+      "completion_tokens": 273,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.62,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The visible frame appears internally consistent, with a stable game scene, weapon, HUD, and lighting. No clear signs of corruption, clipping, or abnormal geometry are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "33851324-d960-47d3-af5b-7e91a75d4707",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent, with consistent character rendering, lighting, and environment. The edge-cropped figures and dark shadows appear intentional.",
+      "latency_ms": 4465.37,
+      "prompt_tokens": 764,
+      "completion_tokens": 339,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious unexpected visual discrepancy is visible.\",\"explanation\":\"The scene appears coherent, with consistent character rendering, lighting, and environment. The edge-cropped figures and dark shadows appear intentional.\"}"
+      }
+    },
+    {
+      "sample_id": "3acd7d34-0e81-40e5-88e5-084c75535a8c",
+      "is_glitched": false,
+      "confidence": 0.96,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent, with consistent character artwork, background, dialogue box, and interface elements. No obvious rendering artifacts or unexpected distortions are visible.",
+      "latency_ms": 8865.9,
+      "prompt_tokens": 764,
+      "completion_tokens": 284,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.96,\"glitch_type\":\"none\",\"discrepancy\":\"No notable visual discrepancy is apparent.\",\"explanation\":\"The scene appears visually coherent, with consistent character artwork, background, dialogue box, and interface elements. No obvious rendering artifacts or unexpected distortions are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "722d5551-d779-4409-aac2-177901443ec5",
+      "is_glitched": false,
+      "confidence": 0.94,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a coherent game screen with a surrender message and an explosion effect that appears to be part of normal gameplay.",
+      "latency_ms": 6302.6,
+      "prompt_tokens": 764,
+      "completion_tokens": 197,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.94,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy detected.\",\"explanation\":\"The frame shows a coherent game screen with a surrender message and an explosion effect that appears to be part of normal gameplay.\"}"
+      }
+    },
+    {
+      "sample_id": "51d0da2c-11d1-46da-a03d-5c7b3845c124",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "texture",
+      "explanation": "The extra placeholder-like labels look like unintended debug or localization text rather than normal gameplay UI.",
+      "latency_ms": 13009.27,
+      "prompt_tokens": 764,
+      "completion_tokens": 398,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.88,\"glitch_type\":\"UI/text rendering\",\"discrepancy\":\"Malformed floating text appears over the character: \u201cUNCONSCIOUS\u201d is followed by duplicated \u201c[MID_H]\u201d labels.\",\"explanation\":\"The extra placeholder-like labels look like unintended debug or localization text rather than normal gameplay UI.\"}"
+      }
+    },
+    {
+      "sample_id": "ced5c70f-bc84-4630-b822-d45ba1b7b24f",
+      "is_glitched": false,
+      "confidence": 0.96,
+      "predicted_type": "clean",
+      "explanation": "The anime character and sky appear visually coherent, with no apparent rendering artifacts or unexpected distortions.",
+      "latency_ms": 7681.62,
+      "prompt_tokens": 764,
+      "completion_tokens": 238,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.96,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy detected.\",\"explanation\":\"The anime character and sky appear visually coherent, with no apparent rendering artifacts or unexpected distortions.\"}"
+      }
+    },
+    {
+      "sample_id": "f79ab12c-0511-4ede-9b3e-115ee06e1410",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The scene\u2019s walls, doorway, furniture, lighting, and HUD appear consistently rendered. The exposed interior and open wall sections look like intentional level geometry rather than a visual glitch.",
+      "latency_ms": 8745.31,
+      "prompt_tokens": 764,
+      "completion_tokens": 504,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene\u2019s walls, doorway, furniture, lighting, and HUD appear consistently rendered. The exposed interior and open wall sections look like intentional level geometry rather than a visual glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0091__lbl1",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The blank panel contrasts with the detailed brick and concrete environment and appears to be an unintended missing texture or exposed surface.",
+      "latency_ms": 6147.16,
+      "prompt_tokens": 1301,
+      "completion_tokens": 214,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.95,\"glitch_type\":\"missing_texture_or_geometry\",\"discrepancy\":\"A large, featureless pale rectangular surface abruptly fills the background behind the character.\",\"explanation\":\"The blank panel contrasts with the detailed brick and concrete environment and appears to be an unintended missing texture or exposed surface.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0044__lbl1",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears anomalous in the scene and is not being held or supported, suggesting an unexpected object or rendering glitch.",
+      "latency_ms": 13601.1,
+      "prompt_tokens": 1301,
+      "completion_tokens": 283,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.96,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large, smooth white sphere is hovering beside the character's left arm, with no visible support or connection.\",\"explanation\":\"The sphere appears anomalous in the scene and is not being held or supported, suggesting an unexpected object or rendering glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0023__lbl0",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "texture",
+      "explanation": "The untextured cube contrasts with the detailed environment and appears to be an unintended placeholder or missing-asset artifact.",
+      "latency_ms": 11992.44,
+      "prompt_tokens": 1301,
+      "completion_tokens": 265,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.88,\"glitch_type\":\"missing_texture_or_placeholder_object\",\"discrepancy\":\"A large plain white cube is visible on the right side of the scene.\",\"explanation\":\"The untextured cube contrasts with the detailed environment and appears to be an unintended placeholder or missing-asset artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "755842ae-7157-41d3-97c1-b8d26487cc8d",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The wrestling ring, characters, lighting, ropes, and on-screen marker appear consistent with a normal gameplay frame.",
+      "latency_ms": 4725.53,
+      "prompt_tokens": 764,
+      "completion_tokens": 233,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious unexpected visual discrepancy is visible.\",\"explanation\":\"The wrestling ring, characters, lighting, ropes, and on-screen marker appear consistent with a normal gameplay frame.\"}"
+      }
+    },
+    {
+      "sample_id": "2c8d66f6-a61a-44c9-aea6-7f466038a233",
+      "is_glitched": false,
+      "confidence": 0.87,
+      "predicted_type": "clean",
+      "explanation": "The racetrack, cars, rain, spray, barriers, and signage appear coherent and consistently rendered. The visible spray and rain are plausible environmental effects.",
+      "latency_ms": 4222.3,
+      "prompt_tokens": 764,
+      "completion_tokens": 291,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.87,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering artifact is visible in the provided frame.\",\"explanation\":\"The racetrack, cars, rain, spray, barriers, and signage appear coherent and consistently rendered. The visible spray and rain are plausible environmental effects.\"}"
+      }
+    },
+    {
+      "sample_id": "8030230e-b284-4bbc-9772-7337e0d77f91",
+      "is_glitched": false,
+      "confidence": 0.82,
+      "predicted_type": "clean",
+      "explanation": "The visible frame appears coherent, with no obvious rendering artifacts or scene corruption. A direct comparison is limited because only one image is visible.",
+      "latency_ms": 5639.52,
+      "prompt_tokens": 841,
+      "completion_tokens": 185,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.82,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The visible frame appears coherent, with no obvious rendering artifacts or scene corruption. A direct comparison is limited because only one image is visible.\"}"
+      }
+    },
+    {
+      "sample_id": "a1fddfdc-bc74-4174-9fb6-4eeb9fbab2ae",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The scene, player model, weapon, environment, and HUD appear coherent and normally rendered.",
+      "latency_ms": 8885.52,
+      "prompt_tokens": 764,
+      "completion_tokens": 277,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering glitch is visible.\",\"explanation\":\"The scene, player model, weapon, environment, and HUD appear coherent and normally rendered.\"}"
+      }
+    },
+    {
+      "sample_id": "c9881167-c07a-4117-84ab-baebbdf10f24",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The hand interacting with the animal and the surrounding vegetation appear consistent with an intentional in-game scene; no obvious rendering artifacts or anomalous geometry are visible.",
+      "latency_ms": 12702.15,
+      "prompt_tokens": 994,
+      "completion_tokens": 284,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual glitch is apparent in the provided frame.\",\"explanation\":\"The hand interacting with the animal and the surrounding vegetation appear consistent with an intentional in-game scene; no obvious rendering artifacts or anomalous geometry are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "db4149f4-2871-4ba7-bbdc-cdcac3c6eebf",
+      "is_glitched": false,
+      "confidence": 0.83,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent, with no clear rendering artifacts, missing objects, or unusual distortions.",
+      "latency_ms": 17399.48,
+      "prompt_tokens": 764,
+      "completion_tokens": 230,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.83,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy detected.\",\"explanation\":\"The scene appears visually coherent, with no clear rendering artifacts, missing objects, or unusual distortions.\"}"
+      }
+    },
+    {
+      "sample_id": "fdbfaed3-6e59-4bcf-87dd-2902484c02d5",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The characters are piled around the pool table in a way consistent with normal gameplay and physics interactions; the environment and UI appear intact.",
+      "latency_ms": 5999.2,
+      "prompt_tokens": 764,
+      "completion_tokens": 368,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is visible.\",\"explanation\":\"The characters are piled around the pool table in a way consistent with normal gameplay and physics interactions; the environment and UI appear intact.\"}"
+      }
+    },
+    {
+      "sample_id": "c780adf8-9511-4b2c-82e9-b54a894ec868",
+      "is_glitched": false,
+      "confidence": 0.89,
+      "predicted_type": "clean",
+      "explanation": "The frame appears visually coherent: the characters, masks, clothing, lighting, and scene composition show no obvious rendering artifacts or stability issues.",
+      "latency_ms": 5926.18,
+      "prompt_tokens": 764,
+      "completion_tokens": 141,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.89,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The frame appears visually coherent: the characters, masks, clothing, lighting, and scene composition show no obvious rendering artifacts or stability issues.\"}"
+      }
+    },
+    {
+      "sample_id": "240a3f9b-bb06-4bfc-9549-c27c96e3c16a",
+      "is_glitched": false,
+      "confidence": 0.88,
+      "predicted_type": "clean",
+      "explanation": "The ship, ocean, smoke, fire, and game interface appear visually coherent, with no clear rendering artifacts or anomalous geometry.",
+      "latency_ms": 6248.35,
+      "prompt_tokens": 725,
+      "completion_tokens": 306,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.88,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual glitch is present.\",\"explanation\":\"The ship, ocean, smoke, fire, and game interface appear visually coherent, with no clear rendering artifacts or anomalous geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "39737a42-878a-4511-80c4-089b8bb17a6b",
+      "is_glitched": false,
+      "confidence": 0.94,
+      "predicted_type": "clean",
+      "explanation": "The battlefield, soldiers, effects, and HUD appear coherently rendered; the sky streaks and debris are consistent with the scene\u2019s combat effects.",
+      "latency_ms": 12341.39,
+      "prompt_tokens": 764,
+      "completion_tokens": 286,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.94,\"glitch_type\":\"none\",\"discrepancy\":\"No notable visual discrepancy or rendering glitch is apparent.\",\"explanation\":\"The battlefield, soldiers, effects, and HUD appear coherently rendered; the sky streaks and debris are consistent with the scene\u2019s combat effects.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0060__lbl1",
+      "is_glitched": true,
+      "confidence": 0.91,
+      "predicted_type": "other",
+      "explanation": "The stark untextured block appears inconsistent with the surrounding detailed game scene and looks like an unintended object or rendering artifact.",
+      "latency_ms": 9863.83,
+      "prompt_tokens": 1301,
+      "completion_tokens": 297,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.91,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large, featureless white rectangular block obscures the character\u2019s torso and overlaps his arms.\",\"explanation\":\"The stark untextured block appears inconsistent with the surrounding detailed game scene and looks like an unintended object or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0095__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The cube is inconsistent with the surrounding scene and appears to be an unintended geometry or rendering artifact.",
+      "latency_ms": 10580.11,
+      "prompt_tokens": 1301,
+      "completion_tokens": 139,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large opaque white cube is floating in front of the character, obscuring much of his torso and one arm.\",\"explanation\":\"The cube is inconsistent with the surrounding scene and appears to be an unintended geometry or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "732807dc-02dc-4b8c-be36-9561938e1b9d",
+      "is_glitched": true,
+      "confidence": 0.76,
+      "predicted_type": "clipping",
+      "explanation": "The isolated red shape appears inconsistent with the surrounding scene and may be a rendering or effect artifact.",
+      "latency_ms": 11459.88,
+      "prompt_tokens": 643,
+      "completion_tokens": 635,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.76,\"glitch_type\":\"floating visual artifact\",\"discrepancy\":\"A bright red, irregular shape floats beside the center character\u2019s head without a clear connection to the character or the environment.\",\"explanation\":\"The isolated red shape appears inconsistent with the surrounding scene and may be a rendering or effect artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0085__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The sphere appears anomalous in the scene and is not a natural part of the character or environment.",
+      "latency_ms": 14357.69,
+      "prompt_tokens": 1301,
+      "completion_tokens": 144,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unexpected object / geometry\",\"discrepancy\":\"A large, smooth white sphere is intersecting and obscuring the character's torso.\",\"explanation\":\"The sphere appears anomalous in the scene and is not a natural part of the character or environment.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0030__lbl0",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "texture",
+      "explanation": "The block has flat, featureless surfaces and appears inconsistent with the detailed environment, suggesting an unexpected geometry or rendering artifact.",
+      "latency_ms": 15886.52,
+      "prompt_tokens": 1301,
+      "completion_tokens": 237,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"Untextured geometry artifact\",\"discrepancy\":\"A large, bright white rectangular block protrudes from the brick wall on the left, unlike the surrounding scene.\",\"explanation\":\"The block has flat, featureless surfaces and appears inconsistent with the detailed environment, suggesting an unexpected geometry or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0043__lbl1",
+      "is_glitched": true,
+      "confidence": 0.96,
+      "predicted_type": "texture",
+      "explanation": "The cube has no visible texture or apparent connection to the scene and obscures part of the character, making it an unexpected visual artifact.",
+      "latency_ms": 11166.9,
+      "prompt_tokens": 1301,
+      "completion_tokens": 287,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.96,\"glitch_type\":\"Unintended object / missing texture\",\"discrepancy\":\"A large, featureless white cube is floating beside and partially overlapping the character.\",\"explanation\":\"The cube has no visible texture or apparent connection to the scene and obscures part of the character, making it an unexpected visual artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "edbe102d-237c-4455-af63-46329d9f4cec",
+      "is_glitched": false,
+      "confidence": 0.63,
+      "predicted_type": "clean",
+      "explanation": "The scene, character, weapon, environment, and HUD appear visually coherent. The patchy details on the reinforced walls look like part of the surface texture rather than a rendering glitch.",
+      "latency_ms": 10306.76,
+      "prompt_tokens": 764,
+      "completion_tokens": 688,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.63,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent in the test frame.\",\"explanation\":\"The scene, character, weapon, environment, and HUD appear visually coherent. The patchy details on the reinforced walls look like part of the surface texture rather than a rendering glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "1e279b3a-9fde-4536-b0fd-44df1263a9f7",
+      "is_glitched": false,
+      "confidence": 0.68,
+      "predicted_type": "clean",
+      "explanation": "The scene geometry, signage, patio furniture, and character appear coherently rendered; the bright lighting and dark doorway are consistent with the scene.",
+      "latency_ms": 9093.14,
+      "prompt_tokens": 764,
+      "completion_tokens": 330,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.68,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The scene geometry, signage, patio furniture, and character appear coherently rendered; the bright lighting and dark doorway are consistent with the scene.\"}"
+      }
+    },
+    {
+      "sample_id": "d4f38fde-33e6-44b2-b002-d499d2b79d23",
+      "is_glitched": false,
+      "confidence": 0.58,
+      "predicted_type": "clean",
+      "explanation": "The space scene, ships, debris, lighting, and interface appear visually coherent. A reference frame was not available to verify specific differences.",
+      "latency_ms": 8505.13,
+      "prompt_tokens": 841,
+      "completion_tokens": 370,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.58,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual glitch is apparent in the provided frame.\",\"explanation\":\"The space scene, ships, debris, lighting, and interface appear visually coherent. A reference frame was not available to verify specific differences.\"}"
+      }
+    },
+    {
+      "sample_id": "e71c46f3-dbe7-4cc2-b352-d9b13685336e",
+      "is_glitched": false,
+      "confidence": 0.93,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent, with consistent architecture, lighting, characters, and environmental details.",
+      "latency_ms": 16976.47,
+      "prompt_tokens": 841,
+      "completion_tokens": 255,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.93,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene appears coherent, with consistent architecture, lighting, characters, and environmental details.\"}"
+      }
+    },
+    {
+      "sample_id": "297ee3d5-77be-4644-b297-cbe1c45c96a6",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The screen appears coherent: the drawings, congratulations message, and result statistics are consistently rendered. The compact statistic text at the bottom looks intentional rather than corrupted or misaligned.",
+      "latency_ms": 14432.6,
+      "prompt_tokens": 764,
+      "completion_tokens": 810,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is visible.\",\"explanation\":\"The screen appears coherent: the drawings, congratulations message, and result statistics are consistently rendered. The compact statistic text at the bottom looks intentional rather than corrupted or misaligned.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0027__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The sphere appears as an extraneous object in the scene and is not part of the character or surrounding environment.",
+      "latency_ms": 14411.63,
+      "prompt_tokens": 1301,
+      "completion_tokens": 156,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_object\",\"discrepancy\":\"A large smooth white sphere is floating beside the character's right hand.\",\"explanation\":\"The sphere appears as an extraneous object in the scene and is not part of the character or surrounding environment.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0018__lbl0",
+      "is_glitched": true,
+      "confidence": 0.92,
+      "predicted_type": "texture",
+      "explanation": "The stark white geometry appears inconsistent with the environment and suggests a missing texture or incorrectly rendered object.",
+      "latency_ms": 15797.04,
+      "prompt_tokens": 1301,
+      "completion_tokens": 307,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.92,\"glitch_type\":\"untextured_or_missing_asset\",\"discrepancy\":\"A large, featureless white rectangular block is visible against the brick wall on the left, unlike the detailed surrounding scene.\",\"explanation\":\"The stark white geometry appears inconsistent with the environment and suggests a missing texture or incorrectly rendered object.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0059__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The stark, featureless panel contrasts with the detailed rooftop environment and appears to be an unintended object or a surface with a missing texture.",
+      "latency_ms": 16140.41,
+      "prompt_tokens": 1301,
+      "completion_tokens": 179,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"Unintended geometry or missing texture\",\"discrepancy\":\"A large blank white rectangular panel is visible directly behind the character.\",\"explanation\":\"The stark, featureless panel contrasts with the detailed rooftop environment and appears to be an unintended object or a surface with a missing texture.\"}"
+      }
+    },
+    {
+      "sample_id": "fee1a070-3dd8-444a-b9d7-06cb7e334393",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The campaign results screen appears coherent and stable, with aligned text, icons, and statistic panels and no obvious rendering artifacts.",
+      "latency_ms": 6588.6,
+      "prompt_tokens": 764,
+      "completion_tokens": 161,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.92,\"glitch_type\":\"none\",\"discrepancy\":\"No visible unexpected visual discrepancy.\",\"explanation\":\"The campaign results screen appears coherent and stable, with aligned text, icons, and statistic panels and no obvious rendering artifacts.\"}"
+      }
+    },
+    {
+      "sample_id": "9fe28888-7e78-4cc8-9053-c4530d8eb42a",
+      "is_glitched": false,
+      "confidence": 0.89,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent: buildings, construction scaffolding, street props, pedestrians, and shadows are consistently rendered, with no obvious corruption or anomalous geometry.",
+      "latency_ms": 14152.38,
+      "prompt_tokens": 764,
+      "completion_tokens": 332,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.89,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene appears visually coherent: buildings, construction scaffolding, street props, pedestrians, and shadows are consistently rendered, with no obvious corruption or anomalous geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0088__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The cube is an anomalous object that does not fit the scene and appears to be a rendering or asset glitch.",
+      "latency_ms": 18654.49,
+      "prompt_tokens": 1301,
+      "completion_tokens": 150,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large plain white cube appears in front of the character, obscuring much of his torso.\",\"explanation\":\"The cube is an anomalous object that does not fit the scene and appears to be a rendering or asset glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "640ac9e4-d4e2-476e-a052-aebd4b439592",
+      "is_glitched": false,
+      "confidence": 0.86,
+      "predicted_type": "clean",
+      "explanation": "The snowy arena and gameplay elements render coherently. The Chinese score text and Chaser character graphic appear to form an intentional HUD overlay rather than a rendering fault.",
+      "latency_ms": 13426.53,
+      "prompt_tokens": 764,
+      "completion_tokens": 606,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.86,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is visible; the large right-side panel appears to be an in-game scoring notification.\",\"explanation\":\"The snowy arena and gameplay elements render coherently. The Chinese score text and Chaser character graphic appear to form an intentional HUD overlay rather than a rendering fault.\"}"
+      }
+    },
+    {
+      "sample_id": "fb49a2a3-3330-43cd-8387-626bdb564e48",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The blue wireframe and highlighted shapes appear consistent with an intentional in-game scanning or holographic effect; no obvious rendering corruption is visible.",
+      "latency_ms": 12150.0,
+      "prompt_tokens": 764,
+      "completion_tokens": 273,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The blue wireframe and highlighted shapes appear consistent with an intentional in-game scanning or holographic effect; no obvious rendering corruption is visible.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0097__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "The panel appears disconnected from the character and does not fit the surrounding scene, indicating an unexpected geometry or rendering glitch.",
+      "latency_ms": 7470.54,
+      "prompt_tokens": 1301,
+      "completion_tokens": 154,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"floating geometry / rendering artifact\",\"discrepancy\":\"A large, featureless light-colored rectangular panel is floating in front of the character, obscuring much of his torso.\",\"explanation\":\"The panel appears disconnected from the character and does not fit the surrounding scene, indicating an unexpected geometry or rendering glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "c0f99dda-d52a-4156-afc1-18e5d90c6295",
+      "is_glitched": true,
+      "confidence": 0.83,
+      "predicted_type": "clipping",
+      "explanation": "Her legs are abruptly occluded by the terrain while she is suspended on the ropes, suggesting she has sunk into the floor rather than being fully supported by the scene geometry.",
+      "latency_ms": 10393.81,
+      "prompt_tokens": 1071,
+      "completion_tokens": 444,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.83,\"glitch_type\":\"character-terrain clipping\",\"discrepancy\":\"The character\u2019s lower body appears to intersect with and disappear into the ground.\",\"explanation\":\"Her legs are abruptly occluded by the terrain while she is suspended on the ropes, suggesting she has sunk into the floor rather than being fully supported by the scene geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "9df85f93-e638-4b7b-a153-eb4fdbdd6ab6",
+      "is_glitched": false,
+      "confidence": 0.72,
+      "predicted_type": "clean",
+      "explanation": "The scene, characters, effects, and HUD appear coherently rendered. A separate reference frame is not visible for direct comparison.",
+      "latency_ms": 7005.74,
+      "prompt_tokens": 764,
+      "completion_tokens": 356,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.72,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering anomaly is apparent in the provided frame.\",\"explanation\":\"The scene, characters, effects, and HUD appear coherently rendered. A separate reference frame is not visible for direct comparison.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0059__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clean",
+      "explanation": "The cube appears as an anomalous solid object and is not a plausible part of the character or environment.",
+      "latency_ms": 13989.94,
+      "prompt_tokens": 1301,
+      "completion_tokens": 132,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unintended geometric object\",\"discrepancy\":\"A large, featureless white cube is floating in front of the character's torso.\",\"explanation\":\"The cube appears as an anomalous solid object and is not a plausible part of the character or environment.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0052__lbl0",
+      "is_glitched": false,
+      "confidence": 0.83,
+      "predicted_type": "clean",
+      "explanation": "The character, shadows, and surrounding construction-scene geometry appear coherently rendered. The large plain panels overhead look like intentional tarp or sign surfaces rather than missing textures.",
+      "latency_ms": 15787.3,
+      "prompt_tokens": 1301,
+      "completion_tokens": 521,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.83,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is visible.\",\"explanation\":\"The character, shadows, and surrounding construction-scene geometry appear coherently rendered. The large plain panels overhead look like intentional tarp or sign surfaces rather than missing textures.\"}"
+      }
+    },
+    {
+      "sample_id": "7f5a810b-91b8-452b-8770-7dfb418e8904",
+      "is_glitched": false,
+      "confidence": 0.87,
+      "predicted_type": "clean",
+      "explanation": "The image shows a coherent low-poly game scene with a boat, water, industrial structures, and large tentacles that appear to be intentional scene elements. No obvious rendering corruption or unrelated visual artifact is visible.",
+      "latency_ms": 4593.28,
+      "prompt_tokens": 764,
+      "completion_tokens": 271,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.87,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The image shows a coherent low-poly game scene with a boat, water, industrial structures, and large tentacles that appear to be intentional scene elements. No obvious rendering corruption or unrelated visual artifact is visible.\"}"
+      }
+    },
+    {
+      "sample_id": "82a0b526-0b05-4f5d-8d97-27444bf739bf",
+      "is_glitched": false,
+      "confidence": 0.83,
+      "predicted_type": "clean",
+      "explanation": "The visible frame shows a coherent game scene with intact buildings, terrain, and UI; no obvious rendering artifacts or instability are present.",
+      "latency_ms": 12905.73,
+      "prompt_tokens": 764,
+      "completion_tokens": 249,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.83,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The visible frame shows a coherent game scene with intact buildings, terrain, and UI; no obvious rendering artifacts or instability are present.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0060__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The cube appears as an unexpected solid placeholder-like object with no visible texture or context, inconsistent with the otherwise normally rendered scene.",
+      "latency_ms": 9672.24,
+      "prompt_tokens": 1301,
+      "completion_tokens": 193,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"missing_texture_or_geometry_rendering\",\"discrepancy\":\"A large, featureless white cube intersects and obscures the character's torso and arms.\",\"explanation\":\"The cube appears as an unexpected solid placeholder-like object with no visible texture or context, inconsistent with the otherwise normally rendered scene.\"}"
+      }
+    },
+    {
+      "sample_id": "8df69bca-5f66-4de2-b1f7-1b8a05920dd1",
+      "is_glitched": false,
+      "confidence": 0.97,
+      "predicted_type": "clean",
+      "explanation": "The characters, railings, foliage, and background appear coherent, with no obvious rendering artifacts or visual corruption.",
+      "latency_ms": 11380.65,
+      "prompt_tokens": 764,
+      "completion_tokens": 173,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.97,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The characters, railings, foliage, and background appear coherent, with no obvious rendering artifacts or visual corruption.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0047__lbl1",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "animation_pose",
+      "explanation": "The matching, outstretched poses look like a stuck or missing animation rather than a natural idle stance.",
+      "latency_ms": 22303.85,
+      "prompt_tokens": 1301,
+      "completion_tokens": 392,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"character_animation_pose\",\"discrepancy\":\"Both characters hold their arms unnaturally extended away from their bodies, especially the central character.\",\"explanation\":\"The matching, outstretched poses look like a stuck or missing animation rather than a natural idle stance.\"}"
+      }
+    },
+    {
+      "sample_id": "7569a9a3-7c88-45c1-a9b5-05c3b780e759",
+      "is_glitched": false,
+      "confidence": 0.86,
+      "predicted_type": "clean",
+      "explanation": "The temple architecture, columns, hieroglyphs, lighting, and shadows appear coherent, with no obvious rendering artifacts or visual glitches.",
+      "latency_ms": 7237.64,
+      "prompt_tokens": 764,
+      "completion_tokens": 171,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.86,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The temple architecture, columns, hieroglyphs, lighting, and shadows appear coherent, with no obvious rendering artifacts or visual glitches.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0019__lbl0",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The stark white panel contrasts with the detailed rooftop environment and looks like an unintended untextured or improperly rendered object.",
+      "latency_ms": 23261.63,
+      "prompt_tokens": 1301,
+      "completion_tokens": 228,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.95,\"glitch_type\":\"missing_texture_or_untextured_object\",\"discrepancy\":\"A large, featureless white rectangular panel appears behind the character.\",\"explanation\":\"The stark white panel contrasts with the detailed rooftop environment and looks like an unintended untextured or improperly rendered object.\"}"
+      }
+    },
+    {
+      "sample_id": "68112af7-7f0d-4999-989d-9d2168c9ae66",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The abrupt split and inconsistent viewpoints indicate a rendering or frame-compositing glitch rather than a coherent game frame.",
+      "latency_ms": 8519.97,
+      "prompt_tokens": 994,
+      "completion_tokens": 328,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"split-screen rendering artifact\",\"discrepancy\":\"The frame is divided by a sharp horizontal seam: the upper half shows a corridor scene with other players, while the lower half shows a different first-person view with a weapon and HUD.\",\"explanation\":\"The abrupt split and inconsistent viewpoints indicate a rendering or frame-compositing glitch rather than a coherent game frame.\"}"
+      }
+    },
+    {
+      "sample_id": "b50c81eb-968c-4c23-bf1f-5d08ddbed2f8",
+      "is_glitched": false,
+      "confidence": 0.78,
+      "predicted_type": "clean",
+      "explanation": "The scene, soldiers, weapon, water, and HUD appear consistent with normal gameplay; no obvious rendering artifacts or broken geometry are visible.",
+      "latency_ms": 16441.25,
+      "prompt_tokens": 764,
+      "completion_tokens": 267,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.78,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene, soldiers, weapon, water, and HUD appear consistent with normal gameplay; no obvious rendering artifacts or broken geometry are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0023__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The sphere is visually out of place in the scene and appears unsupported, unlike the otherwise grounded character and environment.",
+      "latency_ms": 18370.61,
+      "prompt_tokens": 1301,
+      "completion_tokens": 217,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large, smooth white sphere is floating beside the character, with a detached shadow on the ground.\",\"explanation\":\"The sphere is visually out of place in the scene and appears unsupported, unlike the otherwise grounded character and environment.\"}"
+      }
+    },
+    {
+      "sample_id": "1c44f581-abe6-4eb4-ada6-3b340adaa7ad",
+      "is_glitched": false,
+      "confidence": 0.86,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent, with consistent geometry, lighting, and character placement.",
+      "latency_ms": 10512.13,
+      "prompt_tokens": 764,
+      "completion_tokens": 304,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.86,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or unexpected rendering artifact is apparent.\",\"explanation\":\"The scene appears visually coherent, with consistent geometry, lighting, and character placement.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0078__lbl1",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "texture",
+      "explanation": "The stark, untextured panel contrasts with the detailed rooftop and surrounding buildings and appears to be an unintended rendering or geometry artifact.",
+      "latency_ms": 12778.26,
+      "prompt_tokens": 1301,
+      "completion_tokens": 238,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"missing_texture_or_unintended_geometry\",\"discrepancy\":\"A large, featureless white rectangular panel is visible directly behind the character.\",\"explanation\":\"The stark, untextured panel contrasts with the detailed rooftop and surrounding buildings and appears to be an unintended rendering or geometry artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "98834bb0-83bd-4b71-8e10-6e91c909a424",
+      "is_glitched": true,
+      "confidence": 0.91,
+      "predicted_type": "other",
+      "explanation": "The overlapping silhouettes, especially around the standing woman and the crouched man, look like unintended frame blending rather than normal scene detail.",
+      "latency_ms": 6930.93,
+      "prompt_tokens": 764,
+      "completion_tokens": 276,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.91,\"glitch_type\":\"ghosting / frame blending\",\"discrepancy\":\"Characters and scene edges show offset, translucent duplicate outlines with blue-yellow color fringing.\",\"explanation\":\"The overlapping silhouettes, especially around the standing woman and the crouched man, look like unintended frame blending rather than normal scene detail.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0000__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The flat rectangle contrasts sharply with the surrounding textured brick wall and fabric canopy and looks like an unintended missing-texture or rendering artifact.",
+      "latency_ms": 14274.49,
+      "prompt_tokens": 1301,
+      "completion_tokens": 188,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"missing_texture_or_rendering_artifact\",\"discrepancy\":\"A large featureless light-colored rectangular patch appears across the upper center of the scene, obscuring the background.\",\"explanation\":\"The flat rectangle contrasts sharply with the surrounding textured brick wall and fabric canopy and looks like an unintended missing-texture or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "7ff6582f-fc75-4ef7-9071-5aed4dac1287",
+      "is_glitched": true,
+      "confidence": 0.73,
+      "predicted_type": "clipping",
+      "explanation": "The character\u2019s pose and contact with the foreground model look inconsistent with normal standing, suggesting a possible collision or animation glitch.",
+      "latency_ms": 14328.73,
+      "prompt_tokens": 764,
+      "completion_tokens": 605,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.73,\"glitch_type\":\"character_model_clipping_or_physics\",\"discrepancy\":\"The standing character appears unnaturally overlapped with or perched on the large dark object/character in the foreground.\",\"explanation\":\"The character\u2019s pose and contact with the foreground model look inconsistent with normal standing, suggesting a possible collision or animation glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0097__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The featureless rectangular surface contrasts with the textured brickwork and surrounding scene, suggesting missing or incorrectly rendered geometry or texture.",
+      "latency_ms": 7225.37,
+      "prompt_tokens": 1301,
+      "completion_tokens": 158,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"missing_texture_or_geometry\",\"discrepancy\":\"A large, flat beige rectangle appears behind the character, obscuring the expected background.\",\"explanation\":\"The featureless rectangular surface contrasts with the textured brickwork and surrounding scene, suggesting missing or incorrectly rendered geometry or texture.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0073__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The sphere is inconsistent with the character's clothing and appears to be an unintended geometry or rendering artifact.",
+      "latency_ms": 11132.14,
+      "prompt_tokens": 1301,
+      "completion_tokens": 152,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"geometry / model deformation\",\"discrepancy\":\"A large smooth white sphere protrudes from and obscures the character's torso.\",\"explanation\":\"The sphere is inconsistent with the character's clothing and appears to be an unintended geometry or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0063__lbl1",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "texture",
+      "explanation": "The oversized flat panel looks like a missing or incorrectly rendered texture and stands out as an unexpected visual inconsistency.",
+      "latency_ms": 16141.11,
+      "prompt_tokens": 1301,
+      "completion_tokens": 374,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"missing_or_untextured_surface\",\"discrepancy\":\"A large, sharply bounded beige panel in the background is uniformly blank, unlike the detailed brick and fabric surfaces around it.\",\"explanation\":\"The oversized flat panel looks like a missing or incorrectly rendered texture and stands out as an unexpected visual inconsistency.\"}"
+      }
+    },
+    {
+      "sample_id": "a9c340f0-dc35-451f-8e20-0a43d56c8c0d",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "clipping",
+      "explanation": "The rear character intersects the foreground character around the shoulder and torso, creating an unnatural merged appearance.",
+      "latency_ms": 17858.55,
+      "prompt_tokens": 764,
+      "completion_tokens": 370,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"Character model clipping\",\"discrepancy\":\"Two character models overlap heavily near the center of the frame.\",\"explanation\":\"The rear character intersects the foreground character around the shoulder and torso, creating an unnatural merged appearance.\"}"
+      }
+    },
+    {
+      "sample_id": "b0958ad0-bf26-4168-97ef-8c40ab3c7293",
+      "is_glitched": false,
+      "confidence": 0.76,
+      "predicted_type": "clean",
+      "explanation": "The scene appears visually coherent, with no conspicuous rendering artifacts or object distortions. Only one frame is visible, so a direct comparison against the reference cannot be made.",
+      "latency_ms": 7357.73,
+      "prompt_tokens": 764,
+      "completion_tokens": 195,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.76,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual glitch is apparent in the provided frame.\",\"explanation\":\"The scene appears visually coherent, with no conspicuous rendering artifacts or object distortions. Only one frame is visible, so a direct comparison against the reference cannot be made.\"}"
+      }
+    },
+    {
+      "sample_id": "f1d97402-5cf4-4fb0-bea8-5a4d62b499df",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a coherent fighting-game scene with intact characters, environment, and HUD. The exaggerated poses and motion are consistent with normal gameplay.",
+      "latency_ms": 13966.0,
+      "prompt_tokens": 764,
+      "completion_tokens": 219,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The frame shows a coherent fighting-game scene with intact characters, environment, and HUD. The exaggerated poses and motion are consistent with normal gameplay.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0028__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears out of place in the scene and is not visibly supported by the environment.",
+      "latency_ms": 12978.6,
+      "prompt_tokens": 1301,
+      "completion_tokens": 253,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large, featureless white sphere is floating beside the character, with its shadow detached on the ground below.\",\"explanation\":\"The sphere appears out of place in the scene and is not visibly supported by the environment.\"}"
+      }
+    },
+    {
+      "sample_id": "883c36ff-3d64-403f-9658-81bbe8ac95a1",
+      "is_glitched": false,
+      "confidence": 0.88,
+      "predicted_type": "clean",
+      "explanation": "The scene and HUD appear coherent, with no obvious corruption, missing geometry, or anomalous visual elements.",
+      "latency_ms": 9260.02,
+      "prompt_tokens": 764,
+      "completion_tokens": 408,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.88,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The scene and HUD appear coherent, with no obvious corruption, missing geometry, or anomalous visual elements.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0018__lbl0",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "animation_pose",
+      "explanation": "The character\u2019s arms and hands appear unnaturally extended rather than resting in a typical idle pose, suggesting an animation or pose glitch.",
+      "latency_ms": 11411.37,
+      "prompt_tokens": 1301,
+      "completion_tokens": 473,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"character_animation_pose\",\"discrepancy\":\"The central character is standing with both arms held unusually far out from the body in a rigid, T-pose-like stance.\",\"explanation\":\"The character\u2019s arms and hands appear unnaturally extended rather than resting in a typical idle pose, suggesting an animation or pose glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0026__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The sphere has no visible support or connection to the scene and appears anomalous compared with the otherwise grounded environment.",
+      "latency_ms": 15172.32,
+      "prompt_tokens": 1301,
+      "completion_tokens": 179,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"floating_object\",\"discrepancy\":\"A large white sphere is floating beside the character, with a detached shadow on the ground beneath it.\",\"explanation\":\"The sphere has no visible support or connection to the scene and appears anomalous compared with the otherwise grounded environment.\"}"
+      }
+    },
+    {
+      "sample_id": "007e8302-c3a7-4fc0-bf1d-5d7e01e0ffc9",
+      "is_glitched": true,
+      "confidence": 0.88,
+      "predicted_type": "other",
+      "explanation": "The street and alley are visible, but parts of the background environment\u2014especially on the right and upper portions of the frame\u2014appear clipped or not rendered, inconsistent with a clean scene.",
+      "latency_ms": 14133.65,
+      "prompt_tokens": 764,
+      "completion_tokens": 529,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.88,\"glitch_type\":\"Missing or unloaded environment geometry\",\"discrepancy\":\"Large sections of the surrounding buildings appear absent, leaving open sky with isolated architectural fragments floating in view.\",\"explanation\":\"The street and alley are visible, but parts of the background environment\u2014especially on the right and upper portions of the frame\u2014appear clipped or not rendered, inconsistent with a clean scene.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0006__lbl0",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "texture",
+      "explanation": "The panel appears as an anomalous untextured surface standing on the pavement and is likely an unexpected rendering or asset issue.",
+      "latency_ms": 13891.7,
+      "prompt_tokens": 1301,
+      "completion_tokens": 188,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"unintended_geometry_or_missing_texture\",\"discrepancy\":\"A large, featureless white rectangular panel is visible behind the character, unlike the surrounding textured environment.\",\"explanation\":\"The panel appears as an anomalous untextured surface standing on the pavement and is likely an unexpected rendering or asset issue.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0009__lbl0",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears unrelated to the rooftop environment and is unsupported by any visible object or interaction, making it an unexpected visual artifact.",
+      "latency_ms": 12215.58,
+      "prompt_tokens": 1301,
+      "completion_tokens": 203,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large smooth white sphere is floating beside the character, with a separate shadow on the ground beneath it.\",\"explanation\":\"The sphere appears unrelated to the rooftop environment and is unsupported by any visible object or interaction, making it an unexpected visual artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0001__lbl0",
+      "is_glitched": true,
+      "confidence": 0.68,
+      "predicted_type": "animation_pose",
+      "explanation": "The character appears frozen in an A-pose rather than a natural idle stance, suggesting an animation or pose glitch.",
+      "latency_ms": 24493.57,
+      "prompt_tokens": 1301,
+      "completion_tokens": 888,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.68,\"glitch_type\":\"character_pose_or_animation\",\"discrepancy\":\"The central character holds both arms unusually far out from the body in a stiff, nearly symmetrical pose.\",\"explanation\":\"The character appears frozen in an A-pose rather than a natural idle stance, suggesting an animation or pose glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "023e3386-96ce-4550-aede-9b419d229c01",
+      "is_glitched": false,
+      "confidence": 0.46,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherently rendered, with no clear artifact or distortion. A direct comparison is uncertain because only one frame is available.",
+      "latency_ms": 8467.4,
+      "prompt_tokens": 764,
+      "completion_tokens": 248,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.46,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual glitch is visible.\",\"explanation\":\"The scene appears coherently rendered, with no clear artifact or distortion. A direct comparison is uncertain because only one frame is available.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0029__lbl0",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "texture",
+      "explanation": "The sharply defined, untextured cuboid contrasts with the detailed surrounding environment and appears to be an unintended object or rendering artifact.",
+      "latency_ms": 25437.88,
+      "prompt_tokens": 1301,
+      "completion_tokens": 304,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"missing_texture_or_unintended_geometry\",\"discrepancy\":\"A large, plain white rectangular block protrudes from the brick wall on the left.\",\"explanation\":\"The sharply defined, untextured cuboid contrasts with the detailed surrounding environment and appears to be an unintended object or rendering artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "774be93f-e267-4523-a6b2-18bb9d4cdc5c",
+      "is_glitched": false,
+      "confidence": 0.91,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent, with characters, reflections, architecture, and lighting rendered consistently; no obvious visual artifacts or glitches are visible.",
+      "latency_ms": 6424.9,
+      "prompt_tokens": 764,
+      "completion_tokens": 161,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.91,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene appears coherent, with characters, reflections, architecture, and lighting rendered consistently; no obvious visual artifacts or glitches are visible.\"}"
+      }
+    },
+    {
+      "sample_id": "191006f4-b89a-4974-bf76-279e4bb1c6b2",
+      "is_glitched": false,
+      "confidence": 0.87,
+      "predicted_type": "clean",
+      "explanation": "The boat, water, coastline, and HUD appear coherent and normally rendered, with no clear visual corruption or anomalous artifacts.",
+      "latency_ms": 5016.23,
+      "prompt_tokens": 764,
+      "completion_tokens": 227,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.87,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering glitch is visible.\",\"explanation\":\"The boat, water, coastline, and HUD appear coherent and normally rendered, with no clear visual corruption or anomalous artifacts.\"}"
+      }
+    },
+    {
+      "sample_id": "7dc421fc-06aa-498a-a2e5-fa14cff14eb4",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "other",
+      "explanation": "The colored edge separation appears across multiple scene elements, suggesting a rendering artifact rather than an intentional detail.",
+      "latency_ms": 7334.51,
+      "prompt_tokens": 764,
+      "completion_tokens": 324,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"chromatic aberration / color-channel misalignment\",\"discrepancy\":\"Red and cyan ghosting is visible along the edges of the character and background objects.\",\"explanation\":\"The colored edge separation appears across multiple scene elements, suggesting a rendering artifact rather than an intentional detail.\"}"
+      }
+    },
+    {
+      "sample_id": "700142d3-105c-4d10-9618-7db1bc59539b",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The characters, ruined courtyard, lighting, and effects appear coherent; the tilted character and mist at the right look like intentional scene elements.",
+      "latency_ms": 9369.37,
+      "prompt_tokens": 764,
+      "completion_tokens": 523,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual discrepancy or rendering artifact is visible.\",\"explanation\":\"The characters, ruined courtyard, lighting, and effects appear coherent; the tilted character and mist at the right look like intentional scene elements.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0027__lbl0",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "texture",
+      "explanation": "The stark blank plane stands out from the otherwise textured rooftop environment and appears to be an unintended rendering or asset artifact.",
+      "latency_ms": 12607.0,
+      "prompt_tokens": 1301,
+      "completion_tokens": 214,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"Untextured geometry/rendering artifact\",\"discrepancy\":\"A large, featureless white rectangular plane is visible behind the character.\",\"explanation\":\"The stark blank plane stands out from the otherwise textured rooftop environment and appears to be an unintended rendering or asset artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0075__lbl1",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "other",
+      "explanation": "The repeated character model and synchronized stance suggest an unexpected duplicate in the scene rather than a single character rendering normally.",
+      "latency_ms": 23482.72,
+      "prompt_tokens": 1301,
+      "completion_tokens": 504,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"duplicate_character\",\"discrepancy\":\"Two nearly identical characters appear side by side with matching faces, headwear, and poses, despite wearing different outfits.\",\"explanation\":\"The repeated character model and synchronized stance suggest an unexpected duplicate in the scene rather than a single character rendering normally.\"}"
+      }
+    },
+    {
+      "sample_id": "d91b0253-ce40-4830-a2c9-affedfdea17c",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a stable, legible game inventory screen with no obvious rendering artifacts, distortion, or UI corruption.",
+      "latency_ms": 7652.8,
+      "prompt_tokens": 764,
+      "completion_tokens": 254,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.92,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent; the inventory interface and its contents appear coherent.\",\"explanation\":\"The screenshot shows a stable, legible game inventory screen with no obvious rendering artifacts, distortion, or UI corruption.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0083__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "The cube appears unrelated to the scene and is inconsistent with a clean character render, indicating an unexpected visual artifact.",
+      "latency_ms": 9376.71,
+      "prompt_tokens": 1301,
+      "completion_tokens": 160,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unintended geometry / object clipping\",\"discrepancy\":\"A large opaque white cube is floating in front of the character's torso and obscuring much of his body.\",\"explanation\":\"The cube appears unrelated to the scene and is inconsistent with a clean character render, indicating an unexpected visual artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "350ee105-703d-401f-b2b2-73d65519de69",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The scene and HUD appear visually coherent. The character suspended from the cable appears consistent with an in-game traversal or animation rather than an obvious rendering glitch.",
+      "latency_ms": 19975.83,
+      "prompt_tokens": 764,
+      "completion_tokens": 589,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No clear unexpected visual discrepancy is apparent.\",\"explanation\":\"The scene and HUD appear visually coherent. The character suspended from the cable appears consistent with an in-game traversal or animation rather than an obvious rendering glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0075__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The cube appears to be unintended geometry intersecting or attached to the character, unlike a clean gameplay frame.",
+      "latency_ms": 15621.17,
+      "prompt_tokens": 1301,
+      "completion_tokens": 151,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large featureless white cube obscures the character\u2019s torso.\",\"explanation\":\"The cube appears to be unintended geometry intersecting or attached to the character, unlike a clean gameplay frame.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0016__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The blank panel looks out of place in the rooftop scene and appears to be unintended geometry or a missing texture.",
+      "latency_ms": 9381.09,
+      "prompt_tokens": 1301,
+      "completion_tokens": 198,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"untextured_geometry_or_rendering_artifact\",\"discrepancy\":\"A large, featureless white rectangular plane is standing behind the character and casting a shadow.\",\"explanation\":\"The blank panel looks out of place in the rooftop scene and appears to be unintended geometry or a missing texture.\"}"
+      }
+    },
+    {
+      "sample_id": "4c2bba8b-f9bb-4224-bc1c-56b53a5fca06",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The character, environment, subtitles, and skip prompt appear visually coherent, with no obvious rendering artifacts or game-stability issues.",
+      "latency_ms": 9094.83,
+      "prompt_tokens": 764,
+      "completion_tokens": 317,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.92,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The character, environment, subtitles, and skip prompt appear visually coherent, with no obvious rendering artifacts or game-stability issues.\"}"
+      }
+    },
+    {
+      "sample_id": "6e1d18db-3422-4e8a-8997-37935d9d57ca",
+      "is_glitched": false,
+      "confidence": 0.84,
+      "predicted_type": "clean",
+      "explanation": "The characters, environment, lighting, and shadows appear coherent; the scene looks like a normal gameplay frame.",
+      "latency_ms": 16510.44,
+      "prompt_tokens": 764,
+      "completion_tokens": 394,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.84,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual discrepancy or rendering artifact is apparent.\",\"explanation\":\"The characters, environment, lighting, and shadows appear coherent; the scene looks like a normal gameplay frame.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0008__lbl0",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "animation_pose",
+      "explanation": "The character appears stuck in an unnatural A-pose or animation state. The surrounding environment and character geometry otherwise look intact.",
+      "latency_ms": 19011.43,
+      "prompt_tokens": 1301,
+      "completion_tokens": 372,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"character_animation_or_pose\",\"discrepancy\":\"The central character\u2019s arms are held unusually far out from his body in a stiff, nearly symmetrical pose, rather than resting naturally at his sides.\",\"explanation\":\"The character appears stuck in an unnatural A-pose or animation state. The surrounding environment and character geometry otherwise look intact.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0018__lbl0",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears unrelated to the scene and is a conspicuous visual anomaly.",
+      "latency_ms": 22495.52,
+      "prompt_tokens": 1301,
+      "completion_tokens": 243,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large, featureless white sphere is floating to the left of the character, with a detached shadow on the ground.\",\"explanation\":\"The sphere appears unrelated to the scene and is a conspicuous visual anomaly.\"}"
+      }
+    },
+    {
+      "sample_id": "66c7bf77-551a-459d-9376-3e08363d0069",
+      "is_glitched": false,
+      "confidence": 0.68,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherent, with consistent geometry, textures, and lighting. No obvious rendering corruption or unexpected artifact is visible.",
+      "latency_ms": 9946.59,
+      "prompt_tokens": 764,
+      "completion_tokens": 402,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.68,\"glitch_type\":\"none\",\"discrepancy\":\"No clear visual anomaly is apparent in the provided frame.\",\"explanation\":\"The scene appears coherent, with consistent geometry, textures, and lighting. No obvious rendering corruption or unexpected artifact is visible.\"}"
+      }
+    },
+    {
+      "sample_id": "ff835f1e-06ea-4251-ad7b-1c454ce9c490",
+      "is_glitched": false,
+      "confidence": 0.86,
+      "predicted_type": "clean",
+      "explanation": "The scene appears consistent with normal gameplay; the slumped character and highlighted loot are plausible in-game elements, with no clear rendering or geometry artifacts.",
+      "latency_ms": 10328.66,
+      "prompt_tokens": 764,
+      "completion_tokens": 589,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.86,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious unexpected visual discrepancy is visible.\",\"explanation\":\"The scene appears consistent with normal gameplay; the slumped character and highlighted loot are plausible in-game elements, with no clear rendering or geometry artifacts.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam1-samples__f0087__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The cube does not fit the scene and appears to be an improperly rendered or misplaced object.",
+      "latency_ms": 14498.68,
+      "prompt_tokens": 1301,
+      "completion_tokens": 160,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unintended geometry/rendering artifact\",\"discrepancy\":\"A large featureless white cube is floating in front of the character, obscuring most of his torso.\",\"explanation\":\"The cube does not fit the scene and appears to be an improperly rendered or misplaced object.\"}"
+      }
+    },
+    {
+      "sample_id": "f37fff96-95c1-4597-b30a-b3fd53c72c46",
+      "is_glitched": false,
+      "confidence": 0.91,
+      "predicted_type": "clean",
+      "explanation": "The frame shows a coherent, normally rendered cutscene. The characters, lighting, and environment appear intact; the captive character's facial marks and expression are consistent with the scene.",
+      "latency_ms": 16504.25,
+      "prompt_tokens": 764,
+      "completion_tokens": 177,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.91,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The frame shows a coherent, normally rendered cutscene. The characters, lighting, and environment appear intact; the captive character's facial marks and expression are consistent with the scene.\"}"
+      }
+    },
+    {
+      "sample_id": "human_Kam1-samples__f0004__lbl0",
+      "is_glitched": true,
+      "confidence": 0.79,
+      "predicted_type": "animation_pose",
+      "explanation": "The rigid, symmetrical arm position looks inconsistent with a natural idle stance and suggests the character animation may not have loaded or is stuck in a pose.",
+      "latency_ms": 19340.68,
+      "prompt_tokens": 1301,
+      "completion_tokens": 500,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.79,\"glitch_type\":\"character animation/pose glitch\",\"discrepancy\":\"The central character is standing with both arms held unnaturally far out from his sides, resembling a partial A-pose.\",\"explanation\":\"The rigid, symmetrical arm position looks inconsistent with a natural idle stance and suggests the character animation may not have loaded or is stuck in a pose.\"}"
+      }
+    },
+    {
+      "sample_id": "30e2f171-715c-4ec6-8ef4-3864b1644511",
+      "is_glitched": false,
+      "confidence": 0.92,
+      "predicted_type": "clean",
+      "explanation": "The character, lighting, and environment appear coherent, with no obvious rendering artifacts or geometry issues.",
+      "latency_ms": 3433.74,
+      "prompt_tokens": 764,
+      "completion_tokens": 183,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.92,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The character, lighting, and environment appear coherent, with no obvious rendering artifacts or geometry issues.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0020__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears as an anomalous object in the test frame and does not fit the surrounding environment.",
+      "latency_ms": 8561.64,
+      "prompt_tokens": 1301,
+      "completion_tokens": 150,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_floating_object\",\"discrepancy\":\"A large white sphere is floating beside the character, unsupported by the scene.\",\"explanation\":\"The sphere appears as an anomalous object in the test frame and does not fit the surrounding environment.\"}"
+      }
+    },
+    {
+      "sample_id": "de0020de-5999-43b8-a312-385027c4d4fa",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "ui",
+      "explanation": "The HUD remains level while the road and surrounding environment are strongly skewed, making the camera orientation and framing appear abnormal.",
+      "latency_ms": 13700.26,
+      "prompt_tokens": 764,
+      "completion_tokens": 891,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"camera_viewpoint_anomaly\",\"discrepancy\":\"The scene is shown from an unusually high, sharply tilted angle, with the player's vehicle mostly cut off at the bottom of the frame.\",\"explanation\":\"The HUD remains level while the road and surrounding environment are strongly skewed, making the camera orientation and framing appear abnormal.\"}"
+      }
+    },
+    {
+      "sample_id": "1abbe53b-a51f-4047-9ff8-89c8d17f0bd9",
+      "is_glitched": false,
+      "confidence": 0.93,
+      "predicted_type": "clean",
+      "explanation": "The frame appears coherent, with consistent pixel-art rendering and no obvious artifacts, distortions, or rendering errors.",
+      "latency_ms": 3303.8,
+      "prompt_tokens": 764,
+      "completion_tokens": 195,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.93,\"glitch_type\":\"none\",\"discrepancy\":\"No unexpected visual discrepancy is apparent.\",\"explanation\":\"The frame appears coherent, with consistent pixel-art rendering and no obvious artifacts, distortions, or rendering errors.\"}"
+      }
+    },
+    {
+      "sample_id": "43c7a595-1f73-493e-8d9f-ab9ba8e573e5",
+      "is_glitched": false,
+      "confidence": 0.88,
+      "predicted_type": "clean",
+      "explanation": "The scene appears coherently rendered, with consistent geometry, textures, lighting, and UI. A separate reference frame was not provided for direct comparison.",
+      "latency_ms": 7740.67,
+      "prompt_tokens": 610,
+      "completion_tokens": 351,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":false,\"confidence\":0.88,\"glitch_type\":\"none\",\"discrepancy\":\"No obvious visual glitches are visible in the provided frame.\",\"explanation\":\"The scene appears coherently rendered, with consistent geometry, textures, lighting, and UI. A separate reference frame was not provided for direct comparison.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0096__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "clipping",
+      "explanation": "The sphere appears unrelated to the scene and is positioned unnaturally in front of the character, indicating a visual glitch.",
+      "latency_ms": 10452.64,
+      "prompt_tokens": 1301,
+      "completion_tokens": 156,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unexpected floating object\",\"discrepancy\":\"A large, smooth white sphere is hovering beside and partially covering the character\u2019s right hand and torso.\",\"explanation\":\"The sphere appears unrelated to the scene and is positioned unnaturally in front of the character, indicating a visual glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam1-samples__f0053__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "other",
+      "explanation": "The sphere is visually out of place in the scene and appears unsupported, suggesting an unintended object or rendering/physics glitch.",
+      "latency_ms": 20030.61,
+      "prompt_tokens": 1301,
+      "completion_tokens": 173,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_object\",\"discrepancy\":\"A large, featureless white sphere is floating beside the character's left arm and partially obscuring it.\",\"explanation\":\"The sphere is visually out of place in the scene and appears unsupported, suggesting an unintended object or rendering/physics glitch.\"}"
+      }
+    },
+    {
+      "sample_id": "ed38f074-283e-428d-bd2f-fb1aaf45c328",
+      "is_glitched": true,
+      "confidence": 0.78,
+      "predicted_type": "ui",
+      "explanation": "The red box does not match the normal HUD styling and appears overlaid on the gameplay image; the rest of the scene appears consistent with ordinary gameplay.",
+      "latency_ms": 10311.25,
+      "prompt_tokens": 841,
+      "completion_tokens": 875,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.78,\"glitch_type\":\"UI overlay artifact\",\"discrepancy\":\"An unexplained red rectangular outline and red-tinted blocks surround the minimap in the upper-left corner.\",\"explanation\":\"The red box does not match the normal HUD styling and appears overlaid on the gameplay image; the rest of the scene appears consistent with ordinary gameplay.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0094__lbl1",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The sphere looks out of place in the scene and obscures part of the character, indicating an unexpected visual artifact.",
+      "latency_ms": 14522.3,
+      "prompt_tokens": 1301,
+      "completion_tokens": 176,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"unexpected_object_or_rendering_anomaly\",\"discrepancy\":\"A large, smooth white sphere appears beside and partly overlaps the character\u2019s left arm and torso.\",\"explanation\":\"The sphere looks out of place in the scene and obscures part of the character, indicating an unexpected visual artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "1bbfbcc5-85ce-4bab-b206-d6219f3b3ff6",
+      "is_glitched": true,
+      "confidence": 0.86,
+      "predicted_type": "texture",
+      "explanation": "The sharply elongated, irregular green rendering obscures part of the scene and appears inconsistent with the otherwise normally rendered environment.",
+      "latency_ms": 13163.02,
+      "prompt_tokens": 764,
+      "completion_tokens": 454,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.86,\"glitch_type\":\"Stretched geometry / texture artifact\",\"discrepancy\":\"A large, bright green translucent shape stretches vertically across the right foreground, unlike the surrounding sewer environment.\",\"explanation\":\"The sharply elongated, irregular green rendering obscures part of the scene and appears inconsistent with the otherwise normally rendered environment.\"}"
+      }
+    },
+    {
+      "sample_id": "0fa250a7-d288-455b-b221-a74af7290ab4",
+      "is_glitched": true,
+      "confidence": 0.82,
+      "predicted_type": "clipping",
+      "explanation": "The weapon model is rendered, but the expected player arm and hand are absent or obscured, suggesting a first-person viewmodel rendering issue.",
+      "latency_ms": 20319.36,
+      "prompt_tokens": 994,
+      "completion_tokens": 896,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.82,\"glitch_type\":\"Missing first-person arms / floating weapon\",\"discrepancy\":\"The pistol is visible without a clearly rendered hand or forearm holding it, making it appear suspended in front of the camera.\",\"explanation\":\"The weapon model is rendered, but the expected player arm and hand are absent or obscured, suggesting a first-person viewmodel rendering issue.\"}"
+      }
+    },
+    {
+      "sample_id": "daac6df7-9684-4638-a987-221bbc20c9f0",
+      "is_glitched": true,
+      "confidence": 0.76,
+      "predicted_type": "clipping",
+      "explanation": "The object does not appear to match the surrounding vegetation or the weapon\u2019s normal silhouette and looks like malformed or stretched geometry.",
+      "latency_ms": 17057.12,
+      "prompt_tokens": 764,
+      "completion_tokens": 582,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.76,\"glitch_type\":\"stretched or clipped weapon geometry\",\"discrepancy\":\"A long, pale, pointed shape appears to extend from the foreground weapon into the center of the scene, overlapping the view unnaturally.\",\"explanation\":\"The object does not appear to match the surrounding vegetation or the weapon\u2019s normal silhouette and looks like malformed or stretched geometry.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0071__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The sphere appears unrelated to the character or scene and is an unexpected visual object intersecting the character model.",
+      "latency_ms": 15516.02,
+      "prompt_tokens": 1301,
+      "completion_tokens": 163,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"geometry_rendering\",\"discrepancy\":\"A large, smooth white sphere protrudes from and obscures the character\u2019s chest and upper torso.\",\"explanation\":\"The sphere appears unrelated to the character or scene and is an unexpected visual object intersecting the character model.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0096__lbl1",
+      "is_glitched": true,
+      "confidence": 0.94,
+      "predicted_type": "texture",
+      "explanation": "The oversized uniform panel appears visually anomalous and consistent with an unintended missing-texture or rendering issue.",
+      "latency_ms": 12265.98,
+      "prompt_tokens": 1301,
+      "completion_tokens": 214,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.94,\"glitch_type\":\"missing_texture_or_blank_geometry\",\"discrepancy\":\"A large, featureless beige rectangular surface occupies the center background, obscuring the wall and contrasting with the surrounding textured environment.\",\"explanation\":\"The oversized uniform panel appears visually anomalous and consistent with an unintended missing-texture or rendering issue.\"}"
+      }
+    },
+    {
+      "sample_id": "quad_Kam1-samples__f0030__lbl0",
+      "is_glitched": true,
+      "confidence": 0.98,
+      "predicted_type": "texture",
+      "explanation": "The uniform rectangle lacks the brick, wall, and awning details visible around it, suggesting an unexpected rendering or texture failure.",
+      "latency_ms": 12007.69,
+      "prompt_tokens": 1301,
+      "completion_tokens": 159,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.98,\"glitch_type\":\"missing_texture_or_rendering_artifact\",\"discrepancy\":\"A large flat beige rectangle obscures the upper-center portion of the scene.\",\"explanation\":\"The uniform rectangle lacks the brick, wall, and awning details visible around it, suggesting an unexpected rendering or texture failure.\"}"
+      }
+    },
+    {
+      "sample_id": "sphere_Kam2-samples__f0077__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The sphere appears unrelated to the character or scene and is an unexpected visual artifact.",
+      "latency_ms": 9835.32,
+      "prompt_tokens": 1301,
+      "completion_tokens": 144,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"Unintended object / rendering artifact\",\"discrepancy\":\"A large smooth white sphere is positioned in front of the character's chest, obscuring his torso.\",\"explanation\":\"The sphere appears unrelated to the character or scene and is an unexpected visual artifact.\"}"
+      }
+    },
+    {
+      "sample_id": "quadbehind_Kam1-samples__f0064__lbl0",
+      "is_glitched": true,
+      "confidence": 0.97,
+      "predicted_type": "texture",
+      "explanation": "The panel appears as an anomalous flat surface with no visible texture or clear environmental purpose, unlike the surrounding rooftop scene.",
+      "latency_ms": 10997.47,
+      "prompt_tokens": 1301,
+      "completion_tokens": 221,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.97,\"glitch_type\":\"Missing texture or unintended geometry\",\"discrepancy\":\"A large, blank white rectangular panel stands directly behind the character.\",\"explanation\":\"The panel appears as an anomalous flat surface with no visible texture or clear environmental purpose, unlike the surrounding rooftop scene.\"}"
+      }
+    },
+    {
+      "sample_id": "cube_Kam2-samples__f0090__lbl1",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "other",
+      "explanation": "The cube appears as an unintended object with sharp edges and no visible context, unlike the surrounding game scene.",
+      "latency_ms": 6526.67,
+      "prompt_tokens": 1301,
+      "completion_tokens": 150,
+      "metadata": {
+        "raw_response": "{\"is_glitched\":true,\"confidence\":0.99,\"glitch_type\":\"unexpected_geometry\",\"discrepancy\":\"A large featureless white cube is intersecting and obscuring the character's torso and arm.\",\"explanation\":\"The cube appears as an unintended object with sharp edges and no visible context, unlike the surrounding game scene.\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1154 @@
+{
+  "artifact_version": "v1.0.0",
+  "model": "gemini-2.5-flash-lite",
+  "paradigm": "few-shot",
+  "dataset_samples": 84,
+  "accuracy": 0.15476190476190477,
+  "false_positive_rate": 0.0,
+  "false_negative_rate": 0.8452,
+  "precision": 1.0,
+  "recall": 0.1548,
+  "specificity": 0.0,
+  "f1": 0.2681,
+  "total_samples": 84,
+  "tp": 13,
+  "fp": 0,
+  "tn": 0,
+  "fn": 71,
+  "total_images": 84,
+  "total_prompt_tokens": 27972,
+  "total_completion_tokens": 17147,
+  "total_cost_usd": 0.009656,
+  "cost_per_image_usd": 0.000115,
+  "taxonomy_breakdown": {
+    "clipping": {
+      "display_name": "Clipping / Geometry Penetration",
+      "total": 21,
+      "detected": 2,
+      "missed": 19,
+      "recall": 0.09523809523809523
+    },
+    "animation_pose": {
+      "display_name": "Animation / Skeleton / Pose",
+      "total": 21,
+      "detected": 1,
+      "missed": 20,
+      "recall": 0.047619047619047616
+    },
+    "texture": {
+      "display_name": "Texture / Material / Shading",
+      "total": 21,
+      "detected": 4,
+      "missed": 17,
+      "recall": 0.19047619047619047
+    },
+    "ui": {
+      "display_name": "UI / HUD Artifacts",
+      "total": 21,
+      "detected": 6,
+      "missed": 15,
+      "recall": 0.2857142857142857
+    },
+    "other": {
+      "display_name": "Other / Semantic Bugs",
+      "total": 0,
+      "detected": 0,
+      "missed": 0,
+      "recall": 0.0
+    }
+  },
+  "predictions": [
+    {
+      "sample_id": "slice_50_9krwm8-0210",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene with no visible rendering errors, texture issues, or graphical anomalies. The environment, character, and objects are rendered correctly according to the game's visual style.",
+      "latency_ms": 2796.43,
+      "prompt_tokens": 333,
+      "completion_tokens": 201,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot for glitches. I need to examine the image carefully, looking for any visual anomalies, rendering errors, or inconsistencies. The image depicts a scene from a video game, likely a Western-themed one, with buildings, a character, and some environmental elements. I will look for issues such as texture clipping, incorrect lighting, missing objects, or distorted geometry. After a thorough review, I will determine if any glitches are present and provide a confidence score and explanation.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene with no visible rendering errors, texture issues, or graphical anomalies. The environment, character, and objects are rendered correctly according to the game's visual style.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_37_33zpux-0185",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene without any visible graphical errors, rendering issues, or anomalies.",
+      "latency_ms": 4057.48,
+      "prompt_tokens": 333,
+      "completion_tokens": 206,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image from a video game. The image appears to be a screenshot of gameplay. I need to analyze the visual elements to determine if there are any glitches or anomalies. The image shows a city environment with buildings, roads, vehicles, and characters. There is a user interface element in the bottom left corner displaying game information, including a race name and description. The overall scene appears to be rendered correctly, with no obvious visual artifacts, texture errors, or model distortions. The lighting and shadows seem consistent. The characters and vehicles are positioned normally. The user interface is also displayed as expected. Therefore, based on the visual evidence, the image does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene without any visible graphical errors, rendering issues, or anomalies.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_698_8b8nn5-0430",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The scene depicts a typical in-game scenario with a vehicle in an unusual position and a dog jumping. No graphical anomalies or rendering errors are present.",
+      "latency_ms": 9438.66,
+      "prompt_tokens": 333,
+      "completion_tokens": 176,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game. A white van is shown tilted at an extreme angle, appearing to be stuck or in the process of crashing. A dog is visible in mid-air, jumping near a signpost. The overall scene appears to be a dynamic in-game event, possibly a scripted moment or a physics interaction. There are no obvious visual artifacts, missing textures, or unnatural distortions that would indicate a graphical glitch. The elements are rendered as expected for a video game environment.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The scene depicts a typical in-game scenario with a vehicle in an unusual position and a dog jumping. No graphical anomalies or rendering errors are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_5_37do7r-0087",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a standard in-game scene without any visual defects.",
+      "latency_ms": 1986.1,
+      "prompt_tokens": 333,
+      "completion_tokens": 152,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a scene from a video game with a character riding a horse down a grassy slope. The lighting appears to be dim, possibly indicating dusk or a shaded area. The textures of the grass, trees, and the character's clothing are visible. There are no obvious visual anomalies such as distorted textures, missing objects, incorrect lighting, or unnatural character movements that would suggest a glitch. The scene appears to be rendered correctly according to typical video game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a standard in-game scene without any visual defects.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1_5fkho8-0023",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a normal in-game scene with all elements rendered correctly.",
+      "latency_ms": 5639.85,
+      "prompt_tokens": 333,
+      "completion_tokens": 168,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game. The user interface elements, including the crosshair, the 'E Activate Bear Trap' prompt, and the dialogue box with 'Mercer Frey: This better be important.', are clearly visible and rendered correctly. The 3D environment, including the stone textures and the trap mechanism, also appears to be rendered without any visual anomalies such as missing textures, incorrect geometry, or clipping issues. The lighting and shadows seem consistent with the environment. Therefore, the image does not exhibit any visual glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a normal in-game scene with all elements rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_25_5aipou-0159",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a standard in-game scene with no visual defects. All graphical elements, UI, and textures are rendered correctly.",
+      "latency_ms": 2894.22,
+      "prompt_tokens": 333,
+      "completion_tokens": 162,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a video game scene with a ship sailing on the ocean. There are UI elements present, including a tutorial prompt about moving the ship with WASD keys, a compass, and some icons at the bottom. The graphics appear normal for a stylized game, with clear water, sky, and clouds. There are no visual anomalies, rendering errors, or graphical glitches observed in the image. The scene is coherent and the elements are rendered as expected.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a standard in-game scene with no visual defects. All graphical elements, UI, and textures are rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_37_e8u5bm-0085",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 4125.49,
+      "prompt_tokens": 333,
+      "completion_tokens": 180,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to determine if there are any visual glitches. I will examine the image for any anomalies such as texture errors, clipping, incorrect lighting, or misplaced objects. The image shows a scene from a video game with a van, some rocky terrain, trees, and a structure in the background. The player's weapon is visible in the foreground. I do not observe any obvious visual glitches, such as texture pop-in, clipping issues, or rendering errors. The scene appears to be rendered correctly based on the visual information provided.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_177_c3901b-0331",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a standard in-game scene with no visible rendering errors, graphical anomalies, or UI issues.",
+      "latency_ms": 3031.65,
+      "prompt_tokens": 333,
+      "completion_tokens": 193,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided a screenshot from a video game. I need to analyze the visual elements to determine if there are any glitches. I will examine the overall scene, the user interface elements, and any specific objects or characters for visual anomalies. The scene depicts a street with buildings, a horse-drawn carriage, and some environmental details like puddles and smoke. The user interface includes a mini-map, a weapon indicator, and action prompts. I do not observe any rendering errors, texture issues, clipping, or other visual artifacts that would indicate a glitch. The scene appears to be rendered correctly according to typical video game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a standard in-game scene with no visible rendering errors, graphical anomalies, or UI issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_bdaxmv-0030",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene with no apparent graphical glitches. All visual elements, including the environment, UI, and player model, are rendered correctly.",
+      "latency_ms": 3965.02,
+      "prompt_tokens": 333,
+      "completion_tokens": 253,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image appears to be a standard in-game screenshot from a first-person perspective, likely from a game like Payday 2, given the UI elements. I can see UI elements like 'ESCAPE AVAILABLE', 'LOOT SECURED MONEY: $345,000', player names ('Houston', 'Bonnie', 'Sangres'), and a health/ammo indicator ('Trash Panda'). The 3D environment, including buildings, cars, trees, and the road, looks normal. The player's hands holding a melee weapon are also rendered correctly. There are no visible texture errors, model clipping, incorrect lighting, or other common graphical anomalies. Therefore, the scene does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene with no apparent graphical glitches. All visual elements, including the environment, UI, and player model, are rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_193_6b6uua-0336",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The vehicle is depicted in an impossible orientation, tilted at a steep angle and appearing to be airborne or stuck in the terrain in a way that violates realistic physics. This is a common type of glitch in video games related to physics engines or collision detection.",
+      "latency_ms": 3017.69,
+      "prompt_tokens": 333,
+      "completion_tokens": 195,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image shows a vehicle in a video game that appears to be stuck in an unnatural position, tilted at an extreme angle and seemingly defying gravity. This suggests a physics glitch or a rendering issue where the vehicle's collision or animation is not behaving as expected. The surrounding environment also appears to be rendered correctly, and there are no obvious visual artifacts on the terrain or water. The UI elements are also displayed normally. The primary issue is the vehicle's pose.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Physics/Collision Glitch\",\n  \"explanation\": \"The vehicle is depicted in an impossible orientation, tilted at a steep angle and appearing to be airborne or stuck in the terrain in a way that violates realistic physics. This is a common type of glitch in video games related to physics engines or collision detection.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_249_7lhi3a-0351",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided image.",
+      "latency_ms": 3562.84,
+      "prompt_tokens": 333,
+      "completion_tokens": 149,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game. The user interface elements, including the mini-map, objective markers, and player stats, are clearly visible and appear to be rendered correctly. The 3D environment, character models, and lighting also seem to be within normal parameters for a game of this type. There are no obvious visual artifacts, distortions, or missing elements that would indicate a glitch. The image quality is consistent with a typical in-game screenshot.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_353_12owzb8-0046",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the screenshot.",
+      "latency_ms": 2919.21,
+      "prompt_tokens": 333,
+      "completion_tokens": 171,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image carefully, looking for any visual anomalies, rendering errors, or inconsistencies. The image depicts an interior scene with furniture, books, and a character. I will scan the entire image for any signs of graphical glitches such as texture errors, missing objects, incorrect lighting, or clipping issues. After a thorough review, I do not observe any apparent visual glitches in the provided screenshot. The scene appears to be rendered correctly, and all elements are in their expected places.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_4p0b2d-0096",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot depicts a standard gameplay scene with no visible graphical errors or glitches.",
+      "latency_ms": 2275.77,
+      "prompt_tokens": 333,
+      "completion_tokens": 209,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game. The primary focus is a character in mid-air, seemingly in the process of performing an action. There are UI elements present, including a health bar labeled 'CRIT' and options to 'EXECUTE CRITICAL' or 'ABORT'. The character model appears to be rendered correctly, and the environment, while somewhat chaotic and debris-filled, is consistent with a post-apocalyptic setting often found in games like Fallout. There are no obvious visual anomalies such as missing textures, incorrect geometry, clipping issues, or unnatural lighting that would indicate a glitch. The blood splatter on the character and the environment is likely an intended visual effect. The overall scene appears to be a normal gameplay moment.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot depicts a standard gameplay scene with no visible graphical errors or glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_17g99xl-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 3539.62,
+      "prompt_tokens": 333,
+      "completion_tokens": 173,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or unnatural object behavior. The image shows a playground scene with several characters, including Spider-Man. I will carefully inspect each element for any visual defects. Upon reviewing the image, I do not observe any apparent glitches. The textures appear normal, characters are rendered correctly, and there are no signs of clipping or other visual artifacts. The scene looks as expected for a video game environment.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_57_9nkd3v-0224",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 2386.27,
+      "prompt_tokens": 333,
+      "completion_tokens": 163,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a ship sailing on the sea, with some UI elements present. I will check for texture issues, rendering errors, clipping, or any other anomalies. Upon reviewing the image, I do not observe any apparent visual glitches. The textures of the ship, water, and background appear normal. The UI elements are also rendered correctly. Therefore, the scene appears to be free of glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_31ey0d-0015",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene without any visible graphical artifacts, rendering errors, or anomalies that would indicate a glitch.",
+      "latency_ms": 2883.58,
+      "prompt_tokens": 333,
+      "completion_tokens": 275,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer for video game screenshots. I need to analyze the provided image and determine if there are any visual glitches. The image appears to be a first-person perspective from a video game, likely a shooter, with a scope overlay. I will examine the image for any graphical anomalies, rendering errors, or unusual visual artifacts. I will pay attention to textures, lighting, character models, and the user interface elements. The image shows a scene with a brick wall on the left, a tropical environment with palm trees and some structures in the background, and a player character in the middle distance. There are also UI elements like player names, scores, and icons. I do not observe any obvious rendering errors, texture pop-in, clipping issues, or other common graphical glitches. The scene appears to be rendered correctly according to typical video game graphics standards. The scope overlay is also functioning as expected. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene without any visible graphical artifacts, rendering errors, or anomalies that would indicate a glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_8_171uun5-0022",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene without any visible graphical errors or rendering issues. All elements, including characters, environment, and UI, appear to be rendered correctly.",
+      "latency_ms": 2495.89,
+      "prompt_tokens": 333,
+      "completion_tokens": 219,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image from a video game and is asking for a visual quality assurance analysis. I need to examine the image for any graphical glitches, rendering errors, or visual anomalies. The image appears to be a standard screenshot from a game, likely Assassin's Creed Unity given the UI elements and character model. I can see the player character, NPCs, environmental details, and UI elements like the mini-map, objective marker, health bar, and button prompts. There are no obvious visual glitches such as texture popping, missing polygons, incorrect lighting, or animation errors. The scene is rendered correctly and the UI elements are displayed as expected. Therefore, the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene without any visible graphical errors or rendering issues. All elements, including characters, environment, and UI, appear to be rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_93_458roo-0107",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The image depicts a crashed car in a realistic environment. No visual anomalies or rendering errors were detected.",
+      "latency_ms": 6812.31,
+      "prompt_tokens": 333,
+      "completion_tokens": 189,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a red car that has crashed and is overturned on the side of a road. The car appears to be heavily damaged, with its wheels in the air and its chassis exposed. The surrounding environment consists of a paved road with yellow lines, a grassy embankment, and trees. A speedometer is visible in the lower right corner, showing 0 km/h. The scene appears to be a simulation or a video game screenshot. There are no obvious visual glitches such as texture errors, missing objects, or rendering artifacts. The lighting and shadows seem consistent with the scene. Therefore, the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The image depicts a crashed car in a realistic environment. No visual anomalies or rendering errors were detected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_10jfv53-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies, texture errors, clipping, or rendering issues were detected in the provided screenshot.",
+      "latency_ms": 5930.07,
+      "prompt_tokens": 333,
+      "completion_tokens": 253,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or misplaced objects. The image appears to be from a horror-themed game, likely a first-person shooter, given the UI elements like health, ammo, and player icons. The scene depicts a gruesome, fleshy environment with what looks like a character's arm and weapon in the foreground. I need to carefully inspect the textures, models, and UI for any visual defects. Upon close inspection, I do not observe any obvious graphical glitches, such as texture pop-in, model clipping, or rendering errors. The textures, while gory, appear to be rendered correctly, and the UI elements are positioned as expected. The lighting also seems consistent with the game's aesthetic. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual anomalies, texture errors, clipping, or rendering issues were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_27_as7ios-0012",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene with no visible graphical errors, texture anomalies, lighting issues, or rendering problems.",
+      "latency_ms": 6341.68,
+      "prompt_tokens": 333,
+      "completion_tokens": 211,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to determine if the image contains any visual glitches. I will examine the image for common graphical issues such as texture errors, lighting anomalies, model clipping, or incorrect rendering. The image depicts a dark, snowy environment with a first-person perspective of a weapon. The overall scene appears to be rendered correctly, with no obvious visual artifacts or glitches. The textures, lighting, and models seem to be in place. The display on the weapon shows '0110', which is likely an in-game UI element and not a glitch. Therefore, I conclude the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene with no visible graphical errors, texture anomalies, lighting issues, or rendering problems.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_42_aibdqk-0015",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "clipping",
+      "explanation": "The screenshot displays a shark beached on land, which is an unnatural occurrence for a marine animal. This suggests a potential glitch in asset placement or physics simulation within the game, where the shark has been incorrectly positioned or has failed to despawn/interact correctly with the environment. While some games might feature unusual scenarios, a shark on dry land without any apparent cause (like a flood or a specific quest event not visible here) strongly indicates a visual bug.",
+      "latency_ms": 4846.94,
+      "prompt_tokens": 333,
+      "completion_tokens": 393,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or anomalies. The image appears to be a screenshot from a video game, likely an open-world RPG given the UI elements like quest objectives and a minimap indicator. I can see a character in the foreground walking on a rocky, grassy terrain. In the background, there is a shark lying on the ground, which is highly unusual and suggests a potential glitch or an intentional, albeit strange, game design element. Sharks are aquatic creatures and would not typically be found on land in this manner. The context of the quest objective 'Find and Talk to Markos' and the location 'Kephallonia' (an island in Greece) does not inherently explain a land-based shark. Therefore, the presence of the shark on land is the primary visual anomaly. I will assess if this is a rendering glitch, a physics glitch, or an intentional but odd asset placement. Given the context of typical game mechanics, a shark on land is almost certainly a glitch. The confidence in this being a glitch is high because it violates expected environmental physics and creature behavior. The glitch type is 'Asset Placement/Physics Anomaly'.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Asset Placement/Physics Anomaly\",\n  \"explanation\": \"The screenshot displays a shark beached on land, which is an unnatural occurrence for a marine animal. This suggests a potential glitch in asset placement or physics simulation within the game, where the shark has been incorrectly positioned or has failed to despawn/interact correctly with the environment. While some games might feature unusual scenarios, a shark on dry land without any apparent cause (like a flood or a specific quest event not visible here) strongly indicates a visual bug.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_2ae9rp-0043",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game capture without any visible graphical glitches or rendering errors.",
+      "latency_ms": 3051.52,
+      "prompt_tokens": 333,
+      "completion_tokens": 230,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or anomalies. The image appears to be a screenshot from a video game, likely a first-person shooter, given the on-screen display elements like weapon sights, ammo count, and health indicators. There is also a chat overlay and a topic overlay at the top. The scene itself depicts an indoor environment with a lot of orange lighting, suggesting fire or explosions. I will carefully inspect all visible elements for any rendering errors, graphical artifacts, or inconsistencies. The provided crops are helpful for zooming into specific areas. After a thorough review, I do not observe any visual glitches such as texture popping, missing polygons, incorrect lighting, or other rendering artifacts. The image appears to be a standard in-game screenshot.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game capture without any visible graphical glitches or rendering errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_10_f4hxuu-0049",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the screenshot.",
+      "latency_ms": 3526.16,
+      "prompt_tokens": 333,
+      "completion_tokens": 169,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot displays a scene from a video game. The user interface elements, including the player name 'Evan8234', the 'Elite Veteran' title, the Eagle Vision prompt, and the lockpicking tutorial prompt, are all rendered correctly. The 3D models of the characters and the chest appear to be properly textured and lit. There are no visible graphical anomalies such as missing textures, incorrect geometry, or rendering errors. The mini-map in the bottom left corner is also displayed without any issues. Therefore, the screenshot appears to be free of visual glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_7_lkfri9-0104",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies, texture errors, clipping, or rendering issues were detected in the provided image.",
+      "latency_ms": 3019.34,
+      "prompt_tokens": 333,
+      "completion_tokens": 242,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or unnatural object behavior. The image appears to be from a video game, likely Cyberpunk 2077, given the UI elements. I will look for any visual defects. Upon close inspection, I do not see any obvious graphical glitches, texture errors, or clipping issues. The scene appears to be rendered correctly, with normal lighting and object placement. The character in the foreground is holding a weapon that appears to be a melee weapon, and its animation or pose does not seem out of place. The environment, including buildings, vehicles, and other characters, also looks normal. The UI elements are also displayed correctly. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual anomalies, texture errors, clipping, or rendering issues were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_159_9x2it6-0324",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot does not exhibit any visual glitches or rendering errors. All graphical elements appear to be rendered correctly.",
+      "latency_ms": 4923.36,
+      "prompt_tokens": 333,
+      "completion_tokens": 205,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided a screenshot from a video game and is asking for a visual quality assurance analysis. I need to examine the image for any graphical glitches, rendering errors, or visual anomalies. The image appears to be a first-person perspective in a game. I will look for issues such as texture clipping, incorrect lighting, missing objects, or distorted geometry. Upon reviewing the image, I do not observe any obvious graphical glitches. The textures, models, and UI elements appear to be rendered correctly within the context of a video game. The scene depicts a character holding a weapon, with in-game information displayed on the screen. There are no visual artifacts that suggest a rendering error or glitch.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot does not exhibit any visual glitches or rendering errors. All graphical elements appear to be rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_3_lch15p-0076",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a standard video game menu interface without any visible rendering errors, artifacts, or inconsistencies. All text and graphical elements are rendered correctly.",
+      "latency_ms": 4955.53,
+      "prompt_tokens": 333,
+      "completion_tokens": 221,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image of a video game menu, specifically the 'Career / Arcade' section. The image displays a grid of challenges with their titles and icons, and a detailed view of the currently selected challenge, 'FIGHTING FIT'. The 'FIGHTING FIT' challenge shows a progress bar indicating '725/2500' enemies defeated in Arcade mode, with a reward of '1000 CREDITS'. The overall UI elements appear sharp and correctly rendered. There are no visual artifacts, misplaced elements, or rendering errors that would indicate a glitch. The text is legible, and the icons are clear. The background, while somewhat out of focus, is consistent with typical game UI design.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a standard video game menu interface without any visible rendering errors, artifacts, or inconsistencies. All text and graphical elements are rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_5fu69o-0010",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal representation of an MMA fight scene within a video game. There are no visible graphical errors or glitches.",
+      "latency_ms": 4251.91,
+      "prompt_tokens": 333,
+      "completion_tokens": 199,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a mixed martial arts (MMA) fight scene. The primary focus is on two fighters engaged in a grapple. The background features a stylized, glowing green 'claw mark' design, which appears to be a sponsorship logo or environmental element within the game's arena. The fighters' bodies and clothing are rendered with detail, and their poses suggest dynamic action. The lighting and shadows are consistent with an indoor arena setting. There are no obvious visual anomalies such as distorted textures, incorrect geometry, clipping, or unnatural rendering of the characters or environment. The overall image quality appears to be within normal parameters for a video game screenshot.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal representation of an MMA fight scene within a video game. There are no visible graphical errors or glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_367_gvpd90-0386",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a standard in-game scene with no visible rendering artifacts, texture errors, model distortions, or UI malfunctions. All elements appear to be rendered as expected.",
+      "latency_ms": 4105.42,
+      "prompt_tokens": 333,
+      "completion_tokens": 185,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a basketball game scene with several players. There is a UI element at the bottom of the screen displaying various button prompts. I will carefully inspect the players' models, textures, animations, and the UI for any anomalies. Upon close inspection, I do not observe any rendering errors, texture issues, model distortions, or UI glitches. The scene appears to be rendered correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a standard in-game scene with no visible rendering artifacts, texture errors, model distortions, or UI malfunctions. All elements appear to be rendered as expected.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_19_56xltv-0149",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual artifacts or rendering errors were detected in the provided image.",
+      "latency_ms": 4646.6,
+      "prompt_tokens": 333,
+      "completion_tokens": 194,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any graphical glitches or anomalies. The image appears to be a screenshot from a video game, depicting a street scene with buildings, palm trees, a car, and people. The weather appears to be rainy. I will look for common graphical issues such as texture errors, model clipping, incorrect lighting, or animation problems. Upon close inspection, I do not observe any obvious graphical glitches. The textures appear normal, the models are rendered correctly, and the lighting seems consistent with the scene. The rain effect is also rendered appropriately. Therefore, I conclude the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual artifacts or rendering errors were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_148_3j5zo4-0315",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the screenshot.",
+      "latency_ms": 2707.83,
+      "prompt_tokens": 333,
+      "completion_tokens": 208,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a first-person view through a sniper scope. The scene depicts a battlefield with sandbags and a soldier lying down. The user interface elements like health, stamina, distance, and ammunition count are visible. I need to carefully inspect the entire image, including the scope reticle, the environment, and the UI elements, for any anomalies such as texture errors, rendering artifacts, incorrect scaling, or misplaced elements. After a thorough review, I have not identified any visual glitches in the provided screenshot. The textures appear normal, the UI elements are correctly displayed, and there are no rendering artifacts.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_443_c6qf2g-0408",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a scene with a character, smoke, and fire effects. All visual elements appear to be rendered correctly and are consistent with the expected visual quality of a modern video game. There are no signs of graphical glitches.",
+      "latency_ms": 2653.31,
+      "prompt_tokens": 333,
+      "completion_tokens": 219,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a scene from a video game. The primary subject is a character in the foreground, partially obscured by smoke and fire effects. The background shows a structure that appears to be a ship or scaffolding, also affected by the explosion. The visual elements, including the character model, textures, lighting, and particle effects (smoke and fire), appear consistent with typical video game graphics. There are no obvious visual anomalies such as clipping, texture errors, incorrect lighting, or distorted geometry that would indicate a glitch. The scene is dynamic and action-oriented, and the visual representation seems to be functioning as intended within the context of a video game.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a scene with a character, smoke, and fire effects. All visual elements appear to be rendered correctly and are consistent with the expected visual quality of a modern video game. There are no signs of graphical glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_8_4t4qkw-0105",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual anomalies or rendering errors were detected in the provided screenshot.",
+      "latency_ms": 3970.37,
+      "prompt_tokens": 333,
+      "completion_tokens": 197,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot for visual glitches. I need to examine the image for any anomalies, such as texture errors, rendering issues, clipping, or incorrect lighting. The image appears to be a screenshot from a fantasy-themed video game. I will look at the overall scene, character models, environmental elements, and UI. Upon close inspection, I do not observe any obvious visual glitches. The textures, lighting, and character models appear to be rendered correctly within the context of the game's art style. The UI elements are also displayed as expected. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual anomalies or rendering errors were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_15_59e2pl-0061",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a typical video game scene without any apparent graphical errors, texture anomalies, or rendering issues.",
+      "latency_ms": 4298.68,
+      "prompt_tokens": 333,
+      "completion_tokens": 199,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or anomalies. The image appears to be a screenshot from a video game, showing a first-person perspective with a weapon in hand. There is a character or object lying on the snow in the background, and a large, metallic structure. The overall image quality seems normal for a video game screenshot. I do not observe any graphical glitches such as texture errors, model clipping, incorrect lighting, or animation issues. The UI elements at the bottom of the screen also appear to be rendered correctly. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a typical video game scene without any apparent graphical errors, texture anomalies, or rendering issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_374_fmfbn2-0141",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 4707.02,
+      "prompt_tokens": 333,
+      "completion_tokens": 175,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a scene from a video game with characters and in-game UI elements. I will look for texture errors, model clipping, incorrect lighting, UI issues, or any other visual anomalies. Upon reviewing the image, I do not observe any apparent visual glitches. The textures appear normal, character models are rendered correctly, lighting seems appropriate for the scene, and the UI elements are displayed as expected. Therefore, the scene appears to be rendered correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_a11m3l-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The image shows a normal game scene with no visual glitches. The UI message 'Dominoes is unavailable' is a functional message, not a graphical error.",
+      "latency_ms": 3307.33,
+      "prompt_tokens": 333,
+      "completion_tokens": 226,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or anomalies. The image depicts a scene from a video game, likely Red Dead Redemption 2, given the UI elements and art style. I can see a character standing over another character who appears to be lying on a table. There is a message in the top left corner that says 'Dominoes is unavailable.' This is a UI message, not a graphical glitch. The lighting and textures appear normal for a nighttime scene in a game. The character models and environment are rendered correctly. There are no visible clipping issues, texture pop-in, or other common graphical glitches. Therefore, the scene appears to be rendered correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The image shows a normal game scene with no visual glitches. The UI message 'Dominoes is unavailable' is a functional message, not a graphical error.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_49_dfr5le-0209",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene without any visible graphical glitches, texture errors, or rendering artifacts.",
+      "latency_ms": 4605.25,
+      "prompt_tokens": 333,
+      "completion_tokens": 169,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, rendering issues, or incorrect object placement. The image shows a scene from a video game with characters and a wooden environment. I will look for any signs of graphical defects. Upon close inspection, I do not observe any obvious graphical glitches, texture distortions, or rendering errors in the provided image. The scene appears to be rendered correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene without any visible graphical glitches, texture errors, or rendering artifacts.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_14_eccie4-0135",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a scene from a video game that appears to be rendered correctly. There are no visible texture errors, clipping issues, lighting anomalies, or other graphical glitches within the game environment. The UI element at the bottom is standard and not considered a graphical glitch.",
+      "latency_ms": 1912.33,
+      "prompt_tokens": 333,
+      "completion_tokens": 262,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or rendering issues. The image shows a room with a framed picture on the wall, a mirror reflecting a person and furniture, and a basket. The lighting appears to be warm and atmospheric. The textures on the walls, floor, and furniture seem normal. The reflection in the mirror is consistent with the scene. There are no obvious signs of clipping or rendering errors. The text overlay at the bottom left corner, 'Press F5 for help', is a UI element and not a graphical glitch within the game world itself. Therefore, based on the visual information present, the scene does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a scene from a video game that appears to be rendered correctly. There are no visible texture errors, clipping issues, lighting anomalies, or other graphical glitches within the game environment. The UI element at the bottom is standard and not considered a graphical glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ys7yn2-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "other",
+      "explanation": "The screenshot displays a normal in-game scene with no apparent graphical artifacts, texture errors, clipping issues, or UI malfunctions. The visual elements are rendered as expected for a video game environment.",
+      "latency_ms": 6206.95,
+      "prompt_tokens": 333,
+      "completion_tokens": 268,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to determine if the image contains any visual glitches. I will examine the image for any anomalies such as texture errors, clipping, incorrect lighting, or UI issues. The image appears to be a standard first-person view from a video game, likely Cyberpunk 2077, given the UI elements and art style. I can see the player's hands, a minimap, quest objectives, and other in-game HUD elements. The environment seems to be a gritty, urban setting. I do not observe any obvious graphical errors, such as distorted textures, missing objects, or characters clipping through the environment. The UI elements are rendered correctly and are legible. The lighting and shadows appear consistent with the scene. Therefore, based on the visual information present, the image does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"N/A\",\n  \"explanation\": \"The screenshot displays a normal in-game scene with no apparent graphical artifacts, texture errors, clipping issues, or UI malfunctions. The visual elements are rendered as expected for a video game environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_60_kbmkl4-0020",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the image.",
+      "latency_ms": 5510.25,
+      "prompt_tokens": 333,
+      "completion_tokens": 122,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a character lying on the ground with a 'Talk' prompt visible, indicating an interactive element. The character's pose and the surrounding environment appear normal for a video game scene. There are no visual anomalies, rendering errors, or misplaced elements that would suggest a glitch. The textures and lighting seem consistent with typical game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_432_gfeul6-0403",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 2239.51,
+      "prompt_tokens": 333,
+      "completion_tokens": 205,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image depicts a tropical island scene with a beach, ocean, sky, some debris, and a hand holding some plants in the foreground. I will look for issues such as texture errors, clipping, incorrect lighting, floating objects, or any other anomalies. Upon reviewing the image, I do not observe any apparent visual glitches. The textures appear normal, the lighting is consistent with an outdoor scene, and all objects seem to be placed correctly within the environment. The debris on the beach and the plants in the foreground are rendered without any obvious errors. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_f7qmbm-0016",
+      "is_glitched": true,
+      "confidence": 0.8,
+      "predicted_type": "other",
+      "explanation": "The character's face appears to be a placeholder or a partially rendered model with unnatural features, including distinct robotic-like eyes, overly prominent teeth, and a solid-colored beard area. This unusual combination of elements suggests a potential graphical glitch or the use of default assets that are not rendering as intended within the game's character creation system.",
+      "latency_ms": 7619.98,
+      "prompt_tokens": 333,
+      "completion_tokens": 561,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a character creation screen from a video game, likely The Sims. The character's face appears to be a placeholder or a partially rendered model. The eyes are bright blue and circular, resembling robotic or doll-like eyes. The mouth area shows a set of unnaturally white teeth, and there's a dark, stubbly area below the mouth that could represent a beard or facial hair. The skin tone is a uniform, somewhat unnatural orange-brown. The overall appearance is not that of a typical human character and suggests either a deliberate artistic choice for a specific character type (e.g., a robot, a doll, or a stylized alien) or a graphical glitch where default or placeholder assets are being used. Given the context of character creation in games like The Sims, where players can create a wide variety of characters, this could be an intentional design. However, the starkness of the features and the lack of organic detail lean towards a placeholder or a glitchy rendering. Without further context about the game's art style or the specific character being created, it's difficult to definitively label it as a glitch. The elements are present and rendered, but their combination and appearance are unusual. The question is whether this unusual appearance is intentional or a rendering error. The sharp edges of the facial mask, the geometric nature of the face, and the disconnected features (eyes, teeth) suggest it might be a placeholder or a bug. The presence of UI elements on the right side of the screen further confirms it's a game interface. The character's clothing is also visible, with a red garment and gold trim, which appears normally rendered. The primary concern is the face. The eyes are very prominent and have a distinct circular pattern. The teeth are also very pronounced and seem detached from the rest of the face. The beard area is a solid dark color. This combination is highly unusual for a standard character. It's possible this is a specific type of character or a bug. Given the unusual and somewhat unsettling appearance, I will lean towards it being a glitch or a placeholder that is not rendering correctly, as it deviates significantly from typical character models in games of this genre.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.8,\n  \"glitch_type\": \"placeholder_asset\",\n  \"explanation\": \"The character's face appears to be a placeholder or a partially rendered model with unnatural features, including distinct robotic-like eyes, overly prominent teeth, and a solid-colored beard area. This unusual combination of elements suggests a potential graphical glitch or the use of default assets that are not rendering as intended within the game's character creation system.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_78_hybi26-0247",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The scene appears to be a normal in-game screenshot of a skateboarder performing a trick. There are no visual artifacts or inconsistencies that suggest a glitch.",
+      "latency_ms": 4024.4,
+      "prompt_tokens": 333,
+      "completion_tokens": 196,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a skateboarder performing a trick in what appears to be an indoor skatepark. The lighting is dim, with fluorescent lights on the ceiling. The skateboarder is in mid-air, with their body contorted in a dynamic pose. The skateboard itself is not clearly visible, but the motion suggests a trick is being executed. The environment looks like a typical skatepark with ramps and structures. There are no obvious visual anomalies such as distorted textures, floating objects, or incorrect physics that would indicate a glitch. The rendering of the character and the environment appears consistent with typical video game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The scene appears to be a normal in-game screenshot of a skateboarder performing a trick. There are no visual artifacts or inconsistencies that suggest a glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_116_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 4747.85,
+      "prompt_tokens": 333,
+      "completion_tokens": 193,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image displays a table set with some rustic-looking tableware. I will look for issues like texture clipping, incorrect lighting, floating objects, or any other anomalies that would indicate a graphical error. Upon close inspection, all the objects appear to be correctly placed and rendered. The textures of the wooden walls, the tablecloth, the pottery, and the metal jug seem normal. There are no visible clipping issues or floating elements. The lighting also appears consistent with the scene. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_237_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The image does not exhibit any visual glitches. The textures, geometry, and lighting appear to be rendered as intended.",
+      "latency_ms": 2818.27,
+      "prompt_tokens": 333,
+      "completion_tokens": 171,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene with a dark, textured surface dominating the foreground, angled diagonally. Below this surface, a wooden structure with vertical supports and what appear to be sharp, pointed objects is visible. The background is dark and indistinct, with some lighter areas suggesting windows or openings. The overall lighting is dim. Upon close inspection, there are no obvious visual anomalies such as misplaced textures, incorrect geometry, flickering elements, or other common graphical glitches. The scene appears to be rendered correctly based on the visual information provided.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The image does not exhibit any visual glitches. The textures, geometry, and lighting appear to be rendered as intended.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_kiby9w-0047",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 1785.31,
+      "prompt_tokens": 333,
+      "completion_tokens": 212,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, rendering issues, clipping, or incorrect UI elements. The image appears to be from a first-person perspective in a video game. I can see a character's arms holding a golden object, possibly a weapon. In the background, there are buildings, other characters, and UI elements like a minimap and text prompts. I will carefully inspect all visible elements for any signs of graphical glitches. Upon close examination, I do not observe any obvious visual glitches such as distorted textures, missing geometry, clipping issues, or incorrect UI rendering. The scene appears to be rendered correctly according to typical video game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_329_f124aw-0378",
+      "is_glitched": true,
+      "confidence": 0.05,
+      "predicted_type": "other",
+      "explanation": "The character's model is corrupted, displaying a mix of a skull head, a suit, and extraneous skeletal parts. This is a clear indication of a character model glitch.",
+      "latency_ms": 2412.74,
+      "prompt_tokens": 333,
+      "completion_tokens": 157,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The character model appears to be severely glitched. The head is a skull, the body is wearing a suit, but there are also skeletal limbs protruding from the back and a detached hand on the floor. The textures and geometry of the character are distorted and incomplete, indicating a rendering or model loading error. The environment itself appears normal, but the character is clearly not rendered correctly.\",\n  \"is_glitched\": true,\n  \"confidence\": 5,\n  \"glitch_type\": \"Character Model\",\n  \"explanation\": \"The character's model is corrupted, displaying a mix of a skull head, a suit, and extraneous skeletal parts. This is a clear indication of a character model glitch.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_55_3xhiii-0220",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene without any visual artifacts or rendering errors.",
+      "latency_ms": 2042.18,
+      "prompt_tokens": 333,
+      "completion_tokens": 190,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image from a video game and is asking for a visual quality assurance check. I need to analyze the image for any graphical glitches. The image appears to be a standard in-game screenshot with UI elements. I will examine the textures, models, lighting, and UI for any anomalies. Upon close inspection, I do not observe any rendering errors, texture pop-in, model distortions, lighting issues, or UI misplacements. The scene depicts a mountainous landscape with two characters and typical game interface elements, all of which appear to be rendered correctly. Therefore, I conclude the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene without any visual artifacts or rendering errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_7_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The scene is visually coherent and free of any apparent graphical errors.",
+      "latency_ms": 5939.58,
+      "prompt_tokens": 333,
+      "completion_tokens": 215,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer for video game screenshots. I need to analyze the provided image and determine if there are any visual glitches. I will examine the image for common graphical issues such as texture clipping, incorrect lighting, floating objects, or distorted geometry. In this image, I observe a rustic interior scene with a table covered by a white checkered tablecloth, two stools, and some pottery. The wooden textures on the floor and walls appear consistent, and the lighting seems plausible for an indoor environment. The objects on the table and the stools are placed correctly and do not exhibit any unusual behavior. There are no visible signs of texture stretching, missing polygons, or other rendering artifacts. Therefore, the scene appears to be rendered correctly without any glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The scene is visually coherent and free of any apparent graphical errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_20_am75in-0068",
+      "is_glitched": true,
+      "confidence": 0.99,
+      "predicted_type": "texture",
+      "explanation": "The image exhibits a significant graphical glitch characterized by a duplicated and distorted 3D model overlaying the game's interface. This artifact is not a normal game element and suggests a problem with how the game is rendering its assets.",
+      "latency_ms": 3599.19,
+      "prompt_tokens": 333,
+      "completion_tokens": 293,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a video game interface. The primary visual anomaly is a large, distorted, and repetitive 3D model of what appears to be a creature or object, overlaying a significant portion of the screen, particularly the lower center. This object is not part of the game's UI elements like the score, level indicators, or text. Its texture is also highly pixelated and appears to be duplicated multiple times, creating a 'cloning' or 'aliasing' effect. The rest of the UI elements, such as the text 'SPONGEBOB'S DREAM', the spatula icons, the '2/5' counter, and the score at the top ('77', '3743'), are rendered correctly and are legible. The background and bamboo frame also appear normal. The presence of the duplicated and distorted 3D model is a clear graphical artifact, indicating a rendering issue or a glitch within the game's engine or assets.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.99,\n  \"glitch_type\": \"Asset Rendering Glitch\",\n  \"explanation\": \"The image exhibits a significant graphical glitch characterized by a duplicated and distorted 3D model overlaying the game's interface. This artifact is not a normal game element and suggests a problem with how the game is rendering its assets.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ddvsdt-0035",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "other",
+      "explanation": "The enemy character, identified as a 'Vampiro inesperto' (inexperienced vampire) by the in-game text, exhibits severe model distortion, particularly in its legs, which are unnaturally elongated and thin. This is a clear graphical artifact.",
+      "latency_ms": 4571.37,
+      "prompt_tokens": 333,
+      "completion_tokens": 221,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game, likely The Elder Scrolls V: Skyrim, given the UI elements and art style. The primary visual anomaly is the character model of the enemy, which appears to be a vampire. The character's legs are disproportionately long and thin, and the overall proportions seem unnatural and distorted. This suggests a potential graphical glitch in the character model rendering. The rest of the scene, including the environment and the player's hand, appears to be rendered correctly. The UI elements are also displayed as expected. Therefore, the glitch is isolated to the character model.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"Model Distortion\",\n  \"explanation\": \"The enemy character, identified as a 'Vampiro inesperto' (inexperienced vampire) by the in-game text, exhibits severe model distortion, particularly in its legs, which are unnaturally elongated and thin. This is a clear graphical artifact.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_253_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a normal in-game environment with no visual glitches detected. All textures, models, and lighting appear to be rendered correctly.",
+      "latency_ms": 3695.09,
+      "prompt_tokens": 333,
+      "completion_tokens": 221,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches, assess the confidence in my findings, and provide an explanation. The image displays a rustic interior scene with wooden planks, a dark cylindrical container with a handle, two smaller sacks or jars, and a long pole leaning against the wall. I will carefully inspect all elements for any anomalies such as texture errors, clipping, incorrect lighting, or unnatural object placement. Upon close inspection, all objects appear to be rendered correctly and are placed naturally within the scene. There are no visible texture seams, model distortions, or lighting issues. The scene appears to be a standard in-game environment without any apparent glitches.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a normal in-game environment with no visual glitches detected. All textures, models, and lighting appear to be rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_zrt564-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 4336.66,
+      "prompt_tokens": 333,
+      "completion_tokens": 143,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene with a police vehicle and two individuals. The lighting appears dramatic with red and purple hues reflecting on the wet ground, which is consistent with a stylized video game aesthetic. There are no visible graphical anomalies, such as distorted textures, missing objects, incorrect lighting, or clipping issues. The characters and vehicle are rendered correctly, and the overall scene composition is coherent. Therefore, the image does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_87_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The image appears to be a standard rendering of a rustic building with a thatched roof and wooden walls. The textures, lighting, and geometry seem consistent and free of any obvious visual errors or artifacts. The scene depicts a normal environment without any rendering issues.",
+      "latency_ms": 9734.86,
+      "prompt_tokens": 333,
+      "completion_tokens": 190,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot for glitches. I need to examine the image carefully, looking for any visual anomalies, rendering errors, or inconsistencies. I will use the provided crops as hints to zoom in on specific areas if needed. After a thorough analysis, I will determine if the image is glitched, assign a confidence score, identify the type of glitch if present, and provide a brief explanation.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The image appears to be a standard rendering of a rustic building with a thatched roof and wooden walls. The textures, lighting, and geometry seem consistent and free of any obvious visual errors or artifacts. The scene depicts a normal environment without any rendering issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_24_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided image.",
+      "latency_ms": 4380.6,
+      "prompt_tokens": 333,
+      "completion_tokens": 203,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or misplaced objects. The image depicts a Viking-themed village scene with wooden buildings, boats, a dock, and a sword. I will carefully inspect all elements for any signs of visual defects. Upon close inspection, I do not observe any obvious graphical glitches, texture pop-ins, or rendering errors. The scene appears to be rendered correctly, with all objects in their intended positions and textures appearing as expected for the art style. The lighting and shadows also seem consistent. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1_8668vu-0058",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene during the preparation phase. All graphical elements, including player models, environment, and UI, appear to be rendered correctly without any visual defects.",
+      "latency_ms": 7251.72,
+      "prompt_tokens": 333,
+      "completion_tokens": 174,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image of a video game and is asking for a visual quality assurance check. I need to analyze the image for any glitches or visual anomalies. The image appears to be a standard screenshot from a game, likely Rainbow Six Siege, showing the 'Preparation Phase'. There are no visible graphical errors, texture issues, rendering problems, or UI glitches. The scene is clear, and all elements are rendered as expected for this type of game interface.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene during the preparation phase. All graphical elements, including player models, environment, and UI, appear to be rendered correctly without any visual defects.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_385_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided image.",
+      "latency_ms": 4233.3,
+      "prompt_tokens": 333,
+      "completion_tokens": 154,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene that appears to be from a video game. I need to examine it for any visual glitches such as texture errors, clipping, incorrect lighting, or unnatural object placement. Upon close inspection, I do not observe any obvious visual anomalies that would indicate a glitch. The textures, lighting, and object arrangements seem consistent with a rendered scene. The ropes and wooden structures appear normal, and the table setting is also rendered correctly. Therefore, I conclude the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_86_90u6li-0256",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot does not display any visual glitches. All graphical elements appear to be rendered correctly.",
+      "latency_ms": 4329.66,
+      "prompt_tokens": 333,
+      "completion_tokens": 221,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, clipping, incorrect lighting, or misplaced objects. The image shows a scene from a video game, likely a first-person perspective. There are elements of a bridge structure, a body hanging from it, and a hand in the foreground holding a weapon. I will carefully inspect all visible elements for any signs of graphical errors. Upon close inspection, I do not observe any obvious graphical glitches, such as missing textures, distorted models, or rendering errors. The scene appears to be rendered correctly within the context of a video game environment. The lighting, character model, and environmental assets seem to be in place as intended.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot does not display any visual glitches. All graphical elements appear to be rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_z5qk37-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene without any visible rendering errors, texture issues, or other graphical anomalies.",
+      "latency_ms": 5061.72,
+      "prompt_tokens": 333,
+      "completion_tokens": 276,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer for video game screenshots. I need to analyze the provided image and determine if there are any visual glitches. The image shows a first-person perspective of a video game, likely a shooter. I can see a weapon in the foreground with a scope. In the background, there are some figures that appear to be other players or NPCs, and a shooting range-like environment. I need to carefully examine the image for any anomalies such as texture errors, model clipping, incorrect lighting, or other rendering issues. Upon close inspection, I do not observe any obvious visual glitches in the image. The textures appear normal, the models are rendered correctly, and the lighting seems consistent with the environment. The figures in the background are slightly blurred due to depth of field, which is a common visual effect in games and not a glitch. The UI elements at the bottom right (ammo count, weapon icon) are also rendered correctly. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene without any visible rendering errors, texture issues, or other graphical anomalies.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_152_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided image.",
+      "latency_ms": 3672.71,
+      "prompt_tokens": 333,
+      "completion_tokens": 200,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image depicts a dimly lit interior scene, likely within a rustic or abandoned building, with a prominent wooden staircase dominating the center. Several wooden crates are visible in the foreground and midground, some stacked. The overall aesthetic is dark and textured, suggesting a focus on atmosphere. I need to examine the image for any visual anomalies that would indicate a glitch, such as misplaced objects, texture errors, lighting inconsistencies, or rendering artifacts. Upon close inspection, I do not observe any obvious graphical glitches. The textures appear consistent, the lighting, while dark, seems to be applied correctly for the scene's mood, and the objects are placed logically within the environment. There are no floating elements, clipping issues, or distorted geometry.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310281446_78_bug",
+      "is_glitched": true,
+      "confidence": 0.05,
+      "predicted_type": "texture",
+      "explanation": "The white ladder on the left side of the image exhibits a flat, untextured appearance, indicating it is likely a rendering artifact or an improperly implemented asset, rather than a correctly integrated 3D object.",
+      "latency_ms": 8761.68,
+      "prompt_tokens": 333,
+      "completion_tokens": 196,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene with wooden structures, water, and mountains. A white ladder-like object is prominently visible on the left side of the image. Upon close inspection, the texture of this ladder appears to be a flat, untextured white overlay rather than a properly rendered 3D object integrated into the scene. This suggests a potential rendering artifact or a placeholder asset that has not been fully implemented. The rest of the scene, including the buildings, water, and mountains, appears to be rendered correctly without obvious visual glitches.\",\n  \"is_glitched\": true,\n  \"confidence\": 5,\n  \"glitch_type\": \"Texture/Asset Glitch\",\n  \"explanation\": \"The white ladder on the left side of the image exhibits a flat, untextured appearance, indicating it is likely a rendering artifact or an improperly implemented asset, rather than a correctly integrated 3D object.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_258_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The scene is rendered correctly with no visible artifacts or errors.",
+      "latency_ms": 1836.28,
+      "prompt_tokens": 333,
+      "completion_tokens": 163,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a dark, rustic interior scene. On the left, there is a wooden wall with a diamond-shaped metal fixture. To the right of the wall is a wooden shelf unit with dark shelves. A ladder-like structure with metal bands is visible on the right side of the shelf unit. The lighting is dim, creating shadows. There are no apparent visual anomalies, clipping, or rendering errors. The textures appear consistent and the geometry is well-defined. Therefore, the scene does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The scene is rendered correctly with no visible artifacts or errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310220944_281_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene with no visible graphical errors.",
+      "latency_ms": 5795.12,
+      "prompt_tokens": 333,
+      "completion_tokens": 171,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene that appears to be from a video game. The primary focus is on a metallic object, possibly a shield or a decorative piece, mounted on a wooden wall. The background shows a thatched roof structure supported by wooden beams. The lighting is dim, creating shadows and highlighting the textures of the wood and the metallic object. There are no apparent visual anomalies such as distorted textures, missing objects, incorrect lighting, or clipping issues that would indicate a glitch. The scene appears to be rendered correctly according to typical video game graphics standards.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene with no visible graphical errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "202310221026_417_bug",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided image.",
+      "latency_ms": 6054.81,
+      "prompt_tokens": 333,
+      "completion_tokens": 106,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays three clay pots on a wooden surface. The pots appear to be textured and lit appropriately. There are no visible graphical anomalies, such as flickering textures, misplaced objects, or rendering errors. The scene is consistent with a typical video game environment.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided image.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_36_j2okea-0184",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the screenshot.",
+      "latency_ms": 4239.16,
+      "prompt_tokens": 333,
+      "completion_tokens": 157,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a scene from a video game with a character in the foreground and a truck in the background. There is a text overlay at the bottom that says 'Collect the Supplies.'. I do not observe any graphical anomalies, rendering errors, texture issues, or other visual glitches in the provided image. The scene appears to be rendered correctly according to typical video game graphics.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0078",
+      "is_glitched": true,
+      "confidence": 0.8,
+      "predicted_type": "clipping",
+      "explanation": "The screenshot displays several large, detached landmasses floating unnaturally in the sky above the game world. These objects appear to be graphical anomalies, as they are not integrated with the terrain and seem to be rendering independently, disrupting the visual coherence of the environment.",
+      "latency_ms": 7788.71,
+      "prompt_tokens": 333,
+      "completion_tokens": 383,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies. The image shows a first-person perspective of a game world with a cityscape in the distance, a body of water, and mountains. In the foreground, the player is holding a bow and arrow. There are some floating landmasses in the sky, which appear to be a graphical glitch or a deliberate game mechanic. The text overlay indicates a quest objective: 'STEAL FROM THE THIEF', 'Get to the construction site', 'COUNT?', 'Collect 50 Requisition Packs', and 'Deliver DROP to the Quartermaster'. The floating landmasses are the most prominent visual anomaly. I need to determine if these are intentional game elements or a rendering error. Given the context of a video game, such floating elements can sometimes be part of the game's design (e.g., in fantasy or sci-fi settings). However, without more context about the specific game, it's difficult to definitively say if this is a glitch. The floating objects appear somewhat unnatural and disconnected from the rest of the environment. The texture and lighting on these floating objects also seem slightly different from the ground. I will assume for now that these are graphical glitches, as they disrupt the natural landscape. The rest of the scene appears to be rendered correctly.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.8,\n  \"glitch_type\": \"Floating Objects\",\n  \"explanation\": \"The screenshot displays several large, detached landmasses floating unnaturally in the sky above the game world. These objects appear to be graphical anomalies, as they are not integrated with the terrain and seem to be rendering independently, disrupting the visual coherence of the environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_265_orbunp-0357",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The image exhibits severe visual anomalies including texture warping, stretching, pixelation, and unnatural color banding, indicative of a rendering artifact or data corruption.",
+      "latency_ms": 5043.54,
+      "prompt_tokens": 333,
+      "completion_tokens": 153,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays significant visual distortions and artifacts. The textures appear warped, stretched, and pixelated in various areas, particularly around the central circular element and the surrounding structures. There are also areas of unnatural color banding and a general lack of clarity, suggesting a rendering or processing error. The overall impression is that of a corrupted or improperly rendered image, rather than a stylistic choice.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"rendering artifact\",\n  \"explanation\": \"The image exhibits severe visual anomalies including texture warping, stretching, pixelation, and unnatural color banding, indicative of a rendering artifact or data corruption.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_48_8ut8cn-0205",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot does not display any visible graphical glitches, rendering errors, or visual anomalies. The scene is rendered as expected for a video game environment.",
+      "latency_ms": 4923.17,
+      "prompt_tokens": 333,
+      "completion_tokens": 310,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies. The image appears to be a first-person perspective from a video game, showing a dark, possibly underground environment. There is a quest objective displayed in the top left corner: 'Side Effects - FIND a way to access the slash'. There is also a UI element at the top center that reads 'INSIDE SEARCH ZONE'. The scene depicts a character's silhouette in the foreground, standing next to a blue barrel. The environment is dimly lit, with some light sources creating bright spots, possibly dust particles or effects. There are some metallic structures and rock walls. In the bottom right corner, there is a weapon/ammo UI element. I need to carefully inspect all these elements for any visual defects such as missing textures, incorrect lighting, clipping, or other rendering errors. Upon close inspection, I do not observe any obvious graphical glitches, rendering errors, or visual artifacts that would indicate a problem with the game's visual presentation. The scene appears to be rendered correctly according to the game's visual style and lighting.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot does not display any visible graphical glitches, rendering errors, or visual anomalies. The scene is rendered as expected for a video game environment.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1382_divdas-0446",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "No visual glitches were detected in the provided screenshot.",
+      "latency_ms": 3200.15,
+      "prompt_tokens": 333,
+      "completion_tokens": 228,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, rendering issues, or incorrect UI elements. The image shows a dark, jungle-like environment with some UI elements present: a health bar at the top left, a character indicator with a health bar in the center, a minimap in the bottom right, and a location name 'Ghost Town' in the bottom left. I will carefully inspect each of these elements and the overall scene for any visual defects. Upon close inspection, I do not observe any obvious graphical glitches, texture pop-ins, rendering errors, or misplaced UI elements. The scene appears to be rendered correctly according to typical video game visuals. Therefore, I conclude that the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"No visual glitches were detected in the provided screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_298_6exmxh-0369",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a standard game interface with a timer and a message. No visual defects or rendering errors are observed.",
+      "latency_ms": 5248.65,
+      "prompt_tokens": 333,
+      "completion_tokens": 141,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The screenshot displays a typical in-game UI element indicating a countdown timer and a message to return to the combat area. There are no visual anomalies, graphical glitches, or rendering errors present in the image. The text is clear, the environment appears as expected for a game scene, and the UI elements are positioned correctly. Therefore, the image is not glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a standard game interface with a timer and a message. No visual defects or rendering errors are observed.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_16_4na7it-0063",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot does not exhibit any visual glitches such as rendering errors, texture corruption, clipping, or UI anomalies. The scene appears to be rendered correctly according to the game's visual style.",
+      "latency_ms": 7481.09,
+      "prompt_tokens": 333,
+      "completion_tokens": 291,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or visual anomalies. The image appears to be a screenshot from a video game, showing a first-person perspective within a dark, industrial-looking environment. There is text overlay on the left side of the screen indicating 'OMNISTAT TUNNELS' and a list of objectives or items. The overall lighting is dim, with strong contrasts between light and shadow. I can see what appears to be a hand or arm in the foreground, and a metallic structure with grates in the background. There is also a small red icon with a play button in the top right corner, which is likely an artifact from the video source or platform, not a game glitch. Upon close inspection, I do not observe any rendering errors, texture issues, clipping, or other visual defects that would indicate a glitch within the game's graphics or UI elements. The scene appears to be rendered as intended, albeit with a dark aesthetic.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot does not exhibit any visual glitches such as rendering errors, texture corruption, clipping, or UI anomalies. The scene appears to be rendered correctly according to the game's visual style.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_393_5c5u3g-0392",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a standard in-game scene without any visual defects or rendering errors.",
+      "latency_ms": 4621.34,
+      "prompt_tokens": 333,
+      "completion_tokens": 152,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a video game scene with a sky, mountains, and a sun with lens flares. There is a compass at the top, a quest objective marker, and a health bar at the bottom. The overall image quality appears normal for a video game screenshot. There are no visible graphical anomalies, rendering errors, texture issues, or misplaced UI elements that would indicate a glitch. The scene is clear and the elements are rendered as expected.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a standard in-game scene without any visual defects or rendering errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_28_a2xdvl-0077",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a normal in-game scene with no visible graphical errors or UI issues.",
+      "latency_ms": 3957.07,
+      "prompt_tokens": 333,
+      "completion_tokens": 149,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image appears to be a standard in-game screenshot with UI elements. I do not observe any graphical anomalies, texture errors, rendering issues, or misplaced UI elements that would indicate a glitch. The scene is clear and the game's interface is displayed correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a normal in-game scene with no visible graphical errors or UI issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_104_7ojxdg-0273",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The image does not exhibit any visual glitches. All graphical elements and UI components appear to be rendered correctly and as expected for a video game screenshot.",
+      "latency_ms": 3016.31,
+      "prompt_tokens": 333,
+      "completion_tokens": 175,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image from a video game and is asking for a visual quality assurance analysis. I need to examine the image for any glitches or visual anomalies. The image appears to be a standard in-game screenshot with UI elements like player names, a kill feed, a map, and status indicators. There are no obvious graphical errors, texture issues, rendering problems, or UI misplacements. The scene depicts a player character in a game environment, and all elements seem to be rendered correctly.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The image does not exhibit any visual glitches. All graphical elements and UI components appear to be rendered correctly and as expected for a video game screenshot.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_41_naj1ko-0194",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a typical in-game scene with no apparent visual defects. All graphical elements, including textures, models, and UI, appear to be rendered correctly.",
+      "latency_ms": 2478.52,
+      "prompt_tokens": 333,
+      "completion_tokens": 192,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual QA engineer and analyze a video game screenshot for glitches. I need to examine the image for any visual anomalies, such as texture errors, rendering issues, or incorrect UI elements. The provided image shows a scene from a video game with a character on a wooden dock overlooking the ocean. The UI elements, including a health bar, a mini-map, and action prompts, appear normal. The water rendering and the dock textures also look standard for a game of this type. There are no obvious visual glitches present in the screenshot.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a typical in-game scene with no apparent visual defects. All graphical elements, including textures, models, and UI, appear to be rendered correctly.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_ab2bk3-0008",
+      "is_glitched": true,
+      "confidence": 0.9,
+      "predicted_type": "texture",
+      "explanation": "The textures in the image, especially on the aircraft and ground vehicles, appear pixelated and lack detail, indicating a potential issue with texture resolution or rendering quality.",
+      "latency_ms": 5996.5,
+      "prompt_tokens": 333,
+      "completion_tokens": 191,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene with an airplane, stairs, and ground vehicles. The textures appear to be of low resolution and exhibit a pixelated or blocky appearance, particularly noticeable on the airplane's livery, the stairs, and the ground. The overall rendering quality suggests a potential issue with texture filtering or asset quality, which is common in video games. There are no obvious graphical anomalies like floating objects, incorrect lighting, or missing elements that would indicate a severe glitch. The issue is more related to the general visual fidelity and texture rendering.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.9,\n  \"glitch_type\": \"low_resolution_textures\",\n  \"explanation\": \"The textures in the image, especially on the aircraft and ground vehicles, appear pixelated and lack detail, indicating a potential issue with texture resolution or rendering quality.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_97_8b5jwe-0265",
+      "is_glitched": true,
+      "confidence": 0.05,
+      "predicted_type": "other",
+      "explanation": "The image is displayed upside down, which is an incorrect orientation for a typical screenshot. This is likely a rendering or capture error.",
+      "latency_ms": 5390.57,
+      "prompt_tokens": 333,
+      "completion_tokens": 130,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image appears to be upside down. The reflection of the trees and sky in the water is visible, and the overall scene is inverted as if the camera was pointed at the ground and the sky was below. There is also a UI element 'E Close' visible, which is also inverted.\",\n  \"is_glitched\": true,\n  \"confidence\": 5,\n  \"glitch_type\": \"Orientation\",\n  \"explanation\": \"The image is displayed upside down, which is an incorrect orientation for a typical screenshot. This is likely a rendering or capture error.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_236_ge7bcc-0348",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows standard in-game UI elements and graphics without any visual anomalies or rendering errors.",
+      "latency_ms": 3136.72,
+      "prompt_tokens": 333,
+      "completion_tokens": 146,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a video game scene. The primary elements visible are UI elements indicating player information, kill notifications, and a 'Killed By' screen. The visual quality appears normal for a video game screenshot, with no obvious graphical artifacts, rendering errors, or visual glitches. The colors, textures, and text are rendered as expected for this type of content. Therefore, the image is not considered glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows standard in-game UI elements and graphics without any visual anomalies or rendering errors.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_0_136xfi4-0001",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot is visually clean and displays no graphical errors, artifacts, or UI issues.",
+      "latency_ms": 3971.54,
+      "prompt_tokens": 333,
+      "completion_tokens": 207,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user has provided an image and requested a visual quality assurance analysis. I need to examine the image for any glitches or visual anomalies. The image appears to be a screenshot from a video game, showing a first-person perspective through a scope. The scene depicts a building at dusk or night, with some lighting effects and UI elements present. I will carefully inspect all parts of the image, including the UI, the game world, and any text overlays, for any signs of graphical errors such as missing textures, incorrect lighting, visual artifacts, or UI misplacements. After a thorough review, I do not observe any visual glitches or anomalies in the provided screenshot. The image quality is consistent with a typical video game screenshot.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot is visually clean and displays no graphical errors, artifacts, or UI issues.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_315_kdbitz-0135",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot shows a standard in-game view with all elements rendered as expected. No visual artifacts or errors are present.",
+      "latency_ms": 4999.91,
+      "prompt_tokens": 333,
+      "completion_tokens": 184,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a video game scene. The primary elements visible are a minimap in the top right corner, a quest marker indicating 'Meet Kirk at El Coyote Dojo', a health/stamina bar at the top left, and a distance indicator '1.0KM'. The scene itself appears to be rendered correctly with no obvious graphical anomalies such as missing textures, distorted geometry, or flickering elements. The lighting and shadows seem consistent with a game environment. The overall presentation is clear and the UI elements are legible. Therefore, the scene does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot shows a standard in-game view with all elements rendered as expected. No visual artifacts or errors are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_384_o3w63u-0391",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The scene exhibits a severe distortion of the game world, with buildings and the environment appearing inverted and fragmented. This is not a typical visual representation and strongly indicates a rendering error or graphical glitch within the game.",
+      "latency_ms": 5396.81,
+      "prompt_tokens": 333,
+      "completion_tokens": 237,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a surreal and distorted cityscape where buildings and structures appear to be floating upside down and in fragmented pieces. The perspective is highly unusual, with the ground seemingly above the sky and the sky below. A remote-controlled vehicle is positioned in the foreground, seemingly unaffected by the bizarre environment. The overall scene suggests a glitch or a deliberate artistic choice within a video game to create a disorienting and surreal visual experience. Given the context of video game screenshots and the nature of the visual anomaly, it is highly probable that this is a graphical glitch or a bug in the game's rendering engine, rather than an intended game mechanic or artistic representation of reality. The fragmentation and inversion of the environment are characteristic of rendering errors.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Rendering Glitch\",\n  \"explanation\": \"The scene exhibits a severe distortion of the game world, with buildings and the environment appearing inverted and fragmented. This is not a typical visual representation and strongly indicates a rendering error or graphical glitch within the game.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_164_l4ymy7-0325",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game UI and rendering. No visual anomalies, graphical errors, or rendering issues are present.",
+      "latency_ms": 7242.92,
+      "prompt_tokens": 333,
+      "completion_tokens": 146,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a racing game lobby screen. The UI elements, including the car selection menu, driver list, and track information, are rendered correctly. The 3D models of the car and the Stig character are also rendered without any apparent visual artifacts or glitches. The overall scene is clear and the text is legible. Therefore, there are no visual glitches detected.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game UI and rendering. No visual anomalies, graphical errors, or rendering issues are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_19_3uor4m-0148",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot displays a typical in-game scene with UI elements. No visual artifacts, rendering errors, or unexpected graphical behaviors are present.",
+      "latency_ms": 3540.41,
+      "prompt_tokens": 333,
+      "completion_tokens": 229,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The user wants me to act as a Visual Quality Assurance (QA) engineer and analyze a video game screenshot. I need to examine the image for any visual glitches. The image shows a scene from a video game, likely Fallout 4, with a player character aiming a weapon. There is a highlighted enemy, a 'RAIDER SCAVVER', with a white outline, indicating it's targeted. Below this, there's a 'CRIT' meter and options to 'EXECUTE CRITICAL' or 'ABORT'. The overall visual quality appears normal for the game's art style. There are no obvious graphical anomalies, texture errors, clipping issues, or rendering problems. The UI elements are displayed correctly. Therefore, the scene does not appear to be glitched.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot displays a typical in-game scene with UI elements. No visual artifacts, rendering errors, or unexpected graphical behaviors are present.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_2_6jpoty-0068",
+      "is_glitched": false,
+      "confidence": 0.05,
+      "predicted_type": "clean",
+      "explanation": "The screenshot appears to be a normal in-game scene without any visual defects or glitches.",
+      "latency_ms": 4222.39,
+      "prompt_tokens": 333,
+      "completion_tokens": 179,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays a scene from a video game. The primary focus is on two characters and their surroundings. The character on the right is partially visible, wearing a striped shirt and holding a weapon. The character on the left is mostly obscured by debris or environmental elements. The overall lighting is dim, and the textures appear somewhat rough, consistent with many video game graphics. There are no obvious visual anomalies such as misplaced objects, distorted textures, incorrect character models, or graphical tearing that would indicate a glitch. The scene appears to be rendered as intended within the game's visual style.\",\n  \"is_glitched\": false,\n  \"confidence\": 5,\n  \"glitch_type\": \"None\",\n  \"explanation\": \"The screenshot appears to be a normal in-game scene without any visual defects or glitches.\"\n}"
+      }
+    },
+    {
+      "sample_id": "slice_1060_nby61a-0442",
+      "is_glitched": true,
+      "confidence": 0.95,
+      "predicted_type": "texture",
+      "explanation": "The ground texture is heavily distorted, showing a wavy, stretched, and non-uniform pattern that is not consistent with realistic rendering or typical game graphics. This suggests a problem with how the texture is being applied or processed.",
+      "latency_ms": 6867.31,
+      "prompt_tokens": 333,
+      "completion_tokens": 154,
+      "metadata": {
+        "raw_response": "{\n  \"reasoning\": \"The image displays significant visual distortions, particularly in the ground texture which appears to be stretching and warping in a non-natural, wavy pattern. The car's reflection on the ground also exhibits these distortions. The overall scene's geometry and textures seem to be rendered incorrectly, indicating a graphical glitch.\",\n  \"is_glitched\": true,\n  \"confidence\": 0.95,\n  \"glitch_type\": \"Texture Warping\",\n  \"explanation\": \"The ground texture is heavily distorted, showing a wavy, stretched, and non-uniform pattern that is not consistent with realistic rendering or typical game graphics. This suggests a problem with how the texture is being applied or processed.\"\n}"
+      }
+    }
+  ]
+}

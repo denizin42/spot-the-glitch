@@ -34,17 +34,25 @@ make mlflow-ui
 4. **Verify all automated tests & mutation gates locally (offline, `$0.00`):**
 
 ```bash
-make lint           # SemVer, AST syntax, secret scan, academic integrity guard, ruff, pytest (123 tests)
+make lint           # SemVer, AST syntax, secret scan, academic integrity guard, ruff, pytest (132 tests)
 make mutation-test  # 9/9 (100%) injected software mutants killed
 ```
 
 ---
 
-## 2. How to Re-Run the Code (Offline vs. Live API)
+## 2. How to Re-Run the Code (Cached Replay, Offline Mock, vs. Live API)
 
-### Option A: Offline Simulation (`$0.00`, No API Key Required)
+In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) **Step 4B (Cell 10)**, each provider (`GEMINI`, `OPENAI`, `CLAUDE`) has a `USE_LIVE_*` toggle and reads its key from `.env`:
 
-Run the full Jupyter notebook [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False` / `USE_LIVE_OPENAI = False` (or with unset/placeholder keys in `.env`, which automatically fall back to deterministic `MockVLMDetector`), or run individual CLI scripts:
+| Mode | `.env` Key | `USE_LIVE_*` Flag | Behavior | Cost |
+| :--- | :--- | :---: | :--- | :---: |
+| **Cached Team Replay** *(Default when key unset or `False`)* | Unset / commented out | `False` (or `True` without key) | Automatically replays saved `outputs/eval_v1.3.0_*.json` or `outputs/.ckpt_v1.3.0_*.jsonl` via `SavedEvalReplayDetector` (works for `gemini-3.8-flash`, `gpt-6-luna`, and `claude-sonnet-5-5` across teammates) | **`$0.00`** |
+| **Live API Evaluation** | Valid key set in `.env` | `True` | Calls the live provider API with `VLM_RESUME_CHECKPOINT = True` (resumes any completed frames from `.ckpt_v1.3.0_*.jsonl`) | Paid (new frames only) |
+| **Offline Synthetic Mock** | Unset | Any (no saved files) | Falls back to deterministic `MockVLMDetector` | **`$0.00`** |
+
+### Option A: Zero-Cost Cached Replay or Offline CLI (`$0.00`, No API Key Required)
+
+Run [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False`, `USE_LIVE_OPENAI = False`, `USE_LIVE_CLAUDE = False` (or leave `.env` keys commented out) to replay all saved `v1.3.0` results across every chart and table, or run individual CLI scripts:
 
 ```bash
 make baseline                                                                    # CLIP linear probe (20% split)
@@ -53,10 +61,13 @@ make smoke-test                                                                 
 make analysis                                                                    # Failure taxonomy + LaTeX table
 ```
 
-### Option B: Live API Reproduction (`~$0.88` Gemini / `~$0.18` OpenAI; `$0.00` with Existing Checkpoints)
+### Option B: Live API Reproduction (`GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`)
 
-1. Copy `.env.example` to `.env` and uncomment/set `GEMINI_API_KEY=<your-key>` and/or `OPENAI_API_KEY=<your-key>`.
-2. In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) Step 4B & Step 6, set `USE_LIVE_GEMINI = True` / `USE_LIVE_OPENAI = True` (defaults: `gemini-3.8-flash` & `gpt-6-luna`, `VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`, `VLM_RESUME_CHECKPOINT = True`).
+1. Copy `.env.example` to `.env` and uncomment/set the key(s) you want to run live:
+   - `GEMINI_API_KEY=<your-key>` (`gemini-3.8-flash`)
+   - `OPENAI_API_KEY=<your-key>` (`gpt-6-luna`)
+   - `ANTHROPIC_API_KEY=<your-key>` (`claude-sonnet-5-5`)
+2. In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) **Step 4B (Cell 10)**, set `USE_LIVE_GEMINI = True`, `USE_LIVE_OPENAI = True`, and/or `USE_LIVE_CLAUDE = True` (`VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`, `VLM_RESUME_CHECKPOINT = True`).
 3. Or run a single paradigm via CLI:
 
 ```bash

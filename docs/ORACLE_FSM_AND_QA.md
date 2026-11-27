@@ -71,7 +71,7 @@ flowchart LR
     SecretAST --> Integrity["Notebook Academic Integrity Guard (Human-Only Prose)"]
     Integrity --> AgentSync["Multi-Agent & ZenHub Hygiene Check"]
     AgentSync --> Ruff["Ruff Static Linter (src/, tests/, scripts/)"]
-    Ruff --> Pytest["Pytest Suite (123 Unit, FSM, & Mutation Tests)"]
+    Ruff --> Pytest["Pytest Suite (132 Unit, FSM, & Mutation Tests)"]
     Pytest --> Pass["Ready to Merge / Tag Release"]
 ```
 

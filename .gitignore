@@ -54,6 +54,9 @@ models/checkpoints/*
 !models/checkpoints/.gitkeep
 outputs/*
 !outputs/.gitkeep
+!outputs/.ckpt_v*.jsonl
+!outputs/eval_v*.json
+outputs/*mock-vlm*
 reports/figures/*
 !reports/figures/.gitkeep
 reports/tables/*
