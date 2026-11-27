@@ -107,3 +107,41 @@ def test_clip_extract_features_batch_and_predict_batch_match_single(tmp_path):
         assert bp.is_glitched == sp.is_glitched
         assert bp.predicted_type == sp.predicted_type
         assert abs(bp.confidence - sp.confidence) < 1e-4
+
+
+def test_clip_feature_extractor_supports_siglip_without_visual_projection(tmp_path):
+    """Verify AutoModel encoders without visual_projection (e.g., SigLIP 768-dim) work seamlessly."""
+    from types import SimpleNamespace
+
+    import torch
+
+    from spot_the_glitch.models import clip_baseline
+
+    clip_baseline._EMBEDDING_CACHE.clear()
+    ds = get_dataset("sample")
+    samples = ds.samples[:3]
+
+    class StubSigLIPProcessor:
+        def __call__(self, images, return_tensors="pt"):
+            batch = images if isinstance(images, list) else [images]
+            return {"pixel_values": torch.ones((len(batch), 3, 224, 224), dtype=torch.float32)}
+
+    class StubSigLIPVision:
+        def __call__(self, pixel_values):
+            bsz = pixel_values.shape[0]
+            base = torch.arange(1, 769, dtype=torch.float32).unsqueeze(0).repeat(bsz, 1)
+            return SimpleNamespace(pooler_output=base)
+
+    ext = CLIPFeatureExtractor(model_name="google/siglip-base-patch16-224", cache_dir=tmp_path)
+    ext._hf_processor = StubSigLIPProcessor()
+    ext._hf_model = SimpleNamespace(vision_model=StubSigLIPVision())
+    ext._device = "cpu"
+    ext._initialized = True
+
+    vec = ext.extract_features(samples[0].image_path)
+    assert vec.shape == (768,)
+    assert abs(float(np.linalg.norm(vec)) - 1.0) < 1e-3
+
+    mat = ext.extract_features_batch([s.image_path for s in samples], batch_size=2)
+    assert mat.shape == (3, 768)
+    assert np.allclose(mat[0], vec, atol=1e-5)

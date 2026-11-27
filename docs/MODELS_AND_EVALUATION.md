@@ -35,9 +35,9 @@ sequenceDiagram
 
 | Detector | Module | Backbone / Transport | Key Implementation Details |
 | :--- | :--- | :--- | :--- |
-| `CLIPLinearProbeDetector` | [`clip_baseline.py`](../src/spot_the_glitch/models/clip_baseline.py) | `openai/clip-vit-base-patch32` (`mps`/`cuda`/`cpu`) with offline 512-dim fallback | L2-normalized `float64` embeddings trained with `LogisticRegression(solver="liblinear")`; avoids macOS arm64 `lbfgs` `matmul` warnings |
+| `CLIPLinearProbeDetector` | [`clip_baseline.py`](../src/spot_the_glitch/models/clip_baseline.py) | `AutoModel` / `AutoProcessor`: `openai/clip-vit-base-patch32` or `google/siglip-base-patch16-224` (`mps`/`cuda`/`cpu`) with offline 512-dim fallback | L2-normalized `float64` embeddings (3-layer cache) trained with `LogisticRegression(solver="liblinear")`; supports both `visual_projection` (CLIP) and direct `pooler_output` (SigLIP) |
 | `GeminiVLMDetector` | [`vlm_gemini.py`](../src/spot_the_glitch/models/vlm_gemini.py) | Google Gemini (`gemini-3.8-flash` notebook default) over **REST** | Resizes frames to `max_dim=640` and sends inline JPEG blobs (`quality=80`, ~77 KB vs. ~1.55 MB PNG), JSON mode (`temperature=0.0`), `120s` timeout, 5-attempt exponential retry on `429`/`503`/`504`/timeouts, empty-candidate recovery, and `thoughts_token_count` accounting |
-| `OpenAIVLMDetector` | [`vlm_openai.py`](../src/spot_the_glitch/models/vlm_openai.py) | OpenAI `gpt-4o-mini` / `gpt-4o` | Base64 JPEG vision messages with `response_format={"type": "json_object"}` |
+| `OpenAIVLMDetector` | [`vlm_openai.py`](../src/spot_the_glitch/models/vlm_openai.py) | OpenAI `gpt-6-luna` / `gpt-5-mini` / `gpt-4.1-mini` / `gpt-4o-mini` / `gpt-4o` | Base64 JPEG vision messages with `response_format={"type": "json_object"}`, `max_completion_tokens=1536`, 5-attempt exponential retry on `429`/5xx/timeouts, and opt-in MLflow GenAI `LLM` span tracing (`openai_vlm_predict`) |
 | `ClaudeVLMDetector` | [`vlm_claude.py`](../src/spot_the_glitch/models/vlm_claude.py) | Anthropic `claude-3-5-sonnet-latest` / `haiku` | Base64 JPEG Anthropic Messages API blocks |
 | `MockVLMDetector` | [`vlm_mock.py`](../src/spot_the_glitch/models/vlm_mock.py) | Offline deterministic simulation | Uses `zlib.crc32(sample_id)` with paradigm-dependent accuracy boosts and token counts |
 
@@ -71,6 +71,9 @@ To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch
 | `gemini-3.1-flash-lite` | `$0.25` | `$1.50` | — |
 | `gemini-2.5-flash-lite` | `$0.10` | `$0.40` | — |
 | `gemini-2.5-flash` | `$0.30` | `$2.50` | — |
+| `gpt-6-luna` | `$0.10` | `$0.50` | — |
+| `gpt-5-mini` | `$0.25` | `$2.00` | — |
+| `gpt-4.1-mini` | `$0.40` | `$1.60` | — |
 | `gpt-4o-mini` | `$0.15` | `$0.60` | — |
 | `gpt-4o` | `$2.50` | `$10.00` | — |
 | `claude-3-5-sonnet-latest` | `$3.00` | `$15.00` | — |

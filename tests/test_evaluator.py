@@ -100,6 +100,23 @@ def test_cost_tracker_gemini_3x_pricing():
     assert abs(t4h.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 7.50) < 1e-6
 
 
+def test_cost_tracker_openai_gpt6_and_modern_pricing():
+    t6 = CostTracker(model_name="gpt-6-luna")
+    assert t6.pricing.model_name == "gpt-6-luna"
+    assert abs(t6.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.10) < 1e-6
+    assert abs(t6.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 0.50) < 1e-6
+
+    t5 = CostTracker(model_name="gpt-5-mini")
+    assert t5.pricing.model_name == "gpt-5-mini"
+    assert abs(t5.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.25) < 1e-6
+    assert abs(t5.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 2.00) < 1e-6
+
+    t41 = CostTracker(model_name="gpt-4.1-mini")
+    assert t41.pricing.model_name == "gpt-4.1-mini"
+    assert abs(t41.record_inference(prompt_tokens=1_000_000, completion_tokens=0) - 0.40) < 1e-6
+    assert abs(t41.record_inference(prompt_tokens=0, completion_tokens=1_000_000) - 1.60) < 1e-6
+
+
 def test_evaluator_concurrent_workers_preserve_order(tmp_path):
     ds = get_dataset("sample")
     detector = MockVLMDetector(model_name="mock-vlm")

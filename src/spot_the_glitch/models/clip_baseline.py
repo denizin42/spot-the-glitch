@@ -59,7 +59,7 @@ class CLIPFeatureExtractor:
 
         try:
             import torch
-            from transformers import CLIPModel, CLIPProcessor
+            from transformers import AutoModel, AutoProcessor
 
             dev = (
                 "mps"
@@ -67,13 +67,13 @@ class CLIPFeatureExtractor:
                 else ("cuda" if torch.cuda.is_available() else "cpu")
             )
             try:
-                processor = CLIPProcessor.from_pretrained(
+                processor = AutoProcessor.from_pretrained(
                     self.model_name, local_files_only=True
                 )
-                model = CLIPModel.from_pretrained(self.model_name, local_files_only=True).to(dev)
+                model = AutoModel.from_pretrained(self.model_name, local_files_only=True).to(dev)
             except Exception:
-                processor = CLIPProcessor.from_pretrained(self.model_name)
-                model = CLIPModel.from_pretrained(self.model_name).to(dev)
+                processor = AutoProcessor.from_pretrained(self.model_name)
+                model = AutoModel.from_pretrained(self.model_name).to(dev)
 
             model.eval()
             self._hf_processor = processor
@@ -85,6 +85,19 @@ class CLIPFeatureExtractor:
         except Exception:
             self._initialized = True
             return False
+
+    def _encode_hf_inputs(self, model_inputs: Dict[str, Any]) -> np.ndarray:
+        """Run vision forward pass for CLIP or SigLIP AutoModel backbones."""
+        import torch
+
+        with torch.no_grad():
+            vision_outputs = self._hf_model.vision_model(**model_inputs)
+            pooled = vision_outputs.pooler_output
+            if hasattr(self._hf_model, "visual_projection"):
+                embeddings = self._hf_model.visual_projection(pooled)
+            else:
+                embeddings = pooled
+        return embeddings.cpu().numpy().astype(np.float32)
 
     def _embedding_cache_key(
         self, image: Union[Image.Image, Path, str], backend: str
@@ -144,22 +157,14 @@ class CLIPFeatureExtractor:
         img = load_image(image)
 
         if use_hf:
-            import torch
-
             model_inputs = self._hf_processor(images=img, return_tensors="pt")
             model_inputs = {
                 input_name: input_tensor.to(self._device)
                 for input_name, input_tensor in model_inputs.items()
             }
-
-            with torch.no_grad():
-                vision_outputs = self._hf_model.vision_model(**model_inputs)
-                pooled_output = vision_outputs.pooler_output
-                image_embedding = self._hf_model.visual_projection(pooled_output)
-
-            feature_vector = image_embedding[0].cpu().numpy().astype(np.float32)
+            feature_vector = self._encode_hf_inputs(model_inputs)[0]
         else:
-            # No CLIP available
+            # No CLIP/SigLIP available
             feature_vector = self._offline_descriptor(img)
 
         vector_length = float(np.linalg.norm(feature_vector))
@@ -197,8 +202,6 @@ class CLIPFeatureExtractor:
 
         if missing_indices:
             if use_hf:
-                import torch
-
                 for start in range(0, len(missing_indices), max(1, batch_size)):
                     chunk_idxs = missing_indices[start : start + batch_size]
                     chunk_keys = missing_keys[start : start + batch_size]
@@ -207,12 +210,7 @@ class CLIPFeatureExtractor:
                     model_inputs = {
                         k: v.to(self._device) for k, v in model_inputs.items()
                     }
-                    with torch.no_grad():
-                        vision_outputs = self._hf_model.vision_model(**model_inputs)
-                        image_embeddings = self._hf_model.visual_projection(
-                            vision_outputs.pooler_output
-                        )
-                    vecs = image_embeddings.cpu().numpy().astype(np.float32)
+                    vecs = self._encode_hf_inputs(model_inputs)
                     norms = np.linalg.norm(vecs, axis=1, keepdims=True)
                     vecs = np.divide(vecs, norms, out=np.zeros_like(vecs), where=norms > 0.0)
 

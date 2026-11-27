@@ -2,7 +2,7 @@
 
 **Repository:** [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
 **Project:** *Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games* (Target: ICSE 2027 UISE Workshop)  
-**Release:** `v1.2.0` (`112` passing tests, `92%` coverage, `9/9` mutants killed)  
+**Release:** `v1.2.0` (`115` passing tests, `92%` coverage, `9/9` mutants killed)  
 **Team:** David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
 **Primary Working File:** [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)  
 **Results & Metrics Reference:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md)  
@@ -36,10 +36,10 @@ You can also pass your preferred AI agent directly to `./scripts/setup.sh` (e.g.
 
 ## 📊 Inspect Existing Results Right Away (No API Key Needed)
 
-All `v1.1.0` (`gemini-2.5-flash-lite`) and `v1.2.0` (`gemini-3.8-flash` + CLIP baselines) benchmark outputs, figures, LaTeX tables, and MLflow GenAI traces are already generated and saved in the repository:
+All `v1.1.0` (`gemini-2.5-flash-lite`) and `v1.2.0` (`gemini-3.8-flash`, `gpt-6-luna`, `CLIP ViT-B/32`, and `SigLIP-base-p16`) benchmark outputs, figures, LaTeX tables, and MLflow GenAI traces are already generated and saved in the repository:
 
-1. **Read the factual results & metric guide:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) (metric formulas, verified tables, and figure-to-RQ map).
-2. **Browse all 16 MLflow runs + GenAI traces locally:**
+1. **Read the factual results & metric guide:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) (metric formulas, verified 5-model tables, and figure-to-RQ map).
+2. **Browse all 28 MLflow runs + 13 GenAI traces (Gemini & OpenAI) locally:**
 
 ```bash
 make mlflow-ui

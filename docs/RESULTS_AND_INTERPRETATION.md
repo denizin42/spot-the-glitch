@@ -8,7 +8,7 @@
 
 You do **not** need a `GEMINI_API_KEY` or paid API calls to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
-1. **Launch the local MLflow UI (16 saved runs + GenAI trace):**
+1. **Launch the local MLflow UI (28 saved runs + 13 GenAI traces across Gemini & OpenAI):**
 
 ```bash
 make mlflow-ui
@@ -89,9 +89,14 @@ Source artifacts: [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_u
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `v1.2.0` | `CLIP ViT-B/32` | `linear-probe-20%` | 68.0 | 49.3 | No | 0.73 | `$0.0050` |
 | `v1.2.0` | `CLIP ViT-B/32` | `linear-probe-50%` | 73.3 | 35.2 | No | 0.76 | `$0.0050` |
+| `v1.2.0` | `SigLIP-base-p16` | `linear-probe-20%` | 63.3 | 57.8 | No | 0.70 | `$0.0050` |
+| `v1.2.0` | `SigLIP-base-p16` | `linear-probe-50%` | 65.3 | 59.2 | No | 0.73 | `$0.0050` |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `zero-shot` | 67.3 | 16.9 | No | 0.63 | `$0.0640` |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `few-shot` | 52.7 | **1.4** | **Yes** | 0.20 | `$0.1180` |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `reference-based` | 61.3 | 12.7 | No | 0.51 | `$0.2420` |
+| `v1.2.0` | `gpt-6-luna` | `zero-shot` | 58.0 | 42.2 | No | 0.59 | `$0.2590` |
+| `v1.2.0` | `gpt-6-luna` | `few-shot` | 58.7 | 39.4 | No | 0.59 | `$0.2330` |
+| `v1.2.0` | `gpt-6-luna` | `reference-based` | 64.0 | 40.8 | No | 0.67 | `$0.2650` |
 | `v1.2.0` | `gemini-3.8-flash` | `zero-shot` | 72.0 | 43.7 | No | 0.76 | `$1.1340` |
 | `v1.2.0` | `gemini-3.8-flash` | `few-shot` | 72.7 | 43.7 | No | 0.77 | `$1.3780` |
 | `v1.2.0` | `gemini-3.8-flash` | `reference-based` | **74.0** | 38.0 | No | **0.77** | `$1.2370` |
@@ -104,9 +109,14 @@ Source artifacts: `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `v1.2.0` | `CLIP ViT-B/32` | `linear-probe-20%` | 47.6 | 57.1 | 28.6 | 57.1 | 47.6 |
 | `v1.2.0` | `CLIP ViT-B/32` | `linear-probe-50%` | 61.9 | 66.7 | 61.9 | 66.7 | 64.3 |
+| `v1.2.0` | `SigLIP-base-p16` | `linear-probe-20%` | 66.7 | 57.1 | 71.4 | 66.7 | 65.5 |
+| `v1.2.0` | `SigLIP-base-p16` | `linear-probe-50%` | 66.7 | 38.1 | 61.9 | 61.9 | 57.2 |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `zero-shot` | 33.3 | 57.1 | 28.6 | 42.9 | 40.5 |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `few-shot` | 9.5 | 4.8 | 19.0 | 28.6 | 15.5 |
 | `v1.1.0` | `gemini-2.5-flash-lite` | `reference-based` | 42.9 | 42.9 | 38.1 | 57.1 | 45.2 |
+| `v1.2.0` | `gpt-6-luna` | `zero-shot` | 47.6 | 52.4 | 61.9 | 66.7 | 57.2 |
+| `v1.2.0` | `gpt-6-luna` | `few-shot` | 33.3 | 47.6 | 61.9 | 66.7 | 52.4 |
+| `v1.2.0` | `gpt-6-luna` | `reference-based` | 42.9 | 52.4 | 61.9 | 66.7 | 56.0 |
 | `v1.2.0` | `gemini-3.8-flash` | `zero-shot` | 57.1 | 76.2 | 85.7 | 85.7 | 76.2 |
 | `v1.2.0` | `gemini-3.8-flash` | `few-shot` | **76.2** | **85.7** | **95.2** | 81.0 | **84.5** |
 | `v1.2.0` | `gemini-3.8-flash` | `reference-based` | **76.2** | **85.7** | **95.2** | 81.0 | **84.5** |
