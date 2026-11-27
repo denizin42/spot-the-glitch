@@ -209,6 +209,20 @@ def test_plot_tuning_progression_and_fsm_triage_return_figures():
     assert not any("★ 75.3%" in txt for txt in cell_texts)
     plt.close(fig_all)
 
+    # Verify standalone local probe wins ★ if it beats all interior FSM cells
+    fig_standalone_win = plot_all_vs_all_matrix(
+        stage1_standalone={
+            "CLIP cal-fpr5": {"accuracy": 0.96, "false_positive_rate": 0.01, "f1": 0.96},
+        },
+        stage2_standalone={
+            "gpt-6-luna (ref)": {"accuracy": 0.64, "false_positive_rate": 0.408, "f1": 0.667},
+        },
+        fsm_matrix_df=fsm_df.iloc[1:2],
+    )
+    standalone_texts = [t.get_text() for t in fig_standalone_win.axes[0].texts]
+    assert any("★ 96.0%" in txt for txt in standalone_texts)
+    plt.close(fig_standalone_win)
+
 
 def test_generate_uise_latex_table_escapes_special_chars():
     benchmark_results = [
