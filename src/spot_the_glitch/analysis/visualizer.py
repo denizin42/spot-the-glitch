@@ -16,7 +16,16 @@ from spot_the_glitch.analysis.error_analyzer import FailureReport
 
 def _short_model_label(model_name: str) -> str:
     """Shorten verbose HF model IDs in tables and plot labels for readability."""
-    return re.sub(r"clip-linear-probe\([^)]*\)", "CLIP ViT-B/32", model_name)
+
+    def _replace_probe(match: re.Match[str]) -> str:
+        inner = match.group(1).lower()
+        if "siglip" in inner and "clip" in inner:
+            return "CLIP+SigLIP (1280d)"
+        if "siglip" in inner:
+            return "SigLIP-base-p16"
+        return "CLIP ViT-B/32"
+
+    return re.sub(r"clip-linear-probe\(([^)]*)\)", _replace_probe, model_name)
 
 
 _SHORT_CATEGORY_NAMES: Dict[str, str] = {
@@ -118,32 +127,53 @@ def plot_dataset_gallery(
 
 
 def plot_clip_probe_scaling(split_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
-    """Plot CLIP linear-probe Accuracy and False Positive Rate across training split sizes."""
-    splits = [r.get("split", 0.0) * 100.0 for r in split_results]
-    accs = [r.get("accuracy", 0.0) * 100.0 for r in split_results]
-    fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in split_results]
-    f1s = [r.get("f1", 0.0) * 100.0 for r in split_results]
+    """Plot frozen-backbone linear-probe Accuracy, F1, and FPR across training split sizes."""
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for row in split_results:
+        label = _short_model_label(str(row.get("model", "CLIP ViT-B/32")))
+        grouped.setdefault(label, []).append(row)
 
-    fig, ax = plt.subplots(figsize=(7, 4.2))
-    ax.plot(splits, accs, marker="o", linewidth=2, label="Accuracy (%)")
-    ax.plot(splits, f1s, marker="s", linewidth=2, linestyle="--", label="F1 Score (%)")
-    ax.plot(
-        splits, fprs, marker="^", linewidth=2, color="#d62728", label="False Positive Rate (FPR %)"
+    backbone_names = list(grouped.keys()) or ["CLIP ViT-B/32"]
+    n_panels = len(backbone_names)
+    fig, axes = plt.subplots(
+        1, n_panels, figsize=(7.0 if n_panels == 1 else 6.2 * n_panels, 4.4), sharey=True
     )
-    ax.axhline(
-        5.0, color="#d62728", linestyle=":", alpha=0.7, label="5% FPR Alert-Fatigue Threshold"
-    )
+    axes_list = [axes] if n_panels == 1 else list(axes)
 
-    ax.set_xlabel("Training Data Split (%)", fontsize=10)
-    ax.set_ylabel("Percentage (%)", fontsize=10)
-    ax.set_title(
-        "RQ1: CLIP Linear-Probe Performance vs. Labeled Training Split",
-        fontsize=11,
-        fontweight="bold",
-    )
-    ax.set_ylim(-5, 105)
-    ax.grid(True, linestyle="--", alpha=0.4)
-    ax.legend(loc="best", fontsize=9)
+    for ax, backbone in zip(axes_list, backbone_names):
+        rows = sorted(grouped.get(backbone, []), key=lambda r: r.get("split", 0.0))
+        splits = [r.get("split", 0.0) * 100.0 for r in rows]
+        accs = [r.get("accuracy", 0.0) * 100.0 for r in rows]
+        fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in rows]
+        f1s = [r.get("f1", 0.0) * 100.0 for r in rows]
+
+        ax.plot(splits, accs, marker="o", linewidth=2, label="Accuracy (%)")
+        ax.plot(splits, f1s, marker="s", linewidth=2, linestyle="--", label="F1 Score (%)")
+        ax.plot(
+            splits, fprs, marker="^", linewidth=2, color="#d62728", label="False Positive Rate (FPR %)"
+        )
+        ax.axhline(
+            5.0, color="#d62728", linestyle=":", alpha=0.7, label="5% FPR Alert-Fatigue Threshold"
+        )
+        ax.set_xlabel("Training Data Split (%)", fontsize=10)
+        ax.set_title(
+            "RQ1: CLIP Linear-Probe Performance vs. Labeled Training Split"
+            if n_panels == 1
+            else f"{backbone} (Frozen Backbone)",
+            fontsize=11,
+            fontweight="bold",
+        )
+        ax.set_ylim(-5, 105)
+        ax.grid(True, linestyle="--", alpha=0.4)
+        ax.legend(loc="best", fontsize=8.5)
+
+    axes_list[0].set_ylabel("Percentage (%)", fontsize=10)
+    if n_panels > 1:
+        fig.suptitle(
+            "RQ1: Frozen-Weight Linear-Probe Scaling (CLIP ViT-B/32 vs. SigLIP-base-p16)",
+            fontsize=12,
+            fontweight="bold",
+        )
     fig.tight_layout()
     return fig
 

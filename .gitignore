@@ -59,8 +59,10 @@ outputs/*
 outputs/*mock-vlm*
 reports/figures/*
 !reports/figures/.gitkeep
+!reports/figures/v*.png
 reports/tables/*
 !reports/tables/.gitkeep
+!reports/tables/v*.tex
 
 # OS and IDE
 .DS_Store
