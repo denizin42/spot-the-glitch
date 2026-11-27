@@ -68,7 +68,7 @@ class BenchmarkEvaluator:
             self.output_dir
             / f".ckpt_{self.artifact_version}_{tag_prefix}{safe_model_name}_{paradigm}.jsonl"
         )
-        cached_by_id: Dict[str, Dict[str, Any]] = {}
+        cached_by_key: Dict[tuple, Dict[str, Any]] = {}
         if resume and ckpt_file.exists():
             with open(ckpt_file, "r", encoding="utf-8") as ckpt_in:
                 for line in ckpt_in:
@@ -78,15 +78,23 @@ class BenchmarkEvaluator:
                     try:
                         rec = json.loads(stripped)
                         if isinstance(rec, dict) and "sample_id" in rec:
-                            cached_by_id[str(rec["sample_id"])] = rec
+                            img_key = rec.get("image_path")
+                            cached_by_key[(img_key, str(rec["sample_id"]))] = rec
                     except json.JSONDecodeError:
                         continue
 
-        pending_samples = [s for s in samples if s.sample_id not in cached_by_id]
+        def _lookup_cached(sample: GlitchSample) -> Optional[Dict[str, Any]]:
+            exact = cached_by_key.get((str(sample.image_path), sample.sample_id))
+            if exact is not None:
+                return exact
+            # Backwards-compatible fallback for legacy checkpoints that omitted image_path
+            return cached_by_key.get((None, sample.sample_id))
+
+        pending_samples = [s for s in samples if _lookup_cached(s) is None]
         if verbose and print_summary:
             resumed_note = (
                 f" ({len(samples) - len(pending_samples)} resumed from checkpoint)"
-                if resume and cached_by_id
+                if resume and cached_by_key
                 else ""
             )
             print(
@@ -105,6 +113,7 @@ class BenchmarkEvaluator:
 
         def _run_one(sample: GlitchSample) -> Dict[str, Any]:
             pred_dict = self.detector.predict(sample).to_dict()
+            pred_dict["image_path"] = str(sample.image_path)
             _record_checkpoint(pred_dict)
             return pred_dict
 
@@ -117,8 +126,11 @@ class BenchmarkEvaluator:
                     desc=f"Evaluating {self.detector.model_name} ({paradigm})",
                     disable=not verbose,
                 ):
+                    sample_done = futures[fut]
                     pred_dict = fut.result()
-                    cached_by_id[str(pred_dict["sample_id"])] = pred_dict
+                    cached_by_key[(str(sample_done.image_path), str(pred_dict["sample_id"]))] = (
+                        pred_dict
+                    )
         else:
             for sample in tqdm(
                 pending_samples,
@@ -126,9 +138,10 @@ class BenchmarkEvaluator:
                 disable=not verbose,
             ):
                 pred_dict = _run_one(sample)
-                cached_by_id[str(pred_dict["sample_id"])] = pred_dict
+                cached_by_key[(str(sample.image_path), str(pred_dict["sample_id"]))] = pred_dict
 
-        pred_dicts = [cached_by_id[s.sample_id] for s in samples]
+        pred_dicts = [_lookup_cached(s) for s in samples]
+        pred_dicts = [p for p in pred_dicts if p is not None]
         for pred_dict in pred_dicts:
             self.cost_tracker.record_inference(
                 prompt_tokens=int(pred_dict.get("prompt_tokens", 0)),
@@ -142,12 +155,16 @@ class BenchmarkEvaluator:
         metrics = calculate_metrics(y_true, y_pred)
         cost_summary = self.cost_tracker.get_summary()
         failure_report = self.error_analyzer.analyze(samples, pred_dicts)
+        parse_failure_count = sum(
+            1 for p in pred_dicts if isinstance(p.get("metadata"), dict) and p["metadata"].get("parse_failed")
+        )
 
         full_results = {
             "artifact_version": self.artifact_version,
             "model": self.detector.model_name,
             "paradigm": paradigm,
             "dataset_samples": len(samples),
+            "parse_failure_count": parse_failure_count,
             **metrics,
             **cost_summary,
             "taxonomy_breakdown": failure_report.category_stats,

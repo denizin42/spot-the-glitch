@@ -158,6 +158,30 @@ def test_evaluator_checkpoint_resume_preserves_full_run_cost(tmp_path):
     assert abs(resumed_res["cost_per_image_usd"] - full_res["cost_per_image_usd"]) < 1e-9
 
 
+def test_evaluator_checkpoint_isolates_overlapping_sample_ids_across_datasets(tmp_path):
+    """Verify overlapping sample_ids from different image paths do not reuse wrong checkpoints."""
+    from dataclasses import replace
+
+    ds = get_dataset("sample")
+    sample_a = replace(ds.samples[0], sample_id="shared_001")
+    sample_b = replace(ds.samples[1], sample_id="shared_001")
+    assert sample_a.image_path != sample_b.image_path
+
+    calls = []
+
+    class TrackingDetector(MockVLMDetector):
+        def predict(self, sample):
+            calls.append((str(sample.image_path), sample.sample_id))
+            return super().predict(sample)
+
+    det = TrackingDetector(model_name="mock-vlm")
+    ev = BenchmarkEvaluator(detector=det, output_dir=tmp_path)
+    ev.evaluate([sample_a], paradigm="zero-shot", resume=True, verbose=False)
+    ev.evaluate([sample_b], paradigm="zero-shot", resume=True, verbose=False)
+
+    assert calls == [(str(sample_a.image_path), "shared_001"), (str(sample_b.image_path), "shared_001")]
+
+
 def test_evaluator_checkpoint_resume_skips_completed_samples(tmp_path):
     ds = get_dataset("sample")
     calls = []

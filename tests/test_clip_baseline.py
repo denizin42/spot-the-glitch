@@ -178,6 +178,11 @@ def test_clip_linear_probe_fit_calibrated_selects_c_and_threshold():
     assert detector.decision_threshold == info["decision_threshold"]
     assert "cv_fpr" in info and "cv_f1" in info
 
+    info_unconstrained = detector.fit_calibrated(
+        ds.samples, train_split=1.0, c_grid=(1.0, 5.0), target_fpr=None, cv_folds=3
+    )
+    assert 0.30 <= info_unconstrained["decision_threshold"] <= 0.90
+
 
 def test_clip_linear_probe_multi_backbone_fusion(tmp_path):
     """Verify multi-backbone fusion concatenates embeddings and aligns predict/predict_batch."""
