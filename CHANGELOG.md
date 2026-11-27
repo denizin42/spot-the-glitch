@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Executed `v1.3.0` Notebook Outputs & Blank IEEEtran Paper Scaffold (`CS440_Group2_Final_Project.ipynb`, `reports/paper/main.tex`, `.gitignore`):** Committed executed `v1.3.0` notebook outputs, added prose-free `IEEEtran` LaTeX template (`reports/paper/main.tex`) wired to `reports/tables/v1.3.0_uise_benchmark_table.tex` and `reports/figures/v1.3.0_*.png`, and added LaTeX build temp-file ignores to `.gitignore`.
 - **5 High-Confidence Bug Fixes (`models/base.py`, `models/clip_baseline.py`, `evaluation/evaluator.py`, `CS440_Group2_Final_Project.ipynb`, `notebooks/01_quickstart_group2.ipynb`, `tests/`):**
   - Anchored `!bash {REPO_ROOT}/scripts/download_datasets.sh` so notebooks run cleanly from `notebooks/` as well as repo root.
   - Added `_has_api_key()` guard in Notebook Step 4B so missing/placeholder `.env` keys automatically fall back to `MockVLMDetector` without interrupting offline runs.
