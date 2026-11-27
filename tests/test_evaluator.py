@@ -130,6 +130,34 @@ def test_evaluator_concurrent_workers_preserve_order(tmp_path):
     assert par_res["total_images"] == len(ds)
 
 
+def test_evaluator_checkpoint_resume_preserves_full_run_cost(tmp_path):
+    """Verify resumed runs combine checkpointed + new spend identically to uninterrupted runs."""
+    ds = get_dataset("sample")
+    samples = ds.samples
+    det = MockVLMDetector(model_name="gpt-6-luna")
+
+    full_dir = tmp_path / "full"
+    full_eval = BenchmarkEvaluator(
+        detector=det, cost_tracker=CostTracker("gpt-6-luna"), output_dir=full_dir
+    )
+    full_res = full_eval.evaluate(samples, paradigm="zero-shot", resume=False, verbose=False)
+
+    resumed_dir = tmp_path / "resumed"
+    ev_part1 = BenchmarkEvaluator(
+        detector=det, cost_tracker=CostTracker("gpt-6-luna"), output_dir=resumed_dir
+    )
+    ev_part1.evaluate(samples[:2], paradigm="zero-shot", resume=True, verbose=False)
+
+    ev_part2 = BenchmarkEvaluator(
+        detector=det, cost_tracker=CostTracker("gpt-6-luna"), output_dir=resumed_dir
+    )
+    resumed_res = ev_part2.evaluate(samples, paradigm="zero-shot", resume=True, verbose=False)
+
+    assert resumed_res["total_images"] == full_res["total_images"] == len(samples)
+    assert abs(resumed_res["total_cost_usd"] - full_res["total_cost_usd"]) < 1e-9
+    assert abs(resumed_res["cost_per_image_usd"] - full_res["cost_per_image_usd"]) < 1e-9
+
+
 def test_evaluator_checkpoint_resume_skips_completed_samples(tmp_path):
     ds = get_dataset("sample")
     calls = []

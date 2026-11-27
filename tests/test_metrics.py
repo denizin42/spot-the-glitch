@@ -56,3 +56,24 @@ def test_calculate_metrics_zero_denominator_guards():
     assert metrics["specificity"] == 0.0
     assert metrics["f1"] == 0.0
     assert metrics["false_negative_rate"] == 1.0
+
+
+def test_calculate_metrics_asymmetric_precision_recall_and_strict_5pct_boundary():
+    """Verify asymmetric TP/FP/TN/FN catches precision/recall swaps and 1/20 fails strict <5% FPR."""
+    # TP=6, FP=2, TN=18, FN=4 -> Acc=80%, Prec=75%, Rec=60%, FPR=10%, FNR=40%, F1=66.67%
+    y_true = [True] * 10 + [False] * 20
+    y_pred = [True] * 6 + [False] * 4 + [True] * 2 + [False] * 18
+    m = calculate_metrics(y_true, y_pred)
+    assert m["accuracy"] == pytest.approx(0.80, abs=1e-4)
+    assert m["precision"] == pytest.approx(0.75, abs=1e-4)
+    assert m["recall"] == pytest.approx(0.60, abs=1e-4)
+    assert m["false_positive_rate"] == pytest.approx(0.10, abs=1e-4)
+    assert m["false_negative_rate"] == pytest.approx(0.40, abs=1e-4)
+    assert m["f1"] == pytest.approx(0.6667, abs=1e-4)
+
+    # Strict <5% alert-fatigue boundary: 1 false alert on 20 clean frames = 0.05 (must FAIL < 0.05)
+    y_clean_true = [True] * 5 + [False] * 20
+    y_clean_pred = [True] * 5 + [True] * 1 + [False] * 19
+    boundary = calculate_metrics(y_clean_true, y_clean_pred)
+    assert boundary["false_positive_rate"] == pytest.approx(0.05, abs=1e-4)
+    assert (boundary["false_positive_rate"] < 0.05) is False
