@@ -334,6 +334,51 @@ def test_openai_vlm_predict_with_stub_client_and_reference(tmp_path, monkeypatch
     assert res.prompt_tokens == 900
     assert res.completion_tokens == 45
     assert len(captured["messages"][0]["content"]) == 3  # prompt + ref image + test image
+    assert "max_completion_tokens" in captured
+    assert "max_tokens" not in captured
+
+
+def test_openai_vlm_retries_transient_rate_limit(tmp_path, monkeypatch):
+    """Verify OpenAIVLMDetector retries transient 429 errors before succeeding."""
+    from types import SimpleNamespace
+
+    from spot_the_glitch.models import vlm_openai
+
+    monkeypatch.setattr(vlm_openai, "OpenAI", None)
+    monkeypatch.setattr("spot_the_glitch.models.vlm_openai.time.sleep", lambda _s: None)
+    samples = generate_sample_fixtures(tmp_path)
+    sample = samples[0]
+
+    class FlakyCompletions:
+        def __init__(self):
+            self.calls = 0
+
+        def create(self, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("Error code: 429 - Rate limit reached")
+            return SimpleNamespace(
+                choices=[
+                    SimpleNamespace(
+                        message=SimpleNamespace(
+                            content=(
+                                '{"is_glitched": false, "confidence": 0.92, '
+                                '"glitch_type": "clean", "explanation": "No defect."}'
+                            )
+                        )
+                    )
+                ],
+                usage=SimpleNamespace(prompt_tokens=250, completion_tokens=60),
+            )
+
+    flaky = FlakyCompletions()
+    det = OpenAIVLMDetector(model_name="gpt-6-luna", api_key="sk-test-key-123")
+    det._client = SimpleNamespace(chat=SimpleNamespace(completions=flaky))
+    res = det.predict(sample)
+
+    assert flaky.calls == 2
+    assert res.is_glitched is False
+    assert res.predicted_type == GlitchCategory.CLEAN
 
 
 def test_claude_vlm_predict_with_stub_client_and_reference(tmp_path, monkeypatch):

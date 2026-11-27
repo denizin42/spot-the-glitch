@@ -43,6 +43,9 @@ PRICING_TABLE: Dict[str, ModelPricing] = {
     "gemini-1.5-flash": ModelPricing("gemini-1.5-flash", 0.075, 0.30, 258),
     "gemini-1.5-pro": ModelPricing("gemini-1.5-pro", 1.25, 5.00, 258),
     # OpenAI Models
+    "gpt-6-luna": ModelPricing("gpt-6-luna", 0.10, 0.50, 1100),
+    "gpt-5-mini": ModelPricing("gpt-5-mini", 0.25, 2.00, 1100),
+    "gpt-4.1-mini": ModelPricing("gpt-4.1-mini", 0.40, 1.60, 1100),
     "gpt-4o-mini": ModelPricing("gpt-4o-mini", 0.15, 0.60, 2833),
     "gpt-4o": ModelPricing("gpt-4o", 2.50, 10.00, 2833),
     # Anthropic

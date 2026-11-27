@@ -16,8 +16,8 @@ from spot_the_glitch.evaluation.mlflow_tracing import (
     flush_traces,
     get_last_trace_id,
 )
+from spot_the_glitch.models import get_detector
 from spot_the_glitch.models.clip_baseline import CLIPLinearProbeDetector
-from spot_the_glitch.models.vlm_gemini import GeminiVLMDetector
 from spot_the_glitch.models.vlm_mock import MockVLMDetector
 
 
@@ -68,7 +68,7 @@ def main() -> None:
         vlm_detector = (
             MockVLMDetector(model_name="mock-vlm", paradigm=args.paradigm)
             if args.mock
-            else GeminiVLMDetector(model_name=args.model, paradigm=args.paradigm)
+            else get_detector(args.model, paradigm=args.paradigm)
         )
 
         # Pick representative glitched frame(s) so both Stage 1 (CLIP) and Stage 2 (VLM) execute

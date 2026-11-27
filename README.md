@@ -143,7 +143,7 @@ The entire project workflow—dataset gallery visualization, CLIP linear-probe s
 
 ### 🛠️ Implementation Status (`Issues #1–#8`)
 
-Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **112 passing tests (92% coverage)**. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
+Core algorithmic modules (`Issues #1–#7`, `#29`, `#30`) are implemented and verified with **115 passing tests (92% coverage)**. Only Track 3 deliverables (**Issue #8** human-authored report, **#31** video, **#32** submission zip) remain open:
 
 | Issue | Status | Notebook Step | Core Modules | Verification Command |
 | :--- | :---: | :--- | :--- | :--- |
@@ -224,7 +224,7 @@ We enforce code quality before every commit using `.githooks/pre-commit`, `.pre-
 1. **SemVer Alignment Check:** Verifies `pyproject.toml`, `configs/default.yaml`, and `spot_the_glitch.__version__` match (`1.2.0`).
 2. **AST Syntax & Secret Hygiene Check:** Parses all Python files in `src/`, `tests/`, and `scripts/` and scans against accidental API key leaks.
 3. **Academic Integrity Guard:** Verifies `CS440_Group2_Final_Project.ipynb` retains all `✍️ [HUMAN-AUTHORED REPORT SECTION — NO AI]` placeholders.
-4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 112-test `pytest` suite (including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, and notebook symbol checks).
+4. **Ruff Linter & Pytest Suite:** Runs `ruff check` and the full 115-test `pytest` suite (including FSM, mutation, Makefile, MLflow tracking/tracing, provider stubs, SigLIP/CLIP, and notebook symbol checks).
 
 ```bash
 # Enable the Git pre-commit hook locally:
@@ -323,7 +323,7 @@ This repository is configured so every teammate can use their preferred AI codin
 * **Anthropic Claude Code (`claude`):** Auto-loads [`CLAUDE.md`](CLAUDE.md), [`.claude/settings.json`](.claude/settings.json), and custom slash commands in [`.claude/commands/`](.claude/commands/) (`/project:verify`, `/project:benchmark`, `/project:zenhub-task`).
 * **OpenAI Codex / ChatGPT / Copilot (`codex`):** Auto-loads [`AGENTS.md`](AGENTS.md), [`.codex/config.yaml`](.codex/config.yaml), and [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
 * **Google Gemini (`gemini`):** Auto-loads [`GEMINI.md`](GEMINI.md) and [`conductor/`](conductor/index.md).
-* **Multi-Provider VLM Benchmark:** Supports **OpenAI** (`gpt-4o`, `gpt-4o-mini` via `OpenAIVLMDetector`), **Anthropic Claude** (`claude-3-5-sonnet-latest`, `claude-3-7-sonnet`, `claude-3-5-haiku` via `ClaudeVLMDetector`), **Google Gemini** (`gemini-3.8-flash` / `gemini-2.5-flash-lite` via `GeminiVLMDetector`), and **Offline Mock** (`MockVLMDetector`).
+* **Multi-Provider VLM & Local Vision Benchmark:** Supports **OpenAI** (`gpt-6-luna`, `gpt-5-mini`, `gpt-4.1-mini`, `gpt-4o-mini`, `gpt-4o` via `OpenAIVLMDetector`), **Anthropic Claude** (`claude-3-5-sonnet-latest`, `claude-3-7-sonnet`, `claude-3-5-haiku` via `ClaudeVLMDetector`), **Google Gemini** (`gemini-3.8-flash` / `gemini-2.5-flash-lite` via `GeminiVLMDetector`), **Local Linear Probes** (`openai/clip-vit-base-patch32` & `google/siglip-base-patch16-224` via `CLIPLinearProbeDetector`), and **Offline Mock** (`MockVLMDetector`).
 * **ZenHub Integration:** Synced with GitHub Issues `#1`–`#8`, `#29`–`#32` and [`.github/ISSUE_TEMPLATE/zenhub_task.md`](.github/ISSUE_TEMPLATE/zenhub_task.md). See the step-by-step [Multi-Agent AI & ZenHub Guide (`docs/AI_AND_ZENHUB_GUIDE.md`)](docs/AI_AND_ZENHUB_GUIDE.md).
 
 ---
