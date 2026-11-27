@@ -17,21 +17,27 @@ REFERENCE_BASED_SYSTEM_PROMPT = """You are an automated Visual QA engineer evalu
 Compare Image 2 (Test Frame) against Image 1 (Reference Clean Frame) to detect unexpected visual glitches.
 Return ONLY a valid JSON object with keys: "is_glitched", "confidence", "glitch_type", "discrepancy", "explanation"."""
 
+CONSERVATIVE_SYSTEM_PROMPT = """You are a strict, low-false-positive Visual Quality Assurance (QA) engineer inspecting video game screenshots (target false positive rate < 5%).
+Default to "is_glitched": false unless there is unmistakable, objective visual evidence of a real game bug (CLIPPING, ANIMATION_POSE, TEXTURE, or UI defect).
+Do NOT flag intentional art styles, low-poly models, dark lighting, shadows, motion blur, compression artifacts, normal HUD overlays, or unusual camera angles as glitches.
+Calibrate "confidence" honestly between 0.0 and 1.0 (reserve >= 0.90 only for unmistakable defects).
+Return ONLY a valid JSON object with keys: "reasoning", "is_glitched", "confidence", "glitch_type", "explanation"."""
+
 
 def build_prompt(
     paradigm: str = "zero-shot",
     include_system_prompt: bool = True,
     has_reference: bool = False,
 ) -> str:
-    """Return the prompt string matching the selected paradigm.
-    """
+    """Return the prompt string matching the selected paradigm."""
     norm = paradigm.lower().replace("_", "-")
+    if "conservative" in norm or "precision" in norm:
+        return CONSERVATIVE_SYSTEM_PROMPT
     if has_reference is True or "ref" in norm:
         return REFERENCE_BASED_SYSTEM_PROMPT
-    elif "few" in norm:
+    if "few" in norm:
         return FEW_SHOT_SYSTEM_PROMPT
-    else:
-        return ZERO_SHOT_SYSTEM_PROMPT
+    return ZERO_SHOT_SYSTEM_PROMPT
 
 
 def parse_vlm_json_response(raw_text: Optional[str]) -> Dict[str, Any]:

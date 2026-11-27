@@ -43,11 +43,12 @@ sequenceDiagram
 
 ## Prompting Paradigms & Defensive Response Coercion
 
-[`src/spot_the_glitch/models/prompts.py`](../src/spot_the_glitch/models/prompts.py) defines three paradigms routed via `build_prompt(paradigm, has_reference)`:
+[`src/spot_the_glitch/models/prompts.py`](../src/spot_the_glitch/models/prompts.py) defines four paradigms routed via `build_prompt(paradigm, has_reference)`:
 
 1. **`zero-shot`**: Single-frame inspection returning JSON keys `is_glitched`, `confidence`, `glitch_type`, `explanation`.
 2. **`few-shot`**: Step-by-step Chain-of-Thought (CoT) reasoning adding a `reasoning` field prior to the final verdict.
 3. **`reference-based`**: Pairwise comparison against a clean reference screenshot when `sample.reference_image_path` is provided (adding `discrepancy`).
+4. **`conservative`**: Strict low-false-positive (`< 5%` target) QA gatekeeper prompt defaulting to `is_glitched: false` unless objective defect evidence is visible.
 
 To prevent live LLM schema drift from aborting batch runs, [`src/spot_the_glitch/models/base.py`](../src/spot_the_glitch/models/base.py) applies defensive coercion in `build_vlm_prediction_result`:
 
