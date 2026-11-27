@@ -374,7 +374,11 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         n_splits = max(2, min(cv_folds, min_class_count))
         cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=self.random_seed)
         y_true_list = [bool(v) for v in labels.tolist()]
-        thresholds = [0.5] if target_fpr is None else [round(x, 2) for x in np.linspace(0.50, 0.98, 49)]
+        thresholds = (
+            [round(x, 2) for x in np.linspace(0.30, 0.90, 61)]
+            if target_fpr is None
+            else [round(x, 2) for x in np.linspace(0.50, 0.98, 49)]
+        )
 
         best_feasible: Optional[Tuple[float, float, float, float]] = None
         best_fallback: Optional[Tuple[float, float, float, float]] = None

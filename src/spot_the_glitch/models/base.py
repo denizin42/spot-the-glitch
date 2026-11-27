@@ -181,6 +181,7 @@ def build_vlm_prediction_result(
     timing_tokens: Tuple[float, int, int],
 ) -> PredictionResult:
     """Map parsed VLM JSON and usage tuple (latency_ms, prompt_toks, comp_toks) to PredictionResult."""
+    parse_failed = "is_glitched" not in parsed or parsed.get("is_glitched") is None
     raw_glitched = parsed.get("is_glitched", False)
     if isinstance(raw_glitched, str):
         is_glitched = raw_glitched.strip().lower() in {"true", "1", "yes"}
@@ -194,6 +195,8 @@ def build_vlm_prediction_result(
         predicted_type = GlitchCategory.from_str(str(raw_type or default_type))
     confidence = _parse_confidence(parsed.get("confidence", 0.5))
     explanation = str(parsed.get("explanation") or parsed.get("reasoning") or "")
+    if parse_failed and not explanation:
+        explanation = "Malformed or empty VLM response (missing is_glitched)."
     latency_ms, prompt_tokens, completion_tokens = timing_tokens
     return PredictionResult(
         sample_id=sample_id,
@@ -204,5 +207,5 @@ def build_vlm_prediction_result(
         latency_ms=latency_ms,
         prompt_tokens=prompt_tokens,
         completion_tokens=completion_tokens,
-        metadata={"raw_response": raw_text},
+        metadata={"raw_response": raw_text, "parse_failed": parse_failed},
     )

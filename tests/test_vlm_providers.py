@@ -117,6 +117,16 @@ def test_build_vlm_prediction_result_handles_null_fields():
     assert clean_res.predicted_type == GlitchCategory.CLEAN
     assert clean_res.confidence == pytest.approx(0.5)
     assert clean_res.explanation == ""
+    assert clean_res.metadata["parse_failed"] is False
+
+    malformed = build_vlm_prediction_result(
+        sample_id="s_bad",
+        parsed={},
+        raw_text="not json",
+        timing_tokens=(5.0, 100, 10),
+    )
+    assert malformed.metadata["parse_failed"] is True
+    assert "Malformed or empty" in malformed.explanation
 
     glitch_res = build_vlm_prediction_result(
         sample_id="s_glitch",
