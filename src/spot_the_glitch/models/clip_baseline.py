@@ -315,6 +315,18 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             raise ValueError("Linear probe needs at least one glitched and one clean training sample.")
         return selected_samples, labels
 
+    def _fit_classifier(self, feature_matrix: np.ndarray, labels: np.ndarray) -> None:
+        """Fit the L2-regularized LogisticRegression classifier with Apple Silicon BLAS guard."""
+        self.classifier = LogisticRegression(
+            C=self.c_param,
+            max_iter=1000,
+            random_state=self.random_seed,
+            solver="liblinear",
+        )
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            self.classifier.fit(feature_matrix, labels)
+        self.is_trained = True
+
     def fit(self, train_samples: List[GlitchSample], train_split: float = 1.0) -> Dict[str, Any]:
         """Fit a LogisticRegression linear probe on a stratified fraction of the training samples.
 
@@ -326,16 +338,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         selected_samples, labels = self._select_training_subset(train_samples, train_split)
 
         feature_matrix = self._extract_feature_matrix(selected_samples)
-
-        self.classifier = LogisticRegression(
-            C=self.c_param,
-            max_iter=1000,
-            random_state=self.random_seed,
-            solver="liblinear",
-        )
-        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
-            self.classifier.fit(feature_matrix, labels)
-        self.is_trained = True
+        self._fit_classifier(feature_matrix, labels)
         end_time = time.perf_counter()
 
         return {
@@ -402,15 +405,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         chosen_c, chosen_thr, chosen_fpr, chosen_f1 = best_feasible or best_fallback  # type: ignore[misc]
         self.c_param = chosen_c
         self.decision_threshold = chosen_thr
-        self.classifier = LogisticRegression(
-            C=self.c_param,
-            max_iter=1000,
-            random_state=self.random_seed,
-            solver="liblinear",
-        )
-        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
-            self.classifier.fit(feature_matrix, labels)
-        self.is_trained = True
+        self._fit_classifier(feature_matrix, labels)
         end_time = time.perf_counter()
 
         return {

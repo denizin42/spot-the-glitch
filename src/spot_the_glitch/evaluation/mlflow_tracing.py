@@ -109,6 +109,35 @@ def set_span_io(
                 span.set_attribute(k, v)
 
 
+def record_vlm_span_outputs(
+    span: Any,
+    result: Any,
+    raw_text: str,
+    model_name: str,
+    provider: str,
+) -> None:
+    """Record standardized VLM prediction outputs and token-usage attributes on an LLM span."""
+    set_span_io(
+        span,
+        outputs={
+            "is_glitched": result.is_glitched,
+            "predicted_type": result.predicted_type.value,
+            "confidence": round(result.confidence, 4),
+            "explanation": result.explanation,
+            "raw_response": raw_text,
+        },
+        attributes={
+            "mlflow.llm.model": model_name,
+            "mlflow.llm.provider": provider,
+            "mlflow.chat.tokenUsage": {
+                "input_tokens": int(result.prompt_tokens),
+                "output_tokens": int(result.completion_tokens),
+                "total_tokens": int(result.prompt_tokens + result.completion_tokens),
+            },
+        },
+    )
+
+
 def update_trace_preview(
     request_preview: Optional[str] = None,
     response_preview: Optional[str] = None,

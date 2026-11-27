@@ -159,6 +159,22 @@ def _escape_latex(text: str) -> str:
     )
 
 
+def _plot_acc_f1_fpr_bars(
+    ax: Any,
+    x: np.ndarray,
+    accs: List[float],
+    f1s: List[float],
+    fprs: List[float],
+    width: float = 0.25,
+) -> Tuple[Any, Any, Any]:
+    """Render grouped Accuracy, F1, and FPR bars with the 5% Max FPR target line."""
+    b_acc = ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
+    b_f1 = ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
+    b_fpr = ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
+    ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.25, label="5% Max FPR Target")
+    return b_acc, b_f1, b_fpr
+
+
 def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
     """Plot grouped bar chart comparing Accuracy, F1, and FPR across baselines and VLM paradigms."""
     labels = [
@@ -170,14 +186,10 @@ def plot_model_comparison(benchmark_results: List[Dict[str, Any]]) -> matplotlib
     fprs = [r.get("false_positive_rate", 0.0) * 100.0 for r in benchmark_results]
 
     x = np.arange(len(labels))
-    width = 0.25
 
     fig_w = max(10.2, 1.15 * len(labels))
     fig, ax = plt.subplots(figsize=(fig_w, 5.2 if len(labels) > 6 else 4.8))
-    ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
-    ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
-    ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
-    ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.2, label="5% Max FPR Target")
+    _plot_acc_f1_fpr_bars(ax, x, accs, f1s, fprs)
 
     ax.set_xticks(x)
     if len(labels) > 6:
@@ -339,12 +351,8 @@ def plot_tuning_progression(ablation_rows: List[Dict[str, Any]]) -> matplotlib.f
     fprs = [float(r.get("false_positive_rate", 0.0)) * 100.0 for r in ablation_rows]
 
     x = np.arange(len(stages))
-    width = 0.25
     fig, ax = plt.subplots(figsize=(max(10.8, 1.75 * len(stages)), 5.3))
-    b_acc = ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
-    b_f1 = ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
-    b_fpr = ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
-    ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.3, label="5% Max FPR Target")
+    b_acc, b_f1, b_fpr = _plot_acc_f1_fpr_bars(ax, x, accs, f1s, fprs)
 
     for bars in (b_acc, b_f1, b_fpr):
         for bar in bars:

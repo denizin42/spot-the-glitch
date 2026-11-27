@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- **Code Refactor Deduplication (`evaluation/mlflow_tracing.py`, `models/vlm_gemini.py`, `models/vlm_openai.py`, `models/clip_baseline.py`, `analysis/visualizer.py`):** Extracted `record_vlm_span_outputs()`, `CLIPLinearProbeDetector._fit_classifier()`, and `_plot_acc_f1_fpr_bars()` to eliminate `jscpd` token clones across VLM tracing, CLIP calibration, and Matplotlib bar charts with zero coverage regression (**122 passing tests**).
 - **Step 7A Statistical Rigor & Makefile Parity (`CS440_Group2_Final_Project.ipynb`, `Makefile`):** Froze `vlm_eval_samples` (unique IDs, both classes, 100% coverage asserted) before the Stage 1 × Stage 2 FSM matrix loop, validated unique Stage 2 run IDs, switched ranking to full-precision unrounded `(_passes_fpr, _f1_raw, _acc_raw)`, prevented silent `$0.00` cost fallbacks on missing spend, labeled the selected best FSM honestly as `Best Observed on Held-Out Split`, enforced `assert 9/9` on the mutation gate, added empty/fallback guards, and added the `make smoke-test` alias (`smoke-test: mock-run`) to `Makefile`.
 - **External Review Audit Fixes (`README.md`, `docs/RESULTS_AND_INTERPRETATION.md`, `TEAM_ONBOARDING.md`, `models/clip_baseline.py`, `tests/test_metrics.py`, `tests/test_evaluator.py`):**
   - Unified all `README.md` test counts to **`122 passing tests (92% coverage)`** and synced all version examples to **`v1.3.0`** (explicitly distinguishing historical `v1.0.0–v1.2.0` artifacts).
