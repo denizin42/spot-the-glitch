@@ -145,3 +145,35 @@ def test_clip_feature_extractor_supports_siglip_without_visual_projection(tmp_pa
     mat = ext.extract_features_batch([s.image_path for s in samples], batch_size=2)
     assert mat.shape == (3, 768)
     assert np.allclose(mat[0], vec, atol=1e-5)
+
+
+def test_clip_linear_probe_custom_decision_threshold():
+    """Verify decision_threshold controls positive predictions in predict() and predict_batch()."""
+    ds = get_dataset("sample")
+    detector = CLIPLinearProbeDetector(c_param=1.0, decision_threshold=0.9999)
+    detector.fit(ds.samples, train_split=1.0)
+
+    single_preds = [detector.predict(s) for s in ds.samples]
+    batch_preds = detector.predict_batch(ds.samples)
+    assert all(not p.is_glitched for p in single_preds)
+    assert all(not p.is_glitched for p in batch_preds)
+
+
+def test_clip_linear_probe_fit_calibrated_selects_c_and_threshold():
+    """Verify fit_calibrated() tunes C and decision_threshold strictly via CV on training data."""
+    ds = get_dataset("sample")
+    detector = CLIPLinearProbeDetector(random_seed=42)
+    info = detector.fit_calibrated(
+        ds.samples,
+        train_split=1.0,
+        c_grid=(0.5, 2.0, 10.0),
+        target_fpr=0.05,
+        cv_folds=3,
+    )
+
+    assert detector.is_trained is True
+    assert info["selected_c"] in (0.5, 2.0, 10.0)
+    assert 0.5 <= info["decision_threshold"] <= 0.99
+    assert detector.c_param == info["selected_c"]
+    assert detector.decision_threshold == info["decision_threshold"]
+    assert "cv_fpr" in info and "cv_f1" in info

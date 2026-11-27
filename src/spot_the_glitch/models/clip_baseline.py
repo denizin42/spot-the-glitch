@@ -90,6 +90,7 @@ class CLIPFeatureExtractor:
         """Run vision forward pass for CLIP or SigLIP AutoModel backbones."""
         import torch
 
+        assert self._hf_model is not None
         with torch.no_grad():
             vision_outputs = self._hf_model.vision_model(**model_inputs)
             pooled = vision_outputs.pooler_output
@@ -156,7 +157,7 @@ class CLIPFeatureExtractor:
 
         img = load_image(image)
 
-        if use_hf:
+        if use_hf and self._hf_processor is not None:
             model_inputs = self._hf_processor(images=img, return_tensors="pt")
             model_inputs = {
                 input_name: input_tensor.to(self._device)
@@ -201,7 +202,7 @@ class CLIPFeatureExtractor:
                 missing_keys.append(emb_key)
 
         if missing_indices:
-            if use_hf:
+            if use_hf and self._hf_processor is not None:
                 for start in range(0, len(missing_indices), max(1, batch_size)):
                     chunk_idxs = missing_indices[start : start + batch_size]
                     chunk_keys = missing_keys[start : start + batch_size]
@@ -253,14 +254,38 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         model_name: str = "openai/clip-vit-base-patch32",
         c_param: float = 1.0,
         random_seed: int = 42,
+        decision_threshold: float = 0.5,
     ):
         super().__init__(model_name=f"clip-linear-probe({model_name})")
         self.feature_extractor = CLIPFeatureExtractor(model_name=model_name)
         self.c_param = c_param
         self.random_seed = random_seed
+        self.decision_threshold = float(decision_threshold)
         self.classifier: Optional[LogisticRegression] = None
         self.is_trained = False
         self.train_split_ratio: float = 0.0
+
+    def _select_training_subset(
+        self, train_samples: List[GlitchSample], train_split: float
+    ) -> Tuple[List[GlitchSample], np.ndarray]:
+        """Select a stratified training subset and binary label array (1=glitched, 0=clean)."""
+        random_generator = random.Random(self.random_seed)
+        glitched_samples = [sample for sample in train_samples if sample.is_glitched]
+        clean_samples = [sample for sample in train_samples if not sample.is_glitched]
+
+        selected_samples: List[GlitchSample] = []
+        for class_samples in (glitched_samples, clean_samples):
+            if not class_samples:
+                continue
+            shuffled_samples = list(class_samples)
+            random_generator.shuffle(shuffled_samples)
+            samples_to_take = max(1, round(len(shuffled_samples) * train_split))
+            selected_samples.extend(shuffled_samples[:samples_to_take])
+
+        labels = np.array([int(sample.is_glitched) for sample in selected_samples])
+        if len(set(labels.tolist())) < 2:
+            raise ValueError("Linear probe needs at least one glitched and one clean training sample.")
+        return selected_samples, labels
 
     def fit(self, train_samples: List[GlitchSample], train_split: float = 1.0) -> Dict[str, Any]:
         """Fit a LogisticRegression linear probe on a stratified fraction of the training samples.
@@ -268,32 +293,9 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         Takes at least one glitched and one clean sample so the probe always sees both classes.
         Returns training sample count, split ratio, and training time.
         """
-
         start_time = time.perf_counter()
         self.train_split_ratio = train_split
-        random_generator = random.Random(self.random_seed)
-
-        glitched_samples = [sample for sample in train_samples if sample.is_glitched]
-        clean_samples = [sample for sample in train_samples if not sample.is_glitched]
-
-        selected_samples: List[GlitchSample] = []
-
-        for class_samples in (glitched_samples, clean_samples):
-
-            if not class_samples:
-                continue
-
-            shuffled_samples = list(class_samples)
-            random_generator.shuffle(shuffled_samples)
-
-            samples_to_take = max(1, round(len(shuffled_samples) * train_split))
-            selected_samples.extend(shuffled_samples[:samples_to_take])
-
-        # 1 = glitched, 0 = clean
-        labels = np.array([int(sample.is_glitched) for sample in selected_samples])
-
-        if len(set(labels.tolist())) < 2:
-            raise ValueError("Linear probe needs at least one glitched and one clean training sample.")
+        selected_samples, labels = self._select_training_subset(train_samples, train_split)
 
         feature_matrix = self.feature_extractor.extract_features_batch(
             [sample.image_path for sample in selected_samples]
@@ -305,8 +307,8 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             random_state=self.random_seed,
             solver="liblinear",
         )
-
-        self.classifier.fit(feature_matrix, labels)
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            self.classifier.fit(feature_matrix, labels)
         self.is_trained = True
         end_time = time.perf_counter()
 
@@ -314,6 +316,88 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             "training_samples": len(selected_samples),
             "split_ratio": train_split,
             "training_time_sec": round(end_time - start_time, 4),
+        }
+
+    def fit_calibrated(
+        self,
+        train_samples: List[GlitchSample],
+        train_split: float = 1.0,
+        c_grid: Tuple[float, ...] = (0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0),
+        target_fpr: Optional[float] = 0.05,
+        cv_folds: int = 5,
+    ) -> Dict[str, Any]:
+        """Tune regularization C and decision_threshold strictly via StratifiedKFold CV.
+
+        Selects the (C, threshold) pair maximizing out-of-fold F1 subject to
+        out-of-fold FPR <= target_fpr (when target_fpr is not None), with zero test leakage.
+        """
+        from sklearn.model_selection import StratifiedKFold, cross_val_predict
+
+        from spot_the_glitch.evaluation.metrics import calculate_metrics
+
+        start_time = time.perf_counter()
+        self.train_split_ratio = train_split
+        selected_samples, labels = self._select_training_subset(train_samples, train_split)
+
+        feature_matrix = self.feature_extractor.extract_features_batch(
+            [sample.image_path for sample in selected_samples]
+        ).astype(np.float64)
+
+        min_class_count = int(min(np.sum(labels == 0), np.sum(labels == 1)))
+        n_splits = max(2, min(cv_folds, min_class_count))
+        cv = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=self.random_seed)
+        y_true_list = [bool(v) for v in labels.tolist()]
+        thresholds = [0.5] if target_fpr is None else [round(x, 2) for x in np.linspace(0.50, 0.98, 49)]
+
+        best_feasible: Optional[Tuple[float, float, float, float]] = None
+        best_fallback: Optional[Tuple[float, float, float, float]] = None
+
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            for c_val in c_grid:
+                clf = LogisticRegression(
+                    C=float(c_val),
+                    max_iter=1000,
+                    random_state=self.random_seed,
+                    solver="liblinear",
+                )
+                oof_probs = cross_val_predict(
+                    clf, feature_matrix, labels, cv=cv, method="predict_proba"
+                )[:, 1]
+                for thr in thresholds:
+                    m = calculate_metrics(y_true_list, [bool(p >= thr) for p in oof_probs])
+                    fpr_val = float(m["false_positive_rate"])
+                    f1_val = float(m["f1"])
+                    if best_fallback is None or (fpr_val < best_fallback[2]) or (
+                        fpr_val == best_fallback[2] and f1_val > best_fallback[3]
+                    ):
+                        best_fallback = (float(c_val), float(thr), fpr_val, f1_val)
+                    if target_fpr is None or fpr_val <= target_fpr:
+                        if best_feasible is None or f1_val > best_feasible[3]:
+                            best_feasible = (float(c_val), float(thr), fpr_val, f1_val)
+
+        chosen_c, chosen_thr, chosen_fpr, chosen_f1 = best_feasible or best_fallback  # type: ignore[misc]
+        self.c_param = chosen_c
+        self.decision_threshold = chosen_thr
+        self.classifier = LogisticRegression(
+            C=self.c_param,
+            max_iter=1000,
+            random_state=self.random_seed,
+            solver="liblinear",
+        )
+        with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
+            self.classifier.fit(feature_matrix, labels)
+        self.is_trained = True
+        end_time = time.perf_counter()
+
+        return {
+            "training_samples": len(selected_samples),
+            "split_ratio": train_split,
+            "training_time_sec": round(end_time - start_time, 4),
+            "selected_c": chosen_c,
+            "decision_threshold": chosen_thr,
+            "cv_fpr": round(chosen_fpr, 4),
+            "cv_f1": round(chosen_f1, 4),
+            "target_fpr": target_fpr,
         }
 
     def predict(self, sample: GlitchSample) -> PredictionResult:
@@ -346,7 +430,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
                 if not np.isfinite(glitch_probability):
                     raise FloatingPointError("Non-finite probability returned by CLIP linear probe.")
 
-                is_glitched = glitch_probability >= 0.5
+                is_glitched = glitch_probability >= self.decision_threshold
                 confidence = glitch_probability if is_glitched else 1.0 - glitch_probability
                 explanation = f"Linear probe glitch probability: {glitch_probability:.3f}"
 
@@ -394,7 +478,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
                 probs = self.classifier.predict_proba(feature_matrix)[:, 1]
             if not np.all(np.isfinite(probs)):
                 raise FloatingPointError("Non-finite probabilities returned by CLIP linear probe.")
-            is_glitched_arr = probs >= 0.5
+            is_glitched_arr = probs >= self.decision_threshold
             conf_arr = np.where(is_glitched_arr, probs, 1.0 - probs)
         else:
             probs = np.full(len(samples), 0.5, dtype=np.float64)
