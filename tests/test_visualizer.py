@@ -8,11 +8,14 @@ from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
 from spot_the_glitch.analysis.visualizer import (
     build_comparison_dataframe,
     generate_uise_latex_table,
+    plot_all_vs_all_matrix,
     plot_clip_probe_scaling,
     plot_cost_vs_accuracy_pareto,
     plot_dataset_gallery,
+    plot_fsm_triage_and_matrix,
     plot_model_comparison,
     plot_taxonomy_recall,
+    plot_tuning_progression,
     save_versioned_figure,
     save_versioned_latex_table,
 )
@@ -140,6 +143,48 @@ def test_plot_dataset_gallery_single_and_empty_samples():
 
     fig_zero = plot_dataset_gallery([], max_samples=4)
     assert isinstance(fig_zero, matplotlib.figure.Figure)
+
+
+def test_plot_tuning_progression_and_fsm_triage_return_figures():
+    """Verify Step 6B tuning progression and Step 7A 2-panel FSM diagrams render cleanly."""
+    import matplotlib.pyplot as plt
+
+    ablation_rows = [
+        {"stage": "Baseline CLIP-50%", "accuracy": 0.733, "false_positive_rate": 0.352, "f1": 0.762},
+        {"stage": "Step 1: Calibrated CLIP", "accuracy": 0.847, "false_positive_rate": 0.014, "f1": 0.832},
+        {"stage": "Step 2: CLIP+SigLIP", "accuracy": 0.840, "false_positive_rate": 0.028, "f1": 0.826},
+        {"stage": "Best Two-Tier FSM", "accuracy": 0.913, "false_positive_rate": 0.000, "f1": 0.910},
+    ]
+    fig_prog = plot_tuning_progression(ablation_rows)
+    assert isinstance(fig_prog, matplotlib.figure.Figure)
+    plt.close(fig_prog)
+
+    end_counts = {"VERIFIED_CLEAN": 82, "FLAGGED_GLITCH": 66, "SUPPRESSED_ALERT": 2, "QUARANTINED_ERROR": 0}
+    fsm_df = pd.DataFrame([
+        {
+            "Stage 1 (Local)": "CLIP+SigLIP cal-fpr5",
+            "Stage 2 (VLM)": "gemini-3.8-flash (few-shot)",
+            "Escalated (%)": 52.0,
+            "Acc (%)": 91.3,
+            "FPR (%)": 0.0,
+            "<5% FPR": "Yes",
+            "Recall (%)": 83.5,
+            "F1": 0.910,
+            "Est. $/1k": 0.722,
+        },
+    ])
+    fig_fsm = plot_fsm_triage_and_matrix(end_counts, fsm_df, top_k=5)
+    assert isinstance(fig_fsm, matplotlib.figure.Figure)
+    assert len(fig_fsm.axes) == 2
+    plt.close(fig_fsm)
+
+    fig_all = plot_all_vs_all_matrix(
+        stage1_standalone={"CLIP+SigLIP cal-fpr5": {"accuracy": 0.84, "false_positive_rate": 0.028, "f1": 0.826}},
+        stage2_standalone={"gemini-3.8-flash (few-shot)": {"accuracy": 0.727, "false_positive_rate": 0.437, "f1": 0.771}},
+        fsm_matrix_df=fsm_df,
+    )
+    assert isinstance(fig_all, matplotlib.figure.Figure)
+    plt.close(fig_all)
 
 
 def test_generate_uise_latex_table_escapes_special_chars():

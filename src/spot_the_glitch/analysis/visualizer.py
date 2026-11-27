@@ -3,7 +3,7 @@
 import math
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import matplotlib.figure
 import matplotlib.pyplot as plt
@@ -316,6 +316,260 @@ def plot_taxonomy_recall(reports_by_model: Dict[str, FailureReport]) -> matplotl
     )
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.legend(loc="upper center", ncol=3, fontsize=8.0, frameon=True)
+    fig.tight_layout()
+    return fig
+
+
+def plot_tuning_progression(ablation_rows: List[Dict[str, Any]]) -> matplotlib.figure.Figure:
+    """Plot step-by-step tuning progression with explicit ΔAcc and ΔFPR vs. row 0 baseline."""
+    base_acc = float(ablation_rows[0].get("accuracy", 0.0)) * 100.0 if ablation_rows else 0.0
+    base_fpr = float(ablation_rows[0].get("false_positive_rate", 0.0)) * 100.0 if ablation_rows else 0.0
+
+    stages = []
+    for i, r in enumerate(ablation_rows):
+        label = str(r.get("stage", f"Step {i}"))
+        if i > 0:
+            d_acc = float(r.get("accuracy", 0.0)) * 100.0 - base_acc
+            d_fpr = float(r.get("false_positive_rate", 0.0)) * 100.0 - base_fpr
+            label = f"{label}\n(ΔAcc {d_acc:+.1f}%, ΔFPR {d_fpr:+.1f}%)"
+        stages.append(label)
+
+    accs = [float(r.get("accuracy", 0.0)) * 100.0 for r in ablation_rows]
+    f1s = [float(r.get("f1", 0.0)) * 100.0 for r in ablation_rows]
+    fprs = [float(r.get("false_positive_rate", 0.0)) * 100.0 for r in ablation_rows]
+
+    x = np.arange(len(stages))
+    width = 0.25
+    fig, ax = plt.subplots(figsize=(max(10.8, 1.75 * len(stages)), 5.3))
+    b_acc = ax.bar(x - width, accs, width, label="Accuracy (%)", color="#1f77b4")
+    b_f1 = ax.bar(x, f1s, width, label="F1 Score (%)", color="#2ca02c")
+    b_fpr = ax.bar(x + width, fprs, width, label="False Positive Rate (%)", color="#d62728")
+    ax.axhline(5.0, color="#d62728", linestyle="--", linewidth=1.3, label="5% Max FPR Target")
+
+    for bars in (b_acc, b_f1, b_fpr):
+        for bar in bars:
+            h = bar.get_height()
+            ax.annotate(
+                f"{h:.1f}%",
+                xy=(bar.get_x() + bar.get_width() / 2.0, h),
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=7.8,
+                fontweight="bold",
+            )
+
+    ax.set_xticks(x)
+    ax.set_xticklabels(
+        stages,
+        fontsize=8.2,
+        rotation=14 if len(stages) > 4 else 0,
+        ha="right" if len(stages) > 4 else "center",
+    )
+    ax.set_ylabel("Percentage (%)", fontsize=10)
+    ax.set_ylim(0, 118)
+    ax.set_title(
+        "Controlled Tuning Progression & Deltas vs. Baseline (Accuracy, F1, FPR)",
+        fontsize=11,
+        fontweight="bold",
+    )
+    ax.grid(axis="y", linestyle="--", alpha=0.4)
+    ax.legend(loc="upper center", ncol=4, fontsize=8.5, frameon=True)
+    fig.tight_layout()
+    return fig
+
+
+def plot_all_vs_all_matrix(
+    stage1_standalone: Dict[str, Dict[str, float]],
+    stage2_standalone: Dict[str, Dict[str, float]],
+    fsm_matrix_df: pd.DataFrame,
+) -> matplotlib.figure.Figure:
+    """Plot an All-vs-All 2D Comparison Heatmap (Stage 1 Local x Stage 2 Cloud VLM).
+
+    Top row = standalone cloud VLMs (no Stage 1); left column = standalone local probes
+    (no Stage 2); interior cells = Two-Tier FSM combinations. Colored by F1 with crisp
+    borders highlighting every cell that achieves FPR < 5%.
+    """
+    from matplotlib.patches import Rectangle
+
+    row_labels = ["None (Standalone VLM)", *list(stage1_standalone.keys())]
+    col_labels = ["None (Standalone Local)", *list(stage2_standalone.keys())]
+
+    n_rows, n_cols = len(row_labels), len(col_labels)
+    f1_grid = np.full((n_rows, n_cols), np.nan, dtype=float)
+    text_grid: List[List[str]] = [["" for _ in range(n_cols)] for _ in range(n_rows)]
+    pass_grid = np.zeros((n_rows, n_cols), dtype=bool)
+
+    # Top row: Standalone VLMs
+    for c_idx, s2_name in enumerate(col_labels[1:], start=1):
+        m = stage2_standalone[s2_name]
+        acc, fpr, f1 = m["accuracy"] * 100.0, m["false_positive_rate"] * 100.0, m["f1"]
+        f1_grid[0, c_idx] = f1
+        pass_grid[0, c_idx] = fpr < 5.0
+        text_grid[0][c_idx] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
+
+    # Left column: Standalone Local Probes
+    for r_idx, s1_name in enumerate(row_labels[1:], start=1):
+        m = stage1_standalone[s1_name]
+        acc, fpr, f1 = m["accuracy"] * 100.0, m["false_positive_rate"] * 100.0, m["f1"]
+        f1_grid[r_idx, 0] = f1
+        pass_grid[r_idx, 0] = fpr < 5.0
+        text_grid[r_idx][0] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
+
+    # Interior grid: Two-Tier FSM combinations
+    row_index = {name: i for i, name in enumerate(row_labels)}
+    col_index = {name: j for j, name in enumerate(col_labels)}
+    best_cell: Optional[Tuple[int, int]] = None
+    best_score = (-1, -1.0)
+    for _, row in fsm_matrix_df.iterrows():
+        r_i = row_index.get(str(row["Stage 1 (Local)"]))
+        c_j = col_index.get(str(row["Stage 2 (VLM)"]))
+        if r_i is None or c_j is None:
+            continue
+        acc = float(row["Acc (%)"])
+        fpr = float(row["FPR (%)"])
+        f1 = float(row["F1"])
+        f1_grid[r_i, c_j] = f1
+        passed = fpr < 5.0
+        pass_grid[r_i, c_j] = passed
+        text_grid[r_i][c_j] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
+        score = (1 if passed else 0, f1)
+        if score > best_score:
+            best_score = score
+            best_cell = (r_i, c_j)
+
+    fig, ax = plt.subplots(figsize=(max(11.0, 1.35 * n_cols), max(5.4, 0.72 * n_rows)))
+    cmap = plt.get_cmap("YlGn").copy()
+    cmap.set_bad(color="#f0f0f0")
+    im = ax.imshow(f1_grid, cmap=cmap, vmin=0.45, vmax=0.95, aspect="auto")
+
+    for r_i in range(n_rows):
+        for c_j in range(n_cols):
+            txt = text_grid[r_i][c_j]
+            if not txt:
+                ax.text(c_j, r_i, "—", ha="center", va="center", color="#999999", fontsize=9)
+                continue
+            val = f1_grid[r_i, c_j]
+            is_best = best_cell == (r_i, c_j)
+            if is_best:
+                txt = f"★ {txt}"
+            text_color = "white" if (not np.isnan(val) and val >= 0.80) else "#111111"
+            ax.text(
+                c_j,
+                r_i,
+                txt,
+                ha="center",
+                va="center",
+                fontsize=7.8,
+                fontweight="bold" if (is_best or pass_grid[r_i, c_j]) else "normal",
+                color=text_color,
+            )
+            if is_best:
+                ax.add_patch(
+                    Rectangle((c_j - 0.48, r_i - 0.48), 0.96, 0.96, fill=False, edgecolor="#d97706", lw=2.6)
+                )
+            elif pass_grid[r_i, c_j]:
+                ax.add_patch(
+                    Rectangle((c_j - 0.48, r_i - 0.48), 0.96, 0.96, fill=False, edgecolor="#15803d", lw=1.4)
+                )
+
+    ax.set_xticks(np.arange(n_cols))
+    ax.set_xticklabels(col_labels, fontsize=8.3, rotation=22, ha="right")
+    ax.set_yticks(np.arange(n_rows))
+    ax.set_yticklabels(row_labels, fontsize=8.5)
+    ax.set_xlabel("Stage 2 Cloud VLM (Left Col = Standalone Local Probe)", fontsize=9.5, fontweight="bold")
+    ax.set_ylabel("Stage 1 Local Gate (Top Row = Standalone VLM)", fontsize=9.5, fontweight="bold")
+    ax.set_title(
+        "All-vs-All Comparison Matrix: Accuracy & FPR (Color = F1 | Green Box = <5% FPR | ★ = Best)",
+        fontsize=10.8,
+        fontweight="bold",
+        pad=10,
+    )
+    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+    cbar.set_label("F1 Score", fontsize=9)
+    fig.tight_layout()
+    return fig
+
+
+def plot_fsm_triage_and_matrix(
+    end_state_counts: Dict[str, int],
+    fsm_matrix_df: pd.DataFrame,
+    top_k: int = 8,
+) -> matplotlib.figure.Figure:
+    """Plot a 2-panel visual summary for Step 7A: FSM Triage Funnel + Top Stage 1 x Stage 2 Combos."""
+    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(13.6, 5.2), gridspec_kw={"width_ratios": [1.0, 1.55]})
+
+    # Left Panel: Triage Outcomes Horizontal Bar
+    state_order = ["VERIFIED_CLEAN", "FLAGGED_GLITCH", "SUPPRESSED_ALERT", "QUARANTINED_ERROR"]
+    state_colors = {
+        "VERIFIED_CLEAN": "#2ca02c",
+        "FLAGGED_GLITCH": "#1f77b4",
+        "SUPPRESSED_ALERT": "#ff7f0e",
+        "QUARANTINED_ERROR": "#d62728",
+    }
+    counts = [int(end_state_counts.get(s, 0)) for s in state_order]
+    total = max(1, sum(counts))
+    y_pos = np.arange(len(state_order))
+    bars = ax_left.barh(y_pos, counts, color=[state_colors[s] for s in state_order], height=0.55)
+    ax_left.set_yticks(y_pos)
+    ax_left.set_yticklabels([s.replace("_", " ").title() for s in state_order], fontsize=9)
+    ax_left.invert_yaxis()
+    ax_left.set_xlabel("Screenshots (Count)", fontsize=9.5)
+    ax_left.set_xlim(0, max(counts, default=1) * 1.40 + 1)
+    ax_left.set_title("Best Two-Tier FSM Triage Outcomes", fontsize=10.5, fontweight="bold")
+    ax_left.grid(axis="x", linestyle="--", alpha=0.4)
+    for bar, cnt in zip(bars, counts):
+        ax_left.annotate(
+            f"{cnt} ({cnt / total * 100.0:.1f}%)",
+            xy=(cnt, bar.get_y() + bar.get_height() / 2.0),
+            xytext=(5, 0),
+            textcoords="offset points",
+            va="center",
+            ha="left",
+            fontsize=8.5,
+            fontweight="bold",
+        )
+
+    # Right Panel: Top Stage 1 x Stage 2 Combinations (Accuracy & F1 with FPR + Cost tags)
+    top_df = fsm_matrix_df.head(top_k).copy()
+    combo_labels = [
+        f"{row['Stage 1 (Local)']}  →  {row['Stage 2 (VLM)']}"
+        for _, row in top_df.iterrows()
+    ]
+    y_c = np.arange(len(combo_labels))
+    accs = top_df["Acc (%)"].astype(float).tolist()
+    bar_colors = [
+        "#1b9e77" if str(row.get("<5% FPR", "No")) == "Yes" else "#999999"
+        for _, row in top_df.iterrows()
+    ]
+    c_bars = ax_right.barh(y_c, accs, color=bar_colors, height=0.58)
+    ax_right.set_yticks(y_c)
+    ax_right.set_yticklabels(combo_labels, fontsize=8.3)
+    ax_right.invert_yaxis()
+    ax_right.set_xlabel("End-to-End Accuracy (%)", fontsize=9.5)
+    ax_right.set_xlim(0, 158)
+    ax_right.set_xticks([0, 20, 40, 60, 80, 100])
+    ax_right.set_title(
+        f"Top {len(combo_labels)} Two-Tier FSM Combinations (Green = Meets <5% FPR)",
+        fontsize=10.5,
+        fontweight="bold",
+    )
+    ax_right.grid(axis="x", linestyle="--", alpha=0.4)
+    for bar, (_, row) in zip(c_bars, top_df.iterrows()):
+        w = bar.get_width()
+        tag = f"Acc {row['Acc (%)']:.1f}% | FPR {row['FPR (%)']:.1f}% | F1 {row['F1']:.2f} | ${row['Est. $/1k']:.2f}/1k"
+        ax_right.annotate(
+            tag,
+            xy=(w, bar.get_y() + bar.get_height() / 2.0),
+            xytext=(4, 0),
+            textcoords="offset points",
+            va="center",
+            ha="left",
+            fontsize=7.6,
+            fontweight="bold" if bar is c_bars[0] else "normal",
+        )
+
     fig.tight_layout()
     return fig
 
