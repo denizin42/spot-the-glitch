@@ -548,7 +548,7 @@ def plot_fsm_triage_and_matrix(
     ax_right.set_yticklabels(combo_labels, fontsize=8.3)
     ax_right.invert_yaxis()
     ax_right.set_xlabel("End-to-End Accuracy (%)", fontsize=9.5)
-    ax_right.set_xlim(0, 158)
+    ax_right.set_xlim(0, 105)
     ax_right.set_xticks([0, 20, 40, 60, 80, 100])
     ax_right.set_title(
         f"Top {len(combo_labels)} Two-Tier FSM Combinations (Green = Meets <5% FPR)",
@@ -559,15 +559,17 @@ def plot_fsm_triage_and_matrix(
     for bar, (_, row) in zip(c_bars, top_df.iterrows()):
         w = bar.get_width()
         tag = f"Acc {row['Acc (%)']:.1f}% | FPR {row['FPR (%)']:.1f}% | F1 {row['F1']:.2f} | ${row['Est. $/1k']:.2f}/1k"
+        inside = w >= 60.0
         ax_right.annotate(
             tag,
             xy=(w, bar.get_y() + bar.get_height() / 2.0),
-            xytext=(4, 0),
+            xytext=(-6, 0) if inside else (4, 0),
             textcoords="offset points",
             va="center",
-            ha="left",
+            ha="right" if inside else "left",
             fontsize=7.6,
-            fontweight="bold" if bar is c_bars[0] else "normal",
+            color="white" if inside else "#111111",
+            fontweight="bold" if (inside or bar is c_bars[0]) else "normal",
         )
 
     fig.tight_layout()
