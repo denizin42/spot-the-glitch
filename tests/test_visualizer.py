@@ -2,6 +2,7 @@
 
 import matplotlib
 import matplotlib.figure
+import matplotlib.pyplot as plt
 import pandas as pd
 
 from spot_the_glitch.analysis.error_analyzer import ErrorAnalyzer
@@ -146,9 +147,7 @@ def test_plot_dataset_gallery_single_and_empty_samples():
 
 
 def test_plot_tuning_progression_and_fsm_triage_return_figures():
-    """Verify Step 6B tuning progression and Step 7A 2-panel FSM diagrams render cleanly."""
-    import matplotlib.pyplot as plt
-
+    """Verify tuning deltas, FSM 0-105% axis limit, and All-vs-All best-cell selection."""
     ablation_rows = [
         {"stage": "Baseline CLIP-50%", "accuracy": 0.733, "false_positive_rate": 0.352, "f1": 0.762},
         {"stage": "Step 1: Calibrated CLIP", "accuracy": 0.847, "false_positive_rate": 0.014, "f1": 0.832},
@@ -157,6 +156,9 @@ def test_plot_tuning_progression_and_fsm_triage_return_figures():
     ]
     fig_prog = plot_tuning_progression(ablation_rows)
     assert isinstance(fig_prog, matplotlib.figure.Figure)
+    tick_texts = [t.get_text() for t in fig_prog.axes[0].get_xticklabels()]
+    assert "ΔAcc +11.4%" in tick_texts[1]
+    assert "ΔFPR -33.8%" in tick_texts[1]
     plt.close(fig_prog)
 
     end_counts = {"VERIFIED_CLEAN": 82, "FLAGGED_GLITCH": 66, "SUPPRESSED_ALERT": 2, "QUARANTINED_ERROR": 0}
@@ -172,18 +174,39 @@ def test_plot_tuning_progression_and_fsm_triage_return_figures():
             "F1": 0.910,
             "Est. $/1k": 0.722,
         },
+        {
+            "Stage 1 (Local)": "CLIP cal-fpr5",
+            "Stage 2 (VLM)": "gpt-6-luna (ref)",
+            "Escalated (%)": 46.7,
+            "Acc (%)": 75.3,
+            "FPR (%)": 0.0,
+            "<5% FPR": "Yes",
+            "Recall (%)": 53.2,
+            "F1": 0.694,
+            "Est. $/1k": 0.129,
+        },
     ])
     fig_fsm = plot_fsm_triage_and_matrix(end_counts, fsm_df, top_k=5)
     assert isinstance(fig_fsm, matplotlib.figure.Figure)
     assert len(fig_fsm.axes) == 2
+    assert fig_fsm.axes[1].get_xlim()[1] <= 105.0
     plt.close(fig_fsm)
 
     fig_all = plot_all_vs_all_matrix(
-        stage1_standalone={"CLIP+SigLIP cal-fpr5": {"accuracy": 0.84, "false_positive_rate": 0.028, "f1": 0.826}},
-        stage2_standalone={"gemini-3.8-flash (few-shot)": {"accuracy": 0.727, "false_positive_rate": 0.437, "f1": 0.771}},
+        stage1_standalone={
+            "CLIP+SigLIP cal-fpr5": {"accuracy": 0.84, "false_positive_rate": 0.028, "f1": 0.826},
+            "CLIP cal-fpr5": {"accuracy": 0.847, "false_positive_rate": 0.014, "f1": 0.832},
+        },
+        stage2_standalone={
+            "gemini-3.8-flash (few-shot)": {"accuracy": 0.727, "false_positive_rate": 0.437, "f1": 0.771},
+            "gpt-6-luna (ref)": {"accuracy": 0.640, "false_positive_rate": 0.408, "f1": 0.667},
+        },
         fsm_matrix_df=fsm_df,
     )
     assert isinstance(fig_all, matplotlib.figure.Figure)
+    cell_texts = [t.get_text() for t in fig_all.axes[0].texts]
+    assert any("★ 91.3%" in txt for txt in cell_texts)
+    assert not any("★ 75.3%" in txt for txt in cell_texts)
     plt.close(fig_all)
 
 
