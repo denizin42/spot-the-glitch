@@ -57,8 +57,9 @@ codex
 ```
 
 ### Example Prompts in OpenAI Codex / ChatGPT
+
 * *"Follow AGENTS.md to pick up GitHub Issue #3, run TDD tests, and verify with `make lint && make test && make mutation-test`."*
-* *"Run the VLM benchmark using `gpt-4o-mini` on the `sample` dataset and export the v0.2.0 evaluation JSON."*
+* *"Run the VLM benchmark using `gpt-6-luna` on the `sample` dataset and export the `v1.3.0` evaluation JSON."*
 
 ---
 
@@ -70,22 +71,22 @@ Our benchmark codebase (`src/spot_the_glitch/models/`) natively supports all thr
    ```bash
    cp .env.example .env
    ```
-   * `OPENAI_API_KEY=...` (for `gpt-4o`, `gpt-4o-mini`)
+   * `OPENAI_API_KEY=...` (for `gpt-6-luna`, `gpt-5-mini`, `gpt-4.1-mini`, `gpt-4o-mini`, `gpt-4o`)
    * `ANTHROPIC_API_KEY=...` (for `claude-3-5-sonnet-latest`, `claude-3-7-sonnet`, `claude-3-5-haiku`)
-   * `GEMINI_API_KEY=...` (for `gemini-2.5-flash`, `gemini-1.5-pro`)
+   * `GEMINI_API_KEY=...` (for `gemini-3.8-flash`, `gemini-2.5-flash-lite`)
 2. Run `scripts/run_vlm_benchmark.py` with any provider:
    ```bash
    # Offline deterministic mock ($0 cost, no API key required)
    PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model mock-vlm --mock
 
-   # OpenAI GPT-4o / GPT-4o-mini
-   PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gpt-4o-mini --paradigm zero-shot
+   # OpenAI gpt-6-luna
+   PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gpt-6-luna --paradigm zero-shot
 
    # Anthropic Claude 3.5 Sonnet
    PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model claude-3-5-sonnet-latest --paradigm few-shot
 
-   # Google Gemini 2.5 Flash
-   PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-2.5-flash --paradigm reference
+   # Google Gemini 3.8 Flash
+   PYTHONPATH=src python3 scripts/run_vlm_benchmark.py --dataset sample --model gemini-3.8-flash --paradigm reference-based
    ```
 
 ---
@@ -95,12 +96,13 @@ Our benchmark codebase (`src/spot_the_glitch/models/`) natively supports all thr
 We use **ZenHub** integrated directly with `denizin42/spot-the-glitch` to manage our sprint board, estimates, and issue pipelines alongside [`conductor/`](../conductor/index.md).
 
 ### ZenHub Board Pipelines
-| Pipeline | Purpose | Active Issues (`#1`–`#8`) |
+
+| Pipeline | Purpose | Current Issues (`#1`–`#8`, `#29`–`#32`) |
 | :--- | :--- | :--- |
-| **New Issues / Backlog** | Scoped tasks ready for estimation and assignment | Issues `#1`–`#8` |
+| **New Issues / Backlog** | Scoped Track 3 tasks ready for final submission | Issues `#8` (Human-Authored IEEE Report), `#31` (Video), `#32` (`group_2.zip` + Canvas) |
 | **In Progress** | Active work on a feature branch (`feat/issue-N-...`) | Synced with `[~]` in `conductor/tracks/.../plan.md` |
-| **Review / QA** | Pull Request opened (`Connects to #N`) & passing CI + Mutation Tests | [PR #9](https://github.com/denizin42/spot-the-glitch/pull/9) |
-| **Done** | Merged into `main` (`Closes #N`) | Synced with `[x]` in `conductor/tracks/.../plan.md` |
+| **Review / QA** | Pull Request opened (`Connects to #N`) & passing CI + Mutation Tests | Verified via `make lint && make test && make mutation-test` |
+| **Done** | Merged into `main` (`Closes #N`) | Issues `#1`–`#7`, `#29`, `#30` (Closed) |
 
 ### How to Link Commits & PRs to ZenHub Automatically
 When opening a Pull Request on GitHub (via browser or `gh pr create`), include one of ZenHub's automation keywords in the PR body:

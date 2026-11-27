@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Fast Path: Inspect Existing `v1.2.0` Results Without an API Key
+## 1. Fast Path: Inspect Existing `v1.3.0` Results Without an API Key
 
-You do **not** need a `GEMINI_API_KEY` or paid API calls to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
+You do **not** need a `GEMINI_API_KEY` or `OPENAI_API_KEY` to inspect every saved experiment, figure, LaTeX table, and GenAI trace:
 
 1. **Launch the local MLflow UI (38 saved runs + 13 GenAI traces across Gemini & OpenAI):**
 
@@ -17,20 +17,24 @@ make mlflow-ui
 ```
 
 2. **Open the publication figures (`reports/figures/`):**
-   - [`v1.2.0_dataset_gallery.png`](../reports/figures/v1.2.0_dataset_gallery.png) — Sample clean vs. glitched frames across datasets
-   - [`v1.2.0_rq1_clip_probe_scaling.png`](../reports/figures/v1.2.0_rq1_clip_probe_scaling.png) — RQ1 CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`)
-   - [`v1.2.0_rq2_model_comparison.png`](../reports/figures/v1.2.0_rq2_model_comparison.png) — RQ2 Accuracy, FPR (with `< 5%` target line), and F1 comparison
-   - [`v1.2.0_rq2_cost_vs_accuracy_pareto.png`](../reports/figures/v1.2.0_rq2_cost_vs_accuracy_pareto.png) — RQ2 Cost per 1k Frames (log scale) vs. Accuracy Pareto frontier
-   - [`v1.2.0_rq3_taxonomy_recall.png`](../reports/figures/v1.2.0_rq3_taxonomy_recall.png) — RQ3 GlitchBench 4-category per-defect recall heatmap/bars
+   - [`v1.3.0_dataset_gallery.png`](../reports/figures/v1.3.0_dataset_gallery.png) — Sample clean vs. glitched frames across datasets
+   - [`v1.3.0_rq1_clip_probe_scaling.png`](../reports/figures/v1.3.0_rq1_clip_probe_scaling.png) — RQ1 CLIP linear-probe scaling (`5%`, `10%`, `20%`, `50%`)
+   - [`v1.3.0_rq2_model_comparison.png`](../reports/figures/v1.3.0_rq2_model_comparison.png) — RQ2 Accuracy, FPR (with `< 5%` target line), and F1 comparison
+   - [`v1.3.0_rq2_cost_vs_accuracy_pareto.png`](../reports/figures/v1.3.0_rq2_cost_vs_accuracy_pareto.png) — RQ2 Cost per 1k Frames (log scale) vs. Accuracy Pareto frontier
+   - [`v1.3.0_rq3_taxonomy_recall.png`](../reports/figures/v1.3.0_rq3_taxonomy_recall.png) — RQ3 GlitchBench 4-category per-defect recall heatmap/bars
+   - [`v1.3.0_tuning_progression.png`](../reports/figures/v1.3.0_tuning_progression.png) — Step 6B 3-step zero-leakage tuning progression (`[C, thr]` + `ΔAcc`/`ΔFPR`)
+   - [`v1.3.0_all_vs_all_matrix.png`](../reports/figures/v1.3.0_all_vs_all_matrix.png) — Step 7A All-vs-All standalone + Stage 1 × Stage 2 FSM matrix (with `★` true-best marker)
+   - [`v1.3.0_fsm_triage_and_matrix.png`](../reports/figures/v1.3.0_fsm_triage_and_matrix.png) — Step 7A 2-panel FSM triage funnel + ranked Top-8 Stage 1 × Stage 2 combinations
 
-3. **Inspect the ready-to-paste IEEEtran LaTeX tables (`reports/tables/`):**
-   - [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_uise_benchmark_table.tex) — Primary `v1.2.0` table (`CLIP` vs. `gemini-3.8-flash`)
-   - [`v1.1.0_uise_benchmark_table.tex`](../reports/tables/v1.1.0_uise_benchmark_table.tex) — Prior `v1.1.0` table (`CLIP` vs. `gemini-2.5-flash-lite`)
+3. **Inspect the ready-to-paste IEEEtran LaTeX tables (`reports/tables/`) & paper scaffold (`reports/paper/`):**
+   - [`v1.3.0_uise_benchmark_table.tex`](../reports/tables/v1.3.0_uise_benchmark_table.tex) — Primary `v1.3.0` table (`CLIP`, `gemini-3.8-flash`, `gpt-6-luna`, calibrated probes, & Best Observed FSM)
+   - [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_uise_benchmark_table.tex) & [`v1.1.0_uise_benchmark_table.tex`](../reports/tables/v1.1.0_uise_benchmark_table.tex) — Preserved prior-release tables
+   - [`reports/paper/main.tex`](../reports/paper/main.tex) — Prose-free `IEEEtran` LaTeX template wired to `v1.3.0` figures & tables for 100% human authoring (Issue #8)
 
 4. **Verify all automated tests & mutation gates locally (offline, `$0.00`):**
 
 ```bash
-make lint           # SemVer, AST syntax, secret scan, academic integrity guard, ruff, pytest (112 tests)
+make lint           # SemVer, AST syntax, secret scan, academic integrity guard, ruff, pytest (123 tests)
 make mutation-test  # 9/9 (100%) injected software mutants killed
 ```
 
@@ -40,24 +44,25 @@ make mutation-test  # 9/9 (100%) injected software mutants killed
 
 ### Option A: Offline Simulation (`$0.00`, No API Key Required)
 
-Run the full Jupyter notebook [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False` (uses deterministic `MockVLMDetector`), or run individual CLI scripts:
+Run the full Jupyter notebook [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False` / `USE_LIVE_OPENAI = False` (or with unset/placeholder keys in `.env`, which automatically fall back to deterministic `MockVLMDetector`), or run individual CLI scripts:
 
 ```bash
 make baseline                                                                    # CLIP linear probe (20% split)
 python3 scripts/run_vlm_benchmark.py --mock --model mock-vlm --paradigm zero-shot
+make smoke-test                                                                  # End-to-end offline smoke test
 make analysis                                                                    # Failure taxonomy + LaTeX table
 ```
 
-### Option B: Live Gemini API Reproduction (`~$0.88` for full `v1.2.0` sweep)
+### Option B: Live API Reproduction (`~$0.88` Gemini / `~$0.18` OpenAI; `$0.00` with Existing Checkpoints)
 
-1. Copy `.env.example` to `.env` and uncomment/set `GEMINI_API_KEY=<your-key>`.
-2. In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) Step 4B & Step 6, set `USE_LIVE_GEMINI = True` (default model: `gemini-3.8-flash`, `VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`, `VLM_RESUME_CHECKPOINT = True`).
+1. Copy `.env.example` to `.env` and uncomment/set `GEMINI_API_KEY=<your-key>` and/or `OPENAI_API_KEY=<your-key>`.
+2. In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) Step 4B & Step 6, set `USE_LIVE_GEMINI = True` / `USE_LIVE_OPENAI = True` (defaults: `gemini-3.8-flash` & `gpt-6-luna`, `VLM_EVAL_LIMIT = 150`, `VLM_MAX_WORKERS = 6`, `VLM_RESUME_CHECKPOINT = True`).
 3. Or run a single paradigm via CLI:
 
 ```bash
 python3 scripts/run_vlm_benchmark.py --model gemini-3.8-flash --paradigm reference-based
-make mlflow-sync    # Sync outputs/eval_v1.2.0_*.json + figures + tables into mlruns/mlflow.db
-make mlflow-trace   # Send 1 live traced FSM prediction (CLIP -> Gemini) into MLflow GenAI Traces
+make mlflow-sync    # Sync outputs/eval_v1.3.0_*.json + figures + tables into mlruns/mlflow.db
+make mlflow-trace   # Send 1 live traced FSM prediction (CLIP -> VLM) into MLflow GenAI Traces
 ```
 
 ---
@@ -79,11 +84,11 @@ All binary classification metrics are implemented in [`src/spot_the_glitch/evalu
 
 ---
 
-## 4. Verified Benchmark Results Reference (`v1.2.0` & `v1.1.0`)
+## 4. Verified Benchmark Results Reference (`v1.3.0`, `v1.2.0`, & `v1.1.0`)
 
 ### RQ1 & RQ2 — VideoGameQA-Bench (`n = 150` Stratified Static Images, Binary Clean vs. Glitch)
 
-Source artifacts: [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_uise_benchmark_table.tex), [`v1.1.0_uise_benchmark_table.tex`](../reports/tables/v1.1.0_uise_benchmark_table.tex), [`v1.2.0_rq2_model_comparison.png`](../reports/figures/v1.2.0_rq2_model_comparison.png), [`v1.2.0_rq2_cost_vs_accuracy_pareto.png`](../reports/figures/v1.2.0_rq2_cost_vs_accuracy_pareto.png).
+Source artifacts: [`v1.3.0_uise_benchmark_table.tex`](../reports/tables/v1.3.0_uise_benchmark_table.tex), [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_uise_benchmark_table.tex), [`v1.1.0_uise_benchmark_table.tex`](../reports/tables/v1.1.0_uise_benchmark_table.tex), [`v1.3.0_rq2_model_comparison.png`](../reports/figures/v1.3.0_rq2_model_comparison.png), [`v1.3.0_rq2_cost_vs_accuracy_pareto.png`](../reports/figures/v1.3.0_rq2_cost_vs_accuracy_pareto.png).
 
 | Release | Model / Baseline | Paradigm | Acc (%) | FPR (%) | Meets `< 5%` FPR? | F1 | Cost / 1k ($) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -103,7 +108,7 @@ Source artifacts: [`v1.2.0_uise_benchmark_table.tex`](../reports/tables/v1.2.0_u
 
 ### RQ3 — GlitchBench 4-Category Failure Taxonomy (`n = 84` Balanced, 21 Frames per Category)
 
-Source artifacts: `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0_glitchbench_*.json`, [`v1.2.0_rq3_taxonomy_recall.png`](../reports/figures/v1.2.0_rq3_taxonomy_recall.png).
+Source artifacts: `outputs/eval_v1.3.0_glitchbench_*.json`, `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0_glitchbench_*.json`, [`v1.3.0_rq3_taxonomy_recall.png`](../reports/figures/v1.3.0_rq3_taxonomy_recall.png).
 
 | Release | Model / Baseline | Paradigm | Clipping (%) | Animation/Pose (%) | Texture (%) | UI (%) | Macro Avg Recall (%) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -127,11 +132,12 @@ Source artifacts: `outputs/eval_v1.2.0_glitchbench_*.json`, `outputs/eval_v1.1.0
 
 | Report Section / RQ | Primary Figure / Table | Supporting Code Module |
 | :--- | :--- | :--- |
-| **Dataset Overview** | `reports/figures/v1.2.0_dataset_gallery.png` | `src/spot_the_glitch/datasets/` |
-| **RQ1 (CLIP Scaling vs. VLMs)** | `reports/figures/v1.2.0_rq1_clip_probe_scaling.png` | `src/spot_the_glitch/models/clip_baseline.py` |
-| **RQ2 (FPR & Cost Pareto)** | `v1.2.0_rq2_model_comparison.png`, `v1.2.0_rq2_cost_vs_accuracy_pareto.png`, `v1.2.0_uise_benchmark_table.tex` | `src/spot_the_glitch/evaluation/metrics.py`, `cost_tracker.py` |
-| **RQ3 (Failure Taxonomy)** | `reports/figures/v1.2.0_rq3_taxonomy_recall.png` | `src/spot_the_glitch/analysis/error_analyzer.py`, `taxonomy.py` |
-| **Two-Tier Oracle & QA Gates** | FSM diagram in [`docs/ORACLE_FSM_AND_QA.md`](./ORACLE_FSM_AND_QA.md), MLflow trace in `make mlflow-ui` | `src/spot_the_glitch/evaluation/fsm.py`, `mutation_runner.py` |
+| **Dataset Overview** | `reports/figures/v1.3.0_dataset_gallery.png` | `src/spot_the_glitch/datasets/` |
+| **RQ1 (CLIP Scaling vs. VLMs)** | `reports/figures/v1.3.0_rq1_clip_probe_scaling.png` | `src/spot_the_glitch/models/clip_baseline.py` |
+| **RQ2 (FPR & Cost Pareto)** | `v1.3.0_rq2_model_comparison.png`, `v1.3.0_rq2_cost_vs_accuracy_pareto.png`, `v1.3.0_uise_benchmark_table.tex` | `src/spot_the_glitch/evaluation/metrics.py`, `cost_tracker.py` |
+| **RQ3 (Failure Taxonomy)** | `reports/figures/v1.3.0_rq3_taxonomy_recall.png` | `src/spot_the_glitch/analysis/error_analyzer.py`, `taxonomy.py` |
+| **Zero-Leakage Calibration & Tuning** | `reports/figures/v1.3.0_tuning_progression.png` | `src/spot_the_glitch/models/clip_baseline.py`, `prompts.py` |
+| **Two-Tier Oracle & QA Gates** | `v1.3.0_all_vs_all_matrix.png`, `v1.3.0_fsm_triage_and_matrix.png`, FSM diagram in [`docs/ORACLE_FSM_AND_QA.md`](./ORACLE_FSM_AND_QA.md), MLflow traces in `make mlflow-ui` | `src/spot_the_glitch/evaluation/fsm.py`, `mutation_runner.py` |
 
 ---
 
@@ -170,8 +176,8 @@ Evaluated across all 32 Stage 1 × Stage 2 combinations on held-out VideoGameQA-
 | :--- | :--- |
 | **`C` (Regularization)** | Inverse L2 penalty in `LogisticRegression`. Default `C=1.0` over-regularizes small L2-normalized embeddings; higher `C` (`5.0`–`20.0`) allows finer linear boundaries. |
 | **`thr` (`decision_threshold`)** | Minimum predicted glitch probability required to flag a frame (`0.50` default). Higher `thr` lowers FPR at the cost of some recall. |
-| **`calibrated-fpr5`** | `fit_calibrated(..., target_fpr=0.05)`: 5-fold CV strictly on `train_pool` selecting `(C, thr)` maximizing out-of-fold F1 subject to `FPR <= 5%`. |
-| **`calibrated-maxf1`** | `fit_calibrated(..., target_fpr=None)`: 5-fold CV strictly on `train_pool` selecting `C` maximizing out-of-fold F1 at standard `thr = 0.50` (no FPR cap). |
+| **`calibrated-fpr5`** | `fit_calibrated(..., target_fpr=0.05)`: 5-fold CV strictly on `train_pool` selecting `(C, thr)` maximizing out-of-fold F1 subject to strict `FPR < 5%`. |
+| **`calibrated-maxf1`** | `fit_calibrated(..., target_fpr=None)`: 5-fold CV strictly on `train_pool` sweeping `C` and `thr ∈ [0.30, 0.90]` to maximize out-of-fold F1 (no FPR cap). |
 | **`clip-siglip-1280d` (`fused-calibrated-*`)** | Same calibration modes over horizontally concatenated `CLIP ViT-B/32` (`512`-dim) + `SigLIP-base-p16` (`768`-dim) = `1280`-dim embeddings. |
 | **`conservative`** | `CONSERVATIVE_SYSTEM_PROMPT` in `prompts.py`: instructs VLMs to default to `is_glitched: false` unless objective rendering/physics defect evidence is present (target `< 5%` FPR). |
 

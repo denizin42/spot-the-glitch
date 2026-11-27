@@ -1,9 +1,9 @@
-# Conductor Track Summary (`v1.2.0`)
+# Conductor Track Summary (`v1.3.0`)
 
 > **Project:** Spot the Glitch — Can Vision-Language Models Replace Manual Visual QA in Games?  
 > **Target Conference:** ICSE 2027 UISE Workshop  
 > **Course & Team:** CS 440 Group 2 — David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
-> **Status:** Tracks 1 & 2 Complete (`v1.2.0`, Issues `#1`–`#7`, `#29`–`#30` Closed, 101/101 tests passing, 9/9 mutants killed); Track 3 Active for Final Human-Authored Report, Video & Canvas Submission (Nov 28, 2026 1:59 AM MST)
+> **Status:** Tracks 1 & 2 Complete (`v1.3.0`, Issues `#1`–`#7`, `#29`–`#30` Closed, 123/123 tests passing, 9/9 mutants killed, 38 MLflow runs + 13 GenAI traces); Track 3 Active for Final Human-Authored Report, Video & Canvas Submission (Nov 28, 2026 1:59 AM MST)
 
 ---
 
@@ -21,7 +21,7 @@
 
 ```mermaid
 flowchart LR
-    T1["Track 1: Core Harness, FSM & Tests (#1-#7 Done)"] --> T2["Track 2: Live Runs, MLflow & v1.2.0 (#29-#30 Done)"]
+    T1["Track 1: Core Harness, FSM & Tests (#1-#7 Done)"] --> T2["Track 2: Live Runs, Tuning, MLflow & v1.3.0 (#29-#30 Done)"]
     T2 --> T3["Track 3: 100% Human IEEE Report (#8), Video (#31) & group_2.zip (#32)"]
 ```
 
@@ -31,6 +31,6 @@ flowchart LR
 
 | Deliverable | Issue | Owner / Policy | Verification |
 | :--- | :---: | :--- | :--- |
-| 4+ page IEEE two-column (`IEEEtran`) PDF report + notebook narrative blocks | `#8` | **100% Human-Authored (NO AI)** — David, James, Chris | `check_notebook_academic_integrity` + PDF compile check (`v1.2.0` / `v1.1.0` figures & LaTeX table) |
+| 4+ page IEEE two-column (`IEEEtran`) PDF report + notebook narrative blocks | `#8` | **100% Human-Authored (NO AI)** — David, James, Chris | `check_notebook_academic_integrity` + `reports/paper/main.tex` PDF compile (`v1.3.0` figures & LaTeX table) |
 | ≤ 3-minute code walkthrough video | `#31` | David, James, Chris | Video length ≤ 3:00, clear audio/screen capture |
 | Clean `group_2.zip`, Canvas upload & Teams peer evaluations | `#32` | David, James, Chris | Zero secrets/raw data/checkpoints/DBs in zip; Canvas upload before `2026-11-28 01:59 AM MST` |

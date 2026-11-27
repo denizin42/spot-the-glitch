@@ -11,8 +11,8 @@ This file tracks all development, experimental, and submission tracks for **Spot
   - **Implementation Plan:** [`plan.md`](./tracks/uise2027_benchmark_and_report_20261025/plan.md)
   - **Linked GitHub Issues:** [#1](https://github.com/denizin42/spot-the-glitch/issues/1)–[#7](https://github.com/denizin42/spot-the-glitch/issues/7) (Closed)
 
-- [x] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, DataFrame Reporting, MLflow Tracking & `v1.1.0`/`v1.2.0` Releases**
-  - **Status:** Completed (`v1.1.0` `gemini-2.5-flash-lite` + `v1.2.0` `gemini-3.8-flash` live VideoGameQA 150×3 & GlitchBench RQ3 84×3 runs, verified figures & LaTeX tables, local MLflow SQLite tracking, 101/101 tests, PRs `#28`/`#33`–`#36` merged & released)
+- [x] **Track 2: `live_experiments_and_v1_release_20261126` — Live Multi-Dataset Experiments, 3-Step Tuning, MLflow Tracking & `v1.1.0`–`v1.3.0` Releases**
+  - **Status:** Completed (`v1.1.0` `gemini-2.5-flash-lite`, `v1.2.0` `gemini-3.8-flash` + `gpt-6-luna` + `SigLIP`, and `v1.3.0` 3-step zero-leakage tuning + All-vs-All FSM matrix, verified 8 `v1.3.0` figures & LaTeX table, 38 MLflow runs + 13 GenAI traces, 123/123 tests, PRs `#28`–`#60` merged & released)
   - **Track Directory:** [`./tracks/live_experiments_and_v1_release_20261126/`](./tracks/live_experiments_and_v1_release_20261126/index.md)
   - **Specification:** [`spec.md`](./tracks/live_experiments_and_v1_release_20261126/spec.md)
   - **Implementation Plan:** [`plan.md`](./tracks/live_experiments_and_v1_release_20261126/plan.md)

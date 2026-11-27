@@ -44,7 +44,7 @@ flowchart TD
     AlertGate -- "No" --> Suppressed["SUPPRESSED_ALERT (Prevent Alert Fatigue)"]
 ```
 
-In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) Step 7, `ReplayDetector` wraps saved Stage 1 (CLIP-20%) and Stage 2 (VLM) predictions so the full FSM audit runs without re-querying APIs.
+In [`CS440_Group2_Final_Project.ipynb`](../CS440_Group2_Final_Project.ipynb) Step 7A, `ReplayDetector` wraps saved Stage 1 (CLIP / SigLIP / fused probes) and Stage 2 (Gemini / OpenAI VLM) predictions so the full All-vs-All Stage 1 × Stage 2 FSM matrix (`plot_all_vs_all_matrix()` and `plot_fsm_triage_and_matrix()`) runs at `$0.00` without re-querying APIs.
 
 ## Fault-Injection Mutation Testing Catalog
 
@@ -71,7 +71,7 @@ flowchart LR
     SecretAST --> Integrity["Notebook Academic Integrity Guard (Human-Only Prose)"]
     Integrity --> AgentSync["Multi-Agent & ZenHub Hygiene Check"]
     AgentSync --> Ruff["Ruff Static Linter (src/, tests/, scripts/)"]
-    Ruff --> Pytest["Pytest Suite (85 Unit, FSM, & Mutation Tests)"]
+    Ruff --> Pytest["Pytest Suite (123 Unit, FSM, & Mutation Tests)"]
     Pytest --> Pass["Ready to Merge / Tag Release"]
 ```
 

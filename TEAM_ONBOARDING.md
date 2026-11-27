@@ -2,7 +2,7 @@
 
 **Repository:** [`denizin42/spot-the-glitch`](https://github.com/denizin42/spot-the-glitch)  
 **Project:** *Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games* (Target: ICSE 2027 UISE Workshop)  
-**Release:** `v1.3.0` (`122` passing tests, `92%` coverage, `9/9` mutants killed)  
+**Release:** `v1.3.0` (`123` passing tests, `92%` coverage, `9/9` mutants killed)  
 **Team:** David Jablonski (`@denizin42`), James Richardson (`@RichardsonJC`), Chris Mills (`@chris-mills03`)  
 **Primary Working File:** [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)  
 **Results & Metrics Reference:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md)  
@@ -36,10 +36,10 @@ You can also pass your preferred AI agent directly to `./scripts/setup.sh` (e.g.
 
 ## 📊 Inspect Existing Results Right Away (No API Key Needed)
 
-All `v1.1.0` (`gemini-2.5-flash-lite`) and `v1.2.0` (`gemini-3.8-flash`, `gpt-6-luna`, `CLIP ViT-B/32`, and `SigLIP-base-p16`) benchmark outputs, figures, LaTeX tables, and MLflow GenAI traces are already generated and saved in the repository:
+All `v1.3.0` (plus historical `v1.2.0` and `v1.1.0`) benchmark outputs, figures, LaTeX tables, and MLflow GenAI traces (`gemini-3.8-flash`, `gpt-6-luna`, `gemini-2.5-flash-lite`, `CLIP ViT-B/32`, `SigLIP-base-p16`, `CLIP+SigLIP 1280d`, and Two-Tier FSM combinations) are already generated and saved in the repository:
 
-1. **Read the factual results & metric guide:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) (metric formulas, verified 5-model tables, and figure-to-RQ map).
-2. **Browse all 28 MLflow runs + 13 GenAI traces (Gemini & OpenAI) locally:**
+1. **Read the factual results & metric guide:** [`docs/RESULTS_AND_INTERPRETATION.md`](docs/RESULTS_AND_INTERPRETATION.md) (metric formulas, verified multi-model tables, tuning ablation log, and figure-to-RQ map).
+2. **Browse all 38 MLflow runs + 13 GenAI traces (Gemini & OpenAI) locally:**
 
 ```bash
 make mlflow-ui
@@ -47,10 +47,11 @@ make mlflow-ui
 # GenAI trace view: http://127.0.0.1:5000/#/experiments/1/overview?workflowType=genai
 ```
 
-3. **Open publication figures & LaTeX tables:**
-   - Figures: `reports/figures/v1.2.0_*.png` (5 figures covering dataset gallery, RQ1, RQ2, Pareto, RQ3)
-   - LaTeX table: [`reports/tables/v1.2.0_uise_benchmark_table.tex`](reports/tables/v1.2.0_uise_benchmark_table.tex) (and [`v1.1.0_uise_benchmark_table.tex`](reports/tables/v1.1.0_uise_benchmark_table.tex))
-4. **Run the notebook offline (`$0.00`):** Open [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) with `USE_LIVE_GEMINI = False` (or set `USE_LIVE_GEMINI = True` with `GEMINI_API_KEY` in `.env` to reproduce live API calls).
+3. **Open publication figures, LaTeX tables & paper template:**
+   - Figures: `reports/figures/v1.3.0_*.png` (8 figures covering dataset gallery, RQ1, RQ2, Pareto, RQ3, 3-step tuning progression, All-vs-All matrix, and Two-Tier FSM triage)
+   - LaTeX table: [`reports/tables/v1.3.0_uise_benchmark_table.tex`](reports/tables/v1.3.0_uise_benchmark_table.tex) (preserving `v1.2.0` and `v1.1.0` tables alongside)
+   - Prose-free IEEEtran scaffold: [`reports/paper/main.tex`](reports/paper/main.tex) (for 100% human-authored Issue #8 report)
+4. **Run the notebook offline (`$0.00`):** Open [`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb) — if `GEMINI_API_KEY` / `OPENAI_API_KEY` are not set in `.env`, Step 4B automatically falls back to `MockVLMDetector` (or set valid keys to reproduce live API calls with JSONL checkpoint reuse).
 
 ---
 
@@ -94,15 +95,16 @@ spot-the-glitch/
 │   ├── analysis/                      # RQ3 Failure Taxonomy, ErrorAnalyzer & matplotlib visualizer
 │   └── utils/                         # Image loading, resizing/JPEG helpers & config utilities
 ├── reports/
-│   ├── figures/                       # Versioned publication PNGs (v1.2.0_*.png, v1.1.0_*.png)
-│   └── tables/                        # Escaped IEEEtran LaTeX tables (v1.2.0_uise_benchmark_table.tex)
-├── outputs/                           # Saved evaluation JSON artifacts (eval_v1.2.0_*.json, eval_v1.1.0_*.json)
-├── mlruns/mlflow.db                   # Local SQLite MLflow tracking DB (16 runs + GenAI trace)
-├── tests/                             # 112 Pytest tests (unit, FSM, mutation, MLflow, provider stubs, lint)
+│   ├── figures/                       # Versioned publication PNGs (v1.0.0–v1.3.0_*.png)
+│   ├── paper/                         # Prose-free IEEEtran LaTeX template (main.tex) for Issue #8
+│   └── tables/                        # Escaped IEEEtran LaTeX tables (v1.0.0–v1.3.0_uise_benchmark_table.tex)
+├── outputs/                           # Saved evaluation JSON artifacts (eval_v1.0.0–v1.3.0_*.json)
+├── mlruns/mlflow.db                   # Local SQLite MLflow tracking DB (38 runs + 13 GenAI traces)
+├── tests/                             # 123 Pytest tests (unit, FSM, mutation, MLflow, provider stubs, lint)
 ├── scripts/                           # CLI runners (setup, filter, baseline, vlm, analysis, mlflow-sync/trace)
 ├── conductor/                         # Track specs & plans (Tracks 1 & 2 complete; Track 3 active)
-├── Makefile                           # Task runner (lint, test, mutation-test, mlflow-ui, mlflow-sync, etc.)
-└── pyproject.toml                     # Package metadata & SemVer (1.2.0)
+├── Makefile                           # Task runner (lint, test, smoke-test, mutation-test, mlflow-ui, mlflow-sync)
+└── pyproject.toml                     # Package metadata & SemVer (1.3.0)
 ```
 
 ---
@@ -113,9 +115,9 @@ All engineering tracks (Track 1 & Track 2) are **complete and merged on `main`**
 
 | Issue | Status | Title | Target Deliverable |
 | :--- | :---: | :--- | :--- |
-| **#1–#7** | Done | Core datasets, CLIP probe, metrics, VLMs, RQ3 taxonomy, FSM Oracle, `v1.0.0` release | Merged on `main` (`112` tests, `9/9` mutants killed) |
-| **#29** | Done | Live Gemini VLM evaluation (`v1.1.0` & `v1.2.0`) + GlitchBench RQ3 | `outputs/eval_v1.2.0_*.json`, `reports/figures/v1.2.0_*.png` |
-| **#30** | Done | Publication-ready figures, LaTeX tables, MLflow tracking & GenAI tracing | `reports/tables/v1.2.0_uise_benchmark_table.tex`, `mlruns/mlflow.db` |
+| **#1–#7** | Done | Core datasets, CLIP probe, metrics, VLMs, RQ3 taxonomy, FSM Oracle, `v1.0.0` release | Merged on `main` (`123` tests, `9/9` mutants killed) |
+| **#29** | Done | Live multi-provider VLM evaluation (`v1.1.0`–`v1.3.0`) + GlitchBench RQ3 | `outputs/eval_v1.3.0_*.json`, `reports/figures/v1.3.0_*.png` |
+| **#30** | Done | Publication-ready figures, LaTeX tables, MLflow tracking & GenAI tracing | `reports/tables/v1.3.0_uise_benchmark_table.tex`, `mlruns/mlflow.db` |
 | **#8** | **Open** | **Human-Authored Final Report (NO AI)** | 4+ page IEEE two-column (`IEEEtran`) PDF + 3 human notebook blocks |
 | **#31** | **Open** | **Walkthrough Video (<= 3 min)** | Demo of repo, notebook/MLflow UI, results & FSM Oracle |
 | **#32** | **Open** | **Final Packaging & Canvas Submission** | Clean `group_2.zip` + Canvas upload + CSU Teams peer evaluations |
