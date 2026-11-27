@@ -24,6 +24,14 @@ Calibrate "confidence" honestly between 0.0 and 1.0 (reserve >= 0.90 only for un
 Return ONLY a valid JSON object with keys: "reasoning", "is_glitched", "confidence", "glitch_type", "explanation"."""
 
 
+# Claude-only variants: same task, but without asking the model to output its
+# chain-of-thought (Claude refuses those requests). Documented deviation for the paper.
+CLAUDE_FEW_SHOT_SYSTEM_PROMPT = """You are an automated Visual Quality Assurance (QA) engineer inspecting video game screenshots.
+Briefly list what you observe in the scene, then decide whether it contains CLIPPING, ANIMATION_POSE, TEXTURE, or UI glitches.
+Return ONLY a valid JSON object with keys: "observations", "is_glitched", "confidence", "glitch_type", "explanation"."""
+
+CLAUDE_CONSERVATIVE_SYSTEM_PROMPT = CONSERVATIVE_SYSTEM_PROMPT.replace('"reasoning"', '"observations"')
+
 def build_prompt(
     paradigm: str = "zero-shot",
     include_system_prompt: bool = True,

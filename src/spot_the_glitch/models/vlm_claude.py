@@ -1,7 +1,9 @@
 """Anthropic Claude Vision-Language Model detector (Claude Sonnet 5.5, Haiku 5.5)."""
 
 import time
-from typing import Any, Optional
+from typing import Any, Optional, Tuple
+
+from PIL import Image
 
 try:
     from anthropic import Anthropic
@@ -19,7 +21,13 @@ from spot_the_glitch.models.base import (
     PredictionResult,
     build_vlm_prediction_result,
 )
-from spot_the_glitch.models.prompts import parse_vlm_json_response
+from spot_the_glitch.models.prompts import (
+    CLAUDE_CONSERVATIVE_SYSTEM_PROMPT,
+    CLAUDE_FEW_SHOT_SYSTEM_PROMPT,
+    CONSERVATIVE_SYSTEM_PROMPT,
+    FEW_SHOT_SYSTEM_PROMPT,
+    parse_vlm_json_response,
+)
 
 # Error text that means "try again later" rather than "this request is wrong"
 _TRANSIENT_MARKERS = (
@@ -36,6 +44,13 @@ _TRANSIENT_MARKERS = (
     "overloaded",
     "connection",
 )
+
+# Claude refuses prompts that ask it to output its chain-of-thought, so few-shot and
+# conservative use reworded Claude-only prompts (zero-shot / reference-based unchanged).
+_CLAUDE_PROMPT_OVERRIDES = {
+    FEW_SHOT_SYSTEM_PROMPT: CLAUDE_FEW_SHOT_SYSTEM_PROMPT,
+    CONSERVATIVE_SYSTEM_PROMPT: CLAUDE_CONSERVATIVE_SYSTEM_PROMPT,
+}
 
 
 class ClaudeVLMDetector(BaseVLMDetector):
@@ -61,6 +76,13 @@ class ClaudeVLMDetector(BaseVLMDetector):
             provider_label="Anthropic",
             paradigm=paradigm,
         )
+
+    def _prepare_vlm_inputs(
+        self, sample: GlitchSample, max_dim: int = 1024
+    ) -> Tuple[Image.Image, Optional[Image.Image], str]:
+        """Same as the base class, but swaps in Claude-safe wording for few-shot / conservative."""
+        test_img, ref_img, prompt_text = super()._prepare_vlm_inputs(sample, max_dim=max_dim)
+        return test_img, ref_img, _CLAUDE_PROMPT_OVERRIDES.get(prompt_text, prompt_text)
 
     def _create_client(self) -> Any:
         return Anthropic(api_key=self.api_key, timeout=self.timeout_seconds)
