@@ -255,15 +255,35 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         c_param: float = 1.0,
         random_seed: int = 42,
         decision_threshold: float = 0.5,
+        backbone_names: Optional[List[str]] = None,
     ):
-        super().__init__(model_name=f"clip-linear-probe({model_name})")
-        self.feature_extractor = CLIPFeatureExtractor(model_name=model_name)
+        names = list(backbone_names) if backbone_names else [model_name]
+        display_backbone = "+".join(names)
+        super().__init__(model_name=f"clip-linear-probe({display_backbone})")
+        self.backbone_names = names
+        self.feature_extractors = [CLIPFeatureExtractor(model_name=name) for name in names]
+        self.feature_extractor = self.feature_extractors[0]
         self.c_param = c_param
         self.random_seed = random_seed
         self.decision_threshold = float(decision_threshold)
         self.classifier: Optional[LogisticRegression] = None
         self.is_trained = False
         self.train_split_ratio: float = 0.0
+
+    def _extract_single_vector(self, image: Union[Image.Image, Path, str]) -> np.ndarray:
+        """Extract and concatenate L2-normalized embeddings across all configured backbones."""
+        if len(self.feature_extractors) == 1:
+            return self.feature_extractor.extract_features(image)
+        parts = [ext.extract_features(image) for ext in self.feature_extractors]
+        return np.concatenate(parts, axis=0).astype(np.float32)
+
+    def _extract_feature_matrix(self, samples: List[GlitchSample]) -> np.ndarray:
+        """Extract and horizontally concatenate batch embeddings across all configured backbones."""
+        paths: List[Union[Image.Image, Path, str]] = [sample.image_path for sample in samples]
+        if len(self.feature_extractors) == 1:
+            return self.feature_extractor.extract_features_batch(paths).astype(np.float64)
+        mats = [ext.extract_features_batch(paths).astype(np.float64) for ext in self.feature_extractors]
+        return np.hstack(mats)
 
     def _select_training_subset(
         self, train_samples: List[GlitchSample], train_split: float
@@ -297,9 +317,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         self.train_split_ratio = train_split
         selected_samples, labels = self._select_training_subset(train_samples, train_split)
 
-        feature_matrix = self.feature_extractor.extract_features_batch(
-            [sample.image_path for sample in selected_samples]
-        ).astype(np.float64)
+        feature_matrix = self._extract_feature_matrix(selected_samples)
 
         self.classifier = LogisticRegression(
             C=self.c_param,
@@ -339,9 +357,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
         self.train_split_ratio = train_split
         selected_samples, labels = self._select_training_subset(train_samples, train_split)
 
-        feature_matrix = self.feature_extractor.extract_features_batch(
-            [sample.image_path for sample in selected_samples]
-        ).astype(np.float64)
+        feature_matrix = self._extract_feature_matrix(selected_samples)
 
         min_class_count = int(min(np.sum(labels == 0), np.sum(labels == 1)))
         n_splits = max(2, min(cv_folds, min_class_count))
@@ -418,7 +434,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
                     "train_split_ratio": self.train_split_ratio,
                 },
             )
-            feature_vector = self.feature_extractor.extract_features(sample.image_path)
+            feature_vector = self._extract_single_vector(sample.image_path)
 
             if self.is_trained and self.classifier is not None:
                 feat_row = feature_vector.reshape(1, -1).astype(np.float64)
@@ -466,9 +482,7 @@ class CLIPLinearProbeDetector(BaseGlitchDetector):
             return []
 
         start_time = time.perf_counter()
-        feature_matrix = self.feature_extractor.extract_features_batch(
-            [sample.image_path for sample in samples]
-        ).astype(np.float64)
+        feature_matrix = self._extract_feature_matrix(samples)
 
         if self.is_trained and self.classifier is not None:
             if not np.all(np.isfinite(feature_matrix)):
