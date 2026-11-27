@@ -60,20 +60,28 @@ class CLIPFeatureExtractor:
         try:
             import torch
             from transformers import AutoModel, AutoProcessor
+            from transformers.utils import logging as hf_logging
 
             dev = (
                 "mps"
                 if (self.device == "auto" and torch.backends.mps.is_available())
                 else ("cuda" if torch.cuda.is_available() else "cpu")
             )
+            prev_verbosity = hf_logging.get_verbosity()
+            hf_logging.set_verbosity_error()
             try:
-                processor = AutoProcessor.from_pretrained(
-                    self.model_name, local_files_only=True
-                )
-                model = AutoModel.from_pretrained(self.model_name, local_files_only=True).to(dev)
-            except Exception:
-                processor = AutoProcessor.from_pretrained(self.model_name)
-                model = AutoModel.from_pretrained(self.model_name).to(dev)
+                try:
+                    processor = AutoProcessor.from_pretrained(
+                        self.model_name, local_files_only=True
+                    )
+                    model = AutoModel.from_pretrained(
+                        self.model_name, local_files_only=True
+                    ).to(dev)
+                except Exception:
+                    processor = AutoProcessor.from_pretrained(self.model_name)
+                    model = AutoModel.from_pretrained(self.model_name).to(dev)
+            finally:
+                hf_logging.set_verbosity(prev_verbosity)
 
             model.eval()
             self._hf_processor = processor
