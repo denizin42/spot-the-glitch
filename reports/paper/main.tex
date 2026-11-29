@@ -1,6 +1,5 @@
-% CS 440 Group 2 Final Project — IEEE Two-Column (IEEEtran) Report Template
-% ACADEMIC INTEGRITY: Strictly structural LaTeX scaffold (NO AI-generated prose).
-% All report text below must be 100% human-authored by Group 2 members.
+% CS 440 Group 2 Final Project — IEEE Two-Column (IEEEtran) Report
+% Verbatim LaTeX transcription of human-authored "Group 2 Final Report.pdf"
 \documentclass[10pt,conference]{IEEEtran}
 
 \usepackage{cite}
@@ -13,11 +12,11 @@
 
 \begin{document}
 
-\title{Spot the Glitch: Evaluating Vision-Language Models as Automated Visual QA Test Oracles for Video Games}
+\title{Spot the Glitch: Automated Visual Quality Assurance for Video Games Using Embedding Probes, Vision-Language Models, and Two-Tier Triage}
 
 \author{
 \IEEEauthorblockN{David Jablonski, James Richardson, Chris Mills}
-\IEEEauthorblockA{Department of Computer Science, Colorado State University (CS 440 — Group 2)\\
+\IEEEauthorblockA{Department of Computer Science, Colorado State University (CS 440 --- Group 2)\\
 Fort Collins, CO, USA\\
 Target Venue: UISE 2027 (ICSE 2027 Workshop)}
 }
@@ -25,114 +24,146 @@ Target Venue: UISE 2027 (ICSE 2027 Workshop)}
 \maketitle
 
 \begin{abstract}
-% [HUMAN-AUTHORED — NO AI]
+Visual quality assurance in video games requires checking many frames across rendering, physics, animation, texture, and interface states, which strains human testers through scale, fatigue, and inconsistency. Across our experiments on embedding linear probes, vision-language models, and two-tier finite state machine triage, there is one consistent conclusion: effective automated visual quality assurance testing depends on correctly calibrated lightweight representations, targeted vision-language verification, and clean, leakage-free evaluation rather than relying on simple splits or standalone prompts. By tracing our progression from early notebook checks and uncalibrated baselines to cross-validated calibration, multi-paradigm comparisons across Gemini, OpenAI, and Anthropic Claude models, four-category recall analysis, and two-tier routing, we summarize both practical accuracy and cost trade-offs and the methodological safeguards needed before final claims.
 \end{abstract}
 
 \begin{IEEEkeywords}
-% [HUMAN-AUTHORED — NO AI]
+Automated Visual QA, Video Game Testing, Vision-Language Models, CLIP, SigLIP, Finite State Machine Test Oracle
 \end{IEEEkeywords}
 
 \section{Introduction}
-% [HUMAN-AUTHORED — NO AI]
+
+The initial idea for this project came from a shared interest in gaming and how interactive software is tested before release. Like all software development lifecycles, game development includes rigorous testing phases also known as quality assurance (QA). One of the most common issues in gaming is visual glitch detection, noting where something on screen does not look quite right due to geometry clipping, pose misalignment, texture defects, interface issues, or broader rendering errors.
+
+In modern QA, there are so many potential combinations of sources for glitches that it is not feasible to test them all manually. Human testers are limited by time, scale, fatigue, and consistency when reviewing hundreds or thousands of frames or long stretches of gameplay footage. Building automated visual models as a practical first pass option helps ease those costs, curb developer alert fatigue against a strict false positive rate target below five percent, and compare the cost-to-accuracy ratio of lightweight or locally run models against off-the-shelf hosted vision-language models.
+
+Every part of our analysis returns to one central point: effective calibration, verification, and evaluation far outweigh simple splits or standalone prompting.
 
 \section{Related Work}
-% [HUMAN-AUTHORED — NO AI]
 
-\section{Methodology}
-% [HUMAN-AUTHORED — NO AI]
+Work on automated QA systems in gaming connects software testing automation, visual representation learning, and multimodal vision-language evaluation. While scripted assertions and manual playtesting remain staples of game engineering, many visual defects involve spatial, perceptual, or interface cues that rigid checks miss, motivating benchmarks such as VideoGameQA~\cite{videogameqa} and GlitchBench~\cite{glitchbench} across categories like Clipping, Animation/Pose, Texture, and UI.
 
-\subsection{Datasets and Preprocessing}
-% [HUMAN-AUTHORED — NO AI]
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{v1.3.0_dataset_gallery.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:dataset_gallery}
-% \end{figure}
+Frozen vision encoders like CLIP and SigLIP provide lightweight starting points for linear classifiers and representations, with the caveat that uncalibrated linear probes usually return high false positives or lower precision until calibrated. Meanwhile, hosted vision-language models support zero-shot, chain-of-thought or few-shot style prompting, reference-informed inspection~\cite{refglitch}, and conservative prompts, with the tradeoff being token costs, per-thousand-frame expenses, latency throttling, and confidence calibration questions that two-tier triage and human-in-the-loop agent workflows aim to manage cleanly.
 
-\subsection{Models, Prompting Paradigms, and Calibration}
-% [HUMAN-AUTHORED — NO AI]
+\section{Method}
 
-\subsection{Two-Tier Visual QA Test Oracle FSM}
-% [HUMAN-AUTHORED — NO AI]
+We structured the project around a shared human/agent workflow where agents handled coding tasks and iteration while humans made design choices based on empirical tracking of evidence through changelogs, reports, MLflow runs and traces (45 saved runs and 13 GenAI traces), 132 unit tests, 9/9 mutation tests, and confidence testing. Our baseline pipeline spans dataset evaluation on VideoGameQA-Bench ($n = 150$ held-out stratified static images evaluated with an $n = 843$ training pool for five-fold cross-validation, after initial early setup runs on VideoGameQA with 1,686 total images split 843 train and 843 eval while GlitchBench was missing and RefGlitch access was pending) and GlitchBench ($n = 84$ balanced glitched frames, 21 per category across Clipping, Animation/Pose, Texture, and UI, where false positive rate is N/A).
 
-\section{Experimental Results}
-% [HUMAN-AUTHORED — NO AI]
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{v1.3.0_dataset_gallery.png}
+  \caption{Gameplay visual QA dataset gallery (clean vs.\ glitched frames).}
+  \label{fig:dataset_gallery}
+\end{figure}
 
-\subsection{RQ1: Local Baseline vs.\ Vision-Language Models}
-% [HUMAN-AUTHORED — NO AI]
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{v1.3.0_rq1_clip_probe_scaling.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:rq1_scaling}
-% \end{figure}
+Within this shared workflow, we compared linear probes trained on frozen CLIP ViT-B/32 and SigLIP-base-p16 embeddings (including 1,280-dimensional concatenated CLIP plus SigLIP features), hosted vision-language models (gemini-2.5-flash-lite, gpt-6-luna, gemini-3.8-flash, claude-sonnet-5-5, and earlier gemini-3.5-flash-lite runs) across prompting paradigms (zero-shot, few-shot, reference-based, and conservative), and a two-tier VisualQAOracleFSM (min\_alert\_confidence=0.75, clip\_clean\_threshold=0.50) evaluated with saved predictions (ReplayDetector and cached team replay alongside live API and mock modes). Using the embedding probes as a baseline also lets us examine cost-to-accuracy trade-offs and prepare for self-hosted model comparisons under a consistent evaluation harness. Careful separation of training data, verified metric definitions, and reproducible artifacts keeps experimental comparisons honest.
 
-\subsection{RQ2: Cost-Performance Pareto Frontier and Alert Fatigue}
-% [HUMAN-AUTHORED — NO AI]
-\input{../tables/v1.3.0_uise_benchmark_table.tex}
+\section{Results}
 
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{v1.3.0_rq2_model_comparison.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:rq2_comparison}
-% \end{figure}
+In RQ1 on VideoGameQA-Bench, the uncalibrated linear probes result in high false positive rates (FPR) and narrow confidence ranges, whereas when we introduce five-fold cross-validated calibration on the training pool ($n = 843$) we get markedly improved results on $n = 150$ performance: CLIP ViT-B/32 moves from 73.3\% accuracy (35.2\% FPR, 0.762 F1, \$0.005/1k at 50\% uncalibrated) to 84.7\% accuracy (1.4\% FPR, 0.832 F1) under calibrated-fpr5 and 90.0\% accuracy (5.6\% FPR, 0.901 F1) under calibrated-maxf1, while 1280d CLIP+SigLIP reaches 84.0\% accuracy (2.8\% FPR, 0.826 F1) under calibrated-fpr5 and 91.3\% accuracy (7.0\% FPR, 0.916 F1) under calibrated-maxf1.
 
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{v1.3.0_rq2_cost_vs_accuracy_pareto.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:rq2_pareto}
-% \end{figure}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_rq1_clip_probe_scaling.png}
+  \caption{RQ1: Frozen-weight linear-probe scaling (CLIP ViT-B/32 vs.\ SigLIP-base-p16).}
+  \label{fig:rq1_scaling}
+\end{figure*}
 
-\subsection{RQ3: Failure Taxonomy Breakdown}
-% [HUMAN-AUTHORED — NO AI]
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\columnwidth]{v1.3.0_rq3_taxonomy_recall.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:rq3_taxonomy}
-% \end{figure}
+In RQ2 on VideoGameQA-Bench ($n = 150$), standalone models show clear accuracy, FPR, and cost trade-offs with gemini-3.8-flash reaching 72.0\% to 74.0\% accuracy (38.0\% to 43.7\% FPR, 0.76 to 0.77 F1) at \$1.1340 to \$1.3780 per 1,000 frames, gpt-6-luna reaching 58.0\% to 64.0\% accuracy (39.4\% to 42.2\% FPR, 0.59 to 0.67 F1) at \$0.2330 to \$0.2650 per 1,000 frames, claude-sonnet-5-5 reaching 64.7\% to 71.3\% accuracy (31.0\% to 47.9\% FPR, 0.64 to 0.76 F1) at \$6.4910 to \$8.5950 per 1,000 frames, and conservative prompt runs (Step 3a--3c) yielding 58.0\% to 71.3\% accuracy and 22.5\% to 36.6\% FPR without meeting the $<$ 5\% FPR target, alongside earlier $n = 50$ gemini-3.5-flash-lite runs with overlapping confidence intervals, conservatism trade-offs, roughly 1,160 input tokens per image, and around \$0.09 paid-equivalent cost (\$0 free tier). Two-tier FSM routing (CLIP+SigLIP cal-fpr5 to gemini-3.8-flash few-shot at 52.0\% escalation) reaches 91.3\% accuracy, 0.0\% FPR, 83.5\% recall, 0.910 F1, and \$0.722 per 1,000 frames.
 
-\subsection{Controlled Tuning Ablation and Two-Tier FSM Matrix}
-% [HUMAN-AUTHORED — NO AI]
-% \begin{figure*}[t]
-%   \centering
-%   \includegraphics[width=\textwidth]{v1.3.0_tuning_progression.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:tuning_progression}
-% \end{figure*}
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_rq2_model_comparison.png}
+  \caption{RQ2: Model accuracy, F1, and false positive rate comparison on VideoGameQA-Bench ($n = 150$).}
+  \label{fig:rq2_comparison}
+\end{figure*}
 
-% \begin{figure*}[t]
-%   \centering
-%   \includegraphics[width=\textwidth]{v1.3.0_all_vs_all_matrix.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:all_vs_all}
-% \end{figure*}
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{v1.3.0_rq2_cost_vs_accuracy_pareto.png}
+  \caption{RQ2: Cost per 1,000 frames vs.\ accuracy Pareto frontier.}
+  \label{fig:rq2_pareto}
+\end{figure}
 
-% \begin{figure*}[t]
-%   \centering
-%   \includegraphics[width=\textwidth]{v1.3.0_fsm_triage_and_matrix.png}
-%   \caption{[Human-authored caption]}
-%   \label{fig:fsm_matrix}
-% \end{figure*}
+\begin{table*}[t]
+  \centering
+  \caption{Glitch Detection Benchmark: Vision-Language Models vs.\ Lightweight Frozen-Backbone Linear Probes and Two-Tier FSM ($n = 150$).}
+  \label{tab:glitch_benchmark}
+  \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lccccc}
+      \toprule
+      \textbf{Model / Baseline} & \textbf{Paradigm} & \textbf{Acc (\%)} & \textbf{FPR (\%)} & \textbf{F1} & \textbf{Cost / 1k (\$)} \\
+      \midrule
+      CLIP ViT-B/32 & linear-probe-20\% & 68.0 & 49.3 & 0.73 & \$0.0050 \\
+      CLIP ViT-B/32 & linear-probe-50\% & 73.3 & 35.2 & 0.76 & \$0.0050 \\
+      SigLIP-base-p16 & linear-probe-20\% & 63.3 & 57.8 & 0.70 & \$0.0050 \\
+      SigLIP-base-p16 & linear-probe-50\% & 65.3 & 59.2 & 0.73 & \$0.0050 \\
+      gemini-3.8-flash & zero-shot & 72.0 & 43.7 & 0.76 & \$1.1330 \\
+      gemini-3.8-flash & few-shot & 72.7 & 43.7 & 0.77 & \$1.3780 \\
+      gemini-3.8-flash & reference-based & 74.0 & 38.0 & 0.77 & \$1.2370 \\
+      gpt-6-luna & zero-shot & 58.0 & 42.2 & 0.59 & \$0.2590 \\
+      gpt-6-luna & few-shot & 58.7 & 39.4 & 0.59 & \$0.2330 \\
+      gpt-6-luna & reference-based & 64.0 & 40.8 & 0.67 & \$0.2640 \\
+      claude-sonnet-5-5 & zero-shot & 70.0 & 47.9 & 0.75 & \$6.4910 \\
+      claude-sonnet-5-5 & few-shot & 71.3 & 46.5 & 0.76 & \$8.5950 \\
+      claude-sonnet-5-5 & reference-based & 64.7 & 31.0 & 0.64 & \$8.1950 \\
+      CLIP ViT-B/32 & calibrated-fpr5 & 84.7 & 1.4 & 0.83 & \$0.0050 \\
+      CLIP+SigLIP (1280d) & fused-calibrated-fpr5 & 84.0 & 2.8 & 0.83 & \$0.0050 \\
+      Best Observed FSM (CLIP+SigLIP fpr5 [C=20.0, t=0.79] $\rightarrow$ gemini-3.8-flash few-shot) & two-tier-fsm (eval-selected) & 91.3 & 0.0 & 0.91 & \$0.7218 \\
+      \bottomrule
+    \end{tabular}%
+  }
+\end{table*}
 
-\section{Discussion and Threats to Validity}
-% [HUMAN-AUTHORED — NO AI]
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_tuning_progression.png}
+  \caption{Controlled tuning progression and deltas vs.\ baseline across calibrated local probes and conservative VLM prompts.}
+  \label{fig:tuning_progression}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_all_vs_all_matrix.png}
+  \caption{All-vs-All standalone and Stage 1 $\times$ Stage 2 Two-Tier FSM comparison matrix.}
+  \label{fig:all_vs_all}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_fsm_triage_and_matrix.png}
+  \caption{Two-Tier VisualQAOracleFSM triage funnel and ranked Stage 1 $\times$ Stage 2 combinations.}
+  \label{fig:fsm_matrix}
+\end{figure*}
+
+In RQ3 on GlitchBench ($n = 84$, binary glitch detection recall per ground-truth defect category), gemini-3.8-flash reaches 84.5\% macro average recall in both few-shot and reference-based modes (76.2\% Clipping, 85.7\% Animation/Pose, 95.2\% Texture, 81.0\% UI) and 76.2\% in zero-shot, ahead of claude-sonnet-5-5 (79.8\% zero-shot, 73.8\% few-shot, 53.6\% reference-based), gpt-6-luna (52.4\% to 57.2\%), gemini-2.5-flash-lite (15.5\% to 45.2\%), CLIP ViT-B/32 50\% (64.3\%), and SigLIP-base-p16 20\% (65.5\%).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{v1.3.0_rq3_taxonomy_recall.png}
+  \caption{RQ3: GlitchBench 4-category per-defect detection recall ($n = 84$, 21 frames per category).}
+  \label{fig:rq3_taxonomy}
+\end{figure*}
+
+\section{Discussion}
+
+Our findings highlight why it is imperative to evaluate model selection, confidence calibration, and metric definitions altogether. Lowering false alarms to stay below the 5 percent target interacts closely with recall and cost depending on whether calibration, prompting, or two-tier escalation is used, while uncalibrated probabilities or clustered model confidence scores near 0.95 to 1.0 do not automatically translate into reliable routing thresholds. Furthermore, GlitchBench's N/A false positive rate and category-level binary recall are not the same as multi-class defect classification, and comparisons across different sample sizes, prompt variants, or uncalibrated versus calibrated runs require aligned evaluation sets and confidence intervals.
+
+Data confounds, prompt mismatches, and code bugs can also constrain early claims if left unaddressed. Relying solely on VideoGameQA in early runs confounded glitch type with image source like synthetic Kam clips versus single screenshots, with empty ground-truth categories showing 0.0\% instead of N/A and potential frame leakage across random splits. Similarly, mismatched prompt labels like ``few-shot'' without examples or ``reference-based'' without a reference image, single unrepeated runs, post-processing bugs mapping null glitch types on clean frames to other, and unpersisted or replayed probe predictions all require careful verification. Tweaking the outcome of the AI workflow required careful human input and thoughtful adjustments for novel issues.
 
 \section{Conclusion and Future Work}
-% [HUMAN-AUTHORED — NO AI]
 
-\begin{thebibliography}{1}
-\bibitem{videogameqa}
-M.~R.~Taesiri \emph{et al.}, ``Evaluating Vision-Language Models for Video Game Quality Assurance,'' \emph{NeurIPS}, 2025.
+Overall, combining a calibrated first-pass representation with targeted vision-language verification inside a structured human/agent workflow provides a practical foundation for automating some aspects of QA in gaming, balancing detection quality, alert fatigue, and per-thousand-frame cost. A human might not have the time to see the forest for the trees, but AI does and can bring it to human attention. Ideally the next step would be moving from static frames to full gameplay video to provide an even clearer system for glitch detection. Future work should investigate sequence-level tracking or temporal aggregation, clip-aware splits to avoid leakage, and two-tier filtering on continuous gameplay video so high frame rates can be screened economically. Additionally, while this system is useful as an application of machine vision, it misses the core component of game QA: somebody has to play the game to get these datasets. This is outside of the scope of this project, but a system like we have set up here should feasibly be paired with a manual gameplay system that runs through a non-deterministic set of movements, save states, UI changes and other components for a truly automated process.
 
+\begin{thebibliography}{3}
 \bibitem{glitchbench}
-M.~R.~Taesiri \emph{et al.}, ``GlitchBench: Can large multimodal models detect video game glitches?'' \emph{CVPR}, 2024.
+M.~R.~Taesiri, T.~Feng, A.~Nguyen, and C.-P.~Bezemer, ``GlitchBench: Can large multimodal models detect video game glitches?,'' in \emph{Proc.\ IEEE/CVF Conf.\ Comput.\ Vis.\ Pattern Recognit.\ (CVPR)}, 2024.
+
+\bibitem{videogameqa}
+M.~R.~Taesiri, A.~Ghildyal, S.~Zadtootaghaj, N.~Barman, and C.-P.~Bezemer, ``VideoGameQA-Bench: Evaluating vision-language models for video game quality assurance,'' in \emph{Adv.\ Neural Inf.\ Process.\ Syst.\ (NeurIPS)}, vol.~38, Datasets and Benchmarks Track, 2025.
 
 \bibitem{refglitch}
-N.~Barman \emph{et al.}, ``A Benchmark for Reference-based Gameplay Glitch Detection with Vision-Language Models,'' 2026.
+Reference-guided visual glitch detection / RefGlitch benchmark (arXiv:2604.11082 / \emph{RESP: Reference-guided Sequential Prompting for Visual Glitch Detection in Video Games}).
 \end{thebibliography}
 
 \end{document}
