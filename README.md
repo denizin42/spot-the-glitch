@@ -14,6 +14,28 @@
 
 ---
 
+## 🚀 How to Run the Project (Jupyter Notebook — Start Here)
+
+Everything required to reproduce our results is self-contained inside **[`CS440_Group2_Final_Project.ipynb`](CS440_Group2_Final_Project.ipynb)** and runs out of the box with **zero API keys (`$0.00`)**:
+
+```bash
+# 1. Create a virtual environment and install all dependencies from requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Launch the primary Jupyter Notebook (or open it directly in VS Code with the .venv kernel)
+jupyter lab CS440_Group2_Final_Project.ipynb
+```
+
+3. Click **Kernel → Restart & Run All** inside `CS440_Group2_Final_Project.ipynb`:
+   - **No API keys required (`$0.00`):** Saved `v1.3.0` predictions for `gemini-3.8-flash`, `gpt-6-luna`, and `claude-sonnet-5-5` are included in `outputs/` and automatically replay via `SavedEvalReplayDetector` when `.env` keys are unset (or when `USE_LIVE_* = False` in Step 4B).
+   - **Optional live API mode:** Copy `.env.example` to `.env`, add `GEMINI_API_KEY`, `OPENAI_API_KEY`, and/or `ANTHROPIC_API_KEY`, and set the matching `USE_LIVE_* = True` in Step 4B.
+   - **Optional dataset download:** Built-in synthetic fixtures (`data/sample_data/`) work offline immediately; full public HuggingFace datasets (`VideoGameQA-Bench` & `GlitchBench`) can be downloaded via `bash scripts/download_datasets.sh && python3 scripts/filter_datasets.py --apply`.
+   - **Optional test verification:** Run `PYTHONPATH=src pytest tests/` (135 passing tests, 9/9 mutants killed).
+
+---
+
 ## 📌 Overview
 
 `spot-the-glitch` is the benchmark harness, dataset pipeline, and test-oracle codebase for CS 440 Group 2. It evaluates CLIP linear probes and Vision-Language Model (VLM) prompting workflows across gameplay screenshot datasets and exports versioned metrics, plots, and LaTeX tables.
