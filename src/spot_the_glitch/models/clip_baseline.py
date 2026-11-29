@@ -69,6 +69,8 @@ class CLIPFeatureExtractor:
             )
             prev_verbosity = hf_logging.get_verbosity()
             hf_logging.set_verbosity_error()
+            hf_logging.disable_progress_bar()
+            os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
             try:
                 try:
                     processor = AutoProcessor.from_pretrained(
