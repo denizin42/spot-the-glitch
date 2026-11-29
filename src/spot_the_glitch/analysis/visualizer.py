@@ -484,7 +484,7 @@ def plot_all_vs_all_matrix(
         text_grid[r_i][c_j] = f"{acc:.1f}%\nFPR {fpr:.1f}%"
         _consider_best(r_i, c_j, fpr, f1)
 
-    fig, ax = plt.subplots(figsize=(max(11.0, 1.35 * n_cols), max(5.4, 0.72 * n_rows)))
+    fig, ax = plt.subplots(figsize=(max(10.0, 1.05 * n_cols), max(5.8, 0.82 * n_rows)))
     cmap = plt.get_cmap("YlGn").copy()
     cmap.set_bad(color="#f0f0f0")
     im = ax.imshow(f1_grid, cmap=cmap, vmin=0.45, vmax=0.95, aspect="auto")
@@ -506,7 +506,7 @@ def plot_all_vs_all_matrix(
                 txt,
                 ha="center",
                 va="center",
-                fontsize=7.8,
+                fontsize=9.2,
                 fontweight="bold" if (is_best or pass_grid[r_i, c_j]) else "normal",
                 color=text_color,
             )
@@ -520,20 +520,21 @@ def plot_all_vs_all_matrix(
                 )
 
     ax.set_xticks(np.arange(n_cols))
-    ax.set_xticklabels(col_labels, fontsize=8.3, rotation=22, ha="right")
+    ax.set_xticklabels(col_labels, fontsize=9.5, rotation=24, ha="right")
     ax.set_yticks(np.arange(n_rows))
-    ax.set_yticklabels(row_labels, fontsize=8.5)
-    ax.set_xlabel("Stage 2 Cloud VLM (Left Col = Standalone Local Probe)", fontsize=9.5, fontweight="bold")
-    ax.set_ylabel("Stage 1 Local Gate (Top Row = Standalone VLM)", fontsize=9.5, fontweight="bold")
+    ax.set_yticklabels(row_labels, fontsize=9.5)
+    ax.set_xlabel("Stage 2 Cloud VLM (Left Col = Standalone Local Probe)", fontsize=10.5, fontweight="bold")
+    ax.set_ylabel("Stage 1 Local Gate (Top Row = Standalone VLM)", fontsize=10.5, fontweight="bold")
     ax.set_title(
         "All-vs-All Comparison Matrix: Accuracy & FPR (Color = F1 | Green Box = <5% FPR | ★ = Best)",
-        fontsize=10.8,
+        fontsize=11.8,
         fontweight="bold",
         pad=10,
     )
-    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
-    cbar.set_label("F1 Score", fontsize=9)
-    fig.tight_layout()
+    cbar = fig.colorbar(im, ax=ax, fraction=0.022, pad=0.015)
+    cbar.set_label("F1 Score", fontsize=10)
+    cbar.ax.tick_params(labelsize=9)
+    fig.tight_layout(pad=0.6)
     return fig
 
 
@@ -541,12 +542,21 @@ def plot_fsm_triage_and_matrix(
     end_state_counts: Dict[str, int],
     fsm_matrix_df: pd.DataFrame,
     top_k: int = 8,
+    confusion_counts: Optional[Dict[str, int]] = None,
 ) -> matplotlib.figure.Figure:
-    """Plot a 2-panel visual summary for Step 7A: FSM Triage Funnel + Top Stage 1 x Stage 2 Combos."""
-    fig, (ax_left, ax_right) = plt.subplots(1, 2, figsize=(13.6, 5.2), gridspec_kw={"width_ratios": [1.0, 1.55]})
+    """Plot a 2-panel visual summary for Step 7A: FSM System Outputs + Top Stage 1 x Stage 2 Combos."""
+    fig, (ax_left, ax_right) = plt.subplots(
+        1, 2, figsize=(12.4, 4.6), gridspec_kw={"width_ratios": [1.08, 1.55]}
+    )
 
-    # Left Panel: Triage Outcomes Horizontal Bar
+    # Left Panel: FSM System Outputs Horizontal Bar (with optional ground-truth confusion overlay)
     state_order = ["VERIFIED_CLEAN", "FLAGGED_GLITCH", "SUPPRESSED_ALERT", "QUARANTINED_ERROR"]
+    state_labels = {
+        "VERIFIED_CLEAN": "Predicted Clean\n(FSM: Verified Clean)",
+        "FLAGGED_GLITCH": "Predicted Glitch\n(FSM: Flagged Glitch)",
+        "SUPPRESSED_ALERT": "Suppressed Alert\n(Below Conf. Gate)",
+        "QUARANTINED_ERROR": "Quarantined Error",
+    }
     state_colors = {
         "VERIFIED_CLEAN": "#2ca02c",
         "FLAGGED_GLITCH": "#1f77b4",
@@ -558,21 +568,27 @@ def plot_fsm_triage_and_matrix(
     y_pos = np.arange(len(state_order))
     bars = ax_left.barh(y_pos, counts, color=[state_colors[s] for s in state_order], height=0.55)
     ax_left.set_yticks(y_pos)
-    ax_left.set_yticklabels([s.replace("_", " ").title() for s in state_order], fontsize=9)
+    ax_left.set_yticklabels([state_labels[s] for s in state_order], fontsize=8.5)
     ax_left.invert_yaxis()
     ax_left.set_xlabel("Screenshots (Count)", fontsize=9.5)
-    ax_left.set_xlim(0, max(counts, default=1) * 1.40 + 1)
-    ax_left.set_title("Best Two-Tier FSM Triage Outcomes", fontsize=10.5, fontweight="bold")
+    ax_left.set_xlim(0, max(counts, default=1) * (1.72 if confusion_counts else 1.40) + 1)
+    ax_left.set_title("Best Two-Tier FSM System Outputs", fontsize=10.5, fontweight="bold")
     ax_left.grid(axis="x", linestyle="--", alpha=0.4)
-    for bar, cnt in zip(bars, counts):
+    for state_key, bar, cnt in zip(state_order, bars, counts):
+        suffix = ""
+        if confusion_counts:
+            if state_key == "VERIFIED_CLEAN":
+                suffix = f" [TN={confusion_counts.get('tn', 0)}, FN={confusion_counts.get('fn', 0)}]"
+            elif state_key == "FLAGGED_GLITCH":
+                suffix = f" [TP={confusion_counts.get('tp', 0)}, FP={confusion_counts.get('fp', 0)}]"
         ax_left.annotate(
-            f"{cnt} ({cnt / total * 100.0:.1f}%)",
+            f"{cnt} ({cnt / total * 100.0:.1f}%){suffix}",
             xy=(cnt, bar.get_y() + bar.get_height() / 2.0),
             xytext=(5, 0),
             textcoords="offset points",
             va="center",
             ha="left",
-            fontsize=8.5,
+            fontsize=8.2,
             fontweight="bold",
         )
 

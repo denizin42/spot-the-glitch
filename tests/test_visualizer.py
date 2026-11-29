@@ -367,3 +367,34 @@ def test_plot_clip_probe_scaling_renders_side_by_side_for_multiple_backbones():
     assert any("CLIP ViT-B/32" in t for t in titles)
     assert any("SigLIP-base-p16" in t for t in titles)
     plt.close(fig)
+
+
+def test_plot_fsm_triage_and_matrix_annotates_ground_truth_confusion_counts():
+    import pandas as pd
+
+    from spot_the_glitch.analysis.visualizer import plot_fsm_triage_and_matrix
+
+    fsm_df = pd.DataFrame(
+        [
+            {
+                "Stage 1 (Local)": "CLIP+SigLIP fpr5",
+                "Stage 2 (VLM)": "gemini-3.8-flash (few-shot)",
+                "Acc (%)": 91.3,
+                "FPR (%)": 0.0,
+                "F1": 0.91,
+                "<5% FPR": "Yes",
+                "Est. $/1k": 0.72,
+            }
+        ]
+    )
+    fig = plot_fsm_triage_and_matrix(
+        {"VERIFIED_CLEAN": 84, "FLAGGED_GLITCH": 66, "SUPPRESSED_ALERT": 0, "QUARANTINED_ERROR": 0},
+        fsm_df,
+        confusion_counts={"tn": 71, "fp": 0, "fn": 13, "tp": 66},
+    )
+    ax_left = fig.axes[0]
+    assert "System Outputs" in ax_left.get_title()
+    texts = [t.get_text() for t in ax_left.texts]
+    assert any("TN=71, FN=13" in txt for txt in texts)
+    assert any("TP=66, FP=0" in txt for txt in texts)
+    plt.close(fig)
